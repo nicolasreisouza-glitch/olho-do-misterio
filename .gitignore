@@ -1,0 +1,14 @@
+.env
+config.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+cache/*
+!cache/.gitkeep
+output/*
+!output/.gitkeep
+input/*
+!input/.gitkeep
+cookies.txt
+credenciais/

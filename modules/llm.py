@@ -1,0 +1,271 @@
+"""Camada única para os modelos de linguagem (Gemini, Claude, OpenAI, Groq).
+
+`LLM.json(...)` devolve um objeto Python ou `None` quando nenhum provedor está
+configurado ou todos falharam; quem chama decide o plano B. Com `imagens=[...]`
+os provedores com visão (Gemini, Claude, OpenAI) também "olham" as imagens —
+é assim que o agente avalia a mídia e os quadros do vídeo pronto.
+"""
+from __future__ import annotations
+
+import base64
+import io
+import json
+import re
+import time
+from pathlib import Path
+from typing import Any
+
+import requests
+from PIL import Image
+
+from .config import Config
+from .logger import get_logger
+
+log = get_logger("llm")
+
+# Modelos Claude que aceitam o parâmetro server-side `fallbacks`.
+_CLAUDE_FALLBACK_MODELS = {
+    "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5",
+    "claude-fable-5-1", "claude-fable-5-2",
+}
+_COM_VISAO = {"gemini", "claude", "openai"}
+
+
+class LLMError(RuntimeError):
+    pass
+
+
+def extrair_json(texto: str) -> Any:
+    """Extrai o primeiro JSON válido de uma resposta (tolera ```json e texto extra)."""
+    if not texto:
+        raise ValueError("resposta vazia")
+    limpo = re.sub(r"^```(?:json)?\s*|\s*```$", "", texto.strip(), flags=re.MULTILINE).strip()
+    try:
+        return json.loads(limpo)
+    except json.JSONDecodeError:
+        pass
+    for abre, fecha in (("{", "}"), ("[", "]")):
+        ini = limpo.find(abre)
+        fim = limpo.rfind(fecha)
+        if ini != -1 and fim > ini:
+            trecho = limpo[ini:fim + 1]
+            for candidato in (trecho, re.sub(r",\s*([}\]])", r"\1", trecho)):
+                try:
+                    return json.loads(candidato)
+                except json.JSONDecodeError:
+                    continue
+    raise ValueError("nenhum JSON válido encontrado na resposta")
+
+
+def _jpeg_b64(imagem: Path | Image.Image, lado_max: int = 768) -> str:
+    img = Image.open(imagem) if isinstance(imagem, (str, Path)) else imagem
+    img = img.convert("RGB")
+    img.thumbnail((lado_max, lado_max))
+    buf = io.BytesIO()
+    img.save(buf, "JPEG", quality=85)
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+class LLM:
+    def __init__(self, cfg: Config, rodadas: int = 1, espera_rodada: float = 60.0):
+        self.cfg = cfg
+        self._ordem = self._provedores()
+        # "paciência": quantas vezes repetir a lista inteira de provedores quando todos falham
+        # (útil no agente autônomo, quando o plano grátis do Gemini está sobrecarregado)
+        self.rodadas = max(1, rodadas)
+        self.espera_rodada = espera_rodada
+
+    def _provedores(self) -> list[str]:
+        cfg = self.cfg
+        chaves = {
+            "gemini": bool(cfg.gemini_api_key),
+            "claude": bool(cfg.anthropic_api_key),
+            "openai": bool(cfg.openai_api_key),
+            "groq": bool(cfg.groq_api_key),
+        }
+        if cfg.llm_provider == "offline":
+            return []
+        if cfg.llm_provider in chaves:
+            if not chaves[cfg.llm_provider]:
+                log.warning(f"LLM_PROVIDER={cfg.llm_provider}, mas a chave correspondente está vazia. Usando modo offline.")
+                return []
+            # o escolhido vem primeiro; os outros com chave ficam de reserva
+            return [cfg.llm_provider] + [p for p in ("claude", "gemini", "openai", "groq")
+                                         if chaves[p] and p != cfg.llm_provider]
+        return [p for p in ("claude", "gemini", "openai", "groq") if chaves[p]]
+
+    @property
+    def disponivel(self) -> bool:
+        return bool(self._ordem)
+
+    @property
+    def tem_visao(self) -> bool:
+        return any(p in _COM_VISAO for p in self._ordem)
+
+    @property
+    def descricao(self) -> str:
+        return " → ".join(self._ordem) if self._ordem else "offline (sem chave de IA)"
+
+    # ------------------------------------------------------------------ API
+    def texto(self, prompt: str, system: str | None = None, json_mode: bool = False,
+              imagens: list | None = None) -> str | None:
+        b64 = [_jpeg_b64(i) for i in imagens] if imagens else None
+        for rodada in range(self.rodadas):
+            if rodada:
+                log.info(f"Todas as IAs ocupadas; nova rodada em {self.espera_rodada:.0f}s ({rodada + 1}/{self.rodadas})…")
+                time.sleep(self.espera_rodada)
+            for provedor in self._ordem:
+                if b64 and provedor not in _COM_VISAO:
+                    continue
+                try:
+                    inicio = time.time()
+                    resposta = getattr(self, f"_{provedor}")(prompt, system, json_mode, b64)
+                    log.debug(f"{provedor} respondeu em {time.time() - inicio:.1f}s")
+                    if resposta and resposta.strip():
+                        return resposta
+                    log.warning(f"{provedor} devolveu resposta vazia; tentando o próximo provedor.")
+                except Exception as exc:  # noqa: BLE001 - queremos cair para o próximo provedor
+                    log.warning(f"{provedor} falhou: {str(exc)[:160]}")
+        return None
+
+    def json(self, prompt: str, system: str | None = None, tentativas: int = 2,
+             imagens: list | None = None) -> Any | None:
+        if not self._ordem:
+            return None
+        for i in range(tentativas):
+            bruto = self.texto(prompt, system, json_mode=True, imagens=imagens)
+            if bruto is None:
+                return None
+            try:
+                return extrair_json(bruto)
+            except ValueError as exc:
+                log.warning(f"Resposta da IA não era JSON válido ({exc}); tentativa {i + 1}/{tentativas}.")
+                prompt = prompt + "\n\nIMPORTANTE: responda SOMENTE com JSON válido, sem texto fora do JSON."
+        return None
+
+    # ------------------------------------------------------------ provedores
+    def _claude(self, prompt: str, system: str | None, json_mode: bool, imagens: list[str] | None) -> str:
+        try:
+            import anthropic
+        except ImportError as exc:
+            raise LLMError("pacote 'anthropic' não instalado (pip install anthropic)") from exc
+
+        client = anthropic.Anthropic(api_key=self.cfg.anthropic_api_key, timeout=180.0, max_retries=3)
+        conteudo: list[dict] = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": b}}
+                                for b in (imagens or [])]
+        conteudo.append({"type": "text", "text": prompt})
+        kwargs: dict[str, Any] = {
+            "model": self.cfg.claude_model,
+            "max_tokens": 16000,
+            "messages": [{"role": "user", "content": conteudo}],
+            "output_config": {"effort": "medium"},
+        }
+        if system:
+            kwargs["system"] = system
+        try:
+            if self.cfg.claude_model in _CLAUDE_FALLBACK_MODELS:
+                resp = client.beta.messages.create(
+                    betas=["server-side-fallback-2026-07-01"], fallbacks="default", **kwargs
+                )
+            else:
+                resp = client.messages.create(**kwargs)
+        except anthropic.AuthenticationError as exc:
+            raise LLMError("chave ANTHROPIC_API_KEY inválida") from exc
+        except anthropic.RateLimitError as exc:
+            raise LLMError("limite de uso da API do Claude atingido (429)") from exc
+        except anthropic.APIStatusError as exc:
+            raise LLMError(f"erro HTTP {exc.status_code} da API do Claude: {exc.message}") from exc
+        except anthropic.APIConnectionError as exc:
+            raise LLMError(f"sem conexão com a API do Claude: {exc}") from exc
+
+        if resp.stop_reason == "refusal":
+            raise LLMError("o Claude recusou este pedido")
+        return "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+
+    def _compat_openai(self, url: str, chave: str, modelo: str, nome: str, prompt: str, system: str | None,
+                       json_mode: bool, imagens: list[str] | None) -> str:
+        mensagens: list[dict] = []
+        if system:
+            mensagens.append({"role": "system", "content": system})
+        if imagens:
+            conteudo = [{"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b}"}} for b in imagens]
+            conteudo.append({"type": "text", "text": prompt})
+            mensagens.append({"role": "user", "content": conteudo})
+        else:
+            mensagens.append({"role": "user", "content": prompt})
+        payload: dict[str, Any] = {"model": modelo, "messages": mensagens}
+        if json_mode:
+            payload["response_format"] = {"type": "json_object"}
+        dados = self._post_com_retry(url, headers={"Authorization": f"Bearer {chave}"}, payload=payload, nome=nome)
+        return dados["choices"][0]["message"]["content"]
+
+    def _openai(self, prompt, system, json_mode, imagens) -> str:
+        return self._compat_openai("https://api.openai.com/v1/chat/completions", self.cfg.openai_api_key,
+                                   self.cfg.openai_model, "OpenAI", prompt, system, json_mode, imagens)
+
+    def _groq(self, prompt, system, json_mode, imagens) -> str:
+        return self._compat_openai("https://api.groq.com/openai/v1/chat/completions", self.cfg.groq_api_key,
+                                   self.cfg.groq_model, "Groq", prompt, system, json_mode, None)
+
+    def _gemini(self, prompt: str, system: str | None, json_mode: bool, imagens: list[str] | None) -> str:
+        modelos: list[str] = []
+        # cada modelo tem cota grátis própria: se um estiver sobrecarregado/esgotado, tenta o próximo
+        for m in (self.cfg.gemini_model, "gemini-flash-latest", "gemini-flash-lite-latest", "gemini-3.5-flash-lite",
+                  "gemini-3.1-flash-lite", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash-preview",
+                  "gemini-3.8-flash"):
+            if m and m not in modelos:
+                modelos.append(m)
+        partes: list[dict] = [{"inline_data": {"mime_type": "image/jpeg", "data": b}} for b in (imagens or [])]
+        partes.append({"text": prompt})
+        payload: dict[str, Any] = {"contents": [{"role": "user", "parts": partes}]}
+        if system:
+            payload["systemInstruction"] = {"parts": [{"text": system}]}
+        if json_mode:
+            payload["generationConfig"] = {"responseMimeType": "application/json"}
+        ultimo_erro: Exception | None = None
+        for modelo in modelos:
+            try:
+                dados = self._post_com_retry(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
+                    headers={"x-goog-api-key": self.cfg.gemini_api_key},
+                    payload=payload,
+                    nome=f"Gemini ({modelo})",
+                    tentativas=2,
+                    timeout=90,
+                )
+                cand = (dados.get("candidates") or [{}])[0]
+                partes_resp = (cand.get("content") or {}).get("parts") or []
+                texto = "".join(p.get("text", "") for p in partes_resp)
+                if not texto:
+                    raise LLMError(f"resposta vazia (finishReason={cand.get('finishReason')})")
+                return texto
+            except (LLMError, KeyError, IndexError) as exc:
+                ultimo_erro = exc
+                log.debug(f"Gemini {modelo} falhou: {exc}")
+        raise LLMError(str(ultimo_erro))
+
+    def _post_com_retry(self, url: str, headers: dict, payload: dict, nome: str, tentativas: int = 3,
+                        timeout: int = 120) -> dict:
+        espera = 3.0
+        for i in range(tentativas):
+            try:
+                r = requests.post(url, headers={"Content-Type": "application/json", **headers},
+                                  json=payload, timeout=timeout)
+            except requests.RequestException as exc:
+                if i == tentativas - 1:
+                    raise LLMError(f"sem conexão com {nome}: {exc}") from exc
+                time.sleep(espera)
+                espera *= 2
+                continue
+            if r.status_code == 200:
+                return r.json()
+            if r.status_code in (429, 500, 502, 503, 504) and i < tentativas - 1:
+                log.info(f"{nome} ocupado (HTTP {r.status_code}); nova tentativa em {espera:.0f}s…")
+                time.sleep(espera)
+                espera *= 2
+                continue
+            detalhe = r.text[:300].replace("\n", " ")
+            if r.status_code in (401, 403):
+                raise LLMError(f"{nome}: chave inválida ou sem permissão (HTTP {r.status_code})")
+            raise LLMError(f"{nome}: HTTP {r.status_code} {detalhe}")
+        raise LLMError(f"{nome}: sem resposta após {tentativas} tentativas")

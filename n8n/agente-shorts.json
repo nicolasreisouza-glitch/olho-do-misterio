@@ -1,0 +1,33 @@
+{
+  "name": "Agente de Shorts (todo dia 10h e 19h)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            { "field": "cronExpression", "expression": "0 10,19 * * *" }
+          ]
+        }
+      },
+      "name": "Agendar",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "command": "cd /CAMINHO/PARA/shorts-factory && .venv/bin/python main.py agente"
+      },
+      "name": "Agente de Shorts",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [320, 0]
+    }
+  ],
+  "connections": {
+    "Agendar": {
+      "main": [[{ "node": "Agente de Shorts", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

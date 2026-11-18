@@ -1,0 +1,15 @@
+# Shorts Factory — dependências Python (Python 3.10+)
+# Dependência de sistema: FFmpeg (ffmpeg + ffprobe no PATH). Veja o README.
+
+yt-dlp[default]>=2025.11.12   # downloads (YouTube Shorts, TikTok…); mantenha sempre atualizado
+moviepy>=2.1,<3               # gravação do vídeo animado (Modelo B)
+ffmpeg-python>=0.2.0          # sondagem de mídia
+Pillow>=10.1                  # textos, títulos e desenho das animações
+numpy>=1.26                   # renderização e áudio procedural
+requests>=2.31                # APIs (OpenAI, Gemini, ElevenLabs)
+python-dotenv>=1.0            # leitura do arquivo .env
+edge-tts>=7.0                 # narração grátis (Microsoft Edge)
+anthropic>=2.0                # roteiros com Claude (opcional, só se usar ANTHROPIC_API_KEY)
+google-api-python-client>=2.100   # publicação automática no YouTube
+google-auth-oauthlib>=1.2         # login OAuth do YouTube (uma vez)
+google-auth-httplib2>=0.2
