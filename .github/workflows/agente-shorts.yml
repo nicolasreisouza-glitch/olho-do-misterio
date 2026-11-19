@@ -3,9 +3,11 @@
 name: Agente de Shorts
 
 on:
-  schedule:
-    # Horários em UTC. Portugal: inverno = mesmo horário; verão = 1 hora a menos. Brasil (UTC-3): some 3 horas.
-    - cron: "0 10,19 * * *"
+  # O agente corre no PC principal (scripts/ativar-agente). Para o passar para a nuvem, desliga-o no PC
+  # (ativar-agente --desativar) e tira o "#" das duas linhas abaixo; ligar os dois publica a dobrar.
+  # Horários em UTC. Portugal: inverno = mesmo horário; verão = 1 hora a menos. Brasil (UTC-3): some 3 horas.
+  # schedule:
+  #   - cron: "0 10,19 * * *"
   workflow_dispatch:
     inputs:
       tema:

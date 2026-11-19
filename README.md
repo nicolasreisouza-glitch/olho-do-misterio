@@ -235,6 +235,18 @@ está em beta, com acesso por MCP e créditos sem preço público. Por isso o ag
 
 ### 5.4 Rodar sozinho todo dia (como no n8n)
 
+**Recomendado: ativar no PC principal com um comando.** O script confere as chaves, liga o YouTube (abre o navegador
+uma vez) e agenda o agente nos horários de `AGENTE_HORARIOS` (padrão 10:00 e 19:00). No Windows usa o Agendador de
+Tarefas (se o PC estiver desligado à hora marcada, corre quando ligar); no macOS/Linux usa o cron.
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\ativar-agente.ps1 -Testar
+```
+```bash
+bash scripts/ativar-agente.sh --testar
+```
+`-Testar`/`--testar` gera um Short sem publicar antes de agendar. Para desligar: `-Desativar`/`--desativar`.
+O registo fica em `output/agente.log`.
+
 **Opção A, agendador embutido** (deixe o terminal aberto ou rode como serviço):
 ```bash
 python main.py agente --agendar 10:00,19:00
@@ -289,8 +301,10 @@ se usar, `GROQ_API_KEY`, `HIGGSFIELD_API_KEY_ID`, `HIGGSFIELD_API_KEY_SECRET`. E
 **4. Teste:** aba **Actions** → **Agente de Shorts** → **Run workflow** (desmarque "Publicar" no primeiro teste).
 O vídeo fica em **Artifacts** dessa execução por 14 dias. Se uma execução falhar, o GitHub manda e-mail.
 
-**5. Horários:** edite a linha `cron` do workflow. Ela usa UTC (`0 10,19 * * *` = 10h e 19h UTC; em Portugal é a
-mesma hora no inverno e 1 hora a mais no verão; no Brasil, 3 horas a menos).
+**5. Horários:** o agendamento do workflow vem **desligado**, porque o agente corre no PC principal (seção 5.4).
+Para passar para a nuvem, desligue-o no PC (`ativar-agente --desativar`) e tire o `#` das linhas `schedule:` e `cron`
+do workflow; nunca deixe os dois ligados, senão cada Short sai a dobrar. O `cron` usa UTC (`0 10,19 * * *` = 10h e 19h
+UTC; em Portugal é a mesma hora no inverno e 1 hora a mais no verão; no Brasil, 3 horas a menos).
 
 Limites do plano grátis: repositórios privados têm 2.000 minutos/mês de Actions e cada Short leva cerca de 10–20 min,
 o que dá folga para 2 vídeos por dia. Nos horários de pico o GitHub pode atrasar o início alguns minutos.
