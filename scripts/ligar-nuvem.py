@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -270,8 +271,9 @@ def enviar_projeto(login: str, nome: str) -> str:
         ok("horário já estava ligado no workflow")
     git("add", ".github/workflows/agente-shorts.yml", "scripts/ligar-nuvem.py")
     if git("diff", "--cached", "--quiet", verificar=False).returncode != 0:
-        git("-c", "user.name=agente-shorts", "-c", "user.email=agente-shorts@users.noreply.github.com",
-            "commit", "-m", "Agente na nuvem: horário diário no GitHub Actions e script ligar-nuvem")
+        quem = [] if git("config", "user.name", verificar=False).stdout.strip() else \
+            ["-c", f"user.name={login}", "-c", f"user.email={login}@users.noreply.github.com"]
+        git(*quem, "commit", "-m", "Agente na nuvem: horário diário no GitHub Actions e script ligar-nuvem")
         ok("alterações guardadas num commit")
 
     url = f"https://github.com/{repo}.git"
@@ -321,9 +323,14 @@ def guardar_segredos(repo: str, so_token: bool) -> None:
 def desligar_pc() -> None:
     if sys.platform != "win32":
         return
-    r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
-                        str(RAIZ / "scripts" / "ativar-agente.ps1"), "-Desativar"],
-                       capture_output=True, text=True, cwd=RAIZ)
+    ps = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32" / "WindowsPowerShell" / "v1.0" / "powershell.exe"
+    try:
+        r = subprocess.run([str(ps) if ps.exists() else "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass",
+                            "-File", str(RAIZ / "scripts" / "ativar-agente.ps1"), "-Desativar"],
+                           capture_output=True, text=True, cwd=RAIZ)
+    except OSError as exc:
+        aviso(f"não consegui desligar o agendamento do PC ({exc}): corre scripts\\ativar-agente.ps1 -Desativar")
+        return
     if r.returncode == 0:
         ok("agendamento do PC desligado (a nuvem trata disso agora)")
     else:
