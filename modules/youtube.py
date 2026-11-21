@@ -100,7 +100,8 @@ class YouTube:
             raise ShortsError(f"Arquivo de credenciais OAuth não encontrado: {self.segredo}\n"
                               "Veja no README a seção 'Publicação automática no YouTube'.")
         fluxo = InstalledAppFlow.from_client_secrets_file(str(self.segredo), ESCOPOS)
-        creds = fluxo.run_local_server(port=0, open_browser=True,
+        # select_account: deixa escolher a conta/canal (senão o navegador usa a conta aberta e pode ligar o canal errado)
+        creds = fluxo.run_local_server(port=0, open_browser=True, prompt="select_account consent",
                                        authorization_prompt_message="Abrindo o navegador para autorizar o YouTube…",
                                        success_message="Pronto! Pode fechar esta aba e voltar ao terminal.")
         self._salvar(creds)
