@@ -3,11 +3,11 @@
 name: Agente de Shorts
 
 on:
-  # O agente corre no PC principal (scripts/ativar-agente). Para o passar para a nuvem, desliga-o no PC
-  # (ativar-agente --desativar) e tira o "#" das duas linhas abaixo; ligar os dois publica a dobrar.
+  # O agente corre aqui na nuvem (ligado por scripts/ligar-nuvem.py). Não o agendes também no PC
+  # (scripts/ativar-agente), senão publica a dobrar.
   # Horários em UTC. Portugal: inverno = mesmo horário; verão = 1 hora a menos. Brasil (UTC-3): some 3 horas.
-  # schedule:
-  #   - cron: "0 10,19 * * *"
+  schedule:
+    - cron: "0 10,19 * * *"
   workflow_dispatch:
     inputs:
       tema:
