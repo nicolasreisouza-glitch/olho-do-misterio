@@ -38,10 +38,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 493,
-      "likes": 30,
+      "views": 546,
+      "likes": 31,
       "comentarios": 1,
-      "atualizado": "2026-11-22T19:36"
+      "atualizado": "2026-11-22T19:55"
     }
   },
   {
@@ -76,6 +76,24 @@
       ]
     },
     "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_reator-nuclear-natural_20261122-193905.mp4",
+    "youtube": null
+  },
+  {
+    "data": "2026-11-22T20:03",
+    "tema": "Por que o vidro das janelas parece líquido",
+    "titulo": "O vidro da sua janela é um líquido? A verdade 🪟",
+    "nota_roteiro": 9.4,
+    "revisao": {
+      "aprovado": true,
+      "nota": 9.0,
+      "problemas": [
+        "O quadro 5 apresenta um gráfico ou ilustração digital que destoa um pouco da estética fotográfica e histórica das catedrais medievais dos outros quadros."
+      ],
+      "cenas_ruins": [
+        6
+      ]
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_vidro-liquido-fisica_20261122-195826.mp4",
     "youtube": null
   }
 ]
