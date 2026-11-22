@@ -100,7 +100,8 @@ class AgenteExplicativo(Agente):
 
     def _pedido_ideias(self) -> str:
         return """Gere 6 ideias de Shorts EXPLICATIVOS de 60–80 segundos: perguntas e desafios que muita gente já se fez
-ou adoraria saber, respondidos passo a passo. Tipos que funcionam muito bem:
+ou adoraria saber, respondidos passo a passo. Tipos que funcionam muito bem (os exemplos mostram o FORMATO;
+invente temas novos e variados, de países, épocas e assuntos diferentes, sem copiar estes):
 - "Dá pra…?" (ir a pé do Brasil ao Japão, atravessar a Amazônia de carro, cavar até o outro lado da Terra);
 - "Como cada país…?" (escreve kkkk, chama o Papai Noel, come no café da manhã) — um país por cena, com bandeira;
 - "O que REALMENTE…?" (matou os dinossauros, acontece se você engolir chiclete) — desmonta um mito;
