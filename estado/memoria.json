@@ -36,6 +36,28 @@
       "id": "7pxSKjmOjcY",
       "url": "https://youtube.com/shorts/7pxSKjmOjcY",
       "privacidade": "public"
+    },
+    "stats": {
+      "views": 190,
+      "likes": 9,
+      "comentarios": 1,
+      "atualizado": "2026-11-22T16:29"
     }
+  },
+  {
+    "data": "2026-11-22T16:38",
+    "tema": "O Som de 'Bloop' no Oceano Pacífico",
+    "titulo": "O som misterioso Bloop que assustou a ciência 🧊",
+    "nota_roteiro": 9.4,
+    "revisao": {
+      "aprovado": true,
+      "nota": 9.0,
+      "problemas": [
+        "O quadro 4 utiliza uma imagem ilustrativa gerada ou de banco que pode parecer genérica para quem busca rigor científico absoluto, mas funciona bem para a narrativa visual do YouTube Shorts."
+      ],
+      "cenas_ruins": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_o-som-bloop_20261122-163140.mp4",
+    "youtube": null
   }
 ]
