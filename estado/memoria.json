@@ -38,10 +38,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 190,
-      "likes": 9,
+      "views": 493,
+      "likes": 30,
       "comentarios": 1,
-      "atualizado": "2026-11-22T16:29"
+      "atualizado": "2026-11-22T19:36"
     }
   },
   {
@@ -58,6 +58,24 @@
       "cenas_ruins": []
     },
     "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_o-som-bloop_20261122-163140.mp4",
+    "youtube": null
+  },
+  {
+    "data": "2026-11-22T19:42",
+    "tema": "O Relógio Nuclear Natural de Oklo",
+    "titulo": "O reator nuclear natural que funcionou na pré-história 🌍",
+    "nota_roteiro": 9.4,
+    "revisao": {
+      "aprovado": true,
+      "nota": 9.0,
+      "problemas": [
+        "O quadro 4 mostra um caminhão transportando um cilindro industrial genérico, o que pode gerar ambiguidade sobre o reator nuclear natural de Oklo."
+      ],
+      "cenas_ruins": [
+        4
+      ]
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_reator-nuclear-natural_20261122-193905.mp4",
     "youtube": null
   }
 ]
