@@ -110,6 +110,9 @@ class ResultadoAgente:
 
 # =================================================================== agente
 class Agente:
+    # problemas da checagem automática que sempre forçam reescrever o roteiro
+    PROBLEMAS_GRAVES: tuple[str, ...] = ("abertura fraca", "pedido de inscrição")
+
     def __init__(self, cfg: Config):
         self.cfg = cfg
         self.llm = LLM(cfg, rodadas=3, espera_rodada=60)
@@ -124,6 +127,8 @@ class Agente:
             f"Escreve em {lingua}, com frases curtas e linguagem falada. NUNCA inventa fatos: usa só informações "
             f"verdadeiras e verificáveis; se algo é lenda ou hipótese, diz isso no texto. Responde sempre em JSON."
         )
+        self.qa_contexto = ""  # o formato explicativo explica ao revisor o estilo próprio (mapas, ilustrações)
+        self.contexto_critica = ""  # idem, para o editor que critica o roteiro
 
     # ------------------------------------------------------------- execução
     def executar(self, nicho: str | None = None, tema: str | None = None, duracao: int = 45,
@@ -166,7 +171,7 @@ class Agente:
             pasta = self.cfg.output_dir / f"agente_{slug(roteiro['titulo'])}_{time.strftime('%Y%m%d-%H%M%S')}"
             pasta.mkdir(parents=True, exist_ok=True)
             (pasta / "roteiro.json").write_text(json.dumps(roteiro, ensure_ascii=False, indent=2), encoding="utf-8")
-            self._marcar(pasta, "roteiro", ideia=ideia, nota=nota)
+            self._marcar(pasta, "roteiro", ideia=ideia, nota=nota, canal=self.cfg.canal)
         for i, c in enumerate(roteiro["cenas"]):
             log.info(f"  {i + 1:>2}. {c['texto']}")
 
@@ -190,8 +195,8 @@ class Agente:
 
         with etapa(log, "Mixando áudio"):
             voz = sound.carregar(self.cfg, narr.audio)
-            efeitos = [(0.0, sound.impacto(), 0.5)] + [(max(0.0, ini - 0.12), sound.whoosh(), 0.4) for ini, _ in tempos[1:]]
-            mix = sound.mixar(total, voz, sound.trilha_dark(total, seed=len(texto)), efeitos,
+            efeitos = self._efeitos(roteiro, tempos)
+            mix = sound.mixar(total, voz, self._trilha(total, len(texto)), efeitos,
                               ganho_trilha=0.18, ducking=0.55)
             mix_wav = sound.normalizar_loudness(self.cfg, sound.salvar_wav(pasta / "audio_final.wav", mix))
 
@@ -252,6 +257,12 @@ class Agente:
             log.info(f"🌐 {publicado['url']}")
         return ResultadoAgente(video, pasta, meta["titulo"], nota, publicado)
 
+    def _trilha(self, total: float, seed: int):
+        return sound.trilha_dark(total, seed=seed)
+
+    def _efeitos(self, roteiro: dict, tempos: list[tuple[float, float]]) -> list:
+        return [(0.0, sound.impacto(), 0.5)] + [(max(0.0, ini - 0.12), sound.whoosh(), 0.4) for ini, _ in tempos[1:]]
+
     # ------------------------------------------------------------- retomada
     @staticmethod
     def _marcar(pasta: Path, etapa_nome: str, **dados) -> None:
@@ -270,7 +281,8 @@ class Agente:
             except (OSError, ValueError):
                 continue
             recente = time.time() - arq.stat().st_mtime < horas * 3600
-            if recente and estado.get("etapa") not in ("concluido", "reprovado") and estado.get("ideia") \
+            do_canal = estado.get("canal", "") == self.cfg.canal  # nunca retoma um vídeo de outro canal
+            if recente and do_canal and estado.get("etapa") not in ("concluido", "reprovado") and estado.get("ideia") \
                     and (arq.parent / "roteiro.json").exists():
                 return arq.parent, estado
         return None
@@ -320,15 +332,12 @@ Shorts que estão bombando no nicho agora (inspiração; NÃO copie):
 Temas que já fizemos (não repita nem faça variações próximas):
 {recentes}
 
-Gere 6 ideias de Shorts de 35–50 segundos sobre FATOS REAIS e surpreendentes, que dê para ilustrar com
-imagens/vídeos reais de bancos gratuitos (paisagens, natureza, espaço, cidades, objetos, fotos históricas).
-Responda: {{"ideias": [{{"tema": "...", "angulo": "a virada que prende", "gancho": "frase de abertura (máx. 14 palavras)",
-"visual": "o que dá para mostrar"}}]}}""", self.system)
+{self._pedido_ideias()}""", self.system)
         ideias = [i for i in (dados or {}).get("ideias", []) if isinstance(i, dict) and i.get("tema")]
         if not ideias:
             raise ShortsError("A IA não conseguiu gerar ideias agora (provável sobrecarga). Tente mais tarde.")
         avaliacao = self.llm.json(f"""Avalie estas ideias de Short como um editor exigente. Para cada uma dê notas de 0 a 10:
-curiosidade (vontade de ver até o fim), visual (dá para ilustrar com mídia real gratuita?), fatos (quão sólido e
+curiosidade (vontade de ver até o fim), {self._criterio_visual()}, fatos (quão sólido e
 verificável é) e originalidade (diferente do que já fizemos: {", ".join(self.memoria.temas_recentes(15)) or "nada"}).
 Ideias: {json.dumps(ideias, ensure_ascii=False)}
 Responda: {{"avaliacoes": [{{"indice": 0, "nota": 0.0, "motivo": "..."}}], "escolhida": 0, "porque": "..."}}""",
@@ -341,6 +350,19 @@ Responda: {{"avaliacoes": [{{"indice": 0, "nota": 0.0, "motivo": "..."}}], "esco
         if avaliacao.get("porque"):
             log.info(f"🧠 Por que esta ideia: {avaliacao['porque']}")
         return ideia
+
+    def _pedido_ideias(self) -> str:
+        return """Gere 6 ideias de Shorts de 35–50 segundos sobre FATOS REAIS e surpreendentes, que dê para ilustrar com
+imagens/vídeos reais de bancos gratuitos (paisagens, natureza, espaço, cidades, objetos, fotos históricas).
+Responda: {"ideias": [{"tema": "...", "angulo": "a virada que prende", "gancho": "frase de abertura (máx. 14 palavras)",
+"visual": "o que dá para mostrar"}]}"""
+
+    def _criterio_visual(self) -> str:
+        return "visual (dá para ilustrar com mídia real gratuita?)"
+
+    def _regras_roteiro(self) -> str:
+        """Regras do formato que também valem nas reescritas (o formato explicativo usa para os visuais)."""
+        return ""
 
     # -------------------------------------------------------------- roteiro
     def _formato_roteiro(self) -> str:
@@ -434,6 +456,8 @@ Responda só com JSON: {self._formato_roteiro()}""", self.system)
 qualquer tamanho entre {alvo - 30} e {alvo + 15} palavras é adequado, não penalize dentro dessa faixa).
 Dê notas de 0 a 10 para: gancho, retencao, clareza, ritmo, precisao_factual.
 Aponte frases fracas, fatos duvidosos ou inventados, e cenas com visual repetido ou impossível de ilustrar.
+"fatos_duvidosos" é só o que for FALSO ou exagerado; um fato verdadeiro e surpreendente não é duvidoso.
+{self.contexto_critica}
 Problemas já detectados automaticamente (inclua-os): {json.dumps(automaticos, ensure_ascii=False) if automaticos else "nenhum"}
 Roteiro: {json.dumps(roteiro, ensure_ascii=False)}
 Responda: {{"notas": {{"gancho": 0, "retencao": 0, "clareza": 0, "ritmo": 0, "precisao_factual": 0}},
@@ -442,7 +466,7 @@ Responda: {{"notas": {{"gancho": 0, "retencao": 0, "clareza": 0, "ritmo": 0, "pr
                 notas = critica.get("notas") or {}
                 nota = float(critica.get("media") or sum(map(float, notas.values())) / max(1, len(notas)))
                 duvidosos = [f for f in critica.get("fatos_duvidosos") or [] if str(f).strip()]
-                graves = [p for p in automaticos if p.startswith(("abertura fraca", "pedido de inscrição"))]
+                graves = [p for p in automaticos if p.startswith(self.PROBLEMAS_GRAVES)]
                 if float(notas.get("precisao_factual", 10)) < 8 or duvidosos or graves:
                     nota = min(nota, minimo - 0.5)  # fato duvidoso ou abertura fraca sempre força reescrita
                 if automaticos:
@@ -458,9 +482,11 @@ Responda: {{"notas": {{"gancho": 0, "retencao": 0, "clareza": 0, "ritmo": 0, "pr
                 duvidosos = [f for f in critica.get("fatos_duvidosos") or [] if str(f).strip()]
                 if duvidosos:  # última chance: corrige só os fatos, sem mexer no resto
                     corrigido = self.llm.json(f"""Corrija SOMENTE estas frases com fatos duvidosos ou exagerados, deixando-as
-verdadeiras e verificáveis (suavize ou remova o exagero). Não mude o resto do roteiro.
+verdadeiras e verificáveis (suavize o exagero, ex.: "pouquíssimas pessoas conseguiram"). Não mude o resto do roteiro:
+mesmas cenas, mesmo tamanho, mesma história e o mesmo visual de cada cena.
 Fatos duvidosos: {json.dumps(duvidosos, ensure_ascii=False)}
 Roteiro: {json.dumps(roteiro, ensure_ascii=False)}
+{self._regras_roteiro()}
 Responda só com JSON no mesmo formato: {self._formato_roteiro()}""", self.system)
                     try:
                         roteiro = self._validar_roteiro(corrigido)
@@ -469,9 +495,12 @@ Responda só com JSON no mesmo formato: {self._formato_roteiro()}""", self.syste
                         log.warning("Correção final de fatos falhou; mantendo a versão anterior.")
                 break
             revisado = self.llm.json(f"""Reescreva o roteiro corrigindo TODOS os problemas apontados, mantendo a estrutura
-magnética (gancho → desenvolvimento → fechamento) e ≈ {int(duracao * 2.2)} palavras. Remova qualquer fato duvidoso.
+magnética (gancho → desenvolvimento → fechamento). TAMANHO: entre {alvo - 15} e {alvo + 10} palavras no total
+(o atual tem {palavras}) e pelo menos {len(roteiro['cenas'])} cenas: não encurte a história para resolver problemas.
+Corrija ou suavize qualquer fato duvidoso.
 Crítica: {json.dumps(critica, ensure_ascii=False)}
 Roteiro atual: {json.dumps(roteiro, ensure_ascii=False)}
+{self._regras_roteiro()}
 Responda só com JSON: {self._formato_roteiro()}""", self.system)
             try:
                 roteiro = self._escolher_gancho(self._validar_roteiro(revisado))
@@ -724,6 +753,7 @@ Seja exigente: um Short profissional não mostra documentos de texto ocupando a 
 irrelevantes ou de baixa resolução. Se 2 ou mais quadros tiverem esses problemas, reprove.
 ATENÇÃO: a legenda do meio da tela é dinâmica, palavra a palavra, em blocos de 2 a 4 palavras; ver só um pedaço da
 frase num quadro (ex.: "a região na") é o comportamento normal, NÃO é erro. O texto do topo é o destaque da cena.
+{self.qa_contexto}
 Responda: {{"aprovado": true/false, "nota": 0-10, "problemas": ["..."], "quadros_ruins": [números dos quadros com problema de IMAGEM]}}
 Reprove só por problema grave.""", self.system, imagens=[tira]) or {}
         ruins = set()

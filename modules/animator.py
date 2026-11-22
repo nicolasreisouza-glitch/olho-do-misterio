@@ -905,6 +905,7 @@ class CenaTempo:
 
 class Renderizador:
     TRANSICAO = 0.30
+    Y_LEGENDA = 0.50  # altura do centro da legenda (fração da tela)
 
     def __init__(self, cfg: Config, cenas: list[CenaTempo], palavras, env_voz: np.ndarray, duracao: float,
                  cor_destaque: str = "#FFE14D"):
@@ -1152,7 +1153,7 @@ class Renderizador:
                     if len(self._cache_legenda) > 400:
                         self._cache_legenda.clear()
                     self._cache_legenda[chave] = img
-                colar(quadro, img, (self.W - img.width) / 2, self.H * 0.50 - img.height / 2)
+                colar(quadro, img, (self.W - img.width) / 2, self.H * self.Y_LEGENDA - img.height / 2)
                 return
 
     def quadro(self, t: float) -> Image.Image:
@@ -1162,7 +1163,7 @@ class Renderizador:
         cena = self.cenas[idx]
         img = self._quadro_cena(cena, t, n)
         tl = t - cena.inicio
-        if idx > 0 and tl < self.TRANSICAO:
+        if idx > 0 and tl < self.TRANSICAO and self._com_transicao(self.cenas[idx - 1], cena):
             anterior = self.cenas[idx - 1]
             prev = self._quadro_cena(anterior, t, n)
             u = ease(tl / self.TRANSICAO)
@@ -1180,6 +1181,10 @@ class Renderizador:
         self._legenda(img, t)
         img.paste(self._overlays[n % len(self._overlays)], (0, 0), self._overlays[n % len(self._overlays)])
         return img
+
+    def _com_transicao(self, anterior, cena) -> bool:
+        """Deslize entre cenas; formatos com câmera contínua (mapas) desligam entre cenas que seguem."""
+        return True
 
     def quadro_np(self, t: float) -> np.ndarray:
         return np.asarray(self.quadro(t))

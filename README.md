@@ -312,10 +312,36 @@ Quer usar o n8n mesmo assim? Um nó **HTTP Request** do n8n pode disparar este w
 (`POST /repos/SEU_USUARIO/shorts-factory/actions/workflows/agente-shorts.yml/dispatches`, corpo `{"ref":"main"}`, com
 um token do GitHub), e o n8n vira só o "relógio".
 
-### 5.6 Limites (planos grátis)
+### 5.6 Vários canais (perfis) e o formato explicativo
+Cada canal é um perfil em `canais/<nome>.env`, aplicado por cima do `.env`: tema, formato, duração, voz, memória
+(`estado/memoria_<nome>.json`) e token do YouTube próprios. O Olho do Mistério é o padrão (`canais/misterio.env`).
+O perfil `canais/explica.env` usa o **formato explicativo** (`AGENTE_FORMATO=explicativo`): Shorts de 60–80 s que
+respondem perguntas que todo mundo faz ("dá pra ir a pé do Brasil ao Japão?", "como cada país escreve kkkk?"),
+com uma das três imagens em cada cena:
+- **mapa animado** (`modules/mapas.py`): satélite NASA Blue Marble, países e estados que acendem (com cor ou bandeira),
+  rotas que se desenham, alfinetes e balões, com a câmera voando de cena em cena. Grátis e sem chave;
+- **ilustração de IA** num estilo 3D fixo (`VISUAL_ESTILO`), com etiquetas que apontam as partes. Precisa das chaves
+  grátis `CLOUDFLARE_ACCOUNT_ID` e `CLOUDFLARE_API_TOKEN`; sem elas, essas cenas usam foto/vídeo real;
+- **foto/vídeo real** dos bancos grátis, como no outro canal.
+
+Para ligar um canal novo: crie o canal no YouTube e depois corra
+```bash
+python main.py --canal explica youtube-login
+```
+```bash
+python scripts/ligar-nuvem.py --canal explica --so-token
+```
+O primeiro comando conecta o canal; escolha no navegador o canal certo. O segundo guarda o token no segredo
+`YOUTUBE_TOKEN_JSON_EXPLICA`. Na nuvem, cada `cron` do workflow é de um canal: `50 9,18` é o Olho do Mistério e
+`20 10,19` é o explicativo. Enquanto o canal não tiver token, os horários dele terminam em segundos, sem gastar minutos.
+Para testar no PC sem publicar: `python main.py --canal explica agente --nao-publicar`.
+
+### 5.7 Limites (planos grátis)
 - **Gemini grátis:** cotas diárias por modelo e picos de sobrecarga (erro 503). O agente troca de modelo, espera e tenta de
   novo; no modo agendado, uma execução que falhar é repetida 30 min depois. Uma `GROQ_API_KEY` deixa tudo mais estável.
-- **YouTube API:** 10.000 unidades/dia; cada envio custa ~1.600, ou seja, **até ~6 Shorts por dia**.
+- **YouTube API:** 10.000 unidades/dia **por projeto do Google Cloud** (os canais que usam o mesmo
+  `client_secret.json` partilham a cota); cada envio custa ~1.600 e as legendas ~400, ou seja, **até ~5 Shorts por dia**.
+- **GitHub Actions:** com 2 canais a 2 vídeos por dia são ~1.300–1.500 dos 2.000 minutos grátis por mês.
 - **Pixabay:** 100 requisições/minuto; as respostas ficam em cache por 24 h (regra da API), então sobra muito.
 - **Monetização:** o YouTube não monetiza conteúdo "repetitivo ou produzido em massa". Varie temas e formatos e revise os
   vídeos de vez em quando; o agente ajuda, mas o canal é seu.
@@ -364,6 +390,8 @@ shorts-factory/
 │   ├── llm.py              # Claude (SDK oficial), OpenAI e Gemini, com reserva automática
 │   ├── pipeline.py         # orquestra os dois modelos
 │   ├── agent.py            # 🤖 agente autônomo: pesquisa, ideias, autocrítica, revisão visual, memória
+│   ├── explicativo.py      # formato explicativo: mapa / ilustração / foto por cena, etiquetas, trilha leve
+│   ├── mapas.py            # mapas animados: satélite NASA, países acesos, rotas, alfinetes, balões
 │   ├── media.py            # mídia grátis: Pixabay, Wikimedia, NASA, IA (Higgsfield/Cloudflare), com créditos
 │   ├── qualidade.py        # checagens rápidas sem IA: nota do gancho, roteiro, título e tags
 │   ├── render.py           # renderização em paralelo (um trecho por núcleo do processador)

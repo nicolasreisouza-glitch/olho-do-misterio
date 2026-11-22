@@ -178,6 +178,60 @@ def trilha_dark(duracao: float, seed: int = 7) -> np.ndarray:
     return _normalizar(audio, 0.8)
 
 
+def trilha_leve(duracao: float, seed: int = 7) -> np.ndarray:
+    """Trilha curiosa e leve para vídeos explicativos: marimba em arpejo, baixo, chimbal e bumbo suaves (tom maior)."""
+    rng = np.random.default_rng(seed)
+    n_total = int(duracao * SR)
+    esq = np.zeros(n_total, dtype=np.float32)
+    dir_ = np.zeros(n_total, dtype=np.float32)
+    bpm = float(rng.choice([96, 100, 104, 108]))
+    colcheia = 60 / bpm / 2
+    raiz = float(rng.choice([220.0, 233.08, 246.94, 261.63]))
+    semitom = 2 ** (1 / 12)
+    # I – V – vi – IV, 2 compassos cada acorde (16 colcheias)
+    acordes = [[0, 4, 7, 12], [7, 11, 14, 19], [9, 12, 16, 21], [5, 9, 12, 17]]
+    padrao = [0, 2, 1, 3, 2, 1, 3, 2]
+
+    def marimba(f: float, dur: float = 0.45) -> np.ndarray:
+        tt = _t(dur)
+        env = np.exp(-tt * 9.0)
+        return ((np.sin(2 * np.pi * f * tt) + 0.25 * np.sin(2 * np.pi * f * 3.93 * tt) * np.exp(-tt * 30))
+                * env).astype(np.float32)
+
+    def somar(sinal: np.ndarray, inicio: float, ganho: float, pan: float = 0.5) -> None:
+        i = int(inicio * SR)
+        if i >= n_total:
+            return
+        fim = min(n_total, i + len(sinal))
+        esq[i:fim] += sinal[: fim - i] * ganho * (1 - pan) * 2
+        dir_[i:fim] += sinal[: fim - i] * ganho * pan * 2
+
+    bumbo = (np.sin(2 * np.pi * (45 + 70 * np.exp(-_t(0.3) * 25)) * _t(0.3)) * np.exp(-_t(0.3) * 12)).astype(np.float32)
+    ruido = rng.normal(0, 1, int(0.06 * SR)).astype(np.float32)
+    chimbal = (np.diff(ruido, prepend=0) * np.exp(-_t(0.06) * 60)).astype(np.float32)
+    passo, tempo = 0, 1.2  # deixa o gancho respirar antes da batida
+    while tempo < duracao:
+        acorde = acordes[(passo // 16) % 4]
+        nota = acorde[padrao[passo % 8]]
+        f = raiz * semitom ** nota
+        somar(marimba(f), tempo, 0.16, pan=0.35 + 0.3 * (passo % 2))
+        if passo % 16 in (0, 6, 10):
+            somar(marimba(raiz / 2 * semitom ** acorde[0], 0.8), tempo, 0.20)  # baixo
+        if passo % 4 == 0:
+            somar(bumbo, tempo, 0.30)
+        if passo % 2 == 1:
+            somar(chimbal, tempo, 0.05, pan=0.65)
+        passo += 1
+        tempo += colcheia
+
+    audio = _estereo(esq, dir_)
+    fade = min(int(1.0 * SR), len(audio) // 4)
+    if fade:
+        audio[:fade] *= np.linspace(0, 1, fade)[:, None]
+        audio[-fade:] *= np.linspace(1, 0, fade)[:, None]
+    return _normalizar(audio, 0.8)
+
+
 def whoosh(duracao: float = 0.55, seed: int = 1) -> np.ndarray:
     rng = np.random.default_rng(seed)
     n = int(duracao * SR)

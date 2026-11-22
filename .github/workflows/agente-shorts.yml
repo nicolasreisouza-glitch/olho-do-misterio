@@ -6,12 +6,18 @@ on:
   # O agente corre aqui na nuvem (ligado por scripts/ligar-nuvem.py). Não o agendes também no PC
   # (scripts/ativar-agente), senão publica a dobrar.
   # Horários em UTC. Portugal: inverno = mesmo horário; verão = 1 hora a menos. Brasil (UTC-3): some 3 horas.
-  # Começa às 9:50 e 18:50 (a execução demora ~10 min, o Short sai perto das 10:00 e 19:00). Nunca uses o
-  # minuto 0: à hora certa o GitHub fica sobrecarregado e chega a saltar execuções agendadas.
+  # Nunca uses o minuto 0: à hora certa o GitHub fica sobrecarregado e chega a saltar execuções agendadas.
+  # Cada horário é de um canal (perfis em canais/); se mudares um cron, muda também a linha CANAL mais abaixo.
   schedule:
-    - cron: "50 9,18 * * *"
+    - cron: "50 9,18 * * *"    # Olho do Mistério: começa 9:50 e 18:50 (o Short sai perto das 10:00 e 19:00)
+    - cron: "20 10,19 * * *"   # canal explicativo (canais/explica.env): 10:20 e 19:20, depois do outro acabar
   workflow_dispatch:
     inputs:
+      canal:
+        description: "Canal"
+        type: choice
+        options: [misterio, explica]
+        default: misterio
       tema:
         description: "Tema (vazio = o agente escolhe)"
         required: false
@@ -22,10 +28,10 @@ on:
         default: true
 
 permissions:
-  contents: write   # para salvar a memória do agente (estado/memoria.json) no repositório
+  contents: write   # para salvar a memória dos agentes (estado/*.json) no repositório
 
 concurrency:
-  group: agente-shorts
+  group: agente-${{ inputs.canal || (github.event.schedule == '20 10,19 * * *' && 'explica') || 'misterio' }}
   cancel-in-progress: false
 
 jobs:
@@ -33,6 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
+      CANAL: ${{ inputs.canal || (github.event.schedule == '20 10,19 * * *' && 'explica') || 'misterio' }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -58,30 +65,58 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # cada canal tem o seu token: YOUTUBE_TOKEN_JSON (Olho do Mistério) e YOUTUBE_TOKEN_JSON_<CANAL> (os outros),
+      # guardados com: python scripts/ligar-nuvem.py --canal <canal> --so-token
+      - name: Credenciais do YouTube
+        id: cred
+        env:
+          TOKEN_MISTERIO: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          TOKEN_EXPLICA: ${{ secrets.YOUTUBE_TOKEN_JSON_EXPLICA }}
+          EVENTO: ${{ github.event_name }}
+        run: |
+          mkdir -p credenciais
+          if [ "$CANAL" = "explica" ]; then
+            TOKEN="$TOKEN_EXPLICA"; ARQ=credenciais/youtube_token_explica.json
+          else
+            TOKEN="$TOKEN_MISTERIO"; ARQ=credenciais/youtube_token.json
+          fi
+          if [ -n "$TOKEN" ]; then
+            printf '%s' "$TOKEN" > "$ARQ"
+            echo "YouTube ($CANAL): token encontrado"
+          elif [ "$EVENTO" = "schedule" ]; then
+            echo "Canal $CANAL ainda não ligado ao YouTube: nada a fazer neste horário."
+            echo "pular=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Canal $CANAL sem token do YouTube: o vídeo será criado, mas não publicado."
+          fi
+
+      - name: Cache dos mapas (satélite, fronteiras e bandeiras)
+        if: steps.cred.outputs.pular != '1' && env.CANAL == 'explica'
+        uses: actions/cache@v4
+        with:
+          path: |
+            cache/geo
+            cache/satelite
+            cache/bandeiras
+          key: mapas-${{ github.run_id }}
+          restore-keys: mapas-
+
       - uses: actions/setup-python@v5
+        if: steps.cred.outputs.pular != '1'
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Instalar FFmpeg
+        if: steps.cred.outputs.pular != '1'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Instalar dependências
+        if: steps.cred.outputs.pular != '1'
         run: pip install -r requirements.txt
 
-      - name: Credenciais do YouTube
-        env:
-          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
-        run: |
-          mkdir -p credenciais
-          if [ -n "$YOUTUBE_TOKEN_JSON" ]; then
-            printf '%s' "$YOUTUBE_TOKEN_JSON" > credenciais/youtube_token.json
-            echo "YouTube: token encontrado"
-          else
-            echo "::warning::Segredo YOUTUBE_TOKEN_JSON ausente: o vídeo será criado, mas não publicado."
-          fi
-
       - name: Rodar o agente (com 1 nova tentativa se a IA estiver sobrecarregada)
+        if: steps.cred.outputs.pular != '1'
         env:
           TEMA: ${{ inputs.tema }}
           PUBLICAR: ${{ github.event_name == 'schedule' || inputs.publicar }}
@@ -96,10 +131,10 @@ jobs:
           exit 1
 
       - name: Guardar o vídeo (Actions → esta execução → Artifacts)
-        if: always()
+        if: always() && steps.cred.outputs.pular != '1'
         uses: actions/upload-artifact@v4
         with:
-          name: short-${{ github.run_number }}
+          name: short-${{ env.CANAL }}-${{ github.run_number }}
           path: |
             output/*.mp4
             output/agente_*/publicacao.json
@@ -110,11 +145,18 @@ jobs:
           if-no-files-found: ignore
 
       - name: Salvar a memória do agente
-        if: always()
+        if: always() && steps.cred.outputs.pular != '1'
         run: |
           git config user.name "agente-shorts"
           git config user.email "agente-shorts@users.noreply.github.com"
-          if [ -f estado/memoria.json ]; then
-            git add estado/memoria.json
-            git diff --cached --quiet || { git commit -m "memória do agente [skip ci]" && git push; }
+          if ls estado/*.json >/dev/null 2>&1; then
+            git add estado/*.json
+            if ! git diff --cached --quiet; then
+              git commit -m "memória do agente ($CANAL) [skip ci]"
+              # o outro canal pode ter salvo a memória dele entretanto: junta antes de enviar
+              for tentativa in 1 2 3; do
+                git pull --rebase -q && git push && break
+                sleep 5
+              done
+            fi
           fi

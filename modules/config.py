@@ -35,6 +35,27 @@ def _load_env_files() -> None:
             load_dotenv(path, override=False)
 
 
+def aplicar_canal(nome: str | None) -> str:
+    """Carrega o perfil canais/<nome>.env por cima do ambiente (cada canal tem tema, formato, memória e token
+    do YouTube próprios). Devolve o nome do canal ("" = padrão, o Olho do Mistério)."""
+    from .logger import ShortsError
+    nome = (nome or "").strip().lower()
+    if not nome:
+        return ""
+    arq = ROOT / "canais" / f"{nome}.env"
+    if not arq.exists():
+        disponiveis = ", ".join(sorted(p.stem for p in (ROOT / "canais").glob("*.env"))) or "nenhum"
+        raise ShortsError(f"Canal '{nome}' não existe (perfis em canais/: {disponiveis}).")
+    for linha in arq.read_text(encoding="utf-8").splitlines():
+        linha = linha.strip()
+        if not linha or linha.startswith("#") or "=" not in linha:
+            continue
+        chave, valor = linha.split("=", 1)
+        os.environ[chave.strip()] = valor.strip().strip('"')
+    os.environ["CANAL"] = nome
+    return nome
+
+
 def _get(name: str, default: str = "") -> str:
     value = os.environ.get(name, default)
     return value.strip() if isinstance(value, str) else default
@@ -102,6 +123,10 @@ class Config:
     agente_horarios: str = "10:00,19:00"
     agente_nota_minima: float = 8.0
     agente_memoria: str = "output/agente/memoria.json"
+    canal: str = ""                 # perfil do canal (canais/<canal>.env); vazio = Olho do Mistério
+    agente_formato: str = "misterio"  # misterio (fatos dark com mídia real) | explicativo (mapas + ilustrações)
+    agente_duracao: int = 45
+    visual_estilo: str = ""         # estilo fixo das ilustrações de IA do canal (em inglês)
 
     # --- Voz ---
     tts_provider: str = "auto"  # auto | elevenlabs | edge | espeak | none
@@ -191,6 +216,10 @@ def load_config() -> Config:
         agente_horarios=_get("AGENTE_HORARIOS", "10:00,19:00") or "10:00,19:00",
         agente_nota_minima=_get_float("AGENTE_NOTA_MINIMA", 8.0),
         agente_memoria=_get("AGENTE_MEMORIA", "output/agente/memoria.json") or "output/agente/memoria.json",
+        canal=_get("CANAL").lower(),
+        agente_formato=(_get("AGENTE_FORMATO", "misterio") or "misterio").lower(),
+        agente_duracao=_get_int("AGENTE_DURACAO", 45),
+        visual_estilo=_get("VISUAL_ESTILO"),
         tts_provider=_get("TTS_PROVIDER", "auto").lower() or "auto",
         elevenlabs_api_key=_get("ELEVENLABS_API_KEY"),
         elevenlabs_voice_id=_get("ELEVENLABS_VOICE_ID", "pNInz6obpgDQGcFmaJgB") or "pNInz6obpgDQGcFmaJgB",

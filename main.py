@@ -83,14 +83,15 @@ def cmd_formatar(args, cfg) -> None:
 
 
 def cmd_agente(args, cfg) -> None:
-    from modules.agent import Agente
     from modules.config import load_config
+    from modules.explicativo import criar_agente
     from modules.scheduler import agendar, trava
 
     def rodada() -> None:
-        agente = Agente(load_config())  # recarrega o .env a cada rodada
+        agente = criar_agente(load_config())  # recarrega o .env a cada rodada (formato vem do perfil do canal)
+        duracao = args.duracao or agente.cfg.agente_duracao
         for i in range(max(1, args.quantidade)):
-            agente.executar(nicho=args.nicho, tema=args.tema if i == 0 else None, duracao=args.duracao,
+            agente.executar(nicho=args.nicho, tema=args.tema if i == 0 else None, duracao=duracao,
                             publicar=not args.nao_publicar, privacidade=args.privacidade)
 
     if args.agendar is not None:
@@ -103,8 +104,10 @@ def cmd_agente(args, cfg) -> None:
 
 def cmd_youtube_login(args, cfg) -> None:
     from modules.youtube import YouTube
+    if cfg.canal:
+        log.info(f"Canal '{cfg.canal}': escolha no navegador a conta e o CANAL do YouTube deste perfil.")
     YouTube(cfg).login()
-    log.info("YouTube conectado. O agente já pode publicar sozinho.")
+    log.info(f"YouTube conectado (token em {cfg.youtube_token}). O agente já pode publicar sozinho.")
 
 
 SEGREDOS_NUVEM = ["GEMINI_API_KEY", "GROQ_API_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "PIXABAY_API_KEY",
@@ -316,7 +319,7 @@ def menu(cfg) -> None:
 
 # ===================================================================== CLI
 def construir_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="shorts-factory", description="Fábrica de Shorts virais (ranking + animação).")
+    p = argparse.ArgumentParser(prog="shorts-factory", description="Fábrica de Shorts virais (ranking + animação). Outro canal: --canal NOME (perfis em canais/).")
     p.add_argument("-v", "--verbose", action="store_true", help="logs detalhados")
     sub = p.add_subparsers(dest="comando")
 
@@ -363,7 +366,7 @@ def construir_parser() -> argparse.ArgumentParser:
     ag = sub.add_parser("agente", help="agente autônomo: pesquisa, cria, revisa e publica Shorts")
     ag.add_argument("--nicho", help="nicho do canal (padrão: AGENTE_NICHO do .env)")
     ag.add_argument("--tema", help="força um tema em vez de deixar o agente escolher")
-    ag.add_argument("--duracao", type=int, default=45, help="duração alvo em segundos (padrão 45)")
+    ag.add_argument("--duracao", type=int, help="duração alvo em segundos (padrão: AGENTE_DURACAO do canal, 45)")
     ag.add_argument("--quantidade", type=int, default=1, help="quantos Shorts por execução (padrão 1)")
     ag.add_argument("--nao-publicar", action="store_true", help="só gera, sem enviar ao YouTube")
     ag.add_argument("--privacidade", choices=["public", "unlisted", "private"], help="padrão: YOUTUBE_PRIVACIDADE")
@@ -378,10 +381,33 @@ def construir_parser() -> argparse.ArgumentParser:
     return p
 
 
+def _separar_canal(argv: list[str]) -> tuple[str, list[str]]:
+    """Tira '--canal NOME' (ou --canal=NOME) de qualquer posição da linha de comando."""
+    canal, resto, i = "", [], 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--canal" and i + 1 < len(argv):
+            canal, i = argv[i + 1], i + 2
+            continue
+        if a.startswith("--canal="):
+            canal = a.split("=", 1)[1]
+        else:
+            resto.append(a)
+        i += 1
+    return canal, resto
+
+
 def main(argv: list[str] | None = None) -> int:
+    import os
+    from modules.config import aplicar_canal
+    canal, argv = _separar_canal(list(sys.argv[1:] if argv is None else argv))
     args = construir_parser().parse_args(argv)
     setup_logging(args.verbose)
     try:
+        # perfil do canal (canais/<nome>.env): --canal NOME ou a variável CANAL (usada no GitHub Actions)
+        canal = aplicar_canal(canal or os.environ.get("CANAL", ""))
+        if canal:
+            log.info(f"Canal: {canal}")
         cfg = load_config()
         comandos = {"ranking": cmd_ranking, "animado": cmd_animado, "ideias": cmd_ideias, "demo": cmd_demo,
                     "formatar": cmd_formatar, "agente": cmd_agente, "youtube-login": cmd_youtube_login,

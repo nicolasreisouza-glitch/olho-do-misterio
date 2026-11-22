@@ -293,7 +293,21 @@ def enviar_projeto(login: str, nome: str) -> str:
 
 
 # ---------------------------------------------------------------- segredos
-def guardar_segredos(repo: str, so_token: bool) -> None:
+def token_do_canal(canal: str) -> tuple[Path, str]:
+    """Ficheiro do token do YouTube e nome do segredo no GitHub de cada canal (canais/<canal>.env)."""
+    if not canal or canal == "misterio":
+        return TOKEN_YT, "YOUTUBE_TOKEN_JSON"
+    perfil = RAIZ / "canais" / f"{canal}.env"
+    if not perfil.exists():
+        parar(f"canal '{canal}' não existe (perfis em canais/)")
+    caminho = f"credenciais/youtube_token_{canal}.json"
+    for linha in perfil.read_text(encoding="utf-8").splitlines():
+        if linha.strip().startswith("YOUTUBE_TOKEN="):
+            caminho = linha.split("=", 1)[1].strip()
+    return RAIZ / caminho, f"YOUTUBE_TOKEN_JSON_{canal.upper()}"
+
+
+def guardar_segredos(repo: str, so_token: bool, canal: str = "") -> None:
     enviados = 0
     if not so_token:
         env = ler_env()
@@ -308,15 +322,18 @@ def guardar_segredos(repo: str, so_token: bool) -> None:
                 ok(f"variável {nome}")
         if not env.get("GEMINI_API_KEY"):
             aviso("falta GEMINI_API_KEY no .env: o agente precisa dela na nuvem")
-    if TOKEN_YT.exists():
-        dados = json.loads(TOKEN_YT.read_text(encoding="utf-8"))
+    token, segredo = token_do_canal(canal)
+    if token.exists():
+        dados = json.loads(token.read_text(encoding="utf-8"))
         if not dados.get("refresh_token"):
-            parar("credenciais/youtube_token.json não tem refresh_token: refaz o login (main.py youtube-login).")
-        gh("secret", "set", "YOUTUBE_TOKEN_JSON", "--repo", repo, entrada=TOKEN_YT.read_text(encoding="utf-8"))
-        ok("segredo YOUTUBE_TOKEN_JSON")
+            parar(f"{token.relative_to(RAIZ)} não tem refresh_token: refaz o login (main.py youtube-login).")
+        gh("secret", "set", segredo, "--repo", repo, entrada=token.read_text(encoding="utf-8"))
+        ok(f"segredo {segredo}")
         enviados += 1
     else:
-        aviso("sem credenciais/youtube_token.json: corre 'main.py youtube-login' e depois este script com --so-token")
+        extra = f"--canal {canal} " if canal else ""
+        aviso(f"sem {token.relative_to(RAIZ)}: corre 'main.py {extra}youtube-login' e depois este script com "
+              f"{extra}--so-token")
     print(f"  {enviados} segredo(s) guardados em {repo}", flush=True)
 
 
@@ -340,7 +357,8 @@ def desligar_pc() -> None:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--repo", default="olho-do-misterio", help="nome do repositório privado (padrão: olho-do-misterio)")
-    p.add_argument("--so-token", action="store_true", help="só atualiza o segredo YOUTUBE_TOKEN_JSON")
+    p.add_argument("--so-token", action="store_true", help="só atualiza o segredo do token do YouTube")
+    p.add_argument("--canal", default="", help="canal de canais/<nome>.env (ex.: explica); padrão: Olho do Mistério")
     args = p.parse_args()
 
     r = gh("api", "user", "-q", ".login", verificar=False)
@@ -350,8 +368,8 @@ def main() -> None:
     ok(f"GitHub: {login}")
 
     if args.so_token:
-        titulo("Token do YouTube")
-        guardar_segredos(f"{login}/{args.repo}", so_token=True)
+        titulo("Token do YouTube" + (f" (canal {args.canal})" if args.canal else ""))
+        guardar_segredos(f"{login}/{args.repo}", so_token=True, canal=args.canal)
         return
 
     titulo("1. Site com a política de privacidade")
