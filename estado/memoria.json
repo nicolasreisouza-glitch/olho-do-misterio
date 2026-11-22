@@ -14,5 +14,28 @@
     },
     "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_o-bizarro-caracol-zumbi_20261121-225607.mp4",
     "youtube": null
+  },
+  {
+    "data": "2026-11-22T14:36",
+    "tema": "O Farol das Ilhas Flannan",
+    "titulo": "O mistério do Farol das Ilhas Flannan sumiram 🌊",
+    "nota_roteiro": 7.5,
+    "revisao": {
+      "aprovado": true,
+      "nota": 8.0,
+      "problemas": [
+        "O quadro 3 possui um corte visual um pouco abrupto dividindo a tela ao meio.",
+        "O quadro 6 usa uma imagem genérica de veleiro que não representa diretamente o farol das Ilhas Flannan."
+      ],
+      "cenas_ruins": [
+        5
+      ]
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_misterio-nas-ilhas-flannan_20261122-142233.mp4",
+    "youtube": {
+      "id": "7pxSKjmOjcY",
+      "url": "https://youtube.com/shorts/7pxSKjmOjcY",
+      "privacidade": "public"
+    }
   }
 ]
