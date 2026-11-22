@@ -119,7 +119,8 @@ class Config:
     youtube_legendas: bool = True  # envia a faixa de legendas (.srt) junto com o vídeo
 
     # --- Agente ---
-    agente_nicho: str = "curiosidades dark: mistérios, ciência, história e natureza extrema"
+    agente_nicho: str = ("histórias reais que explicam algo: origens, descobertas, invenções, "
+                         "ciência, história e natureza (curioso, não bizarro)")
     agente_horarios: str = "10:00,19:00"
     agente_nota_minima: float = 8.0
     agente_memoria: str = "output/agente/memoria.json"

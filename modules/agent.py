@@ -352,8 +352,11 @@ Responda: {{"avaliacoes": [{{"indice": 0, "nota": 0.0, "motivo": "..."}}], "esco
         return ideia
 
     def _pedido_ideias(self) -> str:
-        return """Gere 6 ideias de Shorts de 35–50 segundos sobre FATOS REAIS e surpreendentes, que dê para ilustrar com
-imagens/vídeos reais de bancos gratuitos (paisagens, natureza, espaço, cidades, objetos, fotos históricas).
+        return """Gere 6 ideias de Shorts de 35–50 segundos sobre FATOS REAIS contados como uma HISTÓRIA QUE EXPLICA algo:
+por que algo é como é, como algo foi descoberto ou inventado, a origem de um costume, objeto, lugar ou expressão,
+como funciona um fenômeno. Tom curioso e acessível, que o espectador sai sabendo algo novo. EVITE temas bizarros,
+macabros, mortes misteriosas, crimes, assombrações e terror. Dê para ilustrar com imagens/vídeos reais de bancos
+gratuitos (paisagens, natureza, espaço, cidades, objetos, fotos históricas).
 Responda: {"ideias": [{"tema": "...", "angulo": "a virada que prende", "gancho": "frase de abertura (máx. 14 palavras)",
 "visual": "o que dá para mostrar"}]}"""
 
