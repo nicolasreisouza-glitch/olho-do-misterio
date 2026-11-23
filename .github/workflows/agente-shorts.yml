@@ -9,8 +9,11 @@ on:
   # Nunca uses o minuto 0: à hora certa o GitHub fica sobrecarregado e chega a saltar execuções agendadas.
   # Cada horário é de um canal (perfis em canais/); se mudares um cron, muda também a linha CANAL mais abaixo.
   schedule:
-    - cron: "50 9,18 * * *"    # Olho do Mistério: começa 9:50 e 18:50 (o Short sai perto das 10:00 e 19:00)
-    - cron: "20 10,19 * * *"   # canal explicativo (canais/explica.env): 10:20 e 19:20, depois do outro acabar
+    # O agendador grátis do GitHub atrasa horas ou salta horários. Por isso cada turno tem 2 reservas:
+    # minuto 50 = Olho do Mistério, minuto 20 = canal explicativo. O job "guarda" salta a reserva quando
+    # o Short desse turno (manhã/tarde) já saiu, por isso nunca publica a dobrar.
+    - cron: "50 9,11,13,18,20,22 * * *"   # Olho do Mistério: 9:50 e 18:50 (+ reservas)
+    - cron: "20 10,12,14,19,21,23 * * *"  # canal explicativo: 10:20 e 19:20 (+ reservas)
   workflow_dispatch:
     inputs:
       canal:
@@ -31,15 +34,39 @@ permissions:
   contents: write   # para salvar a memória dos agentes (estado/*.json) no repositório
 
 concurrency:
-  group: agente-${{ inputs.canal || (github.event.schedule == '20 10,19 * * *' && 'explica') || 'misterio' }}
+  group: agente-${{ inputs.canal || (startsWith(github.event.schedule, '20 ') && 'explica') || 'misterio' }}
   cancel-in-progress: false
 
 jobs:
+  guarda:
+    # só nas execuções agendadas: se este canal já publicou neste turno (desde as 9h ou desde as 18h UTC), salta
+    runs-on: ubuntu-latest
+    outputs:
+      correr: ${{ steps.v.outputs.correr }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 60
+      - id: v
+        env:
+          CANAL: ${{ inputs.canal || (startsWith(github.event.schedule, '20 ') && 'explica') || 'misterio' }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "correr=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          h=$(date -u +%H)
+          if [ "$h" -ge 18 ]; then inicio="$(date -u +%Y-%m-%d)T18:00:00Z"
+          elif [ "$h" -ge 9 ]; then inicio="$(date -u +%Y-%m-%d)T09:00:00Z"
+          else inicio="$(date -u -d yesterday +%Y-%m-%d)T18:00:00Z"; fi
+          n=$(git log --since="$inicio" --grep="memória do agente ($CANAL)" --fixed-strings --format=%s | grep -vc "✗" || true)
+          if [ "$n" -gt 0 ]; then echo "Canal $CANAL já correu neste turno (desde $inicio): reserva sem nada a fazer."; echo "correr=false" >> "$GITHUB_OUTPUT"
+          else echo "correr=true" >> "$GITHUB_OUTPUT"; fi
+
   agente:
+    needs: guarda
+    if: needs.guarda.outputs.correr == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      CANAL: ${{ inputs.canal || (github.event.schedule == '20 10,19 * * *' && 'explica') || 'misterio' }}
+      CANAL: ${{ inputs.canal || (startsWith(github.event.schedule, '20 ') && 'explica') || 'misterio' }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -116,6 +143,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Rodar o agente (com 1 nova tentativa se a IA estiver sobrecarregada)
+        id: rodar
         if: steps.cred.outputs.pular != '1'
         env:
           TEMA: ${{ inputs.tema }}
@@ -152,7 +180,8 @@ jobs:
           if ls estado/*.json >/dev/null 2>&1; then
             git add estado/*.json
             if ! git diff --cached --quiet; then
-              git commit -m "memória do agente ($CANAL) [skip ci]"
+              # ✓ = o agente correu bem; ✗ = falhou (a reserva seguinte tenta de novo)
+              git commit -m "memória do agente ($CANAL) ${{ steps.rodar.outcome == 'success' && '✓' || '✗' }} [skip ci]"
               # o outro canal pode ter salvo a memória dele entretanto: junta antes de enviar
               for tentativa in 1 2 3; do
                 git pull --rebase -q && git push && break
