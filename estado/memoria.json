@@ -38,10 +38,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 804,
-      "likes": 37,
+      "views": 1013,
+      "likes": 39,
       "comentarios": 1,
-      "atualizado": "2026-11-22T23:54"
+      "atualizado": "2026-11-23T19:58"
     }
   },
   {
@@ -113,6 +113,32 @@
     "youtube": {
       "id": "8tKbn7TVrW8",
       "url": "https://youtube.com/shorts/8tKbn7TVrW8",
+      "privacidade": "public"
+    },
+    "stats": {
+      "views": 929,
+      "likes": 20,
+      "comentarios": 2,
+      "atualizado": "2026-11-23T19:58"
+    }
+  },
+  {
+    "data": "2026-11-23T20:10",
+    "tema": "Por que o café da manhã é considerado a refeição mais importante",
+    "titulo": "A verdade sobre a história do bacon no café 🥓",
+    "nota_roteiro": 9.4,
+    "revisao": {
+      "aprovado": true,
+      "nota": 9.0,
+      "problemas": [
+        "O quadro 5 usa uma imagem gerada ou estilizada que pode parecer anacrônica em relação à estética exata de 1920 (estilo levemente moderno na bolsa e postura), mas cumpre bem o papel visual."
+      ],
+      "cenas_ruins": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_a-mentira-do-bacon_20261123-200500.mp4",
+    "youtube": {
+      "id": "aqLJsuoVU7U",
+      "url": "https://youtube.com/shorts/aqLJsuoVU7U",
       "privacidade": "public"
     }
   }
