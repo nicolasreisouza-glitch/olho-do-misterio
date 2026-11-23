@@ -38,10 +38,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 546,
-      "likes": 31,
+      "views": 804,
+      "likes": 37,
       "comentarios": 1,
-      "atualizado": "2026-11-22T19:55"
+      "atualizado": "2026-11-22T23:54"
     }
   },
   {
@@ -95,5 +95,25 @@
     },
     "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_vidro-liquido-fisica_20261122-195826.mp4",
     "youtube": null
+  },
+  {
+    "data": "2026-11-23T00:02",
+    "tema": "A origem secreta dos bolsos pequenos nas calças jeans",
+    "titulo": "Para que serve o bolsinho da calça jeans? 👖",
+    "nota_roteiro": 9.2,
+    "revisao": {
+      "aprovado": true,
+      "nota": 9.0,
+      "problemas": [
+        "O quadro 4 possui uma marca d'água da marca Oris visível no relógio moderno, o que pode causar um pequeno ruído visual por não ser da época."
+      ],
+      "cenas_ruins": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_bolso-pequeno-jeans_20261122-235639.mp4",
+    "youtube": {
+      "id": "8tKbn7TVrW8",
+      "url": "https://youtube.com/shorts/8tKbn7TVrW8",
+      "privacidade": "public"
+    }
   }
 ]
