@@ -38,10 +38,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 1118,
-      "likes": 44,
+      "views": 1134,
+      "likes": 45,
       "comentarios": 1,
-      "atualizado": "2026-11-24T09:58"
+      "atualizado": "2026-11-24T20:25"
     }
   },
   {
@@ -116,10 +116,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 1184,
+      "views": 1186,
       "likes": 31,
       "comentarios": 2,
-      "atualizado": "2026-11-24T09:58"
+      "atualizado": "2026-11-24T20:25"
     }
   },
   {
@@ -142,10 +142,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 282,
-      "likes": 3,
+      "views": 308,
+      "likes": 4,
       "comentarios": 0,
-      "atualizado": "2026-11-24T09:58"
+      "atualizado": "2026-11-24T20:25"
     }
   },
   {
@@ -165,6 +165,32 @@
     "youtube": {
       "id": "JPcHsJoXHAg",
       "url": "https://youtube.com/shorts/JPcHsJoXHAg",
+      "privacidade": "public"
+    },
+    "stats": {
+      "views": 1144,
+      "likes": 41,
+      "comentarios": 0,
+      "atualizado": "2026-11-24T20:25"
+    }
+  },
+  {
+    "data": "2026-11-24T20:32",
+    "tema": "Por que os aviões têm janelas arredondadas?",
+    "titulo": "Por que a janela de avião é arredondada? 🛩️",
+    "nota_roteiro": 8.6,
+    "revisao": {
+      "aprovado": true,
+      "nota": 9.0,
+      "problemas": [
+        "O quadro 4 utiliza uma imagem de anatomia humana que não se conecta diretamente com a física estrutural do avião, embora ilustre o conceito de pressão."
+      ],
+      "cenas_ruins": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_janelas-de-aviao_20261124-202704.mp4",
+    "youtube": {
+      "id": "pZB0ApANoXc",
+      "url": "https://youtube.com/shorts/pZB0ApANoXc",
       "privacidade": "public"
     }
   }
