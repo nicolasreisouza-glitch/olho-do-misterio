@@ -38,10 +38,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 1013,
-      "likes": 39,
+      "views": 1118,
+      "likes": 44,
       "comentarios": 1,
-      "atualizado": "2026-11-23T19:58"
+      "atualizado": "2026-11-24T09:58"
     }
   },
   {
@@ -116,10 +116,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 929,
-      "likes": 20,
+      "views": 1184,
+      "likes": 31,
       "comentarios": 2,
-      "atualizado": "2026-11-23T19:58"
+      "atualizado": "2026-11-24T09:58"
     }
   },
   {
@@ -139,6 +139,32 @@
     "youtube": {
       "id": "aqLJsuoVU7U",
       "url": "https://youtube.com/shorts/aqLJsuoVU7U",
+      "privacidade": "public"
+    },
+    "stats": {
+      "views": 282,
+      "likes": 3,
+      "comentarios": 0,
+      "atualizado": "2026-11-24T09:58"
+    }
+  },
+  {
+    "data": "2026-11-24T10:19",
+    "tema": "Por que usamos cenouras laranjas hoje em dia",
+    "titulo": "Por que a cenoura é laranja? A verdadeira história 🥕",
+    "nota_roteiro": 9.0,
+    "revisao": {
+      "aprovado": true,
+      "nota": 9.0,
+      "problemas": [
+        "O quadro 4 apresenta uma pintura clássica um pouco escura, mas perfeitamente legível e contextualizada."
+      ],
+      "cenas_ruins": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_cenoura-laranja_20261124-100213.mp4",
+    "youtube": {
+      "id": "JPcHsJoXHAg",
+      "url": "https://youtube.com/shorts/JPcHsJoXHAg",
       "privacidade": "public"
     }
   }
