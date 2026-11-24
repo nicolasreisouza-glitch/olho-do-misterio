@@ -21,6 +21,7 @@ import importlib
 import shutil
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 
 if sys.version_info < (3, 10):
@@ -91,8 +92,9 @@ def cmd_agente(args, cfg) -> None:
         agente = criar_agente(load_config())  # recarrega o .env a cada rodada (formato vem do perfil do canal)
         duracao = args.duracao or agente.cfg.agente_duracao
         for i in range(max(1, args.quantidade)):
+            em = datetime.fromisoformat(args.publicar_em.replace("Z", "+00:00")) if args.publicar_em else None
             agente.executar(nicho=args.nicho, tema=args.tema if i == 0 else None, duracao=duracao,
-                            publicar=not args.nao_publicar, privacidade=args.privacidade)
+                            publicar=not args.nao_publicar, privacidade=args.privacidade, publicar_em=em)
 
     if args.agendar is not None:
         horarios = [h for h in (args.agendar or cfg.agente_horarios).split(",") if h.strip()]
@@ -370,6 +372,7 @@ def construir_parser() -> argparse.ArgumentParser:
     ag.add_argument("--quantidade", type=int, default=1, help="quantos Shorts por execução (padrão 1)")
     ag.add_argument("--nao-publicar", action="store_true", help="só gera, sem enviar ao YouTube")
     ag.add_argument("--privacidade", choices=["public", "unlisted", "private"], help="padrão: YOUTUBE_PRIVACIDADE")
+    ag.add_argument("--publicar-em", metavar="ISO", help="sobe já em privado e o YouTube publica a esta hora (ex.: 2026-11-25T10:00:00Z)")
     ag.add_argument("--agendar", nargs="?", const="", metavar="HH:MM,HH:MM",
                     help="fica rodando e executa todo dia nesses horários (padrão: AGENTE_HORARIOS)")
 

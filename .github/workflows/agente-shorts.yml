@@ -9,11 +9,13 @@ on:
   # Nunca uses o minuto 0: à hora certa o GitHub fica sobrecarregado e chega a saltar execuções agendadas.
   # Cada horário é de um canal (perfis em canais/); se mudares um cron, muda também a linha CANAL mais abaixo.
   schedule:
-    # O agendador grátis do GitHub atrasa horas ou salta horários. Por isso cada turno tem 2 reservas:
-    # minuto 50 = Olho do Mistério, minuto 20 = canal explicativo. O job "guarda" salta a reserva quando
-    # o Short desse turno (manhã/tarde) já saiu, por isso nunca publica a dobrar.
-    - cron: "50 9,11,13,18,20,22 * * *"   # Olho do Mistério: 9:50 e 18:50 (+ reservas)
-    - cron: "20 10,12,14,19,21,23 * * *"  # canal explicativo: 10:20 e 19:20 (+ reservas)
+    # O agendador grátis do GitHub atrasa horas (já chegou a 6 h). Por isso o Short é feito COM ANTECEDÊNCIA:
+    # de 2 em 2 horas o job "guarda" vê qual é o próximo horário do canal ainda sem vídeo e, se faltar, o agente
+    # faz o Short e entrega-o ao YouTube em privado com publicação agendada (publishAt). Quem publica à hora
+    # certa é o YouTube, por isso os atrasos do GitHub deixam de importar.
+    # Horários de publicação (UTC; Portugal no inverno = UTC): ver HORARIOS_* no job "guarda".
+    - cron: "37 */2 * * *"     # Olho do Mistério
+    - cron: "7 1-23/2 * * *"   # canal explicativo
   workflow_dispatch:
     inputs:
       canal:
@@ -34,7 +36,7 @@ permissions:
   contents: write   # para salvar a memória dos agentes (estado/*.json) no repositório
 
 concurrency:
-  group: agente-${{ inputs.canal || (startsWith(github.event.schedule, '20 ') && 'explica') || 'misterio' }}
+  group: agente-${{ inputs.canal || (startsWith(github.event.schedule, '7 ') && 'explica') || 'misterio' }}
   cancel-in-progress: false
 
 jobs:
@@ -43,22 +45,52 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       correr: ${{ steps.v.outputs.correr }}
+      slot: ${{ steps.v.outputs.slot }}
+      modo: ${{ steps.v.outputs.modo }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 60
       - id: v
         env:
-          CANAL: ${{ inputs.canal || (startsWith(github.event.schedule, '20 ') && 'explica') || 'misterio' }}
+          CANAL: ${{ inputs.canal || (startsWith(github.event.schedule, '7 ') && 'explica') || 'misterio' }}
+          HORARIOS_MISTERIO: "10:00,19:00"
+          HORARIOS_EXPLICA: "10:30,19:30"
         run: |
-          if [ "${{ github.event_name }}" != "schedule" ]; then echo "correr=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          h=$(date -u +%H)
-          if [ "$h" -ge 18 ]; then inicio="$(date -u +%Y-%m-%d)T18:00:00Z"
-          elif [ "$h" -ge 9 ]; then inicio="$(date -u +%Y-%m-%d)T09:00:00Z"
-          else inicio="$(date -u -d yesterday +%Y-%m-%d)T18:00:00Z"; fi
-          n=$(git log --since="$inicio" --grep="memória do agente ($CANAL)" --fixed-strings --format=%s | grep -vc "✗" || true)
-          if [ "$n" -gt 0 ]; then echo "Canal $CANAL já correu neste turno (desde $inicio): reserva sem nada a fazer."; echo "correr=false" >> "$GITHUB_OUTPUT"
-          else echo "correr=true" >> "$GITHUB_OUTPUT"; fi
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "correr=true" >> "$GITHUB_OUTPUT"; echo "slot=" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          python3 - <<'PY'
+          import datetime as dt, os, subprocess
+          canal = os.environ["CANAL"]
+          horas = os.environ["HORARIOS_EXPLICA" if canal == "explica" else "HORARIOS_MISTERIO"].split(",")
+          agora = dt.datetime.now(dt.timezone.utc)
+          slots = []
+          for d in (-1, 0, 1, 2):
+              dia = (agora + dt.timedelta(days=d)).date()
+              for h in horas:
+                  hh, mm = map(int, h.split(":"))
+                  slots.append(dt.datetime(dia.year, dia.month, dia.day, hh, mm, tzinfo=dt.timezone.utc))
+          log = subprocess.run(["git", "log", "--since=4 days ago", "--format=%s"], capture_output=True, text=True).stdout
+          feito = lambda s_: f"({canal}) ✓ slot={s_:%Y-%m-%dT%H:%M}Z" in log
+          alvo, modo = None, ""
+          # 1) um horário que passou há menos de 3 h e ficou sem vídeo: publica já (recuperação)
+          for s_ in slots:
+              if agora - dt.timedelta(hours=3) <= s_ <= agora + dt.timedelta(minutes=40) and not feito(s_):
+                  alvo, modo = s_, "agora"; break
+          # 2) senão, o próximo horário sem vídeo: prepara já e o YouTube publica à hora marcada
+          if alvo is None:
+              for s_ in slots:
+                  if s_ > agora + dt.timedelta(minutes=40) and not feito(s_):
+                      alvo, modo = s_, "agendado"; break
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              if alvo is None or (modo == "agendado" and alvo - agora > dt.timedelta(hours=11)):
+                  print(f"{canal}: nada a fazer (o próximo horário já tem vídeo ou ainda falta muito)")
+                  f.write("correr=false\nslot=\nmodo=\n")
+              else:
+                  print(f"{canal}: vou preparar o Short de {alvo:%Y-%m-%d %H:%M} UTC ({modo})")
+                  f.write(f"correr=true\nslot={alvo:%Y-%m-%dT%H:%M}Z\nmodo={modo}\n")
+          PY
 
   agente:
     needs: guarda
@@ -66,7 +98,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      CANAL: ${{ inputs.canal || (startsWith(github.event.schedule, '20 ') && 'explica') || 'misterio' }}
+      CANAL: ${{ inputs.canal || (startsWith(github.event.schedule, '7 ') && 'explica') || 'misterio' }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -147,11 +179,15 @@ jobs:
         if: steps.cred.outputs.pular != '1'
         env:
           TEMA: ${{ inputs.tema }}
+          SLOT: ${{ needs.guarda.outputs.slot }}
+          MODO: ${{ needs.guarda.outputs.modo }}
           PUBLICAR: ${{ github.event_name == 'schedule' || inputs.publicar }}
         run: |
           ARGS=()
           if [ -n "$TEMA" ]; then ARGS+=(--tema "$TEMA"); fi
           if [ "$PUBLICAR" != "true" ]; then ARGS+=(--nao-publicar); fi
+          # horário futuro: sobe já em privado e o YouTube publica à hora certa
+          if [ "$MODO" = "agendado" ] && [ -n "$SLOT" ]; then ARGS+=(--publicar-em "$SLOT"); fi
           for tentativa in 1 2; do
             if python main.py agente "${ARGS[@]}"; then exit 0; fi
             if [ "$tentativa" = 1 ]; then echo "Falhou; nova tentativa em 10 minutos…"; sleep 600; fi
@@ -179,9 +215,9 @@ jobs:
           git config user.email "agente-shorts@users.noreply.github.com"
           if ls estado/*.json >/dev/null 2>&1; then
             git add estado/*.json
-            if ! git diff --cached --quiet; then
-              # ✓ = o agente correu bem; ✗ = falhou (a reserva seguinte tenta de novo)
-              git commit -m "memória do agente ($CANAL) ${{ steps.rodar.outcome == 'success' && '✓' || '✗' }} [skip ci]"
+            if true; then
+              # ✓ = correu bem; ✗ = falhou (a próxima execução tenta de novo). slot = horário que ficou com vídeo
+              git commit --allow-empty -m "memória do agente ($CANAL) ${{ steps.rodar.outcome == 'success' && '✓' || '✗' }} slot=${{ needs.guarda.outputs.slot }} [skip ci]"
               # o outro canal pode ter salvo a memória dele entretanto: junta antes de enviar
               for tentativa in 1 2 3; do
                 git pull --rebase -q && git push && break

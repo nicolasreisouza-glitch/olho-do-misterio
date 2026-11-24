@@ -132,7 +132,8 @@ class Agente:
 
     # ------------------------------------------------------------- execução
     def executar(self, nicho: str | None = None, tema: str | None = None, duracao: int = 45,
-                 publicar: bool = True, privacidade: str | None = None) -> ResultadoAgente:
+                 publicar: bool = True, privacidade: str | None = None,
+                 publicar_em: datetime | None = None) -> ResultadoAgente:
         nicho = nicho or self.cfg.agente_nicho
         banner(f"AGENTE DE SHORTS · {nicho[:50]}")
         if not self.llm.disponivel:
@@ -241,8 +242,9 @@ class Agente:
                 log.warning("YouTube não conectado: vídeo pronto, mas não publicado (rode: python main.py youtube-login).")
             else:
                 with etapa(log, "Publicando no YouTube"):
+                    # publicar_em: o vídeo sobe já, em privado, e o YouTube torna-o público à hora marcada
                     publicado = self.yt.enviar(video, meta["titulo"], meta["descricao"], meta["tags"],
-                                               privacidade, capa=capa, sintetico=usou_ia,
+                                               privacidade, publicar_em=publicar_em, capa=capa, sintetico=usou_ia,
                                                legendas=pasta / "legendas.srt")
 
         self._marcar(pasta, "concluido" if (publicado or not publicar or not self.yt.conectado or qa.get("aprovado"))
