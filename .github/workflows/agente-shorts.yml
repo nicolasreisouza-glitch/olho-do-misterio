@@ -23,6 +23,10 @@ on:
         type: choice
         options: [misterio, explica]
         default: misterio
+      slot:
+        description: "Horário a preparar com publicação agendada (ex.: 2026-11-25T19:00Z; vazio = publica já)"
+        required: false
+        default: ""
       tema:
         description: "Tema (vazio = o agente escolhe)"
         required: false
@@ -58,7 +62,10 @@ jobs:
           HORARIOS_EXPLICA: "10:30,19:30"
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then
-            echo "correr=true" >> "$GITHUB_OUTPUT"; echo "slot=" >> "$GITHUB_OUTPUT"; exit 0
+            echo "correr=true" >> "$GITHUB_OUTPUT"
+            if [ -n "${{ inputs.slot }}" ]; then echo "slot=${{ inputs.slot }}" >> "$GITHUB_OUTPUT"; echo "modo=agendado" >> "$GITHUB_OUTPUT"
+            else echo "slot=" >> "$GITHUB_OUTPUT"; fi
+            exit 0
           fi
           python3 - <<'PY'
           import datetime as dt, os, subprocess
