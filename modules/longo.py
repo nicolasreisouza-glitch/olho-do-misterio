@@ -90,7 +90,11 @@ class AgenteLongo(Agente):
         boa_ia = bool((cfg.cloudflare_account_id and cfg.cloudflare_api_token) or cfg.higgsfield_key)
         visual = os.getenv("LONGO_VISUAL") or ("ia" if boa_ia else "auto")
         fps = int(os.getenv("LONGO_FPS", "60"))
-        crf = int(os.getenv("LONGO_CRF", "16"))  # 1080p com bitrate alto: sem blocos nos degradês nem no stock
+        crf = int(os.getenv("LONGO_CRF", "16"))
+        # bitrate alto e constante (recomendação do YouTube para 1080p60: 12 Mbps): sem blocos no stock nem nos
+        # degradês, e o YouTube recebe um original limpo para a sua própria compressão
+        os.environ.setdefault("RENDER_BITRATE", os.getenv("LONGO_BITRATE", "12M"))
+        os.environ.setdefault("RENDER_PRESET", "medium")
         # narração: voz neural do Gemini (grátis, expressiva) com o Edge como reserva
         tts = "gemini" if cfg.tts_provider == "auto" and cfg.gemini_api_key else cfg.tts_provider
         super().__init__(replace(cfg, width=1920, height=1080, fps=fps, crf=crf, agente_memoria=memoria,
@@ -142,9 +146,10 @@ class AgenteLongo(Agente):
 
         texto = " ".join(c["texto"] for c in roteiro["cenas"])
         with etapa(log, "Narrando"):
-            narr = Voz(self.cfg).sintetizar(texto, pasta / "narracao")
+            narr = self._narracao_salva(pasta, texto) or Voz(self.cfg).sintetizar(texto, pasta / "narracao")
             if narr.provedor.startswith(("silêncio", "espeak")):
                 raise ShortsError(f"Narração indisponível ({narr.provedor}); vídeo cancelado.")
+            narr.salvar_json(pasta / "narracao_tempos.json")  # numa retomada não gasta TTS outra vez
         total = narr.duracao + 1.5
         tempos = self._tempos_cenas(roteiro["cenas"], narr.palavras, total)
 
@@ -208,7 +213,8 @@ class AgenteLongo(Agente):
         salvar_srt(narr.palavras, pasta / "legendas.srt")
         with etapa(log, "Criando miniatura, título, descrição e capítulos"):
             meta = self._metadados_longos(roteiro, creditos, tempos)
-            capa = self._miniatura(pasta, cenas_cine, meta.get("texto_miniatura") or roteiro["titulo"])
+            capa = self._miniatura(pasta, cenas_cine, meta.get("texto_miniatura") or roteiro["titulo"],
+                                   meta.get("titulo") or roteiro["titulo"], meta.get("foco_miniatura", ""))
         (pasta / "publicacao.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
         publicado = None
@@ -259,6 +265,17 @@ class AgenteLongo(Agente):
     # ------------------------------------------------- planos reais (stock)
     def _cenas_stock(self, roteiro: dict, cenas: list, pasta: Path) -> list[str]:
         """Troca ~1/3 das cenas por vídeo real HD da Pixabay (espaço, natureza, catástrofes, cidades)."""
+        salvo = pasta / "stock.json"
+        if salvo.exists():  # retomada: reaproveita os planos já escolhidos e preparados
+            try:
+                plano_salvo = json.loads(salvo.read_text(encoding="utf-8"))
+                for k, v in plano_salvo["cenas"].items():
+                    if int(k) < len(cenas) and Path(v["arquivo"]).exists():
+                        cenas[int(k)].visual = {**cenas[int(k)].visual, "arquivo": v["arquivo"], "tipo": v["tipo"]}
+                log.info(f"♻️  Reaproveitando {len(plano_salvo['cenas'])} planos reais já escolhidos.")
+                return plano_salvo.get("creditos", [])
+            except (OSError, ValueError, KeyError, TypeError):
+                pass
         lista = "\n".join(f"{i}: [{(c.get('visual') or {}).get('tipo', '')}/{(c.get('visual') or {}).get('fundo', '')}] "
                           f"{c['texto'][:140]}" for i, c in enumerate(roteiro["cenas"]))
         plano = self.llm.json(f"""Vídeo do YouTube: "{roteiro['titulo']}" ({roteiro.get('assunto_en', '')}).
@@ -315,6 +332,9 @@ Responde: {{"cenas": [{{"cena": número, "busca": "..."}}]}}""", self.system) or
                 creditos.append(escolha.credito)
             log.info(f"   🎞️  cena {i + 1}: \"{busca}\" → Pixabay {escolha.id}")
         log.info(f"   {sum(1 for c in cenas if c.visual.get('arquivo'))} cenas com vídeo real")
+        salvo.write_text(json.dumps({"creditos": creditos, "cenas": {
+            str(c.indice): {"arquivo": c.visual["arquivo"], "tipo": c.visual["tipo"]}
+            for c in cenas if c.visual.get("arquivo")}}, ensure_ascii=False, indent=2), encoding="utf-8")
         return creditos
 
     # ------------------------------------------------- fluxo do Google Flow
@@ -539,9 +559,13 @@ Roteiro: {texto}
 - "texto_miniatura": 2 a 3 palavras GIGANTES para a miniatura, que NÃO repitam palavras do título (mesma
   promessa, outras palavras; ex.: "ELE SOBREVIVEU?", "8 MINUTOS DEPOIS"); cria tensão ou urgência; um número, nome
   ou data vale mais que um adjetivo; a palavra mais forte fica no FIM (vai a amarelo);
+- "foco_miniatura": pesquisa em INGLÊS (2 a 3 palavras) num banco de fotos para o objeto focal da miniatura — o
+  próprio assunto do título — com o contexto que dá fundo escuro e dramático (ex.: "sun space", "solar flare",
+  "frozen earth space", "black hole", "tsunami wave night");
 - "descricao": 2–3 frases (a 1ª com a palavra-chave) + uma pergunta para os comentários;
 - "tags": 8 a 12 termos do mais específico ao mais amplo; "hashtags": 3.
-Responde: {{"palavra_chave": "", "titulo": "", "texto_miniatura": "", "descricao": "", "tags": [], "hashtags": []}}""",
+Responde: {{"palavra_chave": "", "titulo": "", "texto_miniatura": "", "foco_miniatura": "", "descricao": "", "tags": [],
+"hashtags": []}}""",
                               self.system) or {}
         titulo = ajustar_titulo(emoji_safe(str(dados.get("titulo") or roteiro["titulo"])), limite=60)
         caps, vistos = [], set()
@@ -563,15 +587,18 @@ Responde: {{"palavra_chave": "", "titulo": "", "texto_miniatura": "", "descricao
         palavra = str(dados.get("palavra_chave") or "").strip()
         tags = ajustar_tags(([palavra] if palavra else []) + [str(t) for t in dados.get("tags", [])])
         return {"titulo": titulo, "descricao": descricao, "tags": tags, "palavra_chave": palavra,
-                "texto_miniatura": " ".join(emoji_safe(str(dados.get("texto_miniatura") or "")).upper().split()[:3])}
+                "texto_miniatura": " ".join(emoji_safe(str(dados.get("texto_miniatura") or "")).upper().split()[:3]),
+                "foco_miniatura": re.sub(r"[^A-Za-z ]", "", str(dados.get("foco_miniatura") or ""))[:40].strip()}
 
     # ---------------------------------------------------------- miniatura
-    def _frame_forte(self, pasta: Path, cenas_cine) -> Image.Image | None:
-        """O quadro mais forte dos vídeos reais (contraste + cor + brilho), dando preferência ao gancho."""
+    def _frame_forte(self, pasta: Path, cenas_cine, titulo: str = "", foco: str = "") -> Image.Image | None:
+        """O melhor quadro dos vídeos reais para a miniatura: as notas (contraste, cor, ponto de luz) escolhem
+        6 finalistas (1 por clipe) e a IA com visão escolhe o que melhor vende o título."""
         import numpy as np
         clips = sorted((pasta / "stock").glob("cena_*.mp4"))
-        melhor, nota_max = None, -1.0
-        for k, clip in enumerate(clips[:12]):
+        finalistas = []
+        for k, clip in enumerate(clips[:16]):
+            melhor_clip = None
             for t in (0.6, 1.8, 3.2):
                 destino = pasta / "stock" / f"_mini_{k}_{t}.jpg"
                 subprocess.run([self.cfg.ffmpeg, "-v", "error", "-y", "-ss", str(t), "-i", str(clip),
@@ -579,19 +606,59 @@ Responde: {{"palavra_chave": "", "titulo": "", "texto_miniatura": "", "descricao
                 if not destino.exists():
                     continue
                 img = Image.open(destino).convert("RGB")
+                destino.unlink(missing_ok=True)
                 a = np.asarray(img.resize((320, 180)), dtype=np.float32)
                 lum = a.mean(axis=2)
+                sat = (a.max(axis=2) - a.min(axis=2)) / 255
                 rg, yb = a[..., 0] - a[..., 1], (a[..., 0] + a[..., 1]) / 2 - a[..., 2]
-                cor = float(np.sqrt(rg.std() ** 2 + yb.std() ** 2) + 0.3 * np.sqrt(rg.mean() ** 2 + yb.mean() ** 2))
-                # contraste + cor saturada + um ponto bem claro (foco), e bónus para o gancho (1º clipe)
-                nota = lum.std() + cor + 0.25 * float(np.percentile(lum, 99)) + (25 if k == 0 else 0)
-                if 12 < lum.mean() < 215 and nota > nota_max:
-                    melhor, nota_max = img, nota
-                destino.unlink(missing_ok=True)
-        if melhor is None:
+                cor = float(np.sqrt(rg.std() ** 2 + yb.std() ** 2))
+                nitidez = float(np.abs(np.diff(lum, axis=1)).mean())
+                # contraste + cor + um ponto de luz; castiga imagens "queimadas" (muita área saturada) e borradas
+                nota = (lum.std() + cor + 0.2 * float(np.percentile(lum, 99)) + 4 * nitidez
+                        - 60 * float((sat > 0.85).mean()) + (20 if k == 0 else 0))
+                if 12 < lum.mean() < 215 and (melhor_clip is None or nota > melhor_clip[0]):
+                    melhor_clip = (nota, img)
+            if melhor_clip:
+                finalistas.append(melhor_clip)
+        finalistas.sort(key=lambda x: -x[0])
+        finalistas = [img for _, img in finalistas[:6]]
+        # fotos de alta resolução do objeto focal, procuradas só para a miniatura (como fazem os canais grandes)
+        if foco and self.fontes.tem_pixabay:
+            try:
+                for c in self.fontes.pixabay_fotos(foco, 6)[:6]:
+                    try:
+                        img = Image.open(self.fontes.baixar(c)).convert("RGB")
+                        if img.width >= 1200:
+                            finalistas.append(img)
+                    except Exception:  # noqa: BLE001
+                        continue
+            except Exception as exc:  # noqa: BLE001
+                log.info(f"   fotos para a miniatura indisponíveis ({str(exc)[:60]})")
+        if not finalistas:
             fonte_img = next((c.arquivo for c in cenas_cine[:6] if getattr(c, "tipo", "") == "imagem"), None)
-            melhor = Image.open(fonte_img).convert("RGB") if fonte_img else None
-        return melhor
+            return Image.open(fonte_img).convert("RGB") if fonte_img else None
+        if len(finalistas) > 1 and self.llm.tem_visao:
+            folha = Image.new("RGB", (1200, 230 * ((len(finalistas) + 2) // 3)), (0, 0, 0))
+            d = ImageDraw.Draw(folha)
+            for i, img in enumerate(finalistas):
+                x, y = (i % 3) * 400, (i // 3) * 230
+                folha.paste(self._cobrir(img, 396, 223), (x + 2, y + 2))
+                d.rectangle([x + 2, y + 2, x + 60, y + 58], fill=(0, 0, 0))
+                d.text((x + 14, y + 4), str(i + 1), font=fonte(48), fill=(255, 225, 77))
+            r = self.llm.json(f"""Miniatura de YouTube para o vídeo "{titulo}".
+A imagem mostra {len(finalistas)} quadros numerados. Escolhe o que dá a melhor miniatura com alta taxa de cliques:
+UM objeto focal claro e ligado DIRETAMENTE ao tema do título (o próprio objeto de que o título fala), luminoso,
+nítido, realista, com fundo simples e escuro; evita animais, pessoas genéricas, ruas, lojas, ilustrações de baixa
+qualidade, imagens borradas, confusas ou que só têm relação indireta com o título.
+Responde: {{"escolha": número, "motivo": "..."}}""", self.system, imagens=[folha]) or {}
+            try:
+                n = int(r.get("escolha", 1))
+            except (TypeError, ValueError):
+                n = 1
+            if 1 <= n <= len(finalistas):
+                log.info(f"   miniatura: quadro {n} ({str(r.get('motivo', ''))[:80]})")
+                return finalistas[n - 1]
+        return finalistas[0]
 
     @staticmethod
     def _cobrir(img: Image.Image, W: int, H: int) -> Image.Image:
@@ -600,34 +667,46 @@ Responde: {{"palavra_chave": "", "titulo": "", "texto_miniatura": "", "descricao
         return img.crop(((img.width - W) // 2, (img.height - H) // 2, (img.width - W) // 2 + W,
                          (img.height - H) // 2 + H))
 
-    def _enquadrar_foco(self, img: Image.Image, W: int, H: int, alvo=(0.68, 0.42)) -> Image.Image:
-        """Põe o ponto focal (a zona mais clara e saturada) à direita e ampliado; o texto fica com a esquerda."""
+    def _enquadrar_foco(self, img: Image.Image, W: int, H: int, alvo=(0.68, 0.45), altura_foco: float = 0.74
+                        ) -> Image.Image:
+        """Põe o objeto focal (a zona clara e saturada) no ponto alvo, com ~74% da altura da miniatura: se for
+        grande demais a câmara afasta-se (fundos escuros estendem-se sem se notar); o texto fica com o outro lado."""
         import numpy as np
         a = np.asarray(img.convert("HSV").resize((160, 90)), dtype=np.float32)
         peso = (a[..., 2] / 255) ** 2 * (0.3 + a[..., 1] / 255)
-        peso = np.where(peso > np.percentile(peso, 90), peso, 0)
-        if peso.sum() < 1e-6:
+        mascara = peso > 0.35 * float(peso.max() or 1)
+        if mascara.sum() < 4:
             return self._cobrir(img, W, H)
-        ys, xs = np.mgrid[0:90, 0:160]
-        fx, fy = float((xs * peso).sum() / peso.sum() / 160), float((ys * peso).sum() / peso.sum() / 90)
-        if fx < 0.5:  # foco à esquerda: espelha para ficar do lado oposto ao texto
+        ys, xs = np.nonzero(mascara)
+        fx = float((xs * peso[ys, xs]).sum() / peso[ys, xs].sum() / 160)
+        fy = float((ys * peso[ys, xs]).sum() / peso[ys, xs].sum() / 90)
+        alt_obj = (np.percentile(ys, 97) - np.percentile(ys, 3) + 1) / 90 * img.height
+        larg_obj = (np.percentile(xs, 97) - np.percentile(xs, 3) + 1) / 160 * img.width
+        if alvo[0] > 0.5 and fx < 0.5:  # foco à esquerda: espelha para ficar do lado oposto ao texto
             img, fx = img.transpose(Image.FLIP_LEFT_RIGHT), 1 - fx
-        # tamanho do foco → zoom para ele ocupar ~45% da altura
-        area = float((peso > 0).mean())
-        zoom = min(2.2, max(1.15, 0.30 / max(area, 0.02) ** 0.5))
-        esc = max(W / img.width, H / img.height) * zoom
-        grande = img.resize((int(img.width * esc), int(img.height * esc)), Image.LANCZOS)
-        # se o foco está perto da borda, estende a imagem com a cor média da borda (céu/espaço) em vez de o perder
-        borda = np.concatenate([np.asarray(grande)[[0, -1]].reshape(-1, 3), np.asarray(grande)[:, [0, -1]].reshape(-1, 3)])
-        tela = Image.new("RGB", (grande.width + 2 * W, grande.height + 2 * H), tuple(int(v) for v in np.median(borda, 0)))
+        # cor da borda: fundo escuro (espaço, noite) pode ser estendido; claro/colorido não
+        arr = np.asarray(img)
+        borda = np.concatenate([arr[[0, -1]].reshape(-1, 3), arr[:, [0, -1]].reshape(-1, 3)])
+        cor_borda = tuple(int(v) for v in np.median(borda, 0))
+        escuro = sum(cor_borda) / 3 <= 45
+        esc = min(altura_foco * H / max(alt_obj, 1), 0.62 * W / max(larg_obj, 1))
+        cobrir = max(W / img.width, H / img.height)
+        esc = min(esc, cobrir * 1.6)  # nunca amplia demais (fica pixelizado)
+        if not escuro:
+            esc = max(esc, cobrir)  # sem fundo escuro não pode haver bordas vazias
+        grande = img.resize((max(1, int(img.width * esc)), max(1, int(img.height * esc))), Image.LANCZOS)
+        tela = Image.new("RGB", (grande.width + 2 * W, grande.height + 2 * H), cor_borda)
         tela.paste(grande, (W, H))
+        if escuro:  # suaviza a emenda entre a foto e o fundo estendido
+            mascara_img = Image.new("L", tela.size, 0)
+            mascara_img.paste(255, (W + 10, H + 10, W + grande.width - 10, H + grande.height - 10))
+            tela = Image.composite(tela, Image.new("RGB", tela.size, cor_borda),
+                                   mascara_img.filter(ImageFilter.GaussianBlur(30)))
         x0 = int(fx * grande.width - alvo[0] * W) + W
         y0 = int(fy * grande.height - alvo[1] * H) + H
-        if max(x0 + W - (grande.width + W), W - x0, y0 + H - (grande.height + H), H - y0) > 0:  # suaviza a emenda
-            mascara = Image.new("L", tela.size, 0)
-            mascara.paste(255, (W + 12, H + 12, W + grande.width - 12, H + grande.height - 12))
-            fundo_liso = Image.new("RGB", tela.size, tela.getpixel((0, 0)))
-            tela = Image.composite(tela, fundo_liso, mascara.filter(ImageFilter.GaussianBlur(40)))
+        if not escuro:
+            x0 = min(max(W, x0), grande.width)
+            y0 = min(max(H, y0), grande.height)
         return tela.crop((x0, y0, x0 + W, y0 + H))
 
     @staticmethod
@@ -666,13 +745,13 @@ Responde: {{"palavra_chave": "", "titulo": "", "texto_miniatura": "", "descricao
             colar(base, img, xx, y)
             y += img.height - 30
 
-    def _miniatura(self, pasta: Path, cenas_cine, texto: str) -> Path:
+    def _miniatura(self, pasta: Path, cenas_cine, texto: str, titulo: str = "", foco: str = "") -> Path:
         """Miniaturas 1280x720 seguindo os padrões dos vídeos mais vistos do nicho "E se…":
         um foco gigante e luminoso sobre fundo escuro, 2–4 palavras em letra condensada com contorno,
         e uma personagem com emoção forte. Gera também a variante B "antes/depois" para o teste A/B do YouTube."""
         from .desenho import boneco
         W, H = 1280, 720
-        quadro = self._frame_forte(pasta, cenas_cine)
+        quadro = self._frame_forte(pasta, cenas_cine, titulo, foco)
         if quadro is None:
             quadro = Image.new("RGB", (W, H), (12, 14, 20))
         def graduar(img: Image.Image) -> Image.Image:
@@ -698,12 +777,12 @@ Responde: {{"palavra_chave": "", "titulo": "", "texto_miniatura": "", "descricao
         A.save(saida, quality=95)
 
         # variante B: antes | depois — o foco ao centro, metade normal e metade "apagada" (fria e escura)
-        B = graduar(self._enquadrar_foco(quadro, W, H, alvo=(0.5, 0.40)))
+        B = graduar(self._enquadrar_foco(quadro, W, H, alvo=(0.5, 0.56), altura_foco=0.72))
         depois = ImageEnhance.Brightness(ImageEnhance.Color(B).enhance(0.1)).enhance(0.28)
         depois = Image.blend(depois, Image.new("RGB", (W, H), (10, 35, 90)), 0.3)
         B.paste(depois.crop((W // 2, 0, W, H)), (W // 2, 0))
         d = ImageDraw.Draw(B)
-        d.rectangle([W // 2 - 6, 0, W // 2 + 6, H], fill="#FFD21F")
+        d.rectangle([W // 2 - 6, int(H * 0.27), W // 2 + 6, H], fill="#FFD21F")  # abaixo do texto
         self._texto_mini(B, texto, 0, W, H * 0.13, tamanho=125, uma_linha=True)
         B.save(pasta / "miniatura_b.jpg", quality=95)
         return saida

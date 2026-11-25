@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import multiprocessing as mp
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -33,9 +34,16 @@ def workers_padrao() -> int:
 
 
 def _cmd_ffmpeg(cfg: Config, destino: Path) -> list[str]:
+    bitrate = os.environ.get("RENDER_BITRATE", "").strip().upper()  # ex.: 12M → taxa fixa alta (vídeos longos)
+    if re.fullmatch(r"\d+(\.\d+)?M", bitrate):
+        mbps = float(bitrate[:-1])
+        qualidade = ["-b:v", bitrate, "-minrate", f"{mbps * 0.8:g}M", "-maxrate", f"{mbps * 1.5:g}M",
+                     "-bufsize", f"{mbps * 2:g}M"]
+    else:
+        qualidade = ["-crf", str(cfg.crf)]
     return [cfg.ffmpeg, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
             "-s", f"{cfg.width}x{cfg.height}", "-r", str(cfg.fps), "-i", "pipe:0", "-an",
-            "-c:v", "libx264", "-preset", os.environ.get("RENDER_PRESET", "faster"), "-crf", str(cfg.crf),
+            "-c:v", "libx264", "-preset", os.environ.get("RENDER_PRESET", "faster"), *qualidade,
             "-profile:v", "high", "-g", str(cfg.fps * 2), "-pix_fmt", "yuv420p", str(destino)]
 
 

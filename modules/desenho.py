@@ -797,8 +797,12 @@ class RenderizadorDesenho(Renderizador):
             alvo = float(str(v.get("valor", 0)).replace(".", "").replace(",", ".").replace(" ", ""))
         except ValueError:
             alvo = 0.0
-        atual = alvo * ease(min(1.0, tl / 1.6))
-        txt = f"{v.get('prefixo') or ''}{int(atual):,}{v.get('sufixo') or ''}".replace(",", ".")
+        # números pequenos (1 ano, 7 dias) aparecem logo; os grandes contam até ao valor
+        atual = alvo if abs(alvo) < 20 else alvo * ease(min(1.0, tl / 1.6))
+        sufixo = str(v.get("sufixo") or "")
+        if sufixo and sufixo[0].isalpha():  # "1ano" → "1 ano"
+            sufixo = " " + sufixo
+        txt = f"{v.get('prefixo') or ''}{int(round(atual)):,}{sufixo}".replace(",", ".")
         num = render_texto(txt, 230, self.cor_destaque, largura_max=int(self.W * 0.85))
         colar(img, num, (self.W - num.width) / 2, self.H * 0.32)
         if v.get("legenda"):
