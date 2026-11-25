@@ -38,10 +38,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 1134,
+      "views": 1135,
       "likes": 45,
       "comentarios": 1,
-      "atualizado": "2026-11-24T20:25"
+      "atualizado": "2026-11-25T09:01"
     }
   },
   {
@@ -119,7 +119,7 @@
       "views": 1186,
       "likes": 31,
       "comentarios": 2,
-      "atualizado": "2026-11-24T20:25"
+      "atualizado": "2026-11-25T09:01"
     }
   },
   {
@@ -142,10 +142,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 308,
-      "likes": 4,
+      "views": 357,
+      "likes": 5,
       "comentarios": 0,
-      "atualizado": "2026-11-24T20:25"
+      "atualizado": "2026-11-25T09:01"
     }
   },
   {
@@ -168,10 +168,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 1144,
-      "likes": 41,
+      "views": 1158,
+      "likes": 42,
       "comentarios": 0,
-      "atualizado": "2026-11-24T20:25"
+      "atualizado": "2026-11-25T09:01"
     }
   },
   {
@@ -192,6 +192,32 @@
       "id": "pZB0ApANoXc",
       "url": "https://youtube.com/shorts/pZB0ApANoXc",
       "privacidade": "public"
+    },
+    "stats": {
+      "views": 1178,
+      "likes": 32,
+      "comentarios": 1,
+      "atualizado": "2026-11-25T09:01"
+    }
+  },
+  {
+    "data": "2026-11-25T09:11",
+    "tema": "A origem do sinal de Wi-Fi",
+    "titulo": "Hedy Lamarr: a atriz de Hollywood que criou o Wi-Fi 📶",
+    "nota_roteiro": 9.4,
+    "revisao": {
+      "aprovado": true,
+      "nota": 9.0,
+      "problemas": [
+        "O quadro 4 apresenta uma imagem de arquivo com contraste um pouco estourado, mas aceitável para o contexto histórico da Segunda Guerra."
+      ],
+      "cenas_ruins": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_a-origem-do-wi-fi_20261125-090342.mp4",
+    "youtube": {
+      "id": "Q9lGEQCIvBo",
+      "url": "https://youtube.com/shorts/Q9lGEQCIvBo",
+      "privacidade": "private"
     }
   }
 ]
