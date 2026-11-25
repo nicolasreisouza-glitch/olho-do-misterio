@@ -35,7 +35,8 @@ def workers_padrao() -> int:
 def _cmd_ffmpeg(cfg: Config, destino: Path) -> list[str]:
     return [cfg.ffmpeg, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
             "-s", f"{cfg.width}x{cfg.height}", "-r", str(cfg.fps), "-i", "pipe:0", "-an",
-            "-c:v", "libx264", "-preset", "faster", "-crf", str(cfg.crf), "-pix_fmt", "yuv420p", str(destino)]
+            "-c:v", "libx264", "-preset", os.environ.get("RENDER_PRESET", "faster"), "-crf", str(cfg.crf),
+            "-profile:v", "high", "-g", str(cfg.fps * 2), "-pix_fmt", "yuv420p", str(destino)]
 
 
 def _gravar_trecho(cfg: Config, renderizador, inicio: int, fim: int, destino: Path, rotulo: str) -> None:

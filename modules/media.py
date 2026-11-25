@@ -14,9 +14,11 @@ from __future__ import annotations
 import base64
 import hashlib
 import html
+import io
 import json
 import os
 import re
+import threading
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
@@ -24,6 +26,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import requests
+from PIL import Image
 
 from .config import Config
 from .logger import get_logger
@@ -65,6 +68,7 @@ def _limpar_html(texto: str) -> str:
 class FontesMidia:
     def __init__(self, cfg: Config):
         self.cfg = cfg
+        self.horizontal = cfg.width > cfg.height  # vídeo longo 16:9
         self.pasta = cfg.cache_dir / "midia"
         self.pasta.mkdir(parents=True, exist_ok=True)
         self.sessao = requests.Session()
@@ -92,8 +96,13 @@ class FontesMidia:
         return bool(self.cfg.cloudflare_account_id and self.cfg.cloudflare_api_token)
 
     @property
+    def tem_pollinations(self) -> bool:
+        """Reserva grátis e sem chave (só nos vídeos longos): lenta, 1 imagem a cada ~45 s sem POLLINATIONS_KEY."""
+        return self.horizontal and os.getenv("POLLINATIONS", "true").lower() != "false"
+
+    @property
     def tem_ia(self) -> bool:
-        return self.tem_higgsfield or self.tem_cloudflare
+        return self.tem_higgsfield or self.tem_cloudflare or self.tem_pollinations
 
     def descricao(self) -> str:
         fontes = (["Pixabay"] if self.tem_pixabay else []) + (["Pexels"] if self.tem_pexels else []) + ["Wikimedia", "NASA"]
@@ -163,7 +172,11 @@ class FontesMidia:
             if not arquivos:
                 continue
             vertical = arquivos[0]["height"] > arquivos[0]["width"]
-            if vertical:  # o mais perto de 1080x1920 (4K vertical pesa demais)
+            if self.horizontal:  # vídeo longo: horizontal 1080p/1440p primeiro, vertical nunca
+                if vertical:
+                    continue
+                arquivos.sort(key=lambda v: abs(v["height"] - 1080))
+            elif vertical:  # o mais perto de 1080x1920 (4K vertical pesa demais)
                 arquivos.sort(key=lambda v: abs(v["height"] - 1920))
             else:  # horizontal vai ser cortado para 9:16: precisa de altura para não borrar
                 arquivos = [v for v in arquivos if v["height"] >= 1080] or arquivos
@@ -174,13 +187,14 @@ class FontesMidia:
                           float(h.get("duration") or 0), f"Vídeo: {h.get('user', 'autor')} (Pixabay)",
                           h.get("pageURL", ""))
             # vertical e em alta resolução primeiro; horizontal 1080p (que borra no corte) por último
-            c.extras["prioridade"] = (0 if vertical else 1 if f["height"] >= 1440 else 2)
+            c.extras["prioridade"] = (0 if (vertical or self.horizontal) else 1 if f["height"] >= 1440 else 2)
             candidatos.append(c)
         candidatos.sort(key=lambda c: c.extras["prioridade"])
         return candidatos[:n]
 
     def pixabay_fotos(self, consulta: str, n: int = 2) -> list[Candidato]:
-        dados = self._pixabay("", {"q": consulta[:100], "image_type": "photo", "orientation": "vertical",
+        dados = self._pixabay("", {"q": consulta[:100], "image_type": "photo",
+                                   "orientation": "horizontal" if self.horizontal else "vertical",
                                    "per_page": max(5, n * 2)})
         out = []
         for h in dados.get("hits", [])[:n]:
@@ -192,7 +206,7 @@ class FontesMidia:
     def pexels_videos(self, consulta: str, n: int = 4) -> list[Candidato]:
         r = self.sessao.get("https://api.pexels.com/videos/search", timeout=30,
                             headers={"Authorization": self.cfg.pexels_api_key},
-                            params={"query": consulta, "orientation": "portrait", "per_page": n * 2, "size": "medium"})
+                            params={"query": consulta, "orientation": "landscape" if self.horizontal else "portrait", "per_page": n * 2, "size": "medium"})
         r.raise_for_status()
         out = []
         for v in r.json().get("videos", []):
@@ -213,7 +227,7 @@ class FontesMidia:
     def pexels_fotos(self, consulta: str, n: int = 2) -> list[Candidato]:
         r = self.sessao.get("https://api.pexels.com/v1/search", timeout=30,
                             headers={"Authorization": self.cfg.pexels_api_key},
-                            params={"query": consulta, "orientation": "portrait", "per_page": n})
+                            params={"query": consulta, "orientation": "landscape" if self.horizontal else "portrait", "per_page": n})
         r.raise_for_status()
         return [Candidato("pexels-foto", "imagem", str(p["id"]), p["src"]["medium"],
                           p["src"]["original"] + "?auto=compress&cs=tinysrgb&h=2400", p.get("width", 0),
@@ -254,7 +268,7 @@ class FontesMidia:
             if ruim and ruim.group(0).lower() not in (liberar or set()):
                 continue
             # a tela é vertical: a altura da imagem baixada precisa aguentar 1920 px sem ficar borrada
-            if (ii.get("thumbheight") or ii.get("height", 0)) < 1000:
+            if (ii.get("thumbheight") or ii.get("height", 0)) < (700 if self.horizontal else 1000):
                 continue
             autor = _limpar_html((meta.get("Artist") or {}).get("value", "")) or "autor desconhecido"
             grande = ii.get("thumburl") or ii.get("url")
@@ -316,7 +330,7 @@ class FontesMidia:
 
     def _gerar_higgsfield(self, prompt: str, chave: str) -> Candidato | None:
         dados = self._higgsfield(self.cfg.higgsfield_modelo_imagem,
-                                 {"prompt": prompt, "aspect_ratio": "9:16", "resolution": "2K", "num_images": 1}, 240)
+                                 {"prompt": prompt, "aspect_ratio": "16:9" if self.horizontal else "9:16", "resolution": "2K", "num_images": 1}, 240)
         imagens = dados.get("images") or []
         if not imagens:
             return None
@@ -351,13 +365,16 @@ class FontesMidia:
                 log.warning(f"IA de imagem (Higgsfield) falhou: {exc}")
                 if not self.tem_cloudflare:
                     return None
+        if not self.tem_cloudflare:
+            return self._gerar_pollinations(prompt)
         chave = hashlib.sha1(prompt.encode()).hexdigest()[:16]
         destino = self.pasta / f"ia_{chave}.jpg"
         if not destino.exists():
             url = (f"https://api.cloudflare.com/client/v4/accounts/{self.cfg.cloudflare_account_id}/ai/run/"
                    f"{self.cfg.cloudflare_image_model}")
             cab = {"Authorization": f"Bearer {self.cfg.cloudflare_api_token}"}
-            corpo = {"prompt": prompt, "steps": 8, "width": 768, "height": 1344}
+            corpo = {"prompt": prompt, "steps": 8, **({"width": 1344, "height": 768} if self.horizontal
+                                                          else {"width": 768, "height": 1344})}
             r = self.sessao.post(url, headers=cab, json=corpo, timeout=120)
             if r.status_code == 400:  # modelo sem width/height (ex.: flux-1-schnell)
                 corpo = {"prompt": prompt, "steps": 8}
@@ -373,6 +390,40 @@ class FontesMidia:
                     log.warning("IA de imagem (Cloudflare) respondeu sem imagem.")
                     return None
                 destino.write_bytes(base64.b64decode(b64))
+        return Candidato("ia", "imagem", chave, str(destino), str(destino), credito="Imagem gerada por IA",
+                         local=destino)
+
+    _trava_poll = threading.Lock()
+    _ultimo_poll = 0.0
+
+    def _gerar_pollinations(self, prompt: str) -> Candidato | None:
+        chave = "po_" + hashlib.sha1(prompt.encode()).hexdigest()[:16]
+        destino = self.pasta / f"ia_{chave}.jpg"
+        if not destino.exists():
+            token = os.getenv("POLLINATIONS_KEY", "").strip()
+            espera = 3.0 if token else 46.0
+            url = "https://image.pollinations.ai/prompt/" + requests.utils.quote(prompt[:900], safe="")
+            params = {"width": 1344, "height": 768, "nologo": "true", "seed": int(chave[3:11], 16) % 100000}
+            cab = {"Authorization": f"Bearer {token}"} if token else {}
+            with FontesMidia._trava_poll:  # limite grátis: 1 imagem por vez e por IP
+                for tentativa in range(4):
+                    pausa = FontesMidia._ultimo_poll + espera - time.time()
+                    if pausa > 0:
+                        time.sleep(pausa)
+                    FontesMidia._ultimo_poll = time.time()
+                    try:
+                        r = self.sessao.get(url, params=params, headers=cab, timeout=180)
+                    except requests.RequestException as exc:
+                        log.warning(f"IA de imagem (Pollinations) falhou: {exc}")
+                        continue
+                    if r.status_code == 200 and r.headers.get("content-type", "").startswith("image/"):
+                        with Image.open(io.BytesIO(r.content)) as im:  # corta a marca d'água do canto de baixo
+                            im = im.convert("RGB")
+                            im.crop((0, 0, im.width, int(im.height * 0.93))).save(destino, quality=95)
+                        break
+                    log.info(f"   Pollinations ocupado (HTTP {r.status_code}); nova tentativa")
+            if not destino.exists():
+                return None
         return Candidato("ia", "imagem", chave, str(destino), str(destino), credito="Imagem gerada por IA",
                          local=destino)
 

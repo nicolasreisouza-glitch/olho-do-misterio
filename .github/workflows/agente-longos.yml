@@ -1,0 +1,129 @@
+name: Agente de Vídeos Longos
+
+# Vídeos longos 16:9 em 1080p60: "E se…?" (perfil ese) e batalhas animadas (perfil guerra).
+# Por agora só corre à mão (Actions → Agente de Vídeos Longos → Run workflow). Sem publicar, o vídeo e as
+# miniaturas ficam em Artifacts para revisão. A agenda automática liga-se quando os canais forem aprovados.
+on:
+  workflow_dispatch:
+    inputs:
+      perfil:
+        description: "Canal: ese (E se…?) ou guerra (batalhas)"
+        type: choice
+        options: [ese, guerra]
+        default: ese
+      tema:
+        description: "Tema (vazio = o agente escolhe)"
+        required: false
+      publicar:
+        description: "Publicar no YouTube (precisa do token do canal)"
+        type: boolean
+        default: false
+      publicar_em:
+        description: "Opcional: hora de publicação, ex. 2026-11-28T18:00Z (sobe já em privado)"
+        required: false
+
+concurrency:
+  group: agente-longos-${{ inputs.perfil }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  longo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      PERFIL: ${{ inputs.perfil }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      CONTATO_UA: ${{ secrets.CONTATO_UA }}
+      IDIOMA: ${{ vars.IDIOMA }}
+      GEMINI_TTS_VOICE: ${{ vars.GEMINI_TTS_VOICE }}
+      AGENTE_MEMORIA: estado/memoria.json
+      RENDER_PRESET: medium
+      RENDER_WORKERS: "4"
+      PYTHONUNBUFFERED: "1"
+      NO_COLOR: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      # token do canal longo: YOUTUBE_TOKEN_JSON_ESE ou YOUTUBE_TOKEN_JSON_GUERRA
+      - name: Credenciais do YouTube
+        env:
+          TOKEN_ESE: ${{ secrets.YOUTUBE_TOKEN_JSON_ESE }}
+          TOKEN_GUERRA: ${{ secrets.YOUTUBE_TOKEN_JSON_GUERRA }}
+        run: |
+          mkdir -p credenciais
+          if [ "$PERFIL" = "guerra" ]; then TOKEN="$TOKEN_GUERRA"; else TOKEN="$TOKEN_ESE"; fi
+          if [ -n "$TOKEN" ]; then
+            printf '%s' "$TOKEN" > credenciais/youtube_token.json
+            echo "YouTube ($PERFIL): token encontrado"
+          else
+            echo "::warning::Canal $PERFIL sem token do YouTube: o vídeo é criado e fica em Artifacts."
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt "faster-whisper>=1.0"
+
+      - name: Cache do modelo de legendas (Whisper)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+
+      - name: Criar o vídeo longo
+        id: rodar
+        env:
+          TEMA: ${{ inputs.tema }}
+          PUBLICAR: ${{ inputs.publicar }}
+          EM: ${{ inputs.publicar_em }}
+        run: |
+          ARGS=(--perfil "$PERFIL")
+          if [ -n "$TEMA" ]; then ARGS+=(--tema "$TEMA"); fi
+          if [ "$PUBLICAR" != "true" ]; then ARGS+=(--nao-publicar); fi
+          if [ -n "$EM" ]; then ARGS+=(--publicar-em "$EM"); fi
+          python main.py longo "${ARGS[@]}"
+
+      - name: Guardar o vídeo e as miniaturas (Actions → esta execução → Artifacts)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: longo-${{ inputs.perfil }}-${{ github.run_number }}
+          path: |
+            output/longo_*.mp4
+            output/longo_*/miniatura*.jpg
+            output/longo_*/publicacao.json
+            output/longo_*/roteiro.json
+            output/longo_*/revisao.json
+            output/longo_*/legendas.srt
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Salvar a memória do agente
+        if: always()
+        run: |
+          git config user.name "agente-shorts"
+          git config user.email "agente-shorts@users.noreply.github.com"
+          if ls estado/memoria_*.json >/dev/null 2>&1; then
+            git add estado/memoria_*.json
+            git commit -m "memória do agente longo ($PERFIL) ${{ steps.rodar.outcome == 'success' && '✓' || '✗' }} [skip ci]" || exit 0
+            for tentativa in 1 2 3; do
+              git pull --rebase -q && git push && break
+              sleep 5
+            done
+          fi

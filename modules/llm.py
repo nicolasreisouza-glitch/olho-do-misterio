@@ -10,6 +10,7 @@ from __future__ import annotations
 import base64
 import io
 import json
+import os
 import re
 import time
 from pathlib import Path
@@ -67,6 +68,9 @@ def _jpeg_b64(imagem: Path | Image.Image, lado_max: int = 768) -> str:
 
 
 class LLM:
+    _gemini_ativa = 0  # índice da chave do Gemini que respondeu por último
+    _esgotados: dict = {}  # (modelo, chave) → até quando a cota diária está gasta
+
     def __init__(self, cfg: Config, rodadas: int = 1, espera_rodada: float = 60.0):
         self.cfg = cfg
         self._ordem = self._provedores()
@@ -82,6 +86,7 @@ class LLM:
             "claude": bool(cfg.anthropic_api_key),
             "openai": bool(cfg.openai_api_key),
             "groq": bool(cfg.groq_api_key),
+            "openrouter": bool(cfg.openrouter_api_key),
         }
         if cfg.llm_provider == "offline":
             return []
@@ -90,9 +95,9 @@ class LLM:
                 log.warning(f"LLM_PROVIDER={cfg.llm_provider}, mas a chave correspondente está vazia. Usando modo offline.")
                 return []
             # o escolhido vem primeiro; os outros com chave ficam de reserva
-            return [cfg.llm_provider] + [p for p in ("claude", "gemini", "openai", "groq")
+            return [cfg.llm_provider] + [p for p in ("claude", "gemini", "openai", "groq", "openrouter")
                                          if chaves[p] and p != cfg.llm_provider]
-        return [p for p in ("claude", "gemini", "openai", "groq") if chaves[p]]
+        return [p for p in ("claude", "gemini", "openai", "groq", "openrouter") if chaves[p]]
 
     @property
     def disponivel(self) -> bool:
@@ -203,6 +208,10 @@ class LLM:
         return self._compat_openai("https://api.openai.com/v1/chat/completions", self.cfg.openai_api_key,
                                    self.cfg.openai_model, "OpenAI", prompt, system, json_mode, imagens)
 
+    def _openrouter(self, prompt, system, json_mode, imagens) -> str:
+        return self._compat_openai("https://openrouter.ai/api/v1/chat/completions", self.cfg.openrouter_api_key,
+                                   self.cfg.openrouter_model, "OpenRouter", prompt, system, json_mode, None)
+
     def _groq(self, prompt, system, json_mode, imagens) -> str:
         return self._compat_openai("https://api.groq.com/openai/v1/chat/completions", self.cfg.groq_api_key,
                                    self.cfg.groq_model, "Groq", prompt, system, json_mode, None)
@@ -223,16 +232,29 @@ class LLM:
         if json_mode:
             payload["generationConfig"] = {"responseMimeType": "application/json"}
         ultimo_erro: Exception | None = None
-        for modelo in modelos:
+        # várias chaves (de projetos Google diferentes, cada um com a sua cota grátis): GEMINI_API_KEY=k1,k2,k3
+        # ou GEMINI_API_KEY_2, _3…; a chave que respondeu por último é a primeira a ser tentada
+        chaves = [k.strip() for k in self.cfg.gemini_api_key.split(",") if k.strip()]
+        chaves += [os.environ[f"GEMINI_API_KEY_{i}"].strip() for i in range(2, 10)
+                   if os.environ.get(f"GEMINI_API_KEY_{i}", "").strip()]
+        chaves = list(dict.fromkeys(chaves))
+        inicio = LLM._gemini_ativa % max(1, len(chaves))
+        chaves = chaves[inicio:] + chaves[:inicio]
+        tentativas_pares = [(m, k) for m in modelos for k in chaves]
+        agora = time.time()
+        for modelo, chave in tentativas_pares:
+            if LLM._esgotados.get((modelo, chave), 0) > agora:  # cota do dia gasta: nem tenta (poupa minutos)
+                continue
             try:
                 dados = self._post_com_retry(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
-                    headers={"x-goog-api-key": self.cfg.gemini_api_key},
+                    headers={"x-goog-api-key": chave},
                     payload=payload,
-                    nome=f"Gemini ({modelo})",
+                    nome=f"Gemini ({modelo}{'' if len(chaves) == 1 else ', chave ' + str(chaves.index(chave) + 1)})",
                     tentativas=2,
                     timeout=90,
                 )
+                LLM._gemini_ativa = (inicio + chaves.index(chave)) % len(chaves)
                 cand = (dados.get("candidates") or [{}])[0]
                 partes_resp = (cand.get("content") or {}).get("parts") or []
                 texto = "".join(p.get("text", "") for p in partes_resp)
@@ -241,8 +263,10 @@ class LLM:
                 return texto
             except (LLMError, KeyError, IndexError) as exc:
                 ultimo_erro = exc
+                if "cota diária" in str(exc):
+                    LLM._esgotados[(modelo, chave)] = time.time() + 3600
                 log.debug(f"Gemini {modelo} falhou: {exc}")
-        raise LLMError(str(ultimo_erro))
+        raise LLMError(str(ultimo_erro or "todas as cotas do Gemini esgotadas por agora"))
 
     def _post_com_retry(self, url: str, headers: dict, payload: dict, nome: str, tentativas: int = 3,
                         timeout: int = 120) -> dict:
@@ -259,6 +283,9 @@ class LLM:
                 continue
             if r.status_code == 200:
                 return r.json()
+            if r.status_code == 429 and re.search(r"PerDay|per day|quota", r.text, re.I) and \
+                    not re.search(r"PerMinute|per minute", r.text, re.I):
+                raise LLMError(f"{nome}: cota diária esgotada (HTTP 429)")
             if r.status_code in (429, 500, 502, 503, 504) and i < tentativas - 1:
                 log.info(f"{nome} ocupado (HTTP {r.status_code}); nova tentativa em {espera:.0f}s…")
                 time.sleep(espera)

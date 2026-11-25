@@ -133,19 +133,39 @@ def salvar_srt(palavras: list[Palavra], caminho: Path, por_linha: int = 4) -> Pa
     return caminho
 
 
+def transcrever_palavras(cfg: Config, audio: Path) -> list[Palavra]:
+    """Tempos de cada palavra com o faster-whisper (CPU). Lista vazia se não estiver instalado."""
+    try:
+        import numpy as np
+        from faster_whisper import WhisperModel
+    except ImportError:
+        log.warning("faster-whisper não instalado: legendas com tempos estimados")
+        return []
+    pcm = subprocess.run([cfg.ffmpeg, "-loglevel", "error", "-i", str(audio), "-f", "s16le", "-ac", "1",
+                          "-ar", "16000", "-"], capture_output=True, check=True, timeout=600).stdout
+    som = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768.0
+    modelo = WhisperModel("small", device="cpu", compute_type="int8")
+    segs, _ = modelo.transcribe(som, language=cfg.idioma[:2].lower() or "pt", word_timestamps=True,
+                                vad_filter=False, beam_size=1)
+    return [Palavra(w.word.strip(), round(w.start, 3), round(w.end, 3))
+            for s in segs for w in (s.words or []) if w.word.strip()]
+
+
 class Voz:
     def __init__(self, cfg: Config):
         self.cfg = cfg
 
     def ordem(self) -> list[str]:
         p = self.cfg.tts_provider
-        if p in {"elevenlabs", "edge", "espeak", "none"}:
-            return [p] + (["edge", "espeak", "none"] if p == "elevenlabs" else ["espeak", "none"] if p == "edge" else [])
+        resto = ["edge", "espeak", "none"]
+        if p in {"gemini", "elevenlabs"}:
+            return [p] + resto
+        if p in {"edge", "espeak", "none"}:
+            return resto[resto.index(p):]
         ordem = []
         if self.cfg.elevenlabs_api_key:
             ordem.append("elevenlabs")
-        ordem += ["edge", "espeak", "none"]
-        return ordem
+        return ordem + resto
 
     def sintetizar(self, texto: str, saida_base: Path) -> Narracao:
         texto = re.sub(r"\s+", " ", texto).strip()
@@ -198,6 +218,115 @@ class Voz:
             palavras.append(Palavra(atual, ini or 0.0, fim))
         dur = duracao_midia(self.cfg, audio)
         return Narracao(audio, alinhar_com_texto(texto, palavras) or estimar_tempos(texto, dur), dur, "elevenlabs")
+
+    # ---------------------------------------------------------------- gemini
+    ESTILO_GEMINI = ("Lê como um narrador de documentário do YouTube: voz grave, confiante e envolvente, em ritmo de "
+                     "conversa animado, fluido e contínuo. Pausas curtas e só onde há reticências ou mudança de ideia. "
+                     "Não arrastes as palavras e não leias as instruções.")
+
+    def _gemini_chaves(self) -> list[str]:
+        import os
+        chaves = [k.strip() for k in self.cfg.gemini_api_key.split(",") if k.strip()]
+        chaves += [os.environ[f"GEMINI_API_KEY_{i}"].strip() for i in range(2, 10)
+                   if os.environ.get(f"GEMINI_API_KEY_{i}", "").strip()]
+        return chaves
+
+    def _gemini_bloco(self, texto: str, saida: Path, chaves: list[str]) -> None:
+        """Um pedaço de texto → WAV 24 kHz já sem silêncios longos e com o ritmo ajustado."""
+        import wave
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.cfg.gemini_tts_model}:generateContent"
+        corpo = {"contents": [{"parts": [{"text": f"{self.ESTILO_GEMINI}\n\n{texto}"}]}],
+                 "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {
+                     "prebuiltVoiceConfig": {"voiceName": self.cfg.gemini_tts_voice}}}}}
+        n = len(_tokens(texto))
+        ultimo = ""
+        for tentativa in range(len(chaves) * 2):
+            chave = chaves[tentativa % len(chaves)]
+            try:
+                r = requests.post(url, headers={"x-goog-api-key": chave}, json=corpo, timeout=300)
+            except requests.RequestException as exc:
+                ultimo = str(exc)[:120]
+                time.sleep(3)
+                continue
+            if r.status_code != 200:
+                ultimo = f"HTTP {r.status_code}: {r.text[:120]}"
+                time.sleep(2 if r.status_code == 429 else 5)
+                continue
+            try:
+                pcm = base64.b64decode(r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+            except (KeyError, IndexError, ValueError):
+                ultimo = "resposta sem áudio"
+                continue
+            bruto = saida.with_suffix(".raw.wav")
+            with wave.open(str(bruto), "wb") as w:
+                w.setnchannels(1)
+                w.setsampwidth(2)
+                w.setframerate(24000)
+                w.writeframes(pcm)
+            # o modelo às vezes mete silêncios enormes: corta pausas > 0,45 s para 0,35 s
+            limpo = saida.with_suffix(".trim.wav")
+            subprocess.run([self.cfg.ffmpeg, "-y", "-loglevel", "error", "-i", str(bruto), "-af",
+                            "silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.45:"
+                            "stop_threshold=-45dB:stop_silence=0.35", str(limpo)], check=True, timeout=300)
+            dur = duracao_midia(self.cfg, limpo)
+            wpm = n / max(dur, 0.1) * 60
+            if wpm < 60 or wpm > 260:  # áudio estragado (silêncio, corte, alucinação): pede outra vez
+                ultimo = f"ritmo impossível ({wpm:.0f} ppm em {dur:.1f}s)"
+                continue
+            # ajusta o ritmo para o alvo sem mudar o timbre (rubberband preserva os formantes)
+            tempo = min(1.35, max(1.0, self.cfg.gemini_tts_wpm / wpm))
+            filtro = (f"rubberband=tempo={tempo:.3f}:formant=preserved:pitchq=quality:transients=smooth"
+                      if tempo > 1.01 else "anull")
+            r2 = subprocess.run([self.cfg.ffmpeg, "-y", "-loglevel", "error", "-i", str(limpo), "-af", filtro,
+                                 "-ar", "44100", str(saida)], capture_output=True, timeout=300)
+            if r2.returncode != 0:  # ffmpeg sem librubberband: atempo (um pouco menos natural, mas funciona)
+                subprocess.run([self.cfg.ffmpeg, "-y", "-loglevel", "error", "-i", str(limpo), "-af",
+                                f"atempo={tempo:.3f}", "-ar", "44100", str(saida)], check=True, timeout=300)
+            bruto.unlink(missing_ok=True)
+            limpo.unlink(missing_ok=True)
+            return
+        raise RuntimeError(f"Gemini TTS falhou: {ultimo}")
+
+    @staticmethod
+    def _blocos(texto: str, maximo: int = 900) -> list[str]:
+        frases = re.split(r"(?<=[.!?…])\s+", texto)
+        blocos, atual = [], ""
+        for f in frases:
+            if atual and len(atual) + len(f) + 1 > maximo:
+                blocos.append(atual)
+                atual = f
+            else:
+                atual = f"{atual} {f}".strip()
+        if atual:
+            blocos.append(atual)
+        return blocos
+
+    def _gemini(self, texto: str, base: Path) -> Narracao | None:
+        chaves = self._gemini_chaves()
+        if not chaves:
+            return None
+        blocos = self._blocos(texto)
+        partes = []
+        for i, bloco in enumerate(blocos):
+            parte = base.parent / f"{base.name}_g{i:03d}.wav"
+            if not parte.exists():  # permite retomar uma narração longa a meio
+                self._gemini_bloco(bloco, parte, chaves)
+            partes.append(parte)
+            log.info(f"Gemini TTS ({self.cfg.gemini_tts_voice}): bloco {i + 1}/{len(blocos)}")
+        lista = base.parent / f"{base.name}_lista.txt"
+        lista.write_text("".join(f"file '{p.resolve()}'\n" for p in partes), encoding="utf-8")
+        audio = base.with_suffix(".m4a")
+        # junta os blocos com 0,25 s entre eles, normaliza o volume (−16 LUFS, padrão do YouTube)
+        subprocess.run([self.cfg.ffmpeg, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lista),
+                        "-af", "apad=pad_dur=0.3,loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "aac",
+                        "-b:a", "192k", str(audio)], check=True, timeout=600)
+        dur = duracao_midia(self.cfg, audio)
+        palavras = transcrever_palavras(self.cfg, audio)
+        palavras = alinhar_com_texto(texto, palavras) if palavras else estimar_tempos(texto, dur)
+        for p in partes:
+            p.unlink(missing_ok=True)
+        lista.unlink(missing_ok=True)
+        return Narracao(audio, palavras, dur, f"gemini ({self.cfg.gemini_tts_voice})")
 
     def _edge(self, texto: str, base: Path) -> Narracao | None:
         try:

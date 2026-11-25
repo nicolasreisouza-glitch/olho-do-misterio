@@ -1122,7 +1122,9 @@ class Renderizador:
             return
         img = self._cache_destaque.get(cena.indice)
         if img is None:
-            img = textfx.render_texto(cena.destaque, 132, self.cor_destaque, largura_max=int(self.W * 0.82))
+            larg = self.W > self.H  # vídeo longo 16:9: destaque menor
+            img = textfx.render_texto(cena.destaque, 96 if larg else 132, self.cor_destaque,
+                                      largura_max=int(self.W * (0.6 if larg else 0.82)))
             self._cache_destaque[cena.indice] = img
         esc = 0.55 + 0.45 * ease_out_back(min(1.0, tl / 0.28))
         alpha = min(1.0, restante / 0.2) if restante < 0.2 else 1.0
@@ -1163,7 +1165,11 @@ class Renderizador:
         cena = self.cenas[idx]
         img = self._quadro_cena(cena, t, n)
         tl = t - cena.inicio
-        if idx > 0 and tl < self.TRANSICAO and self._com_transicao(self.cenas[idx - 1], cena):
+        if idx > 0 and tl < self.TRANSICAO and getattr(self, "TRANSICAO_ESTILO", "slide") == "dissolve":
+            # dissolve suave (vídeos longos)
+            prev = self._quadro_cena(self.cenas[idx - 1], t, n)
+            img = Image.blend(prev, img, ease(tl / self.TRANSICAO))
+        elif idx > 0 and tl < self.TRANSICAO and self._com_transicao(self.cenas[idx - 1], cena):
             anterior = self.cenas[idx - 1]
             prev = self._quadro_cena(anterior, t, n)
             u = ease(tl / self.TRANSICAO)

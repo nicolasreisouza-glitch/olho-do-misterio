@@ -104,6 +104,27 @@ def cmd_agente(args, cfg) -> None:
             rodada()
 
 
+def cmd_longo(args, cfg) -> None:
+    from modules.config import load_config
+    from modules.longo import AgenteLongo
+    from modules.scheduler import agendar, trava
+
+    def rodada() -> None:
+        em = datetime.fromisoformat(args.publicar_em.replace("Z", "+00:00")) if args.publicar_em else None
+        AgenteLongo(load_config(), args.perfil).executar(nicho=args.nicho, tema=args.tema, minutos=args.minutos,
+                                                         publicar=not args.nao_publicar, privacidade=args.privacidade,
+                                                         preparar=args.preparar, retomar=args.retomar,
+                                                         imagens=args.imagens, publicar_em=em)
+
+    if args.agendar is not None:
+        agendar(cfg, [h for h in (args.agendar or "15:00").split(",") if h.strip()], rodada)
+    else:
+        from dataclasses import replace
+        # cada canal tem a sua trava: o de guerras e o de "E se…?" podem correr ao mesmo tempo
+        with trava(replace(cfg, output_dir=cfg.output_dir / f"trava_{args.perfil or 'longo'}")):
+            rodada()
+
+
 def cmd_youtube_login(args, cfg) -> None:
     from modules.youtube import YouTube
     if cfg.canal:
@@ -376,6 +397,20 @@ def construir_parser() -> argparse.ArgumentParser:
     ag.add_argument("--agendar", nargs="?", const="", metavar="HH:MM,HH:MM",
                     help="fica rodando e executa todo dia nesses horários (padrão: AGENTE_HORARIOS)")
 
+    lg = sub.add_parser("longo", help="agente de VÍDEOS LONGOS (16:9, 1080p60): pesquisa, cria e publica")
+    lg.add_argument("--nicho", help="nicho do canal (padrão: AGENTE_NICHO do .env)")
+    lg.add_argument("--tema", help="força um tema")
+    lg.add_argument("--perfil", choices=["guerra", "ese"],
+                    help="canal: guerra (batalhas animadas, 18 min) ou ese ('E se…?', 10 min)")
+    lg.add_argument("--minutos", type=int, help="duração alvo em minutos (padrão do perfil)")
+    lg.add_argument("--nao-publicar", action="store_true", help="só gera, sem enviar ao YouTube")
+    lg.add_argument("--privacidade", choices=["public", "unlisted", "private"])
+    lg.add_argument("--publicar-em", metavar="ISO", help="sobe já em privado e o YouTube publica a esta hora")
+    lg.add_argument("--preparar", action="store_true", help="só escreve a história e o prompts.txt")
+    lg.add_argument("--retomar", help="pasta output/longo_... já com roteiro.json")
+    lg.add_argument("--imagens", help="pasta com as imagens 001_..., 002_... do Google Flow")
+    lg.add_argument("--agendar", nargs="?", const="", metavar="HH:MM", help="fica rodando e cria um por dia")
+
     sub.add_parser("youtube-login", help="conecta o canal do YouTube (abre o navegador uma vez)")
     nv = sub.add_parser("nuvem", help="envia chaves e token do YouTube para os segredos do GitHub (GitHub Actions)")
     nv.add_argument("--repo", help="usuario/repositorio (padrão: o repositório desta pasta)")
@@ -413,7 +448,7 @@ def main(argv: list[str] | None = None) -> int:
             log.info(f"Canal: {canal}")
         cfg = load_config()
         comandos = {"ranking": cmd_ranking, "animado": cmd_animado, "ideias": cmd_ideias, "demo": cmd_demo,
-                    "formatar": cmd_formatar, "agente": cmd_agente, "youtube-login": cmd_youtube_login,
+                    "formatar": cmd_formatar, "agente": cmd_agente, "longo": cmd_longo, "youtube-login": cmd_youtube_login,
                     "nuvem": cmd_nuvem}
         if args.comando in comandos:
             comandos[args.comando](args, cfg)

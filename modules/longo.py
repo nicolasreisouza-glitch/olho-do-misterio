@@ -1,0 +1,709 @@
+"""Agente de VÍDEOS LONGOS (8–12 min, 16:9) para o YouTube — canal faceless "dark".
+
+Reaproveita o cérebro do agente de Shorts (voz, busca de mídia com visão, render cinematográfico,
+publicação) e muda o que é diferente num vídeo longo. O que se aprendeu nos tutoriais estudados:
+  • tema validado: parte de vídeos "outlier" do nicho (muito acima da média), não de ideias inventadas;
+  • cold open de 20–30 s com comparação/estatística chocante ("Tu pesas 70 kg, ele pesava 300…");
+  • promessa clara do que o espectador vai ganhar se ficar até ao fim;
+  • capítulos curtos, cada um abre uma pergunta que só se fecha no seguinte (open loops) e há um
+    "re-hook" a cada 60–90 s;
+  • 1 cena (≈ 6–9 s) = 1 visual concreto; a mídia entra exatamente quando a voz fala dela;
+  • miniatura com 2–4 palavras gigantes + imagem forte; título até 60–70 caracteres;
+  • descrição com capítulos (00:00 …) para o Google/YouTube mostrarem os momentos-chave.
+"""
+from __future__ import annotations
+
+import json
+import os
+from types import SimpleNamespace
+import re
+import subprocess
+import time
+from dataclasses import replace
+from datetime import datetime
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
+
+from . import sound
+from .agent import CAMERAS, Agente, ResultadoAgente, _idioma_texto
+from .animator import colar
+from .cinematic import renderizar_cine
+from .config import Config
+from .logger import ShortsError, banner, etapa, get_logger
+from .qualidade import FORMULAS_GANCHO, ajustar_tags, ajustar_titulo, melhor_gancho
+from .research import slug
+from .textfx import emoji_safe, fonte, render_texto
+from .voice import Voz, salvar_srt
+
+log = get_logger("longo")
+PALAVRAS_POR_MIN = 150  # yt-script: estimativa de duração a 150 palavras por minuto
+# o estilo do vídeo de referência (ilustração de BD, consistente em todas as cenas); muda com LONGO_ESTILO no .env
+ESTILO_PADRAO = os.getenv("LONGO_ESTILO") or ("hand-drawn comic book illustration, bold ink outlines, textured "
+                                              "paper, muted earthy colors with cold blue night tones, expressive "
+                                              "cartoon characters, cinematic lighting")
+
+# perfis dos canais de vídeos longos, cada um com a animação desenhada por código (modules/desenho.py)
+PERFIS = {
+    "guerra": {
+        "nome": "Guerras e batalhas explicadas",
+        "nicho": "história militar: guerras, batalhas, impérios e generais explicados com animação",
+        "busca": "battle explained animated history",
+        "minutos": 18,
+        "ideias": "uma guerra, batalha, campanha ou invasão REAL e famosa (ou pouco conhecida mas épica), com forças, "
+                  "líderes, mapas e uma viragem clara. Prefere: batalhas decisivas, cercos, invasões, erros de "
+                  "generais, guerras que mudaram fronteiras",
+        "regras": """FORMATO: documentário de história animado (estilo canais "Ampulheta"/Countryballs), em narrativa.
+Explica a guerra/batalha como uma história: CONTEXTO (porque começou, quem são os lados, mapa) → FORÇAS (números de
+soldados, armas, líderes) → FASES da batalha em ordem (movimentos de tropas, erros, golpes de génio) → VIRAGEM →
+DESFECHO (baixas, quem ganhou) → CONSEQUÊNCIAS (fronteiras, impérios, o que mudou até hoje).
+Usa números concretos (soldados, mortos, datas, distâncias) e detalhes humanos (fome, frio, medo, cartas, ordens).
+Abre com o momento mais dramático + uma pergunta ("Como é que 300 homens…?"). A cada 60–90 s um re-hook.
+Nada inventado: incerteza histórica = "os historiadores estimam". Tom firme e envolvente, frases curtas (até 22 palavras),
+números escritos como se falam. Ponto final cria pausa.""",
+    },
+    "ese": {
+        "nome": "E se…? (ciência)",
+        "nicho": "cenários hipotéticos 'E se…?' explicados com ciência, matemática e história",
+        "busca": "what if scenario explained animated",
+        "minutos": 10,
+        "ideias": "um cenário hipotético 'E se…?' com o ESPECTADOR no centro (ex.: 'E se fosses a última pessoa na Terra?', "
+                  "'Podem 2 pessoas repovoar a Terra?', 'E se acordasses em 1500 com um telemóvel?'), respondido com "
+                  "ciência real, contas simples, casos históricos e um número final surpreendente",
+        "regras": """FORMATO: estilo Awaken Studios / Kurzgesagt simplificado. Começa com "Imagina que…/Acordas numa segunda
+e…" (o espectador vive o cenário), faz a PERGUNTA central, e depois escala a complexidade: 1) a conta simples (contas
+com números concretos), 2) o problema escondido (biologia, física, psicologia), 3) casos REAIS da história ou da natureza
+que provam o ponto, 4) o número/resposta final surpreendente, 5) fecho irónico que volta ao início e uma pergunta ao
+espectador ("e tu, quem levavas?"). Tom calmo, curioso, com humor leve; frases curtas (até 22 palavras), números
+escritos como se falam. Nada inventado: estimativa = "os cientistas estimam". A cada 60–90 s um re-hook.""",
+    },
+}
+
+
+class AgenteLongo(Agente):
+    def __init__(self, cfg: Config, perfil: str | None = None):
+        self.perfil = PERFIS.get(perfil or "") if perfil else None
+        self.perfil_id = perfil if self.perfil else None
+        memoria = str(Path(cfg.agente_memoria).with_name(f"memoria_{perfil or 'longos'}.json"))
+        # como no método do TikTok: ilustrações de IA num estilo único em TODAS as cenas quando há um gerador bom
+        # (Cloudflare grátis ou Higgsfield); só com o Pollinations (lento) a IA cobre as cenas sem mídia real
+        boa_ia = bool((cfg.cloudflare_account_id and cfg.cloudflare_api_token) or cfg.higgsfield_key)
+        visual = os.getenv("LONGO_VISUAL") or ("ia" if boa_ia else "auto")
+        fps = int(os.getenv("LONGO_FPS", "60"))
+        crf = int(os.getenv("LONGO_CRF", "16"))  # 1080p com bitrate alto: sem blocos nos degradês nem no stock
+        # narração: voz neural do Gemini (grátis, expressiva) com o Edge como reserva
+        tts = "gemini" if cfg.tts_provider == "auto" and cfg.gemini_api_key else cfg.tts_provider
+        super().__init__(replace(cfg, width=1920, height=1080, fps=fps, crf=crf, agente_memoria=memoria,
+                                 visual_modo=visual, tts_provider=tts))
+
+    # ------------------------------------------------------------ execução
+    def executar(self, nicho: str | None = None, tema: str | None = None, minutos: int | None = None,
+                 publicar: bool = True, privacidade: str | None = None, preparar: bool = False,
+                 retomar: Path | None = None, imagens: Path | None = None,
+                 publicar_em: datetime | None = None) -> ResultadoAgente | Path:
+        nicho = nicho or (self.perfil["nicho"] if self.perfil else self.cfg.agente_nicho)
+        minutos = minutos or (self.perfil["minutos"] if self.perfil else 13)
+        banner(f"AGENTE DE VÍDEOS LONGOS · {(self.perfil or {}).get('nome') or nicho[:45]}")
+        if not self.llm.disponivel:
+            raise ShortsError("O agente precisa da chave GEMINI_API_KEY no .env.")
+        log.info(f"Cérebro: {self.llm.descricao} · mídia: {self.fontes.descricao()} · "
+                 f"YouTube: {'conectado' if self.yt.conectado else 'não conectado'} · alvo: {minutos} min")
+
+        if retomar:  # 2ª parte do fluxo do Google Flow: o roteiro já existe, as imagens vieram do navegador
+            pasta = Path(retomar)
+            roteiro = json.loads((pasta / "roteiro.json").read_text(encoding="utf-8"))
+            ideia = {"tema": roteiro["titulo"]}
+            log.info(f"♻️  Retomando: {roteiro['titulo']} ({len(roteiro['cenas'])} cenas)")
+        elif tema:
+            ideia = {"tema": tema, "angulo": "", "gancho": ""}
+        else:
+            with etapa(log, "Procurando vídeos outlier no nicho"):
+                tendencias = self._tendencias_longas(nicho)
+            with etapa(log, "Gerando e avaliando ideias"):
+                ideia = self._ideia_longa(nicho, tendencias)
+        if not retomar:
+            log.info(f"💡 Tema: {ideia['tema']}")
+            with etapa(log, "Escrevendo o roteiro por capítulos"):
+                roteiro = self._roteiro_longo(ideia, minutos)
+            with etapa(log, "Checando fatos"):
+                roteiro = self._checar_fatos(roteiro)
+            log.info(f"   {len(roteiro['cenas'])} cenas · {len(roteiro['capitulos'])} capítulos · "
+                     f"{sum(len(c['texto'].split()) for c in roteiro['cenas'])} palavras")
+            pasta = self.cfg.output_dir / f"longo_{slug(roteiro['titulo'])}_{time.strftime('%Y%m%d-%H%M%S')}"
+            pasta.mkdir(parents=True, exist_ok=True)
+            (pasta / "roteiro.json").write_text(json.dumps(roteiro, ensure_ascii=False, indent=2), encoding="utf-8")
+            self._salvar_prompts(roteiro, pasta)
+            if preparar:
+                log.info(f"""📝 Prompts prontos: {pasta / 'prompts.txt'}
+   1. Abre labs.google/flow, cola os prompts na extensão "Flow Automation" e gera as imagens.
+   2. Quando estiverem todas nas Transferências, corre:
+      python main.py longo --retomar "{pasta}" --imagens "PASTA_DAS_IMAGENS\"""")
+                return pasta
+
+        texto = " ".join(c["texto"] for c in roteiro["cenas"])
+        with etapa(log, "Narrando"):
+            narr = Voz(self.cfg).sintetizar(texto, pasta / "narracao")
+            if narr.provedor.startswith(("silêncio", "espeak")):
+                raise ShortsError(f"Narração indisponível ({narr.provedor}); vídeo cancelado.")
+        total = narr.duracao + 1.5
+        tempos = self._tempos_cenas(roteiro["cenas"], narr.palavras, total)
+
+        if self.perfil:  # animação desenhada por código + planos reais (stock) onde a realidade impressiona mais
+            cenas_cine, creditos, usou_ia = self._cenas_desenho(roteiro, tempos), [], False
+            if self.fontes.tem_pixabay and os.getenv("LONGO_STOCK", "true").lower() != "false":
+                with etapa(log, "Escolhendo planos de vídeo reais (stock cinematográfico)"):
+                    creditos = self._cenas_stock(roteiro, cenas_cine, pasta)
+        elif imagens:
+            with etapa(log, "Encaixando as imagens do Google Flow em cada cena"):
+                escolhidos = self._imagens_numeradas(Path(imagens), len(roteiro["cenas"]))
+                faltam = [i + 1 for i, e in enumerate(escolhidos) if e is None]
+                if faltam:  # cenas sem imagem: tenta mídia real/IA só para essas
+                    log.info(f"   sem imagem para as cenas {faltam[:15]}…; buscando mídia para elas")
+                    extra = self._selecionar(roteiro, [i - 1 for i in faltam], set())
+                    for i in faltam:
+                        escolhidos[i - 1] = extra.get(i - 1) if isinstance(extra, dict) else extra[i - 1]
+                cenas_cine, creditos, usou_ia = self._preparar(roteiro, escolhidos, tempos, pasta)
+                usou_ia = True
+        else:
+            with etapa(log, f"Buscando mídia para {len(roteiro['cenas'])} cenas"):
+                escolhidos = self._selecionar(roteiro, list(range(len(roteiro["cenas"]))), set())
+                cenas_cine, creditos, usou_ia = self._preparar(roteiro, escolhidos, tempos, pasta)
+        if not cenas_cine:
+            raise ShortsError("Pouca mídia boa para este tema; vídeo cancelado (tenta outro tema).")
+
+        with etapa(log, "Mixando áudio"):
+            voz = sound.carregar(self.cfg, narr.audio)
+            inicio_cap = {c["cena"] for c in roteiro["capitulos"]}
+            # whoosh só na entrada de cada capítulo (num vídeo longo, um por cena cansa)
+            efeitos = [(0.0, sound.impacto(), 0.5)] + [(max(0.0, tempos[i][0] - 0.12), sound.whoosh(), 0.35)
+                                                       for i in sorted(inicio_cap) if 0 < i < len(tempos)]
+            mix = sound.mixar(total, voz, sound.trilha_dark(total, seed=len(texto)), efeitos,
+                              ganho_trilha=0.12, ducking=0.6)
+            mix_wav = sound.normalizar_loudness(self.cfg, sound.salvar_wav(pasta / "audio_final.wav", mix))
+
+        video = self.cfg.output_dir / f"{pasta.name}.mp4"
+        quadro = pasta / "quadro.jpg"
+        with etapa(log, f"Renderizando {int(total * self.cfg.fps)} quadros (pode demorar)"):
+            if self.perfil:
+                from .desenho import RenderizadorDesenho
+                from .render import gravar
+                r = RenderizadorDesenho(self.cfg, cenas_cine, narr.palavras, total, self.perfil_id,
+                                        self.cfg.highlight_color)
+                # história antiga/medieval: troca cenários modernos por cidades antigas e acampamentos
+                ctx = f"{roteiro.get('contexto', '')} {roteiro['titulo']}"
+                anos = [int(x) for x in re.findall(r"\b(\d{3,4})\b", ctx)]
+                r.antigo = bool(re.search(r"a\.\s?C|antig|medieval|roman|romano|império mongol|cruzada", ctx, re.I)) or \
+                    bool(anos and min(anos) < 1700)
+                forte = next((c for c in cenas_cine if c.visual.get("tipo") in ("mapa", "bolas", "bonecos")),
+                             cenas_cine[0])
+                r.quadro(min(forte.fim - 0.1, forte.inicio + 2.5)).save(quadro, quality=92)
+                gravar(self.cfg, r, total, mix_wav, video)
+                cenas_cine = [SimpleNamespace(tipo="imagem", arquivo=quadro)]
+            else:
+                renderizar_cine(self.cfg, cenas_cine, narr.palavras, mix_wav, total, video, quadro)
+        with etapa(log, "Revisando o vídeo pronto"):
+            qa = self._qa_longo(video, total, roteiro)
+        (pasta / "revisao.json").write_text(json.dumps(qa, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        salvar_srt(narr.palavras, pasta / "legendas.srt")
+        with etapa(log, "Criando miniatura, título, descrição e capítulos"):
+            meta = self._metadados_longos(roteiro, creditos, tempos)
+            capa = self._miniatura(pasta, cenas_cine, meta.get("texto_miniatura") or roteiro["titulo"])
+        (pasta / "publicacao.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        publicado = None
+        if publicar:
+            if not qa.get("aprovado", True):
+                log.warning(f"Revisão reprovou o vídeo ({qa.get('problemas')}); NÃO publicado: {video}")
+            elif not self.yt.conectado:
+                log.warning("YouTube não conectado: vídeo pronto, mas não publicado.")
+            else:
+                with etapa(log, "Publicando no YouTube"):
+                    publicado = self.yt.enviar(video, meta["titulo"], meta["descricao"], meta["tags"], privacidade,
+                                               publicar_em=publicar_em, capa=capa, sintetico=usou_ia, legendas=pasta / "legendas.srt")
+        self.memoria.adicionar({"data": datetime.now().isoformat(timespec="minutes"), "tema": ideia["tema"],
+                                "titulo": meta["titulo"], "revisao": qa, "arquivo": str(video),
+                                "youtube": publicado})
+        log.info(f"🎬 Pronto: {video}")
+        if publicado:
+            log.info(f"🌐 {publicado['url']}")
+        return ResultadoAgente(video, pasta, meta["titulo"], 0.0, publicado)
+
+    def _cenas_desenho(self, roteiro: dict, tempos) -> list:
+        from .desenho import CenaDesenho
+        romanos = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
+        inicio_cap = {c["cena"]: (n, c["titulo"]) for n, c in enumerate(roteiro["capitulos"]) if c["cena"] > 0}
+        cenas = []
+        for i, (cena, (ini, fim)) in enumerate(zip(roteiro["cenas"], tempos)):
+            visual = cena.get("visual") if isinstance(cena.get("visual"), dict) else {}
+            if i in inicio_cap and self.perfil_id == "guerra":  # cartão de capítulo, como no canal de referência
+                n, titulo = inicio_cap[i]
+                visual = {"tipo": "capitulo", "numero": romanos[n] if n < len(romanos) else str(n), "titulo": titulo}
+            from .desenho import FUNDOS
+            if visual.get("tipo") in FUNDOS:  # a IA às vezes põe o cenário no lugar do tipo
+                visual = {**visual, "fundo": visual["tipo"], "tipo": "bonecos" if self.perfil_id == "ese" else "bolas"}
+            if not visual.get("tipo"):
+                visual = {"tipo": "bonecos", "fundo": "rua_noite"} if self.perfil_id == "ese" else \
+                         {"tipo": "mapa", "regiao": "europa"}
+            # destaque no ecrã com moderação: só em bonecos/bolas/mapa e no máximo 1 a cada 3 cenas
+            destaque = cena.get("destaque", "") if visual["tipo"] in ("bolas", "bonecos", "mapa") else ""
+            if destaque and cenas and any(c.destaque for c in cenas[-2:]):
+                destaque = ""
+            cenas.append(CenaDesenho(i, ini, fim, visual, destaque, cena.get("camera", "zoom_in")))
+        tipos = {}
+        for c in cenas:
+            tipos[c.visual["tipo"]] = tipos.get(c.visual["tipo"], 0) + 1
+        log.info(f"🎨 Cenas animadas: {', '.join(f'{k} {v}' for k, v in sorted(tipos.items(), key=lambda x: -x[1]))}")
+        return cenas
+
+    # ------------------------------------------------- planos reais (stock)
+    def _cenas_stock(self, roteiro: dict, cenas: list, pasta: Path) -> list[str]:
+        """Troca ~1/3 das cenas por vídeo real HD da Pixabay (espaço, natureza, catástrofes, cidades)."""
+        lista = "\n".join(f"{i}: [{(c.get('visual') or {}).get('tipo', '')}/{(c.get('visual') or {}).get('fundo', '')}] "
+                          f"{c['texto'][:140]}" for i, c in enumerate(roteiro["cenas"]))
+        plano = self.llm.json(f"""Vídeo do YouTube: "{roteiro['titulo']}" ({roteiro.get('assunto_en', '')}).
+Cada cena abaixo é uma animação 2D. Escolhe as cenas (cerca de 1 em cada 3, nunca duas seguidas de pessoas animadas a
+falar) onde um PLANO DE VÍDEO REAL cinematográfico impressiona mais do que o desenho: espaço, Sol, planetas, Terra
+vista do espaço, natureza, gelo, oceanos, tempestades, cidades, multidões, laboratórios, máquinas, explosões, ruínas.
+A cena 0 (o gancho) deve ter sempre vídeo real. Para cada uma, escreve a pesquisa em INGLÊS (2 a 4 palavras, coisas
+filmáveis, ex.: "sun solar flare", "frozen ocean ice", "earth from space night") para um banco de vídeos.
+Cenas:
+{lista}
+Responde: {{"cenas": [{{"cena": número, "busca": "..."}}]}}""", self.system) or {}
+        pedidos = [(int(x["cena"]), str(x["busca"])) for x in (plano.get("cenas") or [])
+                   if isinstance(x, dict) and str(x.get("cena", "")).isdigit() and x.get("busca")]
+        if not pedidos:  # sem IA: regras simples pelo cenário
+            regras = {"espaco": "galaxy stars space", "neve": "frozen landscape blizzard", "mar": "ocean waves dark",
+                      "floresta": "forest aerial", "cidade_vazia": "empty city night", "deserto": "desert dunes"}
+            pedidos = [(i, regras[f]) for i, c in enumerate(roteiro["cenas"])
+                       if (f := (c.get("visual") or {}).get("fundo")) in regras and i % 2 == 0]
+        sol = re.search(r"\bsol\b|\bsun\b", roteiro["titulo"], re.I)
+        if not any(i == 0 for i, _ in pedidos):
+            pedidos.insert(0, (0, "sun surface solar flare" if sol else roteiro.get("assunto_en") or "cinematic"))
+        pedidos = [(i, b) for i, b in pedidos if 0 <= i < len(cenas)
+                   and cenas[i].visual.get("tipo") not in ("capitulo", "mapa", "barras", "documento")][:40]
+        (pasta / "stock").mkdir(exist_ok=True)
+        creditos, usados = [], set()
+        for i, busca in pedidos:
+            cena = cenas[i]
+            try:
+                cands = [c for c in self.fontes.pixabay_videos(busca, 6) if c.id not in usados]
+                if not cands:
+                    continue
+                escolha = self._escolher_visual(roteiro["cenas"][i], roteiro, cands) if len(cands) > 1 else cands[0]
+                if escolha is None:
+                    continue
+                bruto = self.fontes.baixar(escolha)
+                dur = cena.fim - cena.inicio + 1.0
+                pronto = pasta / "stock" / f"cena_{i:03d}.mp4"
+                # 1920x1080 exato, no fps do vídeo, com um grade de cor leve (contraste e cor um pouco acima)
+                r = subprocess.run([self.cfg.ffmpeg, "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", str(bruto),
+                                    "-t", f"{dur:.2f}", "-map", "0:v:0", "-an", "-sn", "-dn", "-vf",
+                                    "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,"
+                                    f"fps={self.cfg.fps},eq=contrast=1.06:saturation=1.10,format=yuv420p",
+                                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", str(pronto)],
+                                   capture_output=True, text=True, timeout=900)
+                if r.returncode != 0:
+                    raise RuntimeError(r.stderr[-200:])
+            except Exception as exc:  # noqa: BLE001 - sem vídeo, a cena fica desenhada
+                log.info(f"   cena {i + 1}: sem vídeo ({str(exc)[:80]})")
+                continue
+            usados.add(escolha.id)
+            cena.visual = {**cena.visual, "arquivo": str(pronto),
+                           "tipo": "numero" if cena.visual.get("tipo") == "numero" else "video"}
+            if escolha.credito and escolha.credito not in creditos:
+                creditos.append(escolha.credito)
+            log.info(f"   🎞️  cena {i + 1}: \"{busca}\" → Pixabay {escolha.id}")
+        log.info(f"   {sum(1 for c in cenas if c.visual.get('arquivo'))} cenas com vídeo real")
+        return creditos
+
+    # ------------------------------------------------- fluxo do Google Flow
+    def _salvar_prompts(self, roteiro: dict, pasta: Path) -> None:
+        """Um prompt por cena, numerado 001_, 002_… (o formato da extensão Flow Automation)."""
+        estilo = roteiro.get("estilo_visual") or ESTILO_PADRAO
+        linhas = [f"{i + 1:03d}_{c['prompt_ia']}. Style: {estilo}. 16:9, no text"
+                  for i, c in enumerate(roteiro["cenas"])]
+        (pasta / "prompts.txt").write_text("\n".join(linhas) + "\n", encoding="utf-8")
+
+    @staticmethod
+    def _imagens_numeradas(pasta: Path, n: int) -> list:
+        """Liga cada ficheiro "007_....jpg" (ou "7.png") à cena 7, como o editor do vídeo do TikTok."""
+        from .media import Candidato
+        escolhidos: list = [None] * n
+        for f in sorted(pasta.iterdir()):
+            m = re.match(r"\D*?(\d{1,4})", f.name)
+            if not m or f.suffix.lower() not in (".jpg", ".jpeg", ".png", ".webp"):
+                continue
+            i = int(m.group(1)) - 1
+            if 0 <= i < n and escolhidos[i] is None:
+                escolhidos[i] = Candidato("ia", "imagem", f"flow_{i}", str(f), str(f),
+                                          credito="Imagem gerada por IA (Google Flow)", local=f)
+        log.info(f"   {sum(1 for e in escolhidos if e)} de {n} cenas com imagem do Google Flow")
+        return escolhidos
+
+    # -------------------------------------------------------------- ideias
+    def _tendencias_longas(self, nicho: str) -> list[dict]:
+        consulta = (self.perfil or {}).get("busca") or re.sub(r"[:,].*$", "", nicho).strip() or nicho
+        itens = [i for i in self.baixador.pesquisar_titulos(consulta, 40) if (i["duracao"] or 0) >= 300]
+        itens.sort(key=lambda i: i["views"] or 0, reverse=True)
+        log.info(f"{len(itens)} vídeos longos analisados no nicho.")
+        return itens[:15]
+
+    def _ideia_longa(self, nicho: str, tendencias: list[dict]) -> dict:
+        lista = "\n".join(f"- {t['titulo']} ({(t['views'] or 0):,} views)".replace(",", ".")
+                          for t in tendencias) or "(sem dados)"
+        recentes = "\n".join(f"- {t}" for t in self.memoria.temas_recentes()) or "(nenhum)"
+        dados = self.llm.json(f"""Nicho do canal: {nicho}
+Vídeos longos do nicho com MAIS views (os "outliers" provam que o tema tem procura; NÃO copie, faz melhor):
+{lista}
+Temas que já fizemos (não repitas): {recentes}
+
+{f"Gera 5 ideias de vídeos de {self.perfil['minutos']}+ minutos. Cada ideia é {self.perfil['ideias']}."
+ if self.perfil else """Gera 5 ideias de vídeos de 8–12 minutos sobre FATOS REAIS, com profundidade para vários capítulos e fáceis de
+ilustrar com imagens/vídeos reais de bancos gratuitos. Prefere temas com comparação forte com o espectador
+(escala, sobrevivência, "e se fosses tu"), mistério com resposta, ou história pouco conhecida."""}
+Responde: {{"ideias": [{{"tema": "...", "angulo": "a promessa do vídeo", "gancho": "1ª frase (comparação ou número chocante)"}}],
+"escolhida": índice da melhor, "porque": "..."}}""", self.system) or {}
+        ideias = [i for i in dados.get("ideias", []) if isinstance(i, dict) and i.get("tema")]
+        if not ideias:
+            raise ShortsError("A IA não conseguiu gerar ideias agora. Tenta mais tarde.")
+        try:
+            ideia = ideias[int(dados.get("escolhida", 0))]
+        except (TypeError, ValueError, IndexError):
+            ideia = ideias[0]
+        if dados.get("porque"):
+            log.info(f"🧠 {dados['porque']}")
+        return ideia
+
+    # ------------------------------------------------------------- roteiro
+    REGRAS_HISTORIA = """FORMATO: uma HISTÓRIA narrada (não uma lista de factos), como um documentário de sobrevivência.
+O espectador é colocado DENTRO da história ("Imagina que és…", "Tu pesas 70 quilos, não tens garras e não vês no
+escuro…"), com comparações constantes entre ele e o perigo/a época. Factos reais (nomes, datas, números, descobertas)
+contados como cenas vivas (sons, frio, fome, medo). Nada inventado: hipótese = "os cientistas acreditam que".
+Tom: narrador de documentário intenso, frases curtas (até 22 palavras), números escritos como se falam.
+Ponto final cria pausa. A cada 60–90 s um re-hook ("mas isto ainda não é o pior…", "e foi aí que tudo mudou")."""
+
+    @property
+    def regras(self) -> str:
+        return self.perfil["regras"] if self.perfil else self.REGRAS_HISTORIA
+
+    def _formato_cena(self) -> str:
+        if self.perfil:
+            from .desenho import descricao_catalogo
+            return ('{"texto": "fala (1-2 frases)", "destaque": "até 3 palavras/número no ecrã, ou vazio (só em ~1 de '
+                    'cada 4 cenas)", "visual": {um objeto do catálogo abaixo}}\n' + descricao_catalogo(self.perfil_id))
+        return ('{"texto": "fala (1-2 frases)", "busca_video": "2-4 palavras EM INGLÊS filmáveis", '
+                '"busca_imagem": "assunto real EM INGLÊS", "prompt_ia": "descrição EM INGLÊS da ilustração desta '
+                'cena (personagens, ação, cenário, enquadramento), sem texto", "destaque": "até 3 palavras/número no '
+                f'ecrã, ou vazio (só em ~1 de cada 4 cenas)", "camera": "uma de: {", ".join(CAMERAS)}"}}')
+
+    def _roteiro_longo(self, ideia: dict, minutos: int) -> dict:
+        alvo = minutos * PALAVRAS_POR_MIN
+        # 1) o plano da história (como um argumentista): partes, factos e a viragem de cada capítulo
+        plano = self.llm.json(f"""Planeia um vídeo de YouTube de {minutos} minutos em {_idioma_texto(self.cfg)} para um canal
+faceless ({(self.perfil or {}).get('nome') or 'curiosidades dark'}), sobre: {ideia['tema']}
+Ângulo/promessa: {ideia.get('angulo') or 'o lado mais surpreendente'}. Gancho sugerido: {ideia.get('gancho') or '(cria um)'}
+{self.regras}
+ESTRUTURA: parte 1 = "Introdução" (cold open de 20–30 s no momento mais tenso, com comparação direta com o espectador,
++ promessa do que ele descobre se ficar até ao fim; proibido "Olá", "Neste vídeo", "inscreve-te"); depois 6 a 8
+CAPÍTULOS que avançam como atos (contexto → ameaça → tentativas → viragem → clímax), cada um a terminar numa pergunta
+ou perigo que só se resolve no seguinte; a última parte = "Final" (revelação mais forte + reflexão que liga ao
+espectador de hoje + convite a ver outro vídeo do canal, sem pedir like).
+Responde só com JSON: {{"titulo": "título provisório", "assunto_en": "assunto principal EM INGLÊS",
+"contexto": "época, lugar, clima visual", "fontes": ["2 a 5 fontes confiáveis, sem links"],
+"ganchos": ["5 primeiras frases alternativas do vídeo, cada uma com uma fórmula diferente destas:
+{json.dumps(FORMULAS_GANCHO, ensure_ascii=False)[:1500]}"],
+"partes": [{{"titulo": "título curto", "resumo": "o que acontece", "factos": ["factos reais a usar"],
+"gancho_final": "a pergunta/perigo com que termina"}}]}}""", self.system) or {}
+        if isinstance(plano, list):
+            plano = {"partes": plano}
+        partes = [p for p in plano.get("partes") or [] if isinstance(p, dict) and p.get("titulo")]
+        if len(partes) < 4:
+            raise ShortsError("A IA não conseguiu planear a história agora (sobrecarga?). Tenta mais tarde.")
+        # yt-script: 5 ganchos, pontuados pelo hookscore; o melhor abre o vídeo
+        ganchos = []
+        for g in plano.get("ganchos") or []:  # às vezes vem {"fórmula": "frase"} em vez da frase
+            g = " ".join(str(x) for x in g.values()) if isinstance(g, dict) else str(g)
+            if g.strip():
+                ganchos.append(g.strip())
+        gancho = ""
+        if ganchos:
+            gancho, nota = melhor_gancho(ganchos)
+            log.info(f"🎣 Gancho escolhido ({nota['nota']}/100): {gancho}")
+        pesos = [0.6] + [1.0] * (len(partes) - 2) + [0.8]
+        cenas, capitulos = [], []
+        resumo_plano = json.dumps([{"titulo": p["titulo"], "resumo": p.get("resumo", "")} for p in partes],
+                                  ensure_ascii=False)
+        # 2) cada parte escrita à parte, com o número de palavras certo (uma só chamada fica sempre curta)
+        for k, parte in enumerate(partes):
+            palavras = int(alvo * pesos[k] / sum(pesos))
+            anterior = " ".join(c["texto"] for c in cenas[-3:]) or "(é o início do vídeo)"
+            for tentativa in range(2):
+                dados = self.llm.json(f"""Escreve a parte {k + 1} de {len(partes)} do roteiro: "{parte['titulo']}".
+Plano completo do vídeo: {resumo_plano}
+Esta parte: {json.dumps(parte, ensure_ascii=False)}
+Últimas frases da parte anterior (continua a partir daqui, sem repetir): {anterior}
+{self.regras}
+TAMANHO OBRIGATÓRIO: {palavras} palavras narradas (±10%), divididas em cerca de {max(4, round(palavras / 16))} cenas
+de 1–2 frases (≈ 6–9 s cada). Cada cena = 1 visual concreto e diferente das outras.
+{(f'A PRIMEIRA frase do vídeo é exatamente: "{gancho}". ' if gancho else "") + "Começa no momento mais tenso (cold open) e termina com a promessa do vídeo (o que o espectador ganha se ficar). Sem apresentação do canal." if k == 0 else ""}
+{"Termina com a frase que convida a ver outro vídeo do canal." if k == len(partes) - 1 else "A última frase abre a pergunta/perigo do gancho_final."}
+Responde só com JSON: {{"cenas": [{self._formato_cena()}]}}""", self.system) or {}
+                lista = dados if isinstance(dados, list) else dados.get("cenas") or []  # às vezes vem a lista direta
+                bloco = [c for c in lista if isinstance(c, dict) and str(c.get("texto", "")).strip()]
+                n = sum(len(str(c["texto"]).split()) for c in bloco)
+                if n >= palavras * 0.75 or tentativa == 1:
+                    break
+                log.info(f"   parte {k + 1} curta ({n}/{palavras} palavras); a reescrever mais longa")
+            if not bloco:
+                continue
+            capitulos.append({"titulo": emoji_safe(str(parte["titulo"]))[:60], "cena": len(cenas)})
+            cenas.extend(bloco)
+            log.info(f"   ✍️  {k + 1}/{len(partes)} {parte['titulo'][:40]} · {len(bloco)} cenas")
+        roteiro = self._validar_roteiro({"titulo": plano.get("titulo") or ideia["tema"],
+                                         "assunto_en": plano.get("assunto_en"), "contexto": plano.get("contexto"),
+                                         "estilo_visual": ESTILO_PADRAO, "fontes": plano.get("fontes"),
+                                         "cenas": cenas})
+        roteiro["capitulos"] = capitulos
+        for c, bruto in zip(roteiro["cenas"], cenas):  # o _validar_roteiro do Short não conhece o campo "visual"
+            if isinstance(bruto.get("visual"), dict):
+                c["visual"] = bruto["visual"]
+        if len(roteiro["cenas"]) < 20:
+            raise ShortsError("O roteiro saiu curto demais para um vídeo longo; tenta de novo.")
+        return roteiro
+
+    def _checar_fatos(self, roteiro: dict) -> dict:
+        r = self.llm.json(f"""És verificador de factos. Lê este roteiro e lista SÓ as frases com factos falsos, inventados ou
+exagerados, com a versão corrigida (verdadeira e verificável). Se estiver tudo bem, lista vazia.
+Roteiro: {json.dumps([c['texto'] for c in roteiro['cenas']], ensure_ascii=False)}
+Responde: {{"correcoes": [{{"indice": número da cena (0-based), "texto": "frase corrigida"}}]}}""", self.system) or {}
+        n = 0
+        for c in r.get("correcoes") or []:
+            try:
+                i = int(c["indice"])
+                if 0 <= i < len(roteiro["cenas"]) and str(c.get("texto", "")).strip():
+                    roteiro["cenas"][i]["texto"] = str(c["texto"]).strip()
+                    n += 1
+            except (KeyError, TypeError, ValueError):
+                continue
+        log.info(f"🔧 {n} frase(s) corrigida(s)" if n else "✔ factos sem problemas")
+        return roteiro
+
+    # ----------------------------------------------------------- mídia (16:9)
+    def _imagem_ia(self, cena: dict, roteiro: dict, dica: str = ""):
+        estilo = roteiro.get("estilo_visual") or "moody cinematic photograph, dramatic lighting, film grain"
+        prompt = (f"{cena['prompt_ia']}. Style: {estilo}. Wide 16:9 cinematic composition, highly detailed, "
+                  f"no text, no letters, no watermark, no logo")
+        cand = self.fontes.gerar_ia(prompt)
+        if cand and self.llm.tem_visao and not self._escolher_visual(cena, roteiro, [cand], dica):
+            return None
+        return cand
+
+    def _qa_longo(self, video: Path, total: float, roteiro: dict) -> dict:
+        if not self.llm.tem_visao:
+            return {"aprovado": True, "nota": None, "problemas": []}
+        quadros = []
+        for k in range(8):
+            destino = video.with_name(f".qa_{k}.jpg")
+            subprocess.run([self.cfg.ffmpeg, "-v", "error", "-y", "-ss", f"{total * (0.02 + k * 0.12):.2f}",
+                            "-i", str(video), "-frames:v", "1", "-vf", "scale=480:270", str(destino)], check=False)
+            if destino.exists():
+                quadros.append(Image.open(destino).convert("RGB"))
+                destino.unlink()
+        if not quadros:
+            return {"aprovado": False, "nota": 0, "problemas": ["não consegui ler quadros do vídeo"]}
+        folha = Image.new("RGB", (480 * 4, 270 * ((len(quadros) + 3) // 4)))
+        for i, q in enumerate(quadros):
+            folha.paste(q, ((i % 4) * 480, (i // 4) * 270))
+        r = self.llm.json(f"""Quadros de um vídeo longo de YouTube sobre "{roteiro['titulo']}". Revê antes de publicar:
+quadros pretos, distorcidos, com marca d'água, impróprios, anacrónicos ou sem relação com o tema? As legendas em baixo
+são palavra a palavra (ver só um pedaço da frase é normal). Reprova só por problema grave em 3+ quadros.
+Responde: {{"aprovado": true/false, "nota": 0-10, "problemas": ["..."]}}""", self.system, imagens=[folha]) or {}
+        aprovado = bool(r.get("aprovado", True))
+        log.info(f"🔎 Revisão: nota {r.get('nota')} · {'aprovado' if aprovado else 'REPROVADO'}")
+        return {"aprovado": aprovado, "nota": r.get("nota"), "problemas": r.get("problemas", [])}
+
+    # ------------------------------------------------------------- pacote
+    @staticmethod
+    def _tempo(seg: float) -> str:
+        seg = int(seg)
+        return f"{seg // 3600}:{seg % 3600 // 60:02d}:{seg % 60:02d}" if seg >= 3600 else f"{seg // 60:02d}:{seg % 60:02d}"
+
+    def _metadados_longos(self, roteiro: dict, creditos: list[str], tempos) -> dict:
+        texto = " ".join(c["texto"] for c in roteiro["cenas"])[:6000]
+        dados = self.llm.json(f"""Cria a publicação deste vídeo LONGO de YouTube em {_idioma_texto(self.cfg)}.
+Roteiro: {texto}
+- "palavra_chave": o que alguém pesquisaria para achar o vídeo;
+- "titulo": até 60 caracteres (o assunto nos primeiros 40, que é o que aparece no telemóvel), palavra-chave no
+  início, um número/nome/data, curiosidade forte sem mentir, máx. 2 palavras em MAIÚSCULAS;
+- "texto_miniatura": 2 a 3 palavras GIGANTES para a miniatura, que NÃO repitam palavras do título (mesma
+  promessa, outras palavras; ex.: "ELE SOBREVIVEU?", "8 MINUTOS DEPOIS"); cria tensão ou urgência; um número, nome
+  ou data vale mais que um adjetivo; a palavra mais forte fica no FIM (vai a amarelo);
+- "descricao": 2–3 frases (a 1ª com a palavra-chave) + uma pergunta para os comentários;
+- "tags": 8 a 12 termos do mais específico ao mais amplo; "hashtags": 3.
+Responde: {{"palavra_chave": "", "titulo": "", "texto_miniatura": "", "descricao": "", "tags": [], "hashtags": []}}""",
+                              self.system) or {}
+        titulo = ajustar_titulo(emoji_safe(str(dados.get("titulo") or roteiro["titulo"])), limite=60)
+        caps, vistos = [], set()
+        for c in roteiro["capitulos"]:
+            ini = 0.0 if c["cena"] == 0 else tempos[c["cena"]][0]
+            if not caps or ini - caps[-1][0] >= 10:  # o YouTube exige capítulos com 10 s ou mais
+                caps.append((ini, c["titulo"]))
+        descricao = str(dados.get("descricao") or texto[:300]).strip()
+        if len(caps) >= 3:
+            descricao += "\n\nCapítulos:\n" + "\n".join(f"{self._tempo(t)} {nome}" for t, nome in caps)
+        hashtags = [("#" + re.sub(r"[#\s]+", "", str(h))) for h in dados.get("hashtags", [])][:3]
+        if hashtags:
+            descricao += "\n\n" + " ".join(hashtags)
+        if roteiro.get("fontes"):
+            descricao += "\n\nFontes: " + "; ".join(roteiro["fontes"])
+        if creditos:
+            descricao += "\n\nCréditos das imagens/vídeos:\n" + "\n".join(f"• {c}" for c in creditos[:40])
+        descricao += "\n\nNarração com voz sintética. Trilha sonora original."
+        palavra = str(dados.get("palavra_chave") or "").strip()
+        tags = ajustar_tags(([palavra] if palavra else []) + [str(t) for t in dados.get("tags", [])])
+        return {"titulo": titulo, "descricao": descricao, "tags": tags, "palavra_chave": palavra,
+                "texto_miniatura": " ".join(emoji_safe(str(dados.get("texto_miniatura") or "")).upper().split()[:3])}
+
+    # ---------------------------------------------------------- miniatura
+    def _frame_forte(self, pasta: Path, cenas_cine) -> Image.Image | None:
+        """O quadro mais forte dos vídeos reais (contraste + cor + brilho), dando preferência ao gancho."""
+        import numpy as np
+        clips = sorted((pasta / "stock").glob("cena_*.mp4"))
+        melhor, nota_max = None, -1.0
+        for k, clip in enumerate(clips[:12]):
+            for t in (0.6, 1.8, 3.2):
+                destino = pasta / "stock" / f"_mini_{k}_{t}.jpg"
+                subprocess.run([self.cfg.ffmpeg, "-v", "error", "-y", "-ss", str(t), "-i", str(clip),
+                                "-frames:v", "1", "-q:v", "2", str(destino)], check=False)
+                if not destino.exists():
+                    continue
+                img = Image.open(destino).convert("RGB")
+                a = np.asarray(img.resize((320, 180)), dtype=np.float32)
+                lum = a.mean(axis=2)
+                rg, yb = a[..., 0] - a[..., 1], (a[..., 0] + a[..., 1]) / 2 - a[..., 2]
+                cor = float(np.sqrt(rg.std() ** 2 + yb.std() ** 2) + 0.3 * np.sqrt(rg.mean() ** 2 + yb.mean() ** 2))
+                # contraste + cor saturada + um ponto bem claro (foco), e bónus para o gancho (1º clipe)
+                nota = lum.std() + cor + 0.25 * float(np.percentile(lum, 99)) + (25 if k == 0 else 0)
+                if 12 < lum.mean() < 215 and nota > nota_max:
+                    melhor, nota_max = img, nota
+                destino.unlink(missing_ok=True)
+        if melhor is None:
+            fonte_img = next((c.arquivo for c in cenas_cine[:6] if getattr(c, "tipo", "") == "imagem"), None)
+            melhor = Image.open(fonte_img).convert("RGB") if fonte_img else None
+        return melhor
+
+    @staticmethod
+    def _cobrir(img: Image.Image, W: int, H: int) -> Image.Image:
+        esc = max(W / img.width, H / img.height)
+        img = img.resize((int(img.width * esc) + 1, int(img.height * esc) + 1), Image.LANCZOS)
+        return img.crop(((img.width - W) // 2, (img.height - H) // 2, (img.width - W) // 2 + W,
+                         (img.height - H) // 2 + H))
+
+    def _enquadrar_foco(self, img: Image.Image, W: int, H: int, alvo=(0.68, 0.42)) -> Image.Image:
+        """Põe o ponto focal (a zona mais clara e saturada) à direita e ampliado; o texto fica com a esquerda."""
+        import numpy as np
+        a = np.asarray(img.convert("HSV").resize((160, 90)), dtype=np.float32)
+        peso = (a[..., 2] / 255) ** 2 * (0.3 + a[..., 1] / 255)
+        peso = np.where(peso > np.percentile(peso, 90), peso, 0)
+        if peso.sum() < 1e-6:
+            return self._cobrir(img, W, H)
+        ys, xs = np.mgrid[0:90, 0:160]
+        fx, fy = float((xs * peso).sum() / peso.sum() / 160), float((ys * peso).sum() / peso.sum() / 90)
+        if fx < 0.5:  # foco à esquerda: espelha para ficar do lado oposto ao texto
+            img, fx = img.transpose(Image.FLIP_LEFT_RIGHT), 1 - fx
+        # tamanho do foco → zoom para ele ocupar ~45% da altura
+        area = float((peso > 0).mean())
+        zoom = min(2.2, max(1.15, 0.30 / max(area, 0.02) ** 0.5))
+        esc = max(W / img.width, H / img.height) * zoom
+        grande = img.resize((int(img.width * esc), int(img.height * esc)), Image.LANCZOS)
+        # se o foco está perto da borda, estende a imagem com a cor média da borda (céu/espaço) em vez de o perder
+        borda = np.concatenate([np.asarray(grande)[[0, -1]].reshape(-1, 3), np.asarray(grande)[:, [0, -1]].reshape(-1, 3)])
+        tela = Image.new("RGB", (grande.width + 2 * W, grande.height + 2 * H), tuple(int(v) for v in np.median(borda, 0)))
+        tela.paste(grande, (W, H))
+        x0 = int(fx * grande.width - alvo[0] * W) + W
+        y0 = int(fy * grande.height - alvo[1] * H) + H
+        if max(x0 + W - (grande.width + W), W - x0, y0 + H - (grande.height + H), H - y0) > 0:  # suaviza a emenda
+            mascara = Image.new("L", tela.size, 0)
+            mascara.paste(255, (W + 12, H + 12, W + grande.width - 12, H + grande.height - 12))
+            fundo_liso = Image.new("RGB", tela.size, tela.getpixel((0, 0)))
+            tela = Image.composite(tela, fundo_liso, mascara.filter(ImageFilter.GaussianBlur(40)))
+        return tela.crop((x0, y0, x0 + W, y0 + H))
+
+    @staticmethod
+    def _sticker(spr: Image.Image, borda: int = 10) -> Image.Image:
+        """Contorno branco grosso à volta da personagem (o "recorte" que salta à vista nas miniaturas)."""
+        a = spr.getchannel("A")
+        grande = Image.new("RGBA", (spr.width + 4 * borda, spr.height + 4 * borda), (0, 0, 0, 0))
+        mascara = Image.new("L", grande.size, 0)
+        mascara.paste(a, (2 * borda, 2 * borda))
+        mascara = mascara.filter(ImageFilter.MaxFilter(2 * borda + 1)).point(lambda v: 255 if v > 20 else 0)
+        sombra = mascara.filter(ImageFilter.GaussianBlur(borda))
+        grande.paste((0, 0, 0, 160), (borda // 2, borda), sombra)
+        grande.paste((255, 255, 255, 255), (0, 0), mascara)
+        grande.alpha_composite(spr, (2 * borda, 2 * borda))
+        return grande
+
+    def _texto_mini(self, base: Image.Image, texto: str, x: int, largura: int, y_centro: float,
+                    tamanho: int = 190, uma_linha: bool = False) -> None:
+        """2 linhas no máximo: a 1ª branca, a 2ª (a palavra que dá o clique) no amarelo do canal."""
+        palavras = texto.upper().split()[:4]
+        if len(palavras) >= 3 and not uma_linha:
+            meio = (len(palavras) + 1) // 2
+            linhas = [" ".join(palavras[:meio]), " ".join(palavras[meio:])]
+        else:
+            linhas = [" ".join(palavras)]
+        imgs = [render_texto(l, tamanho, "#FFFFFF" if k == 0 and len(linhas) > 1 else "#FFD21F",
+                             largura_max=largura) for k, l in enumerate(linhas)]
+        total = sum(i.height for i in imgs) - 30 * (len(imgs) - 1)
+        y = y_centro - total / 2
+        for img in imgs:
+            # sombra dura por baixo para o texto "levantar" do fundo
+            sombra = Image.new("RGBA", img.size, (0, 0, 0, 0))
+            sombra.putalpha(img.getchannel("A").point(lambda v: int(v * 0.7)))
+            xx = (base.width - img.width) / 2 if uma_linha else x
+            colar(base, sombra.filter(ImageFilter.GaussianBlur(6)), xx + 8, y + 10)
+            colar(base, img, xx, y)
+            y += img.height - 30
+
+    def _miniatura(self, pasta: Path, cenas_cine, texto: str) -> Path:
+        """Miniaturas 1280x720 seguindo os padrões dos vídeos mais vistos do nicho "E se…":
+        um foco gigante e luminoso sobre fundo escuro, 2–4 palavras em letra condensada com contorno,
+        e uma personagem com emoção forte. Gera também a variante B "antes/depois" para o teste A/B do YouTube."""
+        from .desenho import boneco
+        W, H = 1280, 720
+        quadro = self._frame_forte(pasta, cenas_cine)
+        if quadro is None:
+            quadro = Image.new("RGB", (W, H), (12, 14, 20))
+        def graduar(img: Image.Image) -> Image.Image:
+            img = ImageEnhance.Contrast(ImageEnhance.Color(img).enhance(1.7)).enhance(1.3)
+            img = ImageEnhance.Sharpness(img).enhance(1.6)
+            # brilho ("bloom") quente nas zonas claras: o foco parece emitir luz
+            from PIL import ImageChops
+            claro = img.point(lambda v: max(0, v - 140) * 2).filter(ImageFilter.GaussianBlur(30))
+            claro = ImageChops.multiply(claro, Image.new("RGB", img.size, (255, 140, 60)))
+            return ImageChops.screen(img, claro)
+
+        base = graduar(self._enquadrar_foco(quadro, W, H))
+        A = base.copy()
+        # escurece o lado do texto (esquerda) e a base, mantendo o foco luminoso à direita
+        sombra = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(sombra).polygon([(0, 0), (int(W * 0.62), 0), (int(W * 0.45), H), (0, H)], fill=200)
+        A.paste(Image.new("RGB", (W, H), (0, 0, 0)), mask=sombra.filter(ImageFilter.GaussianBlur(90)))
+        # personagem do canal, assustada, grande e recortada no canto inferior direito
+        spr = self._sticker(boneco("#C62828", "medo", altura=760), borda=12)
+        colar(A, spr, W - spr.width * 0.80, H - spr.height * 0.50)
+        self._texto_mini(A, texto, 46, int(W * 0.58), H * 0.47)
+        saida = pasta / "miniatura.jpg"
+        A.save(saida, quality=95)
+
+        # variante B: antes | depois — o foco ao centro, metade normal e metade "apagada" (fria e escura)
+        B = graduar(self._enquadrar_foco(quadro, W, H, alvo=(0.5, 0.40)))
+        depois = ImageEnhance.Brightness(ImageEnhance.Color(B).enhance(0.1)).enhance(0.28)
+        depois = Image.blend(depois, Image.new("RGB", (W, H), (10, 35, 90)), 0.3)
+        B.paste(depois.crop((W // 2, 0, W, H)), (W // 2, 0))
+        d = ImageDraw.Draw(B)
+        d.rectangle([W // 2 - 6, 0, W // 2 + 6, H], fill="#FFD21F")
+        self._texto_mini(B, texto, 0, W, H * 0.13, tamanho=125, uma_linha=True)
+        B.save(pasta / "miniatura_b.jpg", quality=95)
+        return saida

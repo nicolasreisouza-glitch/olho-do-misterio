@@ -94,6 +94,8 @@ class Config:
     gemini_model: str = "gemini-flash-latest"
 
     groq_api_key: str = ""
+    openrouter_api_key: str = ""
+    openrouter_model: str = "openrouter/free"
     groq_model: str = "llama-3.3-70b-versatile"
 
     # --- Mídia grátis (Modelo C / agente) ---
@@ -130,7 +132,10 @@ class Config:
     visual_estilo: str = ""         # estilo fixo das ilustrações de IA do canal (em inglês)
 
     # --- Voz ---
-    tts_provider: str = "auto"  # auto | elevenlabs | edge | espeak | none
+    tts_provider: str = "auto"  # auto | gemini | elevenlabs | edge | espeak | none
+    gemini_tts_model: str = "gemini-2.5-flash-preview-tts"
+    gemini_tts_voice: str = "Algenib"
+    gemini_tts_wpm: float = 145.0  # ritmo alvo (palavras/minuto) depois do ajuste de tempo
     elevenlabs_api_key: str = ""
     elevenlabs_voice_id: str = "pNInz6obpgDQGcFmaJgB"  # "Adam" (voz grave)
     elevenlabs_model: str = "eleven_multilingual_v2"
@@ -175,7 +180,8 @@ class Config:
         return p if p.is_absolute() else self.root / p
 
     def has_llm(self) -> bool:
-        return any([self.anthropic_api_key, self.openai_api_key, self.gemini_api_key, self.groq_api_key]) \
+        return any([self.anthropic_api_key, self.openai_api_key, self.gemini_api_key, self.groq_api_key,
+                    self.openrouter_api_key]) \
             and self.llm_provider != "offline"
 
 
@@ -191,6 +197,8 @@ def load_config() -> Config:
         gemini_api_key=_get("GEMINI_API_KEY"),
         gemini_model=_get("GEMINI_MODEL", "gemini-flash-latest") or "gemini-flash-latest",
         groq_api_key=_get("GROQ_API_KEY"),
+        openrouter_api_key=_get("OPENROUTER_API_KEY"),
+        openrouter_model=_get("OPENROUTER_MODEL", "openrouter/free") or "openrouter/free",
         groq_model=_get("GROQ_MODEL", "llama-3.3-70b-versatile") or "llama-3.3-70b-versatile",
         pixabay_api_key=_get("PIXABAY_API_KEY"),
         pexels_api_key=_get("PEXELS_API_KEY"),
@@ -222,6 +230,9 @@ def load_config() -> Config:
         agente_duracao=_get_int("AGENTE_DURACAO", 45),
         visual_estilo=_get("VISUAL_ESTILO"),
         tts_provider=_get("TTS_PROVIDER", "auto").lower() or "auto",
+        gemini_tts_model=_get("GEMINI_TTS_MODEL", "gemini-2.5-flash-preview-tts") or "gemini-2.5-flash-preview-tts",
+        gemini_tts_voice=_get("GEMINI_TTS_VOICE", "Algenib") or "Algenib",
+        gemini_tts_wpm=float(_get("GEMINI_TTS_WPM", "145") or 145),
         elevenlabs_api_key=_get("ELEVENLABS_API_KEY"),
         elevenlabs_voice_id=_get("ELEVENLABS_VOICE_ID", "pNInz6obpgDQGcFmaJgB") or "pNInz6obpgDQGcFmaJgB",
         elevenlabs_model=_get("ELEVENLABS_MODEL", "eleven_multilingual_v2") or "eleven_multilingual_v2",
