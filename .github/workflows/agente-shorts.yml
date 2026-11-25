@@ -84,7 +84,7 @@ jobs:
                   if s_ > agora + dt.timedelta(minutes=40) and not feito(s_):
                       alvo, modo = s_, "agendado"; break
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              if alvo is None or (modo == "agendado" and alvo - agora > dt.timedelta(hours=11)):
+              if alvo is None or (modo == "agendado" and alvo - agora > dt.timedelta(hours=24)):
                   print(f"{canal}: nada a fazer (o próximo horário já tem vídeo ou ainda falta muito)")
                   f.write("correr=false\nslot=\nmodo=\n")
               else:
