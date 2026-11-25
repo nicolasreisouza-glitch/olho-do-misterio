@@ -559,9 +559,9 @@ Roteiro: {texto}
 - "texto_miniatura": 2 a 3 palavras GIGANTES para a miniatura, que NÃO repitam palavras do título (mesma
   promessa, outras palavras; ex.: "ELE SOBREVIVEU?", "8 MINUTOS DEPOIS"); cria tensão ou urgência; um número, nome
   ou data vale mais que um adjetivo; a palavra mais forte fica no FIM (vai a amarelo);
-- "foco_miniatura": pesquisa em INGLÊS (2 a 3 palavras) num banco de fotos para o objeto focal da miniatura — o
-  próprio assunto do título — com o contexto que dá fundo escuro e dramático (ex.: "sun space", "solar flare",
-  "frozen earth space", "black hole", "tsunami wave night");
+- "foco_miniatura": DUAS pesquisas em INGLÊS separadas por ";" (2 a 3 palavras cada) num banco de fotos para o
+  objeto focal da miniatura — a 1ª é o próprio sujeito do título, a 2ª a consequência — com o contexto que dá fundo
+  escuro e dramático (ex.: "sun space; frozen earth space", "solar flare; dark earth", "black hole; galaxy");
 - "descricao": 2–3 frases (a 1ª com a palavra-chave) + uma pergunta para os comentários;
 - "tags": 8 a 12 termos do mais específico ao mais amplo; "hashtags": 3.
 Responde: {{"palavra_chave": "", "titulo": "", "texto_miniatura": "", "foco_miniatura": "", "descricao": "", "tags": [],
@@ -588,7 +588,7 @@ Responde: {{"palavra_chave": "", "titulo": "", "texto_miniatura": "", "foco_mini
         tags = ajustar_tags(([palavra] if palavra else []) + [str(t) for t in dados.get("tags", [])])
         return {"titulo": titulo, "descricao": descricao, "tags": tags, "palavra_chave": palavra,
                 "texto_miniatura": " ".join(emoji_safe(str(dados.get("texto_miniatura") or "")).upper().split()[:3]),
-                "foco_miniatura": re.sub(r"[^A-Za-z ]", "", str(dados.get("foco_miniatura") or ""))[:40].strip()}
+                "foco_miniatura": re.sub(r"[^A-Za-z ;]", "", str(dados.get("foco_miniatura") or ""))[:80].strip()}
 
     # ---------------------------------------------------------- miniatura
     def _frame_forte(self, pasta: Path, cenas_cine, titulo: str = "", foco: str = "") -> Image.Image | None:
@@ -621,19 +621,22 @@ Responde: {{"palavra_chave": "", "titulo": "", "texto_miniatura": "", "foco_mini
             if melhor_clip:
                 finalistas.append(melhor_clip)
         finalistas.sort(key=lambda x: -x[0])
-        finalistas = [img for _, img in finalistas[:6]]
-        # fotos de alta resolução do objeto focal, procuradas só para a miniatura (como fazem os canais grandes)
-        if foco and self.fontes.tem_pixabay:
+        do_video = [img for _, img in finalistas[:2]]
+        # fotos de alta resolução do objeto focal, procuradas só para a miniatura (como fazem os canais grandes);
+        # vêm primeiro: uma foto HD vende mais do que um quadro de vídeo
+        fotos = []
+        for consulta in [c.strip() for c in foco.split(";") if c.strip()][:2] if self.fontes.tem_pixabay else []:
             try:
-                for c in self.fontes.pixabay_fotos(foco, 6)[:6]:
+                for c in self.fontes.pixabay_fotos(consulta, 5)[:5]:
                     try:
                         img = Image.open(self.fontes.baixar(c)).convert("RGB")
                         if img.width >= 1200:
-                            finalistas.append(img)
+                            fotos.append(img)
                     except Exception:  # noqa: BLE001
                         continue
             except Exception as exc:  # noqa: BLE001
                 log.info(f"   fotos para a miniatura indisponíveis ({str(exc)[:60]})")
+        finalistas = fotos[:10] + do_video
         if not finalistas:
             fonte_img = next((c.arquivo for c in cenas_cine[:6] if getattr(c, "tipo", "") == "imagem"), None)
             return Image.open(fonte_img).convert("RGB") if fonte_img else None
@@ -648,8 +651,9 @@ Responde: {{"palavra_chave": "", "titulo": "", "texto_miniatura": "", "foco_mini
             r = self.llm.json(f"""Miniatura de YouTube para o vídeo "{titulo}".
 A imagem mostra {len(finalistas)} quadros numerados. Escolhe o que dá a melhor miniatura com alta taxa de cliques:
 UM objeto focal claro e ligado DIRETAMENTE ao tema do título (o próprio objeto de que o título fala), luminoso,
-nítido, realista, com fundo simples e escuro; evita animais, pessoas genéricas, ruas, lojas, ilustrações de baixa
-qualidade, imagens borradas, confusas ou que só têm relação indireta com o título.
+nítido, realista, com fundo simples e escuro; prefere fotos HD reais. REJEITA animações ou renders de baixa
+qualidade (cores chapadas, aspeto de desenho), animais, pessoas genéricas, ruas, lojas, imagens borradas, confusas ou
+que só têm relação indireta com o título.
 Responde: {{"escolha": número, "motivo": "..."}}""", self.system, imagens=[folha]) or {}
             try:
                 n = int(r.get("escolha", 1))
@@ -778,7 +782,7 @@ Responde: {{"escolha": número, "motivo": "..."}}""", self.system, imagens=[folh
 
         # variante B: antes | depois — o foco ao centro, metade normal e metade "apagada" (fria e escura)
         B = graduar(self._enquadrar_foco(quadro, W, H, alvo=(0.5, 0.56), altura_foco=0.72))
-        depois = ImageEnhance.Brightness(ImageEnhance.Color(B).enhance(0.1)).enhance(0.28)
+        depois = ImageEnhance.Brightness(ImageEnhance.Color(B).enhance(0.1)).enhance(0.5)
         depois = Image.blend(depois, Image.new("RGB", (W, H), (10, 35, 90)), 0.3)
         B.paste(depois.crop((W // 2, 0, W, H)), (W // 2, 0))
         d = ImageDraw.Draw(B)
