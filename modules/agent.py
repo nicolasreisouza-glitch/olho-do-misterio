@@ -399,7 +399,8 @@ ESTRUTURA MAGNÉTICA:
 3. FECHAMENTO (última cena): revelação/virada final + frase marcante que volta ao gancho (loop) ou provoca comentário.
 Escreva números como seriam falados. Cada cena precisa de um visual concreto e diferente das outras.
 Use ponto final para criar pausas (vírgulas quase não pausam na voz). Frases de até 25 palavras.
-Pedido de like/inscrição: no máximo um, só na última cena (ou nenhum). A última frase deve fazer o espectador querer
+Nada de "se inscreve"/"deixa o like" (corta a retenção). A ÚLTIMA frase pede um comentário de UMA só palavra
+ligado ao tema (ex.: "Comenta SIM se sabias disto", "Comenta a palavra MISTÉRIO") e deixa o espectador com vontade de
 rever o início (loop).
 Fórmulas de gancho para a cena 1 e para os ganchos_alternativos: {json.dumps(FORMULAS_GANCHO, ensure_ascii=False)}
 
@@ -786,16 +787,17 @@ Reprove só por problema grave.""", self.system, imagens=[tira]) or {}
 Roteiro: {texto}
 Regras de SEO para Shorts:
 - "palavra_chave": o termo que alguém pesquisaria para achar este vídeo (ex.: nome do lugar/caso);
-- "titulo": até 60 caracteres, com a palavra-chave nos primeiros 40; gera curiosidade sem mentir e sem repetir
-  a primeira frase do vídeo; no máximo 2 palavras em MAIÚSCULAS; pode ter 1 emoji no fim;
+- "titulo": CURTO, no máximo 6 palavras (até 50 caracteres), com a palavra-chave em MAIÚSCULAS; gera curiosidade
+  sem mentir e sem repetir a primeira frase do vídeo; no máximo 2 palavras em MAIÚSCULAS; pode ter 1 emoji no fim;
 - "descricao": a 1ª frase (os primeiros 150 caracteres, que aparecem antes do "mais") contém a palavra-chave e
   reforça o gancho; depois 1 ou 2 frases + uma pergunta para os comentários;
 - "tags": 5 a 8 termos, do mais específico ao mais amplo, cada um com até 30 caracteres;
-- "hashtags": 3 a 5, incluindo #shorts.
+- "hashtags": 2 a 3 MUITO específicas do nicho/tema (hashtags genéricas confundem o público-alvo); #shorts é posto
+  à parte.
 Responda: {{"palavra_chave": "...", "titulo": "...", "descricao": "...", "tags": ["..."], "hashtags": ["#shorts"]}}""",
                               self.system) or {}
         titulo = ajustar_titulo(str(dados.get("titulo") or roteiro["titulo"]))
-        hashtags = [h if str(h).startswith("#") else f"#{h}" for h in dados.get("hashtags", [])][:5] or ["#shorts"]
+        hashtags = [h if str(h).startswith("#") else f"#{h}" for h in dados.get("hashtags", [])][:3] or ["#shorts"]
         hashtags = [re.sub(r"\s+", "", h) for h in hashtags]
         if "#shorts" not in [h.lower() for h in hashtags]:
             hashtags.append("#shorts")
