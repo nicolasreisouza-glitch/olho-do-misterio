@@ -41,7 +41,7 @@
       "views": 1135,
       "likes": 45,
       "comentarios": 1,
-      "atualizado": "2026-11-25T09:01"
+      "atualizado": "2026-11-25T13:34"
     }
   },
   {
@@ -119,7 +119,7 @@
       "views": 1186,
       "likes": 31,
       "comentarios": 2,
-      "atualizado": "2026-11-25T09:01"
+      "atualizado": "2026-11-25T13:34"
     }
   },
   {
@@ -142,10 +142,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 357,
-      "likes": 5,
+      "views": 359,
+      "likes": 6,
       "comentarios": 0,
-      "atualizado": "2026-11-25T09:01"
+      "atualizado": "2026-11-25T13:34"
     }
   },
   {
@@ -171,7 +171,7 @@
       "views": 1158,
       "likes": 42,
       "comentarios": 0,
-      "atualizado": "2026-11-25T09:01"
+      "atualizado": "2026-11-25T13:34"
     }
   },
   {
@@ -194,10 +194,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 1178,
+      "views": 1180,
       "likes": 32,
       "comentarios": 1,
-      "atualizado": "2026-11-25T09:01"
+      "atualizado": "2026-11-25T13:34"
     }
   },
   {
@@ -217,6 +217,30 @@
     "youtube": {
       "id": "Q9lGEQCIvBo",
       "url": "https://youtube.com/shorts/Q9lGEQCIvBo",
+      "privacidade": "private"
+    },
+    "stats": {
+      "views": 108,
+      "likes": 6,
+      "comentarios": 0,
+      "atualizado": "2026-11-25T13:34"
+    }
+  },
+  {
+    "data": "2026-11-25T13:41",
+    "tema": "A origem real do som dos passos na neve nos filmes",
+    "titulo": "O som da NEVE nos filmes 🤫",
+    "nota_roteiro": 8.8,
+    "revisao": {
+      "aprovado": true,
+      "nota": 9.0,
+      "problemas": [],
+      "cenas_ruins": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_som-de-neve-nos-filmes_20261125-133534.mp4",
+    "youtube": {
+      "id": "LjMRDfaHgSI",
+      "url": "https://youtube.com/shorts/LjMRDfaHgSI",
       "privacidade": "private"
     }
   }
