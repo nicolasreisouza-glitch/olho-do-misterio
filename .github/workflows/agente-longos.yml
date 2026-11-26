@@ -1,9 +1,14 @@
 name: Agente de Vídeos Longos
 
 # Vídeos longos 16:9 em 1080p60: "E se…?" (perfil ese) e batalhas animadas (perfil guerra).
-# Por agora só corre à mão (Actions → Agente de Vídeos Longos → Run workflow). Sem publicar, o vídeo e as
-# miniaturas ficam em Artifacts para revisão. A agenda automática liga-se quando os canais forem aprovados.
+# Todos os dias, de manhã, cada canal cria o vídeo e sobe-o em PRIVADO com hora marcada: o próprio YouTube
+# publica-o às 12:00 de Lisboa (o agendador do GitHub atrasa horas; assim o atraso não importa).
+# Se a 1.ª tentativa falhar ou o GitHub a saltar, a das 08:23 UTC tenta de novo (a guarda evita vídeos a dobrar).
+# Canal sem token do YouTube (segredo YOUTUBE_TOKEN_JSON_ESE / _GUERRA) é saltado nos horários automáticos.
 on:
+  schedule:
+    - cron: "23 5 * * *"
+    - cron: "23 8 * * *"
   workflow_dispatch:
     inputs:
       perfil:
@@ -19,22 +24,25 @@ on:
         type: boolean
         default: false
       publicar_em:
-        description: "Opcional: hora de publicação, ex. 2026-11-28T18:00Z (sobe já em privado)"
+        description: "Opcional: hora de publicação, ex. 2026-11-28T12:00Z (sobe já em privado)"
         required: false
-
-concurrency:
-  group: agente-longos-${{ inputs.perfil }}
-  cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
   longo:
+    strategy:
+      fail-fast: false
+      matrix:
+        perfil: ${{ github.event_name == 'workflow_dispatch' && fromJSON(format('["{0}"]', inputs.perfil)) || fromJSON('["ese","guerra"]') }}
+    concurrency:
+      group: agente-longos-${{ matrix.perfil }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 300
     env:
-      PERFIL: ${{ inputs.perfil }}
+      PERFIL: ${{ matrix.perfil }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -46,16 +54,56 @@ jobs:
       CONTATO_UA: ${{ secrets.CONTATO_UA }}
       IDIOMA: ${{ vars.IDIOMA }}
       GEMINI_TTS_VOICE: ${{ vars.GEMINI_TTS_VOICE }}
-      AGENTE_MEMORIA: estado/memoria.json
-      RENDER_PRESET: medium
       RENDER_WORKERS: "4"
       PYTHONUNBUFFERED: "1"
       NO_COLOR: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 200
+
+      - name: Guarda (horário de hoje já tem vídeo? canal ligado?)
+        id: guarda
+        env:
+          EVENTO: ${{ github.event_name }}
+          EM_MANUAL: ${{ inputs.publicar_em }}
+          TOKEN_ESE: ${{ secrets.YOUTUBE_TOKEN_JSON_ESE }}
+          TOKEN_GUERRA: ${{ secrets.YOUTUBE_TOKEN_JSON_GUERRA }}
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+          from datetime import datetime, timedelta, timezone
+          from zoneinfo import ZoneInfo
+          perfil, evento = os.environ["PERFIL"], os.environ["EVENTO"]
+          token = os.environ["TOKEN_GUERRA" if perfil == "guerra" else "TOKEN_ESE"]
+          saida = open(os.environ["GITHUB_OUTPUT"], "a")
+          if evento != "schedule":
+              saida.write(f"correr=true\nslot={os.environ.get('EM_MANUAL', '')}\ntem_token={'1' if token else ''}\n")
+              raise SystemExit(0)
+          if not token:
+              print(f"Canal {perfil} ainda não ligado ao YouTube: nada a fazer.")
+              saida.write("correr=false\n")
+              raise SystemExit(0)
+          # próximo 12:00 de Lisboa com pelo menos 1 hora de margem (o vídeo tem de estar no YouTube antes)
+          agora = datetime.now(timezone.utc)
+          lisboa = ZoneInfo("Europe/Lisbon")
+          alvo = datetime.now(lisboa).replace(hour=12, minute=0, second=0, microsecond=0)
+          if alvo.astimezone(timezone.utc) - agora < timedelta(hours=1):
+              alvo += timedelta(days=1)
+          slot = alvo.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+          feito = subprocess.run(["git", "log", "--since=3 days ago", "--format=%s",
+                                  f"--grep=longo ({perfil}) ✓ slot={slot}"], capture_output=True, text=True).stdout
+          if feito.strip():
+              print(f"{perfil}: o horário {slot} já tem vídeo; nada a fazer.")
+              saida.write("correr=false\n")
+          else:
+              print(f"{perfil}: a preparar o vídeo das {slot} (12:00 Lisboa)")
+              saida.write(f"correr=true\nslot={slot}\ntem_token=1\n")
+          PY
 
       # token do canal longo: YOUTUBE_TOKEN_JSON_ESE ou YOUTUBE_TOKEN_JSON_GUERRA
       - name: Credenciais do YouTube
+        if: steps.guarda.outputs.correr == 'true'
         env:
           TOKEN_ESE: ${{ secrets.YOUTUBE_TOKEN_JSON_ESE }}
           TOKEN_GUERRA: ${{ secrets.YOUTUBE_TOKEN_JSON_GUERRA }}
@@ -63,24 +111,28 @@ jobs:
           mkdir -p credenciais
           if [ "$PERFIL" = "guerra" ]; then TOKEN="$TOKEN_GUERRA"; else TOKEN="$TOKEN_ESE"; fi
           if [ -n "$TOKEN" ]; then
-            printf '%s' "$TOKEN" > credenciais/youtube_token.json
+            printf '%s' "$TOKEN" > "credenciais/youtube_token_${PERFIL}.json"
             echo "YouTube ($PERFIL): token encontrado"
           else
             echo "::warning::Canal $PERFIL sem token do YouTube: o vídeo é criado e fica em Artifacts."
           fi
 
       - uses: actions/setup-python@v5
+        if: steps.guarda.outputs.correr == 'true'
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Instalar FFmpeg
+        if: steps.guarda.outputs.correr == 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Instalar dependências
+        if: steps.guarda.outputs.correr == 'true'
         run: pip install -r requirements.txt "faster-whisper>=1.0"
 
       - name: Cache do modelo de legendas (Whisper)
+        if: steps.guarda.outputs.correr == 'true'
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
@@ -88,22 +140,24 @@ jobs:
 
       - name: Criar o vídeo longo
         id: rodar
+        if: steps.guarda.outputs.correr == 'true'
         env:
           TEMA: ${{ inputs.tema }}
-          PUBLICAR: ${{ inputs.publicar }}
-          EM: ${{ inputs.publicar_em }}
+          PUBLICAR: ${{ github.event_name == 'schedule' || inputs.publicar }}
+          SLOT: ${{ steps.guarda.outputs.slot }}
         run: |
           ARGS=(--perfil "$PERFIL")
           if [ -n "$TEMA" ]; then ARGS+=(--tema "$TEMA"); fi
           if [ "$PUBLICAR" != "true" ]; then ARGS+=(--nao-publicar); fi
-          if [ -n "$EM" ]; then ARGS+=(--publicar-em "$EM"); fi
-          python main.py longo "${ARGS[@]}"
+          # sobe já em privado e o YouTube publica à hora certa
+          if [ -n "$SLOT" ]; then ARGS+=(--publicar-em "$SLOT"); fi
+          python main.py --canal "$PERFIL" longo "${ARGS[@]}"
 
       - name: Guardar o vídeo e as miniaturas (Actions → esta execução → Artifacts)
-        if: always()
+        if: always() && steps.guarda.outputs.correr == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: longo-${{ inputs.perfil }}-${{ github.run_number }}
+          name: longo-${{ matrix.perfil }}-${{ github.run_number }}
           path: |
             output/longo_*.mp4
             output/longo_*/miniatura*.jpg
@@ -111,19 +165,18 @@ jobs:
             output/longo_*/roteiro.json
             output/longo_*/revisao.json
             output/longo_*/legendas.srt
-          retention-days: 14
+          retention-days: 7
           if-no-files-found: ignore
 
       - name: Salvar a memória do agente
-        if: always()
+        if: always() && steps.guarda.outputs.correr == 'true'
         run: |
           git config user.name "agente-shorts"
           git config user.email "agente-shorts@users.noreply.github.com"
-          if ls estado/memoria_*.json >/dev/null 2>&1; then
-            git add estado/memoria_*.json
-            git commit -m "memória do agente longo ($PERFIL) ${{ steps.rodar.outcome == 'success' && '✓' || '✗' }} [skip ci]" || exit 0
-            for tentativa in 1 2 3; do
-              git pull --rebase -q && git push && break
-              sleep 5
-            done
-          fi
+          git add estado/memoria_*.json 2>/dev/null || true
+          # ✓ = correu bem (o horário fica com vídeo); ✗ = falhou (a tentativa seguinte volta a tentar)
+          git commit --allow-empty -q -m "memória do agente longo ($PERFIL) ${{ steps.rodar.outcome == 'success' && '✓' || '✗' }} slot=${{ steps.guarda.outputs.slot }} [skip ci]"
+          for tentativa in 1 2 3 4; do
+            git pull --rebase -q && git push -q && break
+            sleep $((tentativa * 5))
+          done
