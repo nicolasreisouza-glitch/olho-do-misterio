@@ -38,10 +38,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 1143,
+      "views": 1144,
       "likes": 45,
       "comentarios": 1,
-      "atualizado": "2026-11-26T14:17"
+      "atualizado": "2026-11-26T23:14"
     }
   },
   {
@@ -119,7 +119,7 @@
       "views": 1183,
       "likes": 31,
       "comentarios": 2,
-      "atualizado": "2026-11-26T14:17"
+      "atualizado": "2026-11-26T23:14"
     }
   },
   {
@@ -142,10 +142,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 382,
+      "views": 380,
       "likes": 6,
       "comentarios": 0,
-      "atualizado": "2026-11-26T14:17"
+      "atualizado": "2026-11-26T23:14"
     }
   },
   {
@@ -171,7 +171,7 @@
       "views": 1215,
       "likes": 45,
       "comentarios": 0,
-      "atualizado": "2026-11-26T14:17"
+      "atualizado": "2026-11-26T23:14"
     }
   },
   {
@@ -197,7 +197,7 @@
       "views": 1214,
       "likes": 33,
       "comentarios": 1,
-      "atualizado": "2026-11-26T14:17"
+      "atualizado": "2026-11-26T23:14"
     }
   },
   {
@@ -220,10 +220,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 257,
+      "views": 267,
       "likes": 11,
       "comentarios": 0,
-      "atualizado": "2026-11-26T14:17"
+      "atualizado": "2026-11-26T23:14"
     }
   },
   {
@@ -244,10 +244,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 5,
+      "views": 8,
       "likes": 1,
-      "comentarios": 1,
-      "atualizado": "2026-11-26T14:17"
+      "comentarios": 0,
+      "atualizado": "2026-11-26T23:14"
     }
   },
   {
@@ -268,10 +268,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 70,
-      "likes": 5,
+      "views": 657,
+      "likes": 19,
       "comentarios": 0,
-      "atualizado": "2026-11-26T14:17"
+      "atualizado": "2026-11-26T23:14"
     }
   },
   {
@@ -294,10 +294,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 0,
-      "likes": 0,
+      "views": 416,
+      "likes": 17,
       "comentarios": 0,
-      "atualizado": "2026-11-26T14:17"
+      "atualizado": "2026-11-26T23:14"
     }
   },
   {
@@ -317,6 +317,30 @@
     "youtube": {
       "id": "rHiKBf7-qCI",
       "url": "https://youtube.com/shorts/rHiKBf7-qCI",
+      "privacidade": "private"
+    },
+    "stats": {
+      "views": 0,
+      "likes": 0,
+      "comentarios": 0,
+      "atualizado": "2026-11-26T23:14"
+    }
+  },
+  {
+    "data": "2026-11-26T23:16",
+    "tema": "Por que os livros antigos têm aquela capa com relevo e o cheiro característico?",
+    "titulo": "Por que o CHEIRO de livro velho vicia? 📚",
+    "nota_roteiro": 9.4,
+    "revisao": {
+      "aprovado": true,
+      "nota": 9.0,
+      "problemas": [],
+      "cenas_ruins": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_cheiro-de-livro-velho_20261126-231448.mp4",
+    "youtube": {
+      "id": "51xlw6kmi20",
+      "url": "https://youtube.com/shorts/51xlw6kmi20",
       "privacidade": "private"
     }
   }
