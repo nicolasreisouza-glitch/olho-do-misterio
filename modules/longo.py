@@ -194,6 +194,10 @@ class AgenteLongo(Agente):
                 from .render import gravar
                 r = RenderizadorDesenho(self.cfg, cenas_cine, narr.palavras, total, self.perfil_id,
                                         self.cfg.highlight_color)
+                if self.perfil_id != "guerra":
+                    intro = 1 if roteiro["capitulos"] and roteiro["capitulos"][0]["cena"] == 0 else 0
+                    r.capitulos = {c["cena"]: (n + 1 - intro, c["titulo"]) for n, c in enumerate(roteiro["capitulos"])
+                                   if 0 < c["cena"] < len(cenas_cine)}
                 # história antiga/medieval: troca cenários modernos por cidades antigas e acampamentos
                 ctx = f"{roteiro.get('contexto', '')} {roteiro['titulo']}"
                 anos = [int(x) for x in re.findall(r"\b(\d{3,4})\b", ctx)]

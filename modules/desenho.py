@@ -611,7 +611,14 @@ class RenderizadorDesenho(Renderizador):
         super().__init__(cfg, cenas, palavras, np.zeros(1, dtype=np.float32), duracao, cor_destaque)
         self.estilo = estilo
         self._fundos: dict[int, Image.Image] = {}
-        self._overlays = [Image.new("RGBA", (self.W, self.H), (0, 0, 0, 0))]  # sem grão: o estilo é limpo
+        # acabamento: só uma vinheta suave (sem grão: o estilo é limpo) — dá profundidade e prende o olhar ao centro
+        yy, xx = np.mgrid[0:self.H, 0:self.W].astype(np.float32)
+        d = np.sqrt(((xx - self.W / 2) / (self.W * 0.6)) ** 2 + ((yy - self.H / 2) / (self.H * 0.6)) ** 2)
+        alfa = (np.clip((d - 0.62) / 0.75, 0, 1) ** 1.8 * 105).astype(np.uint8)
+        vinheta = np.zeros((self.H, self.W, 4), np.uint8)
+        vinheta[..., 3] = alfa
+        self._overlays = [Image.fromarray(vinheta, "RGBA")]
+        self.capitulos: dict[int, tuple[int, str]] = {}  # índice da cena → (número, título): título no canto
 
     # o fundo estático de cada cena (mapa, cenário, papel) é desenhado uma vez
     def _fundo(self, cena: CenaDesenho) -> Image.Image:
@@ -722,6 +729,66 @@ class RenderizadorDesenho(Renderizador):
             colar(quadro, img, (self.W - img.width) / 2, self.H * 0.865 - img.height / 2)
             return
 
+    def _etiqueta(self, texto: str, tamanho: int, cor_texto: str) -> Image.Image:
+        txt = render_texto(texto, tamanho, cor_texto, largura_max=int(self.W * 0.6))
+        caixa = txt.getchannel("A").point(lambda v: 255 if v > 90 else 0).getbbox()
+        if caixa:
+            txt = txt.crop(caixa)
+        pad_x, pad_y, barra = 30, 16, 10
+        img = Image.new("RGBA", (txt.width + 2 * pad_x + barra, txt.height + 2 * pad_y), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(img)
+        dr.rounded_rectangle([0, 0, img.width - 1, img.height - 1], radius=18, fill=(8, 10, 18, 185))
+        dr.rounded_rectangle([0, 0, barra + 8, img.height - 1], radius=18, fill=self.cor_destaque)
+        dr.rectangle([barra, 0, barra + 10, img.height - 1], fill=(8, 10, 18, 185))
+        img.alpha_composite(txt, (barra + pad_x, pad_y))
+        return img
+
+    def _destaque(self, quadro: Image.Image, cena, t: float) -> None:
+        if not cena.destaque:
+            return
+        tl = t - (cena.inicio + 0.15)
+        if tl < 0:
+            return
+        img = self._cache_destaque.get(cena.indice)
+        if img is None:
+            img = self._etiqueta(cena.destaque.upper(), 64, "#FFFFFF")
+            self._cache_destaque[cena.indice] = img
+        e = ease(min(1.0, tl / 0.35))
+        restante = cena.fim - t
+        alfa = min(1.0, restante / 0.25) if restante < 0.25 else e
+        im = img if alfa >= 0.99 else img.copy()
+        if alfa < 0.99:
+            im.putalpha(im.getchannel("A").point(lambda v: int(v * alfa)))
+        colar(quadro, im, (self.W - im.width) / 2, self.H * 0.09 - 30 * (1 - e))
+
+    def quadro(self, t: float) -> Image.Image:
+        img = super().quadro(t)
+        # título do capítulo no canto superior esquerdo (entra a deslizar, fica 3,5 s), como nos documentários
+        for i, (n, titulo) in self.capitulos.items():
+            if i >= len(self.cenas):
+                continue
+            tl = t - self.cenas[i].inicio
+            if 0 <= tl < 3.8:
+                chave = ("cap", i)
+                et = self._cache_destaque.get(chave)
+                if et is None:
+                    topo = render_texto(f"CAPÍTULO {n}", 44, self.cor_destaque, largura_max=700)
+                    corpo = self._etiqueta(str(titulo).upper(), 60, "#FFFFFF")
+                    et = Image.new("RGBA", (max(topo.width, corpo.width), topo.height + corpo.height - 4),
+                                   (0, 0, 0, 0))
+                    et.alpha_composite(topo, (6, 0))
+                    et.alpha_composite(corpo, (0, topo.height - 4))
+                    self._cache_destaque[chave] = et
+                entra = ease(min(1.0, tl / 0.5))
+                sai = min(1.0, (3.8 - tl) / 0.4)
+                x = 60 - (et.width + 80) * (1 - entra)
+                im = et
+                if sai < 1:
+                    im = et.copy()
+                    im.putalpha(im.getchannel("A").point(lambda v: int(v * sai)))
+                colar(img, im, x, 50)
+        return img
+
     @staticmethod
     def _entrada(tl: float, atraso: float) -> float:
         return ease_out_back(min(1.0, max(0.0, (tl - atraso) / 0.45)))
@@ -772,9 +839,10 @@ class RenderizadorDesenho(Renderizador):
             piscar = (tl + k * 0.7) % 3.1 < 0.12
             passo = int(tl * 6) % 4 if andar else 0
             spr = boneco(str(b.get("roupa") or ["#E8E2D0", "#F2C14E", "#7FB3D5"][k % 3]),
-                         str(b.get("expressao") or "normal"), bool(b.get("mulher")), 420,
+                         str(b.get("expressao") or "normal"), bool(b.get("mulher")), 480,
                          str(b.get("chapeu") or ""), 0, piscar, passo)
-            cx = self.W * (k + 1) / (n + 1) + (tl * 60 - 120 if andar else 0)
+            lugares = {1: [0.26 if cena.indice % 2 else 0.74], 2: [0.22, 0.78], 3: [0.16, 0.5, 0.84]}[n]
+            cx = self.W * lugares[k] + (tl * 60 - 120 if andar else 0)
             bob = 4 * math.sin(tl * 2 + k)
             self._colar_sprite(img, spr, cx, self.H * 0.9 + bob, self._entrada(tl, 0.1 + 0.2 * k))
 
@@ -793,6 +861,14 @@ class RenderizadorDesenho(Renderizador):
 
     def _cena_numero(self, img, cena, tl, dur):
         v = cena.visual
+        if not v.get("arquivo"):  # cenário desenhado: desfoca e escurece (o vídeo real já vem escurecido)
+            chave = ("num", cena.indice)
+            fundo_num = self._fundos.get(chave)
+            if fundo_num is None:
+                fundo_num = Image.blend(img.filter(ImageFilter.GaussianBlur(14)),
+                                        Image.new("RGB", img.size, (8, 10, 22)), 0.55)
+                self._fundos[chave] = fundo_num
+            img.paste(fundo_num)
         try:
             alvo = float(str(v.get("valor", 0)).replace(".", "").replace(",", ".").replace(" ", ""))
         except ValueError:
@@ -853,17 +929,23 @@ class RenderizadorDesenho(Renderizador):
                 continue
         if not itens:
             return
-        tit = render_texto(str(v.get("titulo") or "").upper(), 64, "#FFFFFF", largura_max=int(self.W * 0.8))
-        colar(img, tit, (self.W - tit.width) / 2, self.H * 0.1)
+        tit = render_texto(str(v.get("titulo") or "").upper(), 72, "#FFFFFF", largura_max=int(self.W * 0.8))
+        colar(img, tit, (self.W - tit.width) / 2, self.H * 0.08)
         itens = [(r, abs(x)) for r, x in itens]  # valores negativos (ex.: temperaturas) viram altura positiva
         mx = max(x for _, x in itens) or 1
         d = ImageDraw.Draw(img)
-        larg = self.W * 0.7 / len(itens)
+        cores = [self.cor_destaque, "#FF8A3D", "#7FB3D5", "#E07A5F", "#81B29A"]
+        base, alt_max = self.H * 0.70, self.H * 0.44
+        larg = self.W * 0.66 / len(itens)
+        d.line([self.W * 0.15, base + 2, self.W * 0.85, base + 2], fill=(255, 255, 255), width=4)
         for k, (rot, val) in enumerate(itens):
-            h = self.H * 0.5 * (val / mx) * ease(min(1.0, max(0.0, (tl - 0.2 * k) / 1.0)))
-            x = self.W * 0.15 + k * larg + larg * 0.15
-            d.rectangle([x, self.H * 0.8 - h, x + larg * 0.7, self.H * 0.8], fill=(240, 236, 220))
-            r = render_texto(rot.upper(), 36, "#FFFFFF", largura_max=int(larg * 0.95))
-            colar(img, r, x + larg * 0.35 - r.width / 2, self.H * 0.82)
-            n = render_texto(f"{val:,.0f}".replace(",", "."), 40, self.cor_destaque, largura_max=int(larg))
-            colar(img, n, x + larg * 0.35 - n.width / 2, self.H * 0.8 - h - n.height - 6)
+            h = alt_max * (val / mx) * ease(min(1.0, max(0.0, (tl - 0.25 * k) / 1.0)))
+            x = self.W * 0.17 + k * larg + larg * 0.14
+            w = larg * 0.72
+            if h > 4:
+                d.rounded_rectangle([x + 8, base - h + 10, x + w + 8, base + 8], radius=16, fill=(0, 0, 0))  # sombra
+                d.rounded_rectangle([x, base - h, x + w, base], radius=16, fill=cores[k % len(cores)])
+            r = render_texto(rot.upper(), 44, "#FFFFFF", largura_max=int(larg * 0.95))
+            colar(img, r, x + w / 2 - r.width / 2, base + 16)
+            n = render_texto(f"{val:,.0f}".replace(",", "."), 58, "#FFFFFF", largura_max=int(larg))
+            colar(img, n, x + w / 2 - n.width / 2, base - h - n.height - 4)
