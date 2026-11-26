@@ -38,10 +38,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 1140,
+      "views": 1143,
       "likes": 45,
       "comentarios": 1,
-      "atualizado": "2026-11-25T20:05"
+      "atualizado": "2026-11-26T03:00"
     }
   },
   {
@@ -119,7 +119,7 @@
       "views": 1186,
       "likes": 31,
       "comentarios": 2,
-      "atualizado": "2026-11-25T20:05"
+      "atualizado": "2026-11-26T03:00"
     }
   },
   {
@@ -142,10 +142,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 380,
+      "views": 382,
       "likes": 6,
       "comentarios": 0,
-      "atualizado": "2026-11-25T20:05"
+      "atualizado": "2026-11-26T03:00"
     }
   },
   {
@@ -171,7 +171,7 @@
       "views": 1156,
       "likes": 42,
       "comentarios": 0,
-      "atualizado": "2026-11-25T20:05"
+      "atualizado": "2026-11-26T03:00"
     }
   },
   {
@@ -194,10 +194,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 1176,
+      "views": 1177,
       "likes": 32,
       "comentarios": 1,
-      "atualizado": "2026-11-25T20:05"
+      "atualizado": "2026-11-26T03:00"
     }
   },
   {
@@ -220,10 +220,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 195,
+      "views": 226,
       "likes": 10,
       "comentarios": 0,
-      "atualizado": "2026-11-25T20:05"
+      "atualizado": "2026-11-26T03:00"
     }
   },
   {
@@ -244,10 +244,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 1,
-      "likes": 0,
-      "comentarios": 0,
-      "atualizado": "2026-11-25T20:05"
+      "views": 4,
+      "likes": 1,
+      "comentarios": 1,
+      "atualizado": "2026-11-26T03:00"
     }
   },
   {
@@ -265,6 +265,32 @@
     "youtube": {
       "id": "ggWa1KCIXPs",
       "url": "https://youtube.com/shorts/ggWa1KCIXPs",
+      "privacidade": "private"
+    },
+    "stats": {
+      "views": 1,
+      "likes": 0,
+      "comentarios": 0,
+      "atualizado": "2026-11-26T03:00"
+    }
+  },
+  {
+    "data": "2026-11-26T03:02",
+    "tema": "A origem do formato das teclas do teclado QWERTY",
+    "titulo": "Por que o TECLADO é assim? ⌨️",
+    "nota_roteiro": 9.4,
+    "revisao": {
+      "aprovado": true,
+      "nota": 9.0,
+      "problemas": [
+        "O quadro 6 apresenta um texto um pouco genérico no topo ('TRAVA'), mas cumpre bem a função de encerramento."
+      ],
+      "cenas_ruins": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_teclado-qwerty_20261126-030036.mp4",
+    "youtube": {
+      "id": "fBzWtAjRKb4",
+      "url": "https://youtube.com/shorts/fBzWtAjRKb4",
       "privacidade": "private"
     }
   }
