@@ -41,7 +41,7 @@
       "views": 1143,
       "likes": 45,
       "comentarios": 1,
-      "atualizado": "2026-11-26T03:00"
+      "atualizado": "2026-11-26T14:17"
     }
   },
   {
@@ -116,10 +116,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 1186,
+      "views": 1183,
       "likes": 31,
       "comentarios": 2,
-      "atualizado": "2026-11-26T03:00"
+      "atualizado": "2026-11-26T14:17"
     }
   },
   {
@@ -145,7 +145,7 @@
       "views": 382,
       "likes": 6,
       "comentarios": 0,
-      "atualizado": "2026-11-26T03:00"
+      "atualizado": "2026-11-26T14:17"
     }
   },
   {
@@ -168,10 +168,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 1156,
-      "likes": 42,
+      "views": 1215,
+      "likes": 45,
       "comentarios": 0,
-      "atualizado": "2026-11-26T03:00"
+      "atualizado": "2026-11-26T14:17"
     }
   },
   {
@@ -194,10 +194,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 1177,
-      "likes": 32,
+      "views": 1214,
+      "likes": 33,
       "comentarios": 1,
-      "atualizado": "2026-11-26T03:00"
+      "atualizado": "2026-11-26T14:17"
     }
   },
   {
@@ -220,10 +220,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 226,
-      "likes": 10,
+      "views": 257,
+      "likes": 11,
       "comentarios": 0,
-      "atualizado": "2026-11-26T03:00"
+      "atualizado": "2026-11-26T14:17"
     }
   },
   {
@@ -244,10 +244,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 4,
+      "views": 5,
       "likes": 1,
       "comentarios": 1,
-      "atualizado": "2026-11-26T03:00"
+      "atualizado": "2026-11-26T14:17"
     }
   },
   {
@@ -268,10 +268,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 1,
-      "likes": 0,
+      "views": 70,
+      "likes": 5,
       "comentarios": 0,
-      "atualizado": "2026-11-26T03:00"
+      "atualizado": "2026-11-26T14:17"
     }
   },
   {
@@ -291,6 +291,32 @@
     "youtube": {
       "id": "fBzWtAjRKb4",
       "url": "https://youtube.com/shorts/fBzWtAjRKb4",
+      "privacidade": "private"
+    },
+    "stats": {
+      "views": 0,
+      "likes": 0,
+      "comentarios": 0,
+      "atualizado": "2026-11-26T14:17"
+    }
+  },
+  {
+    "data": "2026-11-26T14:29",
+    "tema": "Como o Velcro foi inventado por causa de um passeio no mato?",
+    "titulo": "Como o VELCRO foi inventado? 🤯",
+    "nota_roteiro": 8.8,
+    "revisao": {
+      "aprovado": true,
+      "nota": 9.0,
+      "problemas": [
+        "O quadro 4 mostra um anzol de pesca em vez de ganchos microscópicos de velcro ou tecido, o que pode causar uma leve confusão visual rápida."
+      ],
+      "cenas_ruins": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_como-o-velcro-foi-inventado_20261126-142106.mp4",
+    "youtube": {
+      "id": "rHiKBf7-qCI",
+      "url": "https://youtube.com/shorts/rHiKBf7-qCI",
       "privacidade": "private"
     }
   }
