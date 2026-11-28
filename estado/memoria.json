@@ -41,7 +41,7 @@
       "views": 1144,
       "likes": 45,
       "comentarios": 1,
-      "atualizado": "2026-11-28T02:54"
+      "atualizado": "2026-11-28T13:30"
     }
   },
   {
@@ -119,7 +119,7 @@
       "views": 1186,
       "likes": 31,
       "comentarios": 2,
-      "atualizado": "2026-11-28T02:54"
+      "atualizado": "2026-11-28T13:30"
     }
   },
   {
@@ -145,7 +145,7 @@
       "views": 381,
       "likes": 6,
       "comentarios": 0,
-      "atualizado": "2026-11-28T02:54"
+      "atualizado": "2026-11-28T13:30"
     }
   },
   {
@@ -171,7 +171,7 @@
       "views": 1217,
       "likes": 45,
       "comentarios": 0,
-      "atualizado": "2026-11-28T02:54"
+      "atualizado": "2026-11-28T13:30"
     }
   },
   {
@@ -197,7 +197,7 @@
       "views": 1217,
       "likes": 33,
       "comentarios": 1,
-      "atualizado": "2026-11-28T02:54"
+      "atualizado": "2026-11-28T13:30"
     }
   },
   {
@@ -223,7 +223,7 @@
       "views": 270,
       "likes": 12,
       "comentarios": 0,
-      "atualizado": "2026-11-28T02:54"
+      "atualizado": "2026-11-28T13:30"
     }
   },
   {
@@ -247,7 +247,7 @@
       "views": 10,
       "likes": 1,
       "comentarios": 0,
-      "atualizado": "2026-11-28T02:54"
+      "atualizado": "2026-11-28T13:30"
     }
   },
   {
@@ -268,10 +268,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 1095,
-      "likes": 22,
+      "views": 1197,
+      "likes": 25,
       "comentarios": 0,
-      "atualizado": "2026-11-28T02:54"
+      "atualizado": "2026-11-28T13:30"
     }
   },
   {
@@ -294,10 +294,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 933,
-      "likes": 25,
+      "views": 1015,
+      "likes": 27,
       "comentarios": 1,
-      "atualizado": "2026-11-28T02:54"
+      "atualizado": "2026-11-28T13:30"
     }
   },
   {
@@ -320,10 +320,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 516,
-      "likes": 12,
-      "comentarios": 1,
-      "atualizado": "2026-11-28T02:54"
+      "views": 573,
+      "likes": 13,
+      "comentarios": 0,
+      "atualizado": "2026-11-28T13:30"
     }
   },
   {
@@ -344,10 +344,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 61,
-      "likes": 2,
+      "views": 151,
+      "likes": 10,
       "comentarios": 0,
-      "atualizado": "2026-11-28T02:54"
+      "atualizado": "2026-11-28T13:30"
     }
   },
   {
@@ -370,10 +370,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 1,
-      "likes": 0,
+      "views": 202,
+      "likes": 13,
       "comentarios": 0,
-      "atualizado": "2026-11-28T02:54"
+      "atualizado": "2026-11-28T13:30"
     }
   },
   {
@@ -395,6 +395,33 @@
     "youtube": {
       "id": "eFwjyZcLAOc",
       "url": "https://youtube.com/shorts/eFwjyZcLAOc",
+      "privacidade": "private"
+    },
+    "stats": {
+      "views": 1,
+      "likes": 0,
+      "comentarios": 0,
+      "atualizado": "2026-11-28T13:30"
+    }
+  },
+  {
+    "data": "2026-11-28T13:48",
+    "tema": "Por que usamos o símbolo da arroba (@) nos e-mails",
+    "titulo": "A ARROBA é muito antiga! 📜",
+    "nota_roteiro": 8.4,
+    "revisao": {
+      "aprovado": true,
+      "nota": 8.0,
+      "problemas": [
+        "O quadro 3 mostra um barril genérico que pode não representar com precisão o contexto histórico exato da unidade de medida na Espanha e Itália dos séculos XV e XVI.",
+        "O quadro 5 usa uma imagem moderna de smartphone que causa um leve anacronismo visual com o tema histórico."
+      ],
+      "cenas_ruins": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_a-origem-da-arroba_20261128-133743.mp4",
+    "youtube": {
+      "id": "PhKIdxBc1EA",
+      "url": "https://youtube.com/shorts/PhKIdxBc1EA",
       "privacidade": "private"
     }
   }
