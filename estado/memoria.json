@@ -41,7 +41,7 @@
       "views": 1144,
       "likes": 45,
       "comentarios": 1,
-      "atualizado": "2026-11-28T13:30"
+      "atualizado": "2026-11-28T21:51"
     }
   },
   {
@@ -119,7 +119,7 @@
       "views": 1186,
       "likes": 31,
       "comentarios": 2,
-      "atualizado": "2026-11-28T13:30"
+      "atualizado": "2026-11-28T21:51"
     }
   },
   {
@@ -145,7 +145,7 @@
       "views": 381,
       "likes": 6,
       "comentarios": 0,
-      "atualizado": "2026-11-28T13:30"
+      "atualizado": "2026-11-28T21:51"
     }
   },
   {
@@ -171,7 +171,7 @@
       "views": 1217,
       "likes": 45,
       "comentarios": 0,
-      "atualizado": "2026-11-28T13:30"
+      "atualizado": "2026-11-28T21:51"
     }
   },
   {
@@ -197,7 +197,7 @@
       "views": 1217,
       "likes": 33,
       "comentarios": 1,
-      "atualizado": "2026-11-28T13:30"
+      "atualizado": "2026-11-28T21:51"
     }
   },
   {
@@ -223,7 +223,7 @@
       "views": 270,
       "likes": 12,
       "comentarios": 0,
-      "atualizado": "2026-11-28T13:30"
+      "atualizado": "2026-11-28T21:51"
     }
   },
   {
@@ -247,7 +247,7 @@
       "views": 10,
       "likes": 1,
       "comentarios": 0,
-      "atualizado": "2026-11-28T13:30"
+      "atualizado": "2026-11-28T21:51"
     }
   },
   {
@@ -268,10 +268,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 1197,
+      "views": 1196,
       "likes": 25,
       "comentarios": 0,
-      "atualizado": "2026-11-28T13:30"
+      "atualizado": "2026-11-28T21:51"
     }
   },
   {
@@ -297,7 +297,7 @@
       "views": 1015,
       "likes": 27,
       "comentarios": 1,
-      "atualizado": "2026-11-28T13:30"
+      "atualizado": "2026-11-28T21:51"
     }
   },
   {
@@ -320,10 +320,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 573,
+      "views": 598,
       "likes": 13,
       "comentarios": 0,
-      "atualizado": "2026-11-28T13:30"
+      "atualizado": "2026-11-28T21:51"
     }
   },
   {
@@ -344,10 +344,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 151,
-      "likes": 10,
+      "views": 539,
+      "likes": 23,
       "comentarios": 0,
-      "atualizado": "2026-11-28T13:30"
+      "atualizado": "2026-11-28T21:51"
     }
   },
   {
@@ -370,10 +370,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 202,
-      "likes": 13,
+      "views": 498,
+      "likes": 39,
       "comentarios": 0,
-      "atualizado": "2026-11-28T13:30"
+      "atualizado": "2026-11-28T21:51"
     }
   },
   {
@@ -398,10 +398,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 1,
-      "likes": 0,
+      "views": 400,
+      "likes": 9,
       "comentarios": 0,
-      "atualizado": "2026-11-28T13:30"
+      "atualizado": "2026-11-28T21:51"
     }
   },
   {
@@ -422,6 +422,32 @@
     "youtube": {
       "id": "PhKIdxBc1EA",
       "url": "https://youtube.com/shorts/PhKIdxBc1EA",
+      "privacidade": "private"
+    },
+    "stats": {
+      "views": 0,
+      "likes": 0,
+      "comentarios": 0,
+      "atualizado": "2026-11-28T21:51"
+    }
+  },
+  {
+    "data": "2026-11-28T21:55",
+    "tema": "Por que as garrafas de refrigerante têm aquela base em formato de pétala?",
+    "titulo": "O segredo da ENGENHARIA da garrafa pet 🍾",
+    "nota_roteiro": 9.5,
+    "revisao": {
+      "aprovado": true,
+      "nota": 9.0,
+      "problemas": [
+        "O quadro 1 foca em engrenagens de relógio, o que gera uma leve desconexão visual inicial com o tema de garrafas PET."
+      ],
+      "cenas_ruins": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_segredo-da-garrafa-pet_20261128-215253.mp4",
+    "youtube": {
+      "id": "AhdGiFVcqqU",
+      "url": "https://youtube.com/shorts/AhdGiFVcqqU",
       "privacidade": "private"
     }
   }
