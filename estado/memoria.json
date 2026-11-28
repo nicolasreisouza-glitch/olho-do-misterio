@@ -41,7 +41,7 @@
       "views": 1144,
       "likes": 45,
       "comentarios": 1,
-      "atualizado": "2026-11-27T19:37"
+      "atualizado": "2026-11-28T02:54"
     }
   },
   {
@@ -116,10 +116,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 1183,
+      "views": 1186,
       "likes": 31,
       "comentarios": 2,
-      "atualizado": "2026-11-27T19:37"
+      "atualizado": "2026-11-28T02:54"
     }
   },
   {
@@ -145,7 +145,7 @@
       "views": 381,
       "likes": 6,
       "comentarios": 0,
-      "atualizado": "2026-11-27T19:37"
+      "atualizado": "2026-11-28T02:54"
     }
   },
   {
@@ -171,7 +171,7 @@
       "views": 1217,
       "likes": 45,
       "comentarios": 0,
-      "atualizado": "2026-11-27T19:37"
+      "atualizado": "2026-11-28T02:54"
     }
   },
   {
@@ -194,10 +194,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 1215,
+      "views": 1217,
       "likes": 33,
       "comentarios": 1,
-      "atualizado": "2026-11-27T19:37"
+      "atualizado": "2026-11-28T02:54"
     }
   },
   {
@@ -223,7 +223,7 @@
       "views": 270,
       "likes": 12,
       "comentarios": 0,
-      "atualizado": "2026-11-27T19:37"
+      "atualizado": "2026-11-28T02:54"
     }
   },
   {
@@ -244,10 +244,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 8,
+      "views": 10,
       "likes": 1,
       "comentarios": 0,
-      "atualizado": "2026-11-27T19:37"
+      "atualizado": "2026-11-28T02:54"
     }
   },
   {
@@ -271,7 +271,7 @@
       "views": 1095,
       "likes": 22,
       "comentarios": 0,
-      "atualizado": "2026-11-27T19:37"
+      "atualizado": "2026-11-28T02:54"
     }
   },
   {
@@ -294,10 +294,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 936,
+      "views": 933,
       "likes": 25,
       "comentarios": 1,
-      "atualizado": "2026-11-27T19:37"
+      "atualizado": "2026-11-28T02:54"
     }
   },
   {
@@ -320,10 +320,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 284,
-      "likes": 9,
-      "comentarios": 0,
-      "atualizado": "2026-11-27T19:37"
+      "views": 516,
+      "likes": 12,
+      "comentarios": 1,
+      "atualizado": "2026-11-28T02:54"
     }
   },
   {
@@ -344,10 +344,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 1,
-      "likes": 1,
+      "views": 61,
+      "likes": 2,
       "comentarios": 0,
-      "atualizado": "2026-11-27T19:37"
+      "atualizado": "2026-11-28T02:54"
     }
   },
   {
@@ -367,6 +367,34 @@
     "youtube": {
       "id": "rUWqdcN0dKc",
       "url": "https://youtube.com/shorts/rUWqdcN0dKc",
+      "privacidade": "private"
+    },
+    "stats": {
+      "views": 1,
+      "likes": 0,
+      "comentarios": 0,
+      "atualizado": "2026-11-28T02:54"
+    }
+  },
+  {
+    "data": "2026-11-28T03:01",
+    "tema": "Por que o carrinho de supermercado precisou de atores para fazer sucesso",
+    "titulo": "A farsa do CARRINHO DE SUPERMERCADO 🛒",
+    "nota_roteiro": 9.2,
+    "revisao": {
+      "aprovado": true,
+      "nota": 9.0,
+      "problemas": [
+        "O quadro 4 utiliza uma imagem de banco de imagens muito moderna e estilizada que destoa um pouco da estética histórica dos demais."
+      ],
+      "cenas_ruins": [
+        4
+      ]
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_carrinho-de-supermercado_20261128-025622.mp4",
+    "youtube": {
+      "id": "eFwjyZcLAOc",
+      "url": "https://youtube.com/shorts/eFwjyZcLAOc",
       "privacidade": "private"
     }
   }
