@@ -41,7 +41,7 @@
       "views": 1144,
       "likes": 45,
       "comentarios": 1,
-      "atualizado": "2026-11-28T21:51"
+      "atualizado": "2026-11-29T13:42"
     }
   },
   {
@@ -119,7 +119,7 @@
       "views": 1186,
       "likes": 31,
       "comentarios": 2,
-      "atualizado": "2026-11-28T21:51"
+      "atualizado": "2026-11-29T13:42"
     }
   },
   {
@@ -145,7 +145,7 @@
       "views": 381,
       "likes": 6,
       "comentarios": 0,
-      "atualizado": "2026-11-28T21:51"
+      "atualizado": "2026-11-29T13:42"
     }
   },
   {
@@ -168,10 +168,10 @@
       "privacidade": "public"
     },
     "stats": {
-      "views": 1217,
+      "views": 1222,
       "likes": 45,
       "comentarios": 0,
-      "atualizado": "2026-11-28T21:51"
+      "atualizado": "2026-11-29T13:42"
     }
   },
   {
@@ -197,7 +197,7 @@
       "views": 1217,
       "likes": 33,
       "comentarios": 1,
-      "atualizado": "2026-11-28T21:51"
+      "atualizado": "2026-11-29T13:42"
     }
   },
   {
@@ -223,7 +223,7 @@
       "views": 270,
       "likes": 12,
       "comentarios": 0,
-      "atualizado": "2026-11-28T21:51"
+      "atualizado": "2026-11-29T13:42"
     }
   },
   {
@@ -247,7 +247,7 @@
       "views": 10,
       "likes": 1,
       "comentarios": 0,
-      "atualizado": "2026-11-28T21:51"
+      "atualizado": "2026-11-29T13:42"
     }
   },
   {
@@ -271,7 +271,7 @@
       "views": 1196,
       "likes": 25,
       "comentarios": 0,
-      "atualizado": "2026-11-28T21:51"
+      "atualizado": "2026-11-29T13:42"
     }
   },
   {
@@ -297,7 +297,7 @@
       "views": 1015,
       "likes": 27,
       "comentarios": 1,
-      "atualizado": "2026-11-28T21:51"
+      "atualizado": "2026-11-29T13:42"
     }
   },
   {
@@ -320,10 +320,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 598,
+      "views": 645,
       "likes": 13,
       "comentarios": 0,
-      "atualizado": "2026-11-28T21:51"
+      "atualizado": "2026-11-29T13:42"
     }
   },
   {
@@ -344,10 +344,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 539,
-      "likes": 23,
+      "views": 799,
+      "likes": 25,
       "comentarios": 0,
-      "atualizado": "2026-11-28T21:51"
+      "atualizado": "2026-11-29T13:42"
     }
   },
   {
@@ -370,10 +370,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 498,
-      "likes": 39,
+      "views": 824,
+      "likes": 50,
       "comentarios": 0,
-      "atualizado": "2026-11-28T21:51"
+      "atualizado": "2026-11-29T13:42"
     }
   },
   {
@@ -398,10 +398,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 400,
-      "likes": 9,
+      "views": 918,
+      "likes": 16,
       "comentarios": 0,
-      "atualizado": "2026-11-28T21:51"
+      "atualizado": "2026-11-29T13:42"
     }
   },
   {
@@ -425,10 +425,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 0,
-      "likes": 0,
+      "views": 206,
+      "likes": 7,
       "comentarios": 0,
-      "atualizado": "2026-11-28T21:51"
+      "atualizado": "2026-11-29T13:42"
     }
   },
   {
@@ -448,6 +448,32 @@
     "youtube": {
       "id": "AhdGiFVcqqU",
       "url": "https://youtube.com/shorts/AhdGiFVcqqU",
+      "privacidade": "private"
+    },
+    "stats": {
+      "views": 0,
+      "likes": 0,
+      "comentarios": 0,
+      "atualizado": "2026-11-29T13:42"
+    }
+  },
+  {
+    "data": "2026-11-29T13:58",
+    "tema": "Como o papel bolha foi inventado por acidente",
+    "titulo": "A origem secreta do PLÁSTICO BOLHA",
+    "nota_roteiro": 9.4,
+    "revisao": {
+      "aprovado": true,
+      "nota": 9.0,
+      "problemas": [
+        "O quadro 4 apresenta um ícone de caveira que pode ser ligeiramente dramático demais para o tema de material de embalagem, mas funciona bem para a retenção do Short."
+      ],
+      "cenas_ruins": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_como-o-papel-bolha-nasceu_20261129-134425.mp4",
+    "youtube": {
+      "id": "xO_unbrnkoQ",
+      "url": "https://youtube.com/shorts/xO_unbrnkoQ",
       "privacidade": "private"
     }
   }
