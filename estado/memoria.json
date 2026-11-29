@@ -41,7 +41,7 @@
       "views": 1144,
       "likes": 45,
       "comentarios": 1,
-      "atualizado": "2026-11-29T13:42"
+      "atualizado": "2026-11-29T21:55"
     }
   },
   {
@@ -119,7 +119,7 @@
       "views": 1186,
       "likes": 31,
       "comentarios": 2,
-      "atualizado": "2026-11-29T13:42"
+      "atualizado": "2026-11-29T21:55"
     }
   },
   {
@@ -145,7 +145,7 @@
       "views": 381,
       "likes": 6,
       "comentarios": 0,
-      "atualizado": "2026-11-29T13:42"
+      "atualizado": "2026-11-29T21:55"
     }
   },
   {
@@ -171,7 +171,7 @@
       "views": 1222,
       "likes": 45,
       "comentarios": 0,
-      "atualizado": "2026-11-29T13:42"
+      "atualizado": "2026-11-29T21:55"
     }
   },
   {
@@ -197,7 +197,7 @@
       "views": 1217,
       "likes": 33,
       "comentarios": 1,
-      "atualizado": "2026-11-29T13:42"
+      "atualizado": "2026-11-29T21:55"
     }
   },
   {
@@ -223,7 +223,7 @@
       "views": 270,
       "likes": 12,
       "comentarios": 0,
-      "atualizado": "2026-11-29T13:42"
+      "atualizado": "2026-11-29T21:55"
     }
   },
   {
@@ -247,7 +247,7 @@
       "views": 10,
       "likes": 1,
       "comentarios": 0,
-      "atualizado": "2026-11-29T13:42"
+      "atualizado": "2026-11-29T21:55"
     }
   },
   {
@@ -271,7 +271,7 @@
       "views": 1196,
       "likes": 25,
       "comentarios": 0,
-      "atualizado": "2026-11-29T13:42"
+      "atualizado": "2026-11-29T21:55"
     }
   },
   {
@@ -297,7 +297,7 @@
       "views": 1015,
       "likes": 27,
       "comentarios": 1,
-      "atualizado": "2026-11-29T13:42"
+      "atualizado": "2026-11-29T21:55"
     }
   },
   {
@@ -320,10 +320,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 645,
+      "views": 643,
       "likes": 13,
       "comentarios": 0,
-      "atualizado": "2026-11-29T13:42"
+      "atualizado": "2026-11-29T21:55"
     }
   },
   {
@@ -344,10 +344,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 799,
+      "views": 797,
       "likes": 25,
       "comentarios": 0,
-      "atualizado": "2026-11-29T13:42"
+      "atualizado": "2026-11-29T21:55"
     }
   },
   {
@@ -370,10 +370,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 824,
+      "views": 891,
       "likes": 50,
       "comentarios": 0,
-      "atualizado": "2026-11-29T13:42"
+      "atualizado": "2026-11-29T21:55"
     }
   },
   {
@@ -398,10 +398,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 918,
+      "views": 913,
       "likes": 16,
       "comentarios": 0,
-      "atualizado": "2026-11-29T13:42"
+      "atualizado": "2026-11-29T21:55"
     }
   },
   {
@@ -425,10 +425,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 206,
-      "likes": 7,
+      "views": 320,
+      "likes": 9,
       "comentarios": 0,
-      "atualizado": "2026-11-29T13:42"
+      "atualizado": "2026-11-29T21:55"
     }
   },
   {
@@ -451,10 +451,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 0,
-      "likes": 0,
+      "views": 424,
+      "likes": 19,
       "comentarios": 0,
-      "atualizado": "2026-11-29T13:42"
+      "atualizado": "2026-11-29T21:55"
     }
   },
   {
@@ -474,6 +474,30 @@
     "youtube": {
       "id": "xO_unbrnkoQ",
       "url": "https://youtube.com/shorts/xO_unbrnkoQ",
+      "privacidade": "private"
+    },
+    "stats": {
+      "views": 0,
+      "likes": 0,
+      "comentarios": 0,
+      "atualizado": "2026-11-29T21:55"
+    }
+  },
+  {
+    "data": "2026-11-29T22:01",
+    "tema": "A origem do som de passos na neve feito com amido nos filmes",
+    "titulo": "O segredo do FOLEY de neve ❄️",
+    "nota_roteiro": 9.0,
+    "revisao": {
+      "aprovado": true,
+      "nota": 9.0,
+      "problemas": [],
+      "cenas_ruins": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_som-de-neve_20261129-215822.mp4",
+    "youtube": {
+      "id": "olc_FYA9jQo",
+      "url": "https://youtube.com/shorts/olc_FYA9jQo",
       "privacidade": "private"
     }
   }
