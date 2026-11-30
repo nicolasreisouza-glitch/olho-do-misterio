@@ -240,7 +240,7 @@ class Voz:
                      "prebuiltVoiceConfig": {"voiceName": self.cfg.gemini_tts_voice}}}}}
         n = len(_tokens(texto))
         ultimo = ""
-        for tentativa in range(len(chaves) * 2):
+        for tentativa in range(max(len(chaves) * 2, 14)):
             chave = chaves[tentativa % len(chaves)]
             try:
                 r = requests.post(url, headers={"x-goog-api-key": chave}, json=corpo, timeout=300)
@@ -250,7 +250,14 @@ class Voz:
                 continue
             if r.status_code != 200:
                 ultimo = f"HTTP {r.status_code}: {r.text[:120]}"
-                time.sleep(2 if r.status_code == 429 else 5)
+                if r.status_code == 429:
+                    if re.search(r"PerDay", r.text):  # cota do dia gasta: passa já ao Edge
+                        break
+                    # limite por minuto (ex.: dois vídeos a narrar ao mesmo tempo): espera o que o Google pede
+                    espera = re.search(r'"retryDelay":\s*"(\d+)', r.text)
+                    time.sleep(min(65, int(espera.group(1)) + 2) if espera else 25)
+                else:
+                    time.sleep(5)
                 continue
             try:
                 pcm = base64.b64decode(r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
