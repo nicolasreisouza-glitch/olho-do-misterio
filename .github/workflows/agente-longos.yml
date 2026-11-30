@@ -26,6 +26,12 @@ on:
       publicar_em:
         description: "Opcional: hora de publicação, ex. 2026-11-28T12:00Z (sobe já em privado)"
         required: false
+      refazer:
+        description: "Opcional: pasta do repositório com roteiro e narração prontos (ex.: refazer/ese)"
+        required: false
+      apagar_video:
+        description: "Opcional: id do vídeo do YouTube a substituir (é apagado antes de subir o novo)"
+        required: false
 
 permissions:
   contents: write
@@ -146,6 +152,21 @@ jobs:
           path: ~/.cache/huggingface
           key: whisper-small-v1
 
+      - name: Apagar o vídeo antigo que vai ser substituído
+        if: steps.guarda.outputs.correr == 'true' && inputs.apagar_video != ''
+        env:
+          VIDEO: ${{ inputs.apagar_video }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from modules.config import aplicar_canal, load_config
+          from modules.youtube import YouTube
+          aplicar_canal(os.environ["PERFIL"])
+          yt = YouTube(load_config())
+          yt.servico().videos().delete(id=os.environ["VIDEO"]).execute()
+          print("Vídeo antigo apagado:", os.environ["VIDEO"])
+          PY
+
       - name: Criar o vídeo longo
         id: rodar
         if: steps.guarda.outputs.correr == 'true'
@@ -153,12 +174,14 @@ jobs:
           TEMA: ${{ inputs.tema }}
           PUBLICAR: ${{ github.event_name == 'schedule' || inputs.publicar }}
           SLOT: ${{ steps.guarda.outputs.slot }}
+          REFAZER: ${{ inputs.refazer }}
         run: |
           ARGS=(--perfil "$PERFIL")
           if [ -n "$TEMA" ]; then ARGS+=(--tema "$TEMA"); fi
           if [ "$PUBLICAR" != "true" ]; then ARGS+=(--nao-publicar); fi
           # sobe já em privado e o YouTube publica à hora certa
           if [ -n "$SLOT" ]; then ARGS+=(--publicar-em "$SLOT"); fi
+          if [ -n "$REFAZER" ]; then ARGS+=(--retomar "$REFAZER"); fi
           python main.py --canal "$PERFIL" longo "${ARGS[@]}"
 
       - name: Guardar o vídeo e as miniaturas (Actions → esta execução → Artifacts)
@@ -167,8 +190,9 @@ jobs:
         with:
           name: longo-${{ matrix.perfil }}-${{ github.run_number }}
           path: |
-            output/longo_*.mp4
+            output/*.mp4
             output/longo_*/miniatura*.jpg
+            refazer/*/miniatura*.jpg
             output/longo_*/publicacao.json
             output/longo_*/roteiro.json
             output/longo_*/revisao.json

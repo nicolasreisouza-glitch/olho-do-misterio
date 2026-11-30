@@ -298,6 +298,8 @@ class Agente:
         try:
             dados = json.loads(arq.read_text(encoding="utf-8"))
             audio = Path(dados["audio"])
+            if not audio.exists():  # pasta copiada de outra máquina: o áudio está ao lado do json
+                audio = pasta / audio.name
             palavras = [Palavra(**p) for p in dados["palavras"]]
             if audio.exists() and " ".join(p.texto for p in palavras) == " ".join(texto.split()):
                 log.info("♻️  Reaproveitando a narração já gerada.")
