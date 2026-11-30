@@ -251,7 +251,7 @@ class Voz:
             if r.status_code != 200:
                 ultimo = f"HTTP {r.status_code}: {r.text[:120]}"
                 if r.status_code == 429:
-                    if re.search(r"PerDay", r.text):  # cota do dia gasta: passa já ao Edge
+                    if re.search(r"PerDay", r.text) and not re.search(r"PerMinute", r.text):  # cota do dia gasta
                         break
                     # limite por minuto (ex.: dois vídeos a narrar ao mesmo tempo): espera o que o Google pede
                     espera = re.search(r'"retryDelay":\s*"(\d+)', r.text)
@@ -295,7 +295,8 @@ class Voz:
         raise RuntimeError(f"Gemini TTS falhou: {ultimo}")
 
     @staticmethod
-    def _blocos(texto: str, maximo: int = 900) -> list[str]:
+    def _blocos(texto: str, maximo: int = 2400) -> list[str]:
+        # ~2,5 min de fala por pedido: a cota grátis da voz é por pedido, por isso menos pedidos = mais vídeos por dia
         frases = re.split(r"(?<=[.!?…])\s+", texto)
         blocos, atual = [], ""
         for f in frases:
