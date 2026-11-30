@@ -38,6 +38,7 @@ from .voice import Voz, salvar_srt
 
 log = get_logger("longo")
 PALAVRAS_POR_MIN = 150  # yt-script: estimativa de duração a 150 palavras por minuto
+MIN_MINUTOS = int(os.getenv("LONGO_MIN_MINUTOS", "13"))  # nenhum vídeo longo sai com menos do que isto
 # o estilo do vídeo de referência (ilustração de BD, consistente em todas as cenas); muda com LONGO_ESTILO no .env
 ESTILO_PADRAO = os.getenv("LONGO_ESTILO") or ("hand-drawn comic book illustration, bold ink outlines, textured "
                                               "paper, muted earthy colors with cold blue night tones, expressive "
@@ -66,7 +67,7 @@ números escritos como se falam. Ponto final cria pausa.""",
         "nome": "E se…? (ciência)",
         "nicho": "cenários hipotéticos 'E se…?' explicados com ciência, matemática e história",
         "busca": "what if scenario explained animated",
-        "minutos": 10,
+        "minutos": 15,
         "ideias": "um cenário hipotético 'E se…?' com o ESPECTADOR no centro (ex.: 'E se fosses a última pessoa na Terra?', "
                   "'Podem 2 pessoas repovoar a Terra?', 'E se acordasses em 1500 com um telemóvel?'), respondido com "
                   "ciência real, contas simples, casos históricos e um número final surpreendente",
@@ -150,6 +151,9 @@ class AgenteLongo(Agente):
             if narr.provedor.startswith(("silêncio", "espeak")):
                 raise ShortsError(f"Narração indisponível ({narr.provedor}); vídeo cancelado.")
             narr.salvar_json(pasta / "narracao_tempos.json")  # numa retomada não gasta TTS outra vez
+        if narr.duracao < MIN_MINUTOS * 60 - 20:
+            raise ShortsError(f"Narração com {narr.duracao / 60:.1f} min (mínimo {MIN_MINUTOS} min); vídeo cancelado "
+                              "para não publicar um longo curto demais (a tentativa seguinte escreve outro roteiro).")
         total = narr.duracao + 1.5
         tempos = self._tempos_cenas(roteiro["cenas"], narr.palavras, total)
 
@@ -422,7 +426,8 @@ Ponto final cria pausa. A cada 60–90 s um re-hook ("mas isto ainda não é o p
                 f'ecrã, ou vazio (só em ~1 de cada 4 cenas)", "camera": "uma de: {", ".join(CAMERAS)}"}}')
 
     def _roteiro_longo(self, ideia: dict, minutos: int) -> dict:
-        alvo = minutos * PALAVRAS_POR_MIN
+        minutos = max(minutos, MIN_MINUTOS + 1)
+        alvo = int(minutos * PALAVRAS_POR_MIN * 1.1)
         # 1) o plano da história (como um argumentista): partes, factos e a viragem de cada capítulo
         plano = self.llm.json(f"""Planeia um vídeo de YouTube de {minutos} minutos em {_idioma_texto(self.cfg)} para um canal
 faceless ({(self.perfil or {}).get('nome') or 'curiosidades dark'}), sobre: {ideia['tema']}
@@ -455,7 +460,7 @@ Responde só com JSON: {{"titulo": "título provisório", "assunto_en": "assunto
             gancho, nota = melhor_gancho(ganchos)
             log.info(f"🎣 Gancho escolhido ({nota['nota']}/100): {gancho}")
         pesos = [0.6] + [1.0] * (len(partes) - 2) + [0.8]
-        cenas, capitulos = [], []
+        cenas, capitulos, blocos = [], [], []
         resumo_plano = json.dumps([{"titulo": p["titulo"], "resumo": p.get("resumo", "")} for p in partes],
                                   ensure_ascii=False)
         # 2) cada parte escrita à parte, com o número de palavras certo (uma só chamada fica sempre curta)
@@ -481,9 +486,36 @@ Responde só com JSON: {{"cenas": [{self._formato_cena()}]}}""", self.system) or
                 log.info(f"   parte {k + 1} curta ({n}/{palavras} palavras); a reescrever mais longa")
             if not bloco:
                 continue
-            capitulos.append({"titulo": emoji_safe(str(parte["titulo"]))[:60], "cena": len(cenas)})
+            blocos.append((parte, bloco, palavras))
             cenas.extend(bloco)
             log.info(f"   ✍️  {k + 1}/{len(partes)} {parte['titulo'][:40]} · {len(bloco)} cenas")
+        # 3) duração mínima garantida: enquanto faltar texto, a parte mais curta (face ao pedido) ganha mais cenas
+        minimo = int(MIN_MINUTOS * PALAVRAS_POR_MIN * 1.05)
+        for _ in range(10):
+            total = sum(len(str(c["texto"]).split()) for _, b, _ in blocos for c in b)
+            if total >= minimo or not blocos:
+                break
+            k = min(range(len(blocos)), key=lambda i: sum(len(str(c["texto"]).split()) for c in blocos[i][1]) / blocos[i][2])
+            parte, bloco, pedido = blocos[k]
+            falta = max(150, min(500, minimo - total + 80))
+            log.info(f"   ⏱️  roteiro com {total}/{minimo} palavras: a acrescentar ~{falta} à parte \"{parte['titulo'][:30]}\"")
+            dados = self.llm.json(f"""Este é o roteiro atual da parte "{parte['titulo']}" de um vídeo de YouTube:
+{json.dumps([c["texto"] for c in bloco], ensure_ascii=False)}
+{self.regras}
+O vídeo está curto. Escreve {falta} palavras NOVAS para inserir no MEIO desta parte (depois da cena
+{max(1, len(bloco) // 2)}): mais factos reais, exemplos concretos, números e consequências, sem repetir nada do que já
+foi dito e sem encher chouriços. Divide em cenas de 1–2 frases, cada uma com um visual concreto.
+Responde só com JSON: {{"cenas": [{self._formato_cena()}]}}""", self.system) or {}
+            lista = dados if isinstance(dados, list) else dados.get("cenas") or []
+            novas = [c for c in lista if isinstance(c, dict) and str(c.get("texto", "")).strip()]
+            if not novas:
+                break
+            meio = max(1, len(bloco) // 2)
+            blocos[k] = (parte, bloco[:meio] + novas + bloco[meio:], pedido + falta)
+        cenas = []
+        for parte, bloco, _ in blocos:
+            capitulos.append({"titulo": emoji_safe(str(parte["titulo"]))[:60], "cena": len(cenas)})
+            cenas.extend(bloco)
         roteiro = self._validar_roteiro({"titulo": plano.get("titulo") or ideia["tema"],
                                          "assunto_en": plano.get("assunto_en"), "contexto": plano.get("contexto"),
                                          "estilo_visual": ESTILO_PADRAO, "fontes": plano.get("fontes"),
