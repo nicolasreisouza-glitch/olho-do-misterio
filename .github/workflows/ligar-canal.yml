@@ -1,0 +1,42 @@
+name: Ligar canal do YouTube (sem PC)
+
+# 1) Corre só com "canal": o registo mostra LINK_AUTORIZACAO. Abre-o, escolhe o canal novo e autoriza.
+# 2) O Google abre uma página que não carrega (http://localhost…): copia esse endereço inteiro e corre outra vez
+#    com "endereco". O token fica cifrado no repositório e os vídeos longos desse canal passam a publicar.
+on:
+  workflow_dispatch:
+    inputs:
+      canal:
+        description: "Canal a ligar"
+        type: choice
+        options: [ese, guerra]
+      endereco:
+        description: "Passo 2: endereço completo da página http://localhost… (vazio = gerar o link)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  ligar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gerar o link de autorização
+        if: inputs.endereco == ''
+        run: python3 scripts/ligar_canal_nuvem.py link "${{ inputs.canal }}"
+      - name: Trocar o código pelo token e guardar cifrado
+        if: inputs.endereco != ''
+        env:
+          ENDERECO: ${{ inputs.endereco }}
+        run: |
+          pip install -q requests
+          python3 scripts/ligar_canal_nuvem.py trocar "${{ inputs.canal }}" "$ENDERECO"
+          git config user.name "agente-shorts"
+          git config user.email "agente-shorts@users.noreply.github.com"
+          git add credenciais-nuvem/
+          git commit -m "canal ${{ inputs.canal }} ligado ao YouTube [skip ci]"
+          for t in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

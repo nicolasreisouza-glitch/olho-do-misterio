@@ -75,7 +75,8 @@ jobs:
           from datetime import datetime, timedelta, timezone
           from zoneinfo import ZoneInfo
           perfil, evento = os.environ["PERFIL"], os.environ["EVENTO"]
-          token = os.environ["TOKEN_GUERRA" if perfil == "guerra" else "TOKEN_ESE"]
+          token = os.environ["TOKEN_GUERRA" if perfil == "guerra" else "TOKEN_ESE"] or \
+              os.path.exists(f"credenciais-nuvem/youtube_token_{perfil}.enc")  # ligado pelo workflow "Ligar canal"
           saida = open(os.environ["GITHUB_OUTPUT"], "a")
           if evento != "schedule":
               saida.write(f"correr=true\nslot={os.environ.get('EM_MANUAL', '')}\ntem_token={'1' if token else ''}\n")
@@ -107,12 +108,19 @@ jobs:
         env:
           TOKEN_ESE: ${{ secrets.YOUTUBE_TOKEN_JSON_ESE }}
           TOKEN_GUERRA: ${{ secrets.YOUTUBE_TOKEN_JSON_GUERRA }}
+          TOKEN_BASE: ${{ secrets.YOUTUBE_TOKEN_JSON }}
         run: |
           mkdir -p credenciais
           if [ "$PERFIL" = "guerra" ]; then TOKEN="$TOKEN_GUERRA"; else TOKEN="$TOKEN_ESE"; fi
+          CIFRADO="credenciais-nuvem/youtube_token_${PERFIL}.enc"
           if [ -n "$TOKEN" ]; then
             printf '%s' "$TOKEN" > "credenciais/youtube_token_${PERFIL}.json"
             echo "YouTube ($PERFIL): token encontrado"
+          elif [ -f "$CIFRADO" ] && [ -n "$TOKEN_BASE" ]; then
+            # ligado pelo workflow "Ligar canal": a chave é o client_secret do cliente OAuth (só existe nos Secrets)
+            export CHAVE_TOKENS="$(python3 -c 'import json,os; print(json.loads(os.environ["TOKEN_BASE"])["client_secret"] + ":tokens-canais")')"
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in "$CIFRADO" -out "credenciais/youtube_token_${PERFIL}.json" -pass env:CHAVE_TOKENS
+            echo "YouTube ($PERFIL): token (cifrado) encontrado"
           else
             echo "::warning::Canal $PERFIL sem token do YouTube: o vídeo é criado e fica em Artifacts."
           fi
