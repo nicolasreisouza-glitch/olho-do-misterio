@@ -1,0 +1,3035 @@
+{
+  "titulo": "E Se a Terra Parasse de Girar por Um Segundo?",
+  "assunto_en": "What if the Earth stopped spinning for one second?",
+  "contexto": "Espaço sideral, atmosfera terrestre, simulação digital em 3D estilo Kurzgesagt com cores vibrantes e limpas",
+  "estilo_visual": "hand-drawn comic book illustration, bold ink outlines, textured paper, muted earthy colors with cold blue night tones, expressive cartoon characters, cinematic lighting",
+  "ganchos_alternativos": [],
+  "fontes": [
+    "NASA Earth Observatory",
+    "Physics Central",
+    "Astronomy Magazine"
+  ],
+  "cenas": [
+    {
+      "texto": "Existe um segredo sobre a velocidade da Terra que explica por que você não sai voando neste momento.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "1.600 KM/H",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "numero",
+        "valor": 1600,
+        "prefixo": "",
+        "sufixo": "km/h",
+        "legenda": "Velocidad da Terra",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "Você está sentado agora mesmo, achando que está parado. Apenas relaxando na sua cadeira.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PARADO",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "quarto",
+        "bonecos": [
+          {
+            "roupa": "#3498db",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Mas a verdade é que o chão debaixo dos seus pés está girando a mil e seiscentos quilômetros por hora.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MIL E SEISCENTOS",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "numero",
+        "valor": 1600,
+        "prefixo": "",
+        "sufixo": "km/h",
+        "legenda": "No Equador",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "Isso é mais rápido do que um avião comercial de passageiros.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MAIS RÁPIDO",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "espaco",
+        "bonecos": [
+          {
+            "roupa": "#e74c3c",
+            "expressao": "medo",
+            "mulher": true,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "A única razão pela qual você não sente nada é porque tudo ao seu redor viaja na mesma velocidade.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MESMA VELOCIDADE",
+      "camera": "subir",
+      "visual": {
+        "tipo": "multidao",
+        "fundo": "cidade_vazia",
+        "quantidade": 20
+      }
+    },
+    {
+      "texto": "O ar, as paredes da sua casa, o oceano e o chão formam um gigantesco carrossel invisível.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CARROSSEL INVISÍVEL",
+      "camera": "descer",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "quarto",
+        "bonecos": [
+          {
+            "roupa": "#2ecc71",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": ""
+          },
+          {
+            "roupa": "#e67e22",
+            "expressao": "normal",
+            "mulher": true,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "A física chama isso de inércia. Nós continuamos em movimento porque nada nos diz para parar.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "INÉRCIA",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "espaco",
+        "fundo": "espaco",
+        "bonecos": [],
+        "andar": false
+      }
+    },
+    {
+      "texto": "A atmosfera acompanha esse ritmo frenético sem perder o fôlego.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SEM PERDER O FÔLEGO",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mundo",
+        "destaques": [
+          "BR",
+          "US"
+        ],
+        "setas": [],
+        "bolas": []
+      }
+    },
+    {
+      "texto": "Mas pense por um segundo no que acontece quando um carro freia de repente.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "FREIA DE REPENTE",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "rua_noite",
+        "bonecos": [
+          {
+            "roupa": "#9b59b6",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Todos os corpos dentro do veículo são arremessados para a frente.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ARREMESSADOS",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "escritorio",
+        "bonecos": [
+          {
+            "roupa": "#34495e",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          },
+          {
+            "roupa": "#1abc9c",
+            "expressao": "medo",
+            "mulher": true,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "As leis da física não abrem exceções para planetas inteiros.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SEM EXCEÇÕES",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "espaco",
+        "fundo": "espaco",
+        "bonecos": [],
+        "andar": false
+      }
+    },
+    {
+      "texto": "O caos físico seria imediato, total e absolutamente implacável.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CAOS FÍSICO",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "cidade_vazia",
+        "fundo": "cidade_vazia",
+        "bonecos": [],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Nenhuma estrutura na Terra foi projetada para suportar esse tipo de impacto.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "DESTRUIÇÃO TOTAL",
+      "camera": "subir",
+      "visual": {
+        "tipo": "barras",
+        "titulo": "Resistência Estrutural",
+        "itens": [
+          [
+            "Edifícios",
+            10
+          ],
+          [
+            "Pontes",
+            5
+          ],
+          [
+            "Placas",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "texto": "Mas o que acontece se esse relógio invisível parar por apenas um segundo?",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "POR UM SEGUNDO",
+      "camera": "descer",
+      "visual": {
+        "tipo": "numero",
+        "valor": 1,
+        "prefixo": "",
+        "sufixo": "segundo",
+        "legenda": "O colapso",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "Acordas numa segunda-feira e o planeta simplesmente para.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SEGUNDA-FEIRA",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "quarto",
+        "bonecos": [
+          {
+            "roupa": "#3498db",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "O despertador toca na mesa de cabeceira.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "quarto",
+        "bonecos": [
+          {
+            "roupa": "#3498db",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Mas tu e o despertador continuam a mover-se.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "quarto",
+        "bonecos": [
+          {
+            "roupa": "#3498db",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": true
+      }
+    },
+    {
+      "texto": "Esta é a implacável lei da inércia de Newton em ação.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "INÉRCIA",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "laboratorio",
+        "bonecos": [
+          {
+            "roupa": "#e74c3c",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Objetos em movimento continuam em movimento.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "espaco",
+        "bonecos": [
+          {
+            "roupa": "#e74c3c",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "A Terra estava a girar a cerca de mil e seiscentos quilómetros por hora no equador.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "1.600 KM/H",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "numero",
+        "valor": 1600,
+        "prefixo": "",
+        "sufixo": "km/h",
+        "legenda": "Velocidade de rotação",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "De repente, a crosta terrestre trava de imediato.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "subir",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "cidade_vazia",
+        "bonecos": [
+          {
+            "roupa": "#2ecc71",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Mas a atmosfera, os oceanos e tu não estão presos ao bedrock.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "descer",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "rua_noite",
+        "bonecos": [
+          {
+            "roupa": "#e74c3c",
+            "expressao": "medo",
+            "mulher": true,
+            "chapeu": ""
+          }
+        ],
+        "andar": true
+      }
+    },
+    {
+      "texto": "Continuas a ser lançado para a frente à mesma velocidade.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "rua_noite",
+        "bonecos": [
+          {
+            "roupa": "#e74c3c",
+            "expressao": "medo",
+            "mulher": true,
+            "chapeu": ""
+          }
+        ],
+        "andar": true
+      }
+    },
+    {
+      "texto": "Tudo o que não está firmemente ancorado à rocha profunda é catapultado.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "cidade_vazia",
+        "bonecos": [
+          {
+            "roupa": "#9b59b6",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          },
+          {
+            "roupa": "#f1c40f",
+            "expressao": "medo",
+            "mulher": true,
+            "chapeu": ""
+          }
+        ],
+        "andar": true
+      }
+    },
+    {
+      "texto": "Carros, edifícios e estradas viram destroços num microssegundo.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "cidade_vazia",
+        "bonecos": [
+          {
+            "roupa": "#9b59b6",
+            "expressao": "triste",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "A física não negocia com a biologia humana.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "laboratorio",
+        "bonecos": [
+          {
+            "roupa": "#34495e",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "O corpo humano torna-se num projétil supersónico.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PROJÉTIL",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "espaco",
+        "bonecos": [
+          {
+            "roupa": "#e74c3c",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": true
+      }
+    },
+    {
+      "texto": "Mesmo nas latitudes médias, a velocidade ainda seria avassaladora.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "europa",
+        "destaques": [
+          "FR",
+          "DE"
+        ],
+        "setas": [],
+        "bolas": []
+      }
+    },
+    {
+      "texto": "Cerca de mil e cem quilómetros por hora na Europa.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "1.100 KM/H",
+      "camera": "subir",
+      "visual": {
+        "tipo": "numero",
+        "valor": 1100,
+        "prefixo": "",
+        "sufixo": "km/h",
+        "legenda": "Velocidade na Europa",
+        "fundo": "europa"
+      }
+    },
+    {
+      "texto": "Nenhuma muralha sobrevive a este impacto cinético.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "descer",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "cidade_antiga",
+        "bonecos": [
+          {
+            "roupa": "#95a5a6",
+            "expressao": "triste",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "A crosta para, mas a atmosfera gigante decide continuar a soprar.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ATMOSFERA",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "deserto",
+        "bonecos": [
+          {
+            "roupa": "#bdc3c7",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": true
+      }
+    },
+    {
+      "texto": "Ventos com a força de uma bomba atómica raspam a superfície.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "deserto",
+        "bonecos": [
+          {
+            "roupa": "#bdc3c7",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": true
+      }
+    },
+    {
+      "texto": "Florestas inteiras são arrancadas pelas raízes num piscar de olhos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "floresta",
+        "bonecos": [
+          {
+            "roupa": "#27ae60",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": true
+      }
+    },
+    {
+      "texto": "O solo é completamente despojado de qualquer vida.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "floresta",
+        "bonecos": [
+          {
+            "roupa": "#27ae60",
+            "expressao": "triste",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "E ainda falta o elemento mais pesado de todos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "mar",
+        "bonecos": [
+          {
+            "roupa": "#2980b9",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Os oceanos cobrem setenta e um por cento do planeta.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "71%",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "numero",
+        "valor": 71,
+        "prefixo": "",
+        "sufixo": "%",
+        "legenda": "Superfície oceânica",
+        "fundo": "mar"
+      }
+    },
+    {
+      "texto": "E eles também não querem parar.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "subir",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "mar",
+        "bonecos": [
+          {
+            "roupa": "#2980b9",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": true
+      }
+    },
+    {
+      "texto": "Como é que os oceanos sobrevivem a esta paragem?",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "OCEANOS",
+      "camera": "descer",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "mar",
+        "bonecos": [
+          {
+            "roupa": "#2980b9",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": true
+      }
+    },
+    {
+      "texto": "Eles não sobrevivem. Eles continuam a mover-se para leste a mil e seiscentos quilómetros por hora.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "1.600 KM/H",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "numero",
+        "valor": 1600,
+        "prefixo": "",
+        "sufixo": "km/h",
+        "legenda": "Velocidade da água",
+        "fundo": "mar"
+      }
+    },
+    {
+      "texto": "Megatsunamis gigantescos cruzariam os continentes instantaneamente, arrasando tudo à sua passagem.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MEGATSUNAMIS",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mundo",
+        "destaques": [
+          "US",
+          "BR"
+        ],
+        "setas": [
+          [
+            "US",
+            "FR"
+          ]
+        ]
+      }
+    },
+    {
+      "texto": "Imagina uma muralha de água com quilómetros de altura a avançar pela terra dentro.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "QUILÓMETROS DE ALTURA",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "mar",
+        "bonecos": [
+          {
+            "roupa": "#0000ff",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Cidades inteiras deixam de existir num segundo. Edifícios de betão desintegram-se como se fossem feitos de açúcar.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "multidao",
+        "fundo": "cidade_vazia",
+        "quantidade": 50
+      }
+    },
+    {
+      "texto": "A energia cinética acumulada é simplesmente devastadora para a crosta terrestre.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ENERGIA CINÉTICA",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "barras",
+        "titulo": "Impacto na Crosta",
+        "itens": [
+          [
+            "Equador",
+            99
+          ],
+          [
+            "Polos",
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "texto": "Nas zonas equatoriais, a crosta terrestre seria literalmente destruída pelo atrito e pela força do impacto.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ZONA EQUATORIAL",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mundo",
+        "destaques": [
+          "BR",
+          "ID"
+        ],
+        "setas": []
+      }
+    },
+    {
+      "texto": "O chão rasga-se. Placas tectónicas inteiras colidem umas contra as outras sem aviso prévio.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "subir",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "deserto",
+        "bonecos": [
+          {
+            "roupa": "#ff0000",
+            "expressao": "medo",
+            "mulher": true,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Terramotos de magnitude nunca antes vista rasgam os continentes de norte a sul.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MAGNITUDE MÁXIMA",
+      "camera": "descer",
+      "visual": {
+        "tipo": "numero",
+        "valor": 10,
+        "prefixo": "M",
+        "sufixo": "",
+        "legenda": "Escala destruída",
+        "fundo": "quarto"
+      }
+    },
+    {
+      "texto": "Tudo o que está solto na superfície ganha asas e transforma-se num projétil mortal.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PROJÉTIL MORTAL",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "rua_noite",
+        "bonecos": [
+          {
+            "roupa": "#333333",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          },
+          {
+            "roupa": "#666666",
+            "expressao": "medo",
+            "mulher": true,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Carros, árvores e estradas inteiras são arremessados a velocidades supersónicas.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "VELOCIDADES SUPERSÓNICAS",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "multidao",
+        "fundo": "cidade_vazia",
+        "quantidade": 100
+      }
+    },
+    {
+      "texto": "Nenhum abrigo subterrâneo consegue salvar quem quer que seja desta violência mecânica absoluta.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "laboratorio",
+        "fundo": "laboratorio",
+        "bonecos": [],
+        "andar": false
+      }
+    },
+    {
+      "texto": "A física não negoceia. A inércia cobra o seu preço de imediato e sem piedade.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SEM PIEDADE",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "quadro_negro",
+        "fundo": "quadro_negro"
+      }
+    },
+    {
+      "texto": "E para onde vai o ar que respiramos?",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "E O AR?",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "espaco",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "E para onde vai o ar que respiramos? A atmosfera não pára só porque o chão decidiu parar.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "AR",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "cidade_vazia",
+        "bonecos": [
+          {
+            "roupa": "#0066cc",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "A física diz que a atmosfera continuaria em movimento a toda a velocidade original.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "1.600 KM/H",
+      "camera": "subir",
+      "visual": {
+        "tipo": "numero",
+        "valor": 1600,
+        "prefixo": "",
+        "sufixo": " km/h",
+        "legenda": "Vento original",
+        "fundo": "ceu"
+      }
+    },
+    {
+      "texto": "Isto transforma o vento atmosférico numa onda de choque supersónica.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SUPERSÓNICA",
+      "camera": "descer",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "rua_noite",
+        "bonecos": [
+          {
+            "roupa": "#cc0000",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Um vento brutal que raspa literalmente a superfície do planeta.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "RASPA",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mundo",
+        "destaques": [
+          "US"
+        ],
+        "setas": [],
+        "bolas": []
+      }
+    },
+    {
+      "texto": "Ventos de mil e seiscentos quilómetros por hora destroem qualquer estrutura erguida pelo homem.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "DESTROEM",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "barras",
+        "titulo": "Velocidade do vento",
+        "itens": [
+          [
+            "Normal",
+            100
+          ],
+          [
+            "Catástrofe",
+            1600
+          ]
+        ]
+      }
+    },
+    {
+      "texto": "Prédios inteiros transformam-se em pó num segundo.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PÓ",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "cidade_vazia",
+        "bonecos": [
+          {
+            "roupa": "#333333",
+            "expressao": "triste",
+            "mulher": false,
+            "chapeu": ""
+          },
+          {
+            "roupa": "#666666",
+            "expressao": "medo",
+            "mulher": true,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "As árvores são arrancadas pela raiz como se fossem simples palitos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "RAIZ",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "floresta",
+        "bonecos": [
+          {
+            "roupa": "#228b22",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Até o solo começa a ser erodido por esta força invisível e colossal.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "FORÇA",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "numero",
+        "valor": 1600,
+        "prefixo": "",
+        "sufixo": " km/h",
+        "legenda": "Impacto no solo",
+        "fundo": "deserto"
+      }
+    },
+    {
+      "texto": "Nenhum abrigo subterrâneo consegue salvar quem quer que seja desta violência mecânica absoluta.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ABSOLUTA",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "laboratorio",
+        "bonecos": [
+          {
+            "roupa": "#ffffff",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "A física não negoceia com a nossa existência.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "NÃO NEGOCEIA",
+      "camera": "subir",
+      "visual": {
+        "tipo": "quadro_negro",
+        "fundo": "quadro_negro",
+        "bonecos": [],
+        "andar": false
+      }
+    },
+    {
+      "texto": "A inércia cobra o seu preço de imediato e sem piedade.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SEM PIEDADE",
+      "camera": "descer",
+      "visual": {
+        "tipo": "multidao",
+        "fundo": "cidade_vazia",
+        "quantidade": 50
+      }
+    },
+    {
+      "texto": "Mas a atmosfera não é o único problema escondido nesta equação mortal.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MORTAL",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "espaco",
+        "fundo": "espaco",
+        "bonecos": [],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Se sobrevivemos ao impacto e ao vento, o que acontece a seguir?",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "O QUE ACONTECE",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "quarto",
+        "bonecos": [
+          {
+            "roupa": "#ff0000",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Será que a biologia consegue resistir a esta força?",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "BIOLOGIA",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "numero",
+        "valor": 0,
+        "prefixo": "",
+        "sufixo": "%",
+        "legenda": "Chance biológica",
+        "fundo": "laboratorio"
+      }
+    },
+    {
+      "texto": "Mas a destruição não vem só de cima. O verdadeiro golpe final está muito abaixo dos teus pés.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "BAIXO DOS PÉS",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "laboratorio",
+        "bonecos": [
+          {
+            "roupa": "#333333",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Lembras-te do núcleo da Terra? Aquela enorme bola de ferro fundido que gira lá no fundo?",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "FERRO FUNDIDO",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "numero",
+        "valor": 5000,
+        "prefixo": "",
+        "sufixo": "ºC",
+        "legenda": "Temperatura do núcleo",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "Com a paragem da rotação do planeta, esse motor colossal também desacelera e desliga.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "DESLIGA",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "barras",
+        "titulo": "Rotação do Núcleo",
+        "itens": [
+          [
+            "Antes",
+            100
+          ],
+          [
+            "Agora",
+            0
+          ]
+        ],
+        "fundo": "laboratorio"
+      }
+    },
+    {
+      "texto": "E é aqui que o invisível se torna letal. Porque o movimento desse ferro cria o nosso campo magnético.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CAMPO MAGNÉTICO",
+      "camera": "subir",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "espaco",
+        "bonecos": [
+          {
+            "roupa": "#4488ff",
+            "expressao": "normal",
+            "mulher": true,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Sem rotação, o escudo invisível que nos protege da radiação espacial simplesmente desaparece.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "DESAPARECE",
+      "camera": "descer",
+      "visual": {
+        "tipo": "numero",
+        "valor": 0,
+        "prefixo": "",
+        "sufixo": "%",
+        "legenda": "Proteção magnética",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "De repente, o Sol deixa de ser apenas a estrela calorosa que ilumina os teus dias.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "DEIXA DE SER",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "deserto",
+        "bonecos": [
+          {
+            "roupa": "#ddcc88",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Ventos solares altamente radioativos batem diretamente contra a atmosfera que restou.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "VENTOS SOLARES",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "numero",
+        "valor": 1000,
+        "prefixo": "+",
+        "sufixo": "km/s",
+        "legenda": "Velocidade do vento solar",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "Não há aviso prévio. A radiação começa a ionizar e a destruir o que a onda de choque poupou.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "DESTRUIR",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "multidao",
+        "fundo": "cidade_vazia",
+        "quantidade": 15
+      }
+    },
+    {
+      "texto": "As partículas carregadas do Sol entram na atmosfera como uma chuva de raios X invisíveis.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CHUVA DE RAIOS X",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "rua_noite",
+        "bonecos": [
+          {
+            "roupa": "#ff4444",
+            "expressao": "triste",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "A camada de ozônio desfaz-se em semanas. A luz ultravioleta atinge a superfície sem filtro.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SEM FILTRO",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "numero",
+        "valor": 0,
+        "prefixo": "",
+        "sufixo": "ozônio",
+        "legenda": "Camada protetora",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "Qualquer planta exposta à luz do dia começa a secar e a morrer em poucas horas.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MORRER",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "deserto",
+        "bonecos": [
+          {
+            "roupa": "#55aa55",
+            "expressao": "triste",
+            "mulher": true,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "A fotossíntese para globalmente. A base de toda a cadeia alimentar terrestre evapora-se.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CADEIA ALIMENTAR",
+      "camera": "subir",
+      "visual": {
+        "tipo": "barras",
+        "titulo": "Vida Vegetal",
+        "itens": [
+          [
+            "Ontem",
+            100
+          ],
+          [
+            "Hoje",
+            0
+          ]
+        ],
+        "fundo": "floresta"
+      }
+    },
+    {
+      "texto": "Para os humanos que conseguiram sobreviver aos ventos e à queda de edifícios, o verdadeiro pesadelo começa.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "VERDADEIRO PESADELO",
+      "camera": "descer",
+      "visual": {
+        "tipo": "multidao",
+        "fundo": "caverna",
+        "quantidade": 30
+      }
+    },
+    {
+      "texto": "Ficar ao ar livre significa queimaduras graves na pele em minutos devido aos raios cósmicos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "EM MINUTOS",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "deserto",
+        "bonecos": [
+          {
+            "roupa": "#ff8844",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "A única salvação temporária seria cavar profundamente na terra ou fugir para bunkers subterrâneos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "BUNKERS SUBTERRÂNEOS",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "quarto",
+        "bonecos": [
+          {
+            "roupa": "#666666",
+            "expressao": "medo",
+            "mulher": true,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Mas a comida enlatada acaba e a água potável contamina-se com a radiação atmosférica.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CONTAMINA-SE",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "numero",
+        "valor": 100,
+        "prefixo": "",
+        "sufixo": "%",
+        "legenda": "Água contaminada",
+        "fundo": "laboratorio"
+      }
+    },
+    {
+      "texto": "Os cientistas estimam que, sem o campo magnético, a superfície da Terra seria totalmente esterilizada.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "TOTALMENTE ESTERILIZADA",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "barras",
+        "titulo": "Esterilização da Terra",
+        "itens": [
+          [
+            "Superfície",
+            100
+          ],
+          [
+            "Subsolo",
+            10
+          ]
+        ],
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "A vida multicelular na superfície simplesmente não conseguiria adaptar-se a uma mudança tão drástica.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "NÃO CONSEGUIRIA",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "multidao",
+        "fundo": "cidade_vazia",
+        "quantidade": 10
+      }
+    },
+    {
+      "texto": "A atmosfera restante continuaria a ser lentamente arrancada para o espaço pelos ventos solares desimpedidos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PARA O ESPAÇO",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "numero",
+        "valor": 0,
+        "prefixo": "",
+        "sufixo": "atmosfera",
+        "legenda": "Previsão a longo prazo",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "O nosso planeta azul tornar-se-ia rapidamente num gémeo seco e morto de Marte.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "GÉMEO DE MARTE",
+      "camera": "subir",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "deserto",
+        "bonecos": [
+          {
+            "roupa": "#cc4422",
+            "expressao": "triste",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Mesmo que ficassem alguns micróbios nas profundezas da crosta, a humanidade estaria extinta.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "HUMANIDADE EXTINTA",
+      "camera": "descer",
+      "visual": {
+        "tipo": "numero",
+        "valor": 0,
+        "prefixo": "",
+        "sufixo": "humanos",
+        "legenda": "Sobrevivência global",
+        "fundo": "terra"
+      }
+    },
+    {
+      "texto": "E perante este cenário apocalíptico de fim total da vida na Terra...",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "FIM TOTAL",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "espaco",
+        "bonecos": [
+          {
+            "roupa": "#222222",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Qual é a única zona do planeta que teria uma pequena chance?",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ÚNICA ZONA",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mundo",
+        "destaques": [
+          "AQ"
+        ],
+        "setas": [],
+        "bolas": []
+      }
+    },
+    {
+      "texto": "Os cientistas estimam que a extinção da humanidade seria quase total em poucos minutos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "POUCOS MINUTOS",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "numero",
+        "valor": 0,
+        "prefixo": "",
+        "sufixo": "%",
+        "legenda": "Sobrevivência",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "A única zona do planeta com alguma pequena chance seria nos polos geográficos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "NOS POLOS",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mundo",
+        "destaques": [
+          "RU",
+          "US"
+        ],
+        "setas": []
+      }
+    },
+    {
+      "texto": "Mesmo lá, a atmosfera rarefeita e o frio extremo fariam o dia a dia impossível.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "FRIO EXTREMO",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "neve",
+        "bonecos": [
+          {
+            "roupa": "#0000FF",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "E a própria crosta terrestre demoraria séculos a recuperar uma forma esférica estável.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SÉCULOS",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "numero",
+        "valor": 100,
+        "prefixo": "+",
+        "sufixo": " anos",
+        "legenda": "Recuperação",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "Sem a rotação da Terra, a atmosfera continuaria a girar a mais de mil quilômetros por hora.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "1600 KM/H",
+      "camera": "subir",
+      "visual": {
+        "tipo": "numero",
+        "valor": 1600,
+        "prefixo": "",
+        "sufixo": "km/h",
+        "legenda": "Vento atmosférico",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "Isso geraria ventos com força superior à de qualquer furacão já registrado na história.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "FURACÃO",
+      "camera": "descer",
+      "visual": {
+        "tipo": "multidao",
+        "fundo": "cidade_vazia",
+        "quantidade": 15
+      }
+    },
+    {
+      "texto": "Qualquer construção erguida pelo ser humano seria varrida da superfície em poucos segundos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "VARRIDA",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "cidade_vazia",
+        "bonecos": [
+          {
+            "roupa": "#ff0000",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "A física nos mostra que o momento angular não desaparece do nada.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "quadro_negro",
+        "fundo": "laboratorio"
+      }
+    },
+    {
+      "texto": "Na verdade, a energia cinética seria convertida em calor extremo nas camadas superficiais.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CALOR EXTREMO",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "numero",
+        "valor": 1000,
+        "prefixo": "",
+        "sufixo": "°C",
+        "legenda": "Atrito global",
+        "fundo": "deserto"
+      }
+    },
+    {
+      "texto": "Grandes incêndios florestais consumiriam continentes inteiros de forma simultânea.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "INCÊNDIOS",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mundo",
+        "destaques": [
+          "US",
+          "BR",
+          "RU"
+        ],
+        "setas": []
+      }
+    },
+    {
+      "texto": "As florestas tropicais da Amazônia e do Congo virariam cinzas em dias.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CINZAS",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "floresta",
+        "bonecos": [
+          {
+            "roupa": "#00aa00",
+            "expressao": "triste",
+            "mulher": true,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "O campo magnético da Terra, gerado pelo núcleo metálico em movimento, também falharia.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CAMPO MAGNÉTICO",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "laboratorio",
+        "fundo": "laboratorio"
+      }
+    },
+    {
+      "texto": "Sem essa proteção invisível, a radiação solar esterilizaria o lado voltado para o sol.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "RADIAÇÃO",
+      "camera": "subir",
+      "visual": {
+        "tipo": "espaco",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "Os cientistas estimam que a camada de ozônio seria destruída quase instantaneamente.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "descer",
+      "visual": {
+        "tipo": "numero",
+        "valor": 0,
+        "prefixo": "",
+        "sufixo": "%",
+        "legenda": "Ozônio restante",
+        "fundo": "escola"
+      }
+    },
+    {
+      "texto": "Pensa na energia cinética acumulada. Se o planeta parar de repente, tudo o que não estiver preso à rocha vira projétil.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MIL KM/H",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "numero",
+        "valor": 1600,
+        "prefixo": "",
+        "sufixo": "km/h",
+        "legenda": "Velocidade do ar",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "Um carro a cem por hora que bate num muro causa estragos enormes. Imagina isso aplicado a um continente inteiro.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "100 KM/H",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "estrada",
+        "bonecos": [
+          {
+            "roupa": "#ff0000",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "A atmosfera continua a mover-se por inércia. O vento rasga a superfície terrestre com uma violência sem precedentes.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "VENTOS EXTREMOS",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mundo",
+        "destaques": [
+          "BR",
+          "US"
+        ],
+        "setas": [],
+        "bolas": []
+      }
+    },
+    {
+      "texto": "Em segundos, a fricção do ar gera calor extremo, mas cientistas não afirmam que os oceanos ferveriam nas zonas tropicais por essa razão.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CALOR EXTREMO",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "numero",
+        "valor": 1000,
+        "prefixo": "",
+        "sufixo": "°C",
+        "legenda": "Temperatura da superfície",
+        "fundo": "deserto"
+      }
+    },
+    {
+      "texto": "As árvores entram em combustão espontânea. Florestas inteiras desaparecem em menos de um dia.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "FOGO GLOBAL",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "floresta",
+        "fundo": "floresta"
+      }
+    },
+    {
+      "texto": "Sem a rotação, o núcleo de ferro deixa de gerar o campo magnético que nos protege.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CAMPO MAGNÉTICO",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "laboratorio",
+        "fundo": "laboratorio"
+      }
+    },
+    {
+      "texto": "A radiação cósmica atinge a superfície sem filtro. Nenhuma célula sobrevive a essa exposição direta.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "RADIAÇÃO SOLAR",
+      "camera": "subir",
+      "visual": {
+        "tipo": "espaco",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "Enquanto isso, os oceanos começam uma viagem dramática em direção aos polos, guiados pela antiga força centrífuga.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "OCEANOS EM FUGA",
+      "camera": "descer",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "atlantico_norte",
+        "destaques": [
+          "US",
+          "GB"
+        ],
+        "setas": [
+          [
+            "US",
+            "GB"
+          ]
+        ],
+        "bolas": []
+      }
+    },
+    {
+      "texto": "O fundo do mar fica a descoberto, expondo vales submersos que nunca viram a luz do sol.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "FUNDO DO MAR",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "mar",
+        "fundo": "mar"
+      }
+    },
+    {
+      "texto": "A pressão descomunal deixa de existir para as criaturas abissais. O colapso biológico é instantâneo.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "VIDA MARINHA",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "multidao",
+        "fundo": "mar",
+        "quantidade": 15
+      }
+    },
+    {
+      "texto": "A crosta terrestre, livre do peso colossal da água no equador, sacode-se num reajuste sísmico brutal.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "TERRAMOTOS GLOBAIS",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "numero",
+        "valor": 10,
+        "prefixo": "Grau ",
+        "sufixo": "",
+        "legenda": "Escala Richter",
+        "fundo": "quarto"
+      }
+    },
+    {
+      "texto": "Placas tectónicas embatem umas nas outras. Novas cordilheiras erguem-se onde antes havia planícies.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PLACAS TECTÓNICAS",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "asia",
+        "destaques": [
+          "CN",
+          "IN"
+        ],
+        "setas": [],
+        "bolas": []
+      }
+    },
+    {
+      "texto": "A geografia que conhecemos apaga-se para sempre. O planeta ganha uma forma ligeiramente mais arredondada.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "NOVA FORMA",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "espaco",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "Sobram apenas microrganismos nos polos extremos, lutando contra o frio absoluto e a falta de luz.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ÚLTIMOS SOBREVIVENTES",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "neve",
+        "fundo": "neve"
+      }
+    },
+    {
+      "texto": "Enquanto isso, os oceanos migrantes esculpiriam novas paisagens submarinas nos polos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "OCEANOS",
+      "camera": "subir",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mundo",
+        "destaques": [
+          "GL",
+          "AQ"
+        ],
+        "setas": [
+          [
+            "BR",
+            "AQ"
+          ]
+        ]
+      }
+    },
+    {
+      "texto": "O fundo do mar, antes coberto por água, ficaria exposto ao vácuo e ao ar seco.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "FUNDO DO MAR",
+      "camera": "descer",
+      "visual": {
+        "tipo": "mar",
+        "fundo": "mar"
+      }
+    },
+    {
+      "texto": "Espécies marinhas adaptadas à pressão profunda morreriam encalhadas em fossas abissais.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "multidao",
+        "fundo": "mar",
+        "quantidade": 30
+      }
+    },
+    {
+      "texto": "A crosta terrestre, aliviada do peso das águas equatoriais, sofreria sismos massivos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SISMOS",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "rua_noite",
+        "bonecos": [
+          {
+            "roupa": "#333333",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Placas tectônicas colidiriam novamente, redefinindo os continentes em formações bizarras.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PLACAS TECTÔNICAS",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mundo",
+        "destaques": [
+          "JP",
+          "CL"
+        ],
+        "setas": []
+      }
+    },
+    {
+      "texto": "O relevo da Terra demoraria milhões de anos para encontrar um novo equilíbrio hidrostático.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MILHÕES DE ANOS",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "numero",
+        "valor": 10,
+        "prefixo": "+",
+        "sufixo": "M anos",
+        "legenda": "Recuperação",
+        "fundo": "deserto"
+      }
+    },
+    {
+      "texto": "Nenhuma forma de vida complexa resistiria a essa sequência de eventos extremos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "VIDA COMPLEXA",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "multidao",
+        "fundo": "cidade_vazia",
+        "quantidade": 10
+      }
+    },
+    {
+      "texto": "Apenas alguns microrganismos extremófilos nos polos poderiam guardar a memória biológica.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "EXTREMÓFILOS",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "laboratorio",
+        "fundo": "neve"
+      }
+    },
+    {
+      "texto": "Mesmo assim, a falta de luz solar estável tornaria a sobrevivência deles quase nula.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "subir",
+      "visual": {
+        "tipo": "numero",
+        "valor": 1,
+        "prefixo": "<",
+        "sufixo": "%",
+        "legenda": "Chance de sobrevivência",
+        "fundo": "neve"
+      }
+    },
+    {
+      "texto": "O planeta azul se tornaria um corpo rochoso silencioso, orbitando a estrela sem propósito.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PLANETA SILENCIOSO",
+      "camera": "descer",
+      "visual": {
+        "tipo": "espaco",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "Enquanto a Terra girava, a força centrífuga mantinha os oceanos acumulados no equador.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "NO EQUADOR",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mundo",
+        "destaques": [],
+        "setas": []
+      }
+    },
+    {
+      "texto": "Sem rotação, essa água toda desabaria em direção aos polos numa catástrofe global.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "AOS POLOS",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "mar",
+        "bonecos": [
+          {
+            "roupa": "#FF0000",
+            "expressao": "medo",
+            "mulher": true,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "O resultado final é um planeta irreconhecível, mudo e completamente vazio.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "COMPLETAMENTE VAZIO",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "multidao",
+        "fundo": "cidade_vazia",
+        "quantidade": 5
+      }
+    },
+    {
+      "texto": "E se isso acontecesse enquanto estás a ler este texto?",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ESTE TEXTO",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "quarto",
+        "bonecos": [
+          {
+            "roupa": "#333333",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Mas podes respirar de alívio.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "RESPIRAR DE ALÍVIO",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "quarto",
+        "bonecos": [
+          {
+            "roupa": "#3498db",
+            "expressao": "feliz",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "A Terra continua a girar perfeitamente a cada segundo que passa.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MIL E SEISCENTOS",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "numero",
+        "valor": 1600,
+        "prefixo": "",
+        "sufixo": " km/h",
+        "legenda": "Velocidade constante",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "A tua cadeira está segura.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SEGURA",
+      "camera": "subir",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "quarto",
+        "bonecos": [
+          {
+            "roupa": "#e74c3c",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "O teu café não vai voar pela janela.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "descer",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "escritorio",
+        "bonecos": [
+          {
+            "roupa": "#2ecc71",
+            "expressao": "feliz",
+            "mulher": true,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "E a gravidade continua a fazer o seu trabalho invisível.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "rua_noite",
+        "bonecos": [
+          {
+            "roupa": "#9b59b6",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "A física que nos mantém colados ao chão...",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "FÍSICA",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "laboratorio",
+        "bonecos": [
+          {
+            "roupa": "#f1c40f",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "...é a mesma que nos garante mais um dia normal de trabalho.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "multidao",
+        "fundo": "cidade_vazia",
+        "quantidade": 15
+      }
+    },
+    {
+      "texto": "Para a Terra parar de girar de repente, a desaceleração seria brutal.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "BRUTAL",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "numero",
+        "valor": 1670,
+        "prefixo": "",
+        "sufixo": "km/h",
+        "legenda": "velocidade de rotação",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "No equador, tudo o que não está preso ao chão continuaria a mover-se a essa velocidade.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "EQUADOR",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "cidade_vazia",
+        "bonecos": [
+          {
+            "roupa": "#ff0000",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Isso inclui os oceanos, criando ondas gigantescas que varrerm os continentes.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ONDAS GIGANTESCAS",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mundo",
+        "destaques": [
+          "US",
+          "BR"
+        ],
+        "setas": []
+      }
+    },
+    {
+      "texto": "Os cientistas calculam que a energia liberada geraria ventos com a força de uma bomba atómica.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "BOMBA ATÓMICA",
+      "camera": "subir",
+      "visual": {
+        "tipo": "numero",
+        "valor": 1000,
+        "prefixo": "",
+        "sufixo": "km/h",
+        "legenda": "ventos extremos",
+        "fundo": "deserto"
+      }
+    },
+    {
+      "texto": "A atmosfera não pararia, criando superciclones nunca vistos na história da humanidade.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SUPERCICLONES",
+      "camera": "descer",
+      "visual": {
+        "tipo": "multidao",
+        "fundo": "rua_noite",
+        "quantidade": 50
+      }
+    },
+    {
+      "texto": "A boa notícia é que os astrónomos confirmam que nenhum evento conhecido pode travar a Terra nos próximos milhares de milhões de anos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "1600 KM/H",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "numero",
+        "valor": 1600,
+        "prefixo": "",
+        "sufixo": "km/h",
+        "legenda": "Velocidade no equador",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "Se o planeta parasse de repente, tudo o que não está preso ao solo seria lançado para o leste.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "LANÇADO PARA O LESTE",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "cidade_vazia",
+        "bonecos": [
+          {
+            "roupa": "#ff0000",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Isso inclui nós próprios, que nos transformaríamos em projéteis a essa mesma velocidade.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PROJÉTEIS",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "multidao",
+        "fundo": "rua_noite",
+        "quantidade": 30
+      }
+    },
+    {
+      "texto": "Para termos uma ideia, a velocidade máxima de um caça militar ronda os dois mil quilómetros por hora.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "DOIS MIL",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "barras",
+        "titulo": "Velocidades extremas",
+        "itens": [
+          [
+            "Terra no Equador",
+            1600
+          ],
+          [
+            "Caça a jato",
+            2000
+          ]
+        ],
+        "fundo": "laboratorio"
+      }
+    },
+    {
+      "texto": "A inércia é a lei da física que garante que continuas em movimento quando um veículo trava de repente.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "LEI DA FÍSICA",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "quarto",
+        "bonecos": [
+          {
+            "roupa": "#0000ff",
+            "expressao": "surpreso",
+            "mulher": true,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "No caso do planeta, a desaceleração seria instantânea à escala cósmica, mas letal para a vida.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "LETAL PARA A VIDA",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mundo",
+        "destaques": [
+          "US",
+          "BR",
+          "JP"
+        ],
+        "setas": [],
+        "bolas": []
+      }
+    },
+    {
+      "texto": "Os oceanos continuariam a avançar terra adentro arrasando tudo o que encontrassem pelo caminho.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "OCEANOS AVANÇARIAM",
+      "camera": "subir",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "ilha",
+        "bonecos": [
+          {
+            "roupa": "#00ff00",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          },
+          {
+            "roupa": "#ffff00",
+            "expressao": "medo",
+            "mulher": true,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "A energia cinética acumulada geraria um calor tão intenso que a crosta terrestre começaria a fundir.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CALOR INTENSO",
+      "camera": "descer",
+      "visual": {
+        "tipo": "numero",
+        "valor": 1000,
+        "prefixo": "",
+        "sufixo": "°C",
+        "legenda": "Temperatura estimada",
+        "fundo": "deserto"
+      }
+    },
+    {
+      "texto": "Mesmo a milhares de quilómetros de distância do impacto inicial, o vento destruiria qualquer estrutura.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "VENTO DESTRUIRIA",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "multidao",
+        "fundo": "cidade_vazia",
+        "quantidade": 50
+      }
+    },
+    {
+      "texto": "A boa notícia é que os astrónomos confirmam que nenhum evento conhecido pode travar a Terra nos próximos biliões de anos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PRÓXIMOS BILIÕES",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "numero",
+        "valor": 5,
+        "prefixo": ">",
+        "sufixo": " biliões de anos",
+        "legenda": "Estabilidade solar e orbital",
+        "fundo": "espaco"
+      }
+    },
+    {
+      "texto": "Além disso, a força centrífuga que empurra a água para o equador desapareceria.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "mar",
+        "fundo": "mar"
+      }
+    },
+    {
+      "texto": "Os oceanos acumulados nos polos formariam um único super-oceano, deixando um enorme continente equatorial.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SUPER-OCEANO",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mundo",
+        "destaques": [
+          "RU",
+          "CA"
+        ],
+        "setas": []
+      }
+    },
+    {
+      "texto": "A atmosfera ficaria sem proteção magnética eficiente se o núcleo também abrandasse.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "NÚCLEO",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "laboratorio",
+        "fundo": "laboratorio"
+      }
+    },
+    {
+      "texto": "A radiação solar começaria a destruir a camada de ozónio rapidamente.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "RADIAÇÃO",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "barras",
+        "titulo": "Ozónio",
+        "itens": [
+          [
+            "Antes",
+            100
+          ],
+          [
+            "Depois",
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "texto": "Mas calma, o risco de a Terra parar assim do nada é praticamente zero nos próximos milhares de anos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ZERO",
+      "camera": "subir",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "quarto",
+        "bonecos": [
+          {
+            "roupa": "#00ff00",
+            "expressao": "feliz",
+            "mulher": true,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Ainda bem que a Terra não para, não é?",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "NÃO PARA",
+      "camera": "descer",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "quarto",
+        "bonecos": [
+          {
+            "roupa": "#e67e22",
+            "expressao": "feliz",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Mas pensa nisto por um segundo.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "espaco",
+        "bonecos": [
+          {
+            "roupa": "#1abc9c",
+            "expressao": "normal",
+            "mulher": true,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Se tivesses de abandonar o planeta hoje mesmo...",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "foguete",
+        "bonecos": [
+          {
+            "roupa": "#34495e",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "E tu, quem levavas contigo para o espaço se pudesses fugir?",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "QUEM LEVAVAS",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "espaco",
+        "bonecos": [
+          {
+            "roupa": "#e74c3c",
+            "expressao": "feliz",
+            "mulher": false,
+            "chapeu": "capacete"
+          },
+          {
+            "roupa": "#3498db",
+            "expressao": "feliz",
+            "mulher": true,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Deixa a tua resposta nos comentários.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "COMENTÁRIOS",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "escritorio",
+        "bonecos": [
+          {
+            "roupa": "#2ecc71",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Gostaste de ver o caos em formato digital?",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "laboratorio",
+        "bonecos": [
+          {
+            "roupa": "#9b59b6",
+            "expressao": "feliz",
+            "mulher": true,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Então clica no vídeo que aparece agora no teu ecrã.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CLICA",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "quarto",
+        "bonecos": [
+          {
+            "roupa": "#f1c40f",
+            "expressao": "feliz",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Vamos descobrir juntos o que acontece se o Sol decidir apagar.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SOL",
+      "camera": "subir",
+      "visual": {
+        "tipo": "espaco",
+        "fundo": "espaco",
+        "bonecos": [
+          {
+            "roupa": "#e67e22",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    }
+  ],
+  "capitulos": [
+    {
+      "titulo": "Introdução",
+      "cena": 0
+    },
+    {
+      "titulo": "1. O Despertar Bruto",
+      "cena": 14
+    },
+    {
+      "titulo": "2. A Conta Simples",
+      "cena": 38
+    },
+    {
+      "titulo": "3. O Problema Escondido",
+      "cena": 51
+    },
+    {
+      "titulo": "4. O Campo Magnético Morre",
+      "cena": 65
+    },
+    {
+      "titulo": "5. O Número Final",
+      "cena": 88
+    },
+    {
+      "titulo": "Final",
+      "cena": 130
+    }
+  ]
+}

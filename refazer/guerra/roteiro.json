@@ -1,0 +1,3778 @@
+{
+  "titulo": "Como 50 mil cartagineses dizimaram 86 mil romanos em Cannas",
+  "assunto_en": "The Battle of Cannae and Hannibal's masterclass in encirclement",
+  "contexto": "Ano 216 a.C. no sul da Itália, calor sufocante, poeira levantada por dezenas de milhares de soldados, estilo visual de mapa tático animado com marcadores de tro",
+  "estilo_visual": "hand-drawn comic book illustration, bold ink outlines, textured paper, muted earthy colors with cold blue night tones, expressive cartoon characters, cinematic lighting",
+  "ganchos_alternativos": [],
+  "fontes": [
+    "Políbio, Histórias, Livro III",
+    "Lívio, Ab Urbe Condita, Livro XXII",
+    "Hans Delbrück, História da Arte da Guerra"
+  ],
+  "cenas": [
+    {
+      "texto": "Como é que um exército menor consegue cercar e aniquilar uma força dupla sem usar armas de fogo?",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "FORÇA DUPLA",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          },
+          {
+            "pais": "CARTAGO",
+            "expressao": "medo",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "A resposta aconteceu no dia dois de agosto do ano duzentos e dezasseis antes de Cristo, na planície de Cannas.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "DOIS DE AGOSTO",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "numero",
+        "valor": 216,
+        "prefixo": "Ano ",
+        "sufixo": " a.C.",
+        "legenda": "Batalha de Cannas",
+        "fundo": "pergaminho"
+      }
+    },
+    {
+      "texto": "O sol escaldante soprava vento carregado de poeira diretamente contra os olhos dos romanos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SOL ESCALDANTE",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mediterraneo",
+        "destaques": [
+          "IT",
+          "TN"
+        ],
+        "setas": [
+          [
+            "TN",
+            "IT"
+          ]
+        ],
+        "bolas": []
+      }
+    },
+    {
+      "texto": "Os historiadores estimam que os romanos alinharam o maior exército da sua história até então.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MAIOR EXÉRCITO",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#a00",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": "capacete"
+          },
+          {
+            "roupa": "#a00",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Eram cerca de oitenta e seis mil homens sedentos por esmagar Cartago de uma vez por todas.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "OITENTA E SEIS MIL",
+      "camera": "subir",
+      "visual": {
+        "tipo": "numero",
+        "valor": 86000,
+        "prefixo": "",
+        "sufixo": " soldados",
+        "legenda": "Força Romana",
+        "fundo": "campo_batalha"
+      }
+    },
+    {
+      "texto": "Do outro lado, o general cartaginês Aníbal Barca esperava com apenas cinquenta mil combatentes.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CINQUENTA MIL",
+      "camera": "descer",
+      "visual": {
+        "tipo": "barras",
+        "titulo": "Tropas em Campo",
+        "itens": [
+          [
+            "Roma",
+            86000
+          ],
+          [
+            "Cartago",
+            50000
+          ]
+        ]
+      }
+    },
+    {
+      "texto": "A superioridade numérica de Roma era esmagadora e visível a quilómetros de distância.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SUPERIORIDADE NUMÉRICA",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "feliz",
+            "chapeu": "capacete"
+          },
+          {
+            "pais": "ROMA",
+            "expressao": "feliz",
+            "chapeu": "capacete"
+          },
+          {
+            "pais": "CARTAGO",
+            "expressao": "medo",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "A terra tremia com o passo das legiões avançando em formação cerrada e compacta.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "TERRA TREMIA",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#c00",
+            "expressao": "raiva",
+            "mulher": false,
+            "chapeu": "capacete"
+          },
+          {
+            "roupa": "#c00",
+            "expressao": "raiva",
+            "mulher": false,
+            "chapeu": "capacete"
+          },
+          {
+            "roupa": "#c00",
+            "expressao": "raiva",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": true
+      }
+    },
+    {
+      "texto": "Para os comandantes romanos, a vitória parecia apenas uma mera questão de tempo.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MERA QUESTÃO DE TEMPO",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "documento",
+        "titulo": "Ordens do Cônsul",
+        "linhas": [
+          "Avancar em linha reta",
+          "Destruir o centro inimigo",
+          "Sem misericordia"
+        ],
+        "carimbo": "VITORIA"
+      }
+    },
+    {
+      "texto": "Ninguém na repúblicana Roma imaginava o pesadelo que estava prestes a desenhar-se no horizonte.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PESADELO",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "deserto",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Aníbal não planeava apenas resistir ao ataque, mas usar a própria força de Roma contra ela mesma.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "USAR A FORÇA",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mediterraneo",
+        "destaques": [
+          "IT"
+        ],
+        "setas": [],
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "raiva",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Foi uma armadilha psicológica e tática estudada até hoje nas academias militares do mundo inteiro.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ACADEMIADOS MILITARES",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "laboratorio",
+        "fundo": "escritorio",
+        "bolas": []
+      }
+    },
+    {
+      "texto": "Em poucas horas, dezenas de milhares de vidas seriam apagadas num massacre sem precedentes.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "DEZENAS DE MILHARES",
+      "camera": "subir",
+      "visual": {
+        "tipo": "numero",
+        "valor": 70000,
+        "prefixo": "+",
+        "sufixo": " mortos",
+        "legenda": "O banquete da morte",
+        "fundo": "campo_batalha"
+      }
+    },
+    {
+      "texto": "Mas como é que Roma cometeu o pior erro da sua história militar?",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PIOR ERRO",
+      "camera": "descer",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          },
+          {
+            "pais": "CARTAGO",
+            "expressao": "normal",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Tudo começou vinte e três anos antes.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "23 ANOS",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "numero",
+        "valor": 23,
+        "prefixo": "",
+        "sufixo": " anos",
+        "legenda": "A Primeira Guerra Púnica",
+        "fundo": "quadro_negro"
+      }
+    },
+    {
+      "texto": "Cartago perdeu a Sicília e ficou de joelhos perante a República Romana.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "JOELHOS",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "mediterraneo",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "triste",
+            "chapeu": ""
+          },
+          {
+            "pais": "ROMA",
+            "expressao": "feliz",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "O tratado de paz impôs indemnizações financeiras esmagadoras.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "INDEMNIZAÇÕES",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "documento",
+        "titulo": "TRATADO DE PAZ",
+        "linhas": [
+          "Pagamento obrigatório",
+          "perda de territórios",
+          "humilhação total"
+        ],
+        "carimbo": "DERROTA"
+      }
+    },
+    {
+      "texto": "Mas a fúria cartaginesa não morreu.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "FÚRIA",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "cidade_antiga",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "raiva",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Um general jovem jurou vingança eterna ao império romano.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "VINGANÇA ETERNA",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "palacio",
+        "bonecos": [
+          {
+            "roupa": "#8B0000",
+            "expressao": "raiva",
+            "mulher": false,
+            "chapeu": "coroa"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "O seu nome era Aníbal Barca.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ANÍBAL BARCA",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "palacio",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "raiva",
+            "chapeu": "coroa"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "A Segunda Guerra Púnica rebentou com força total.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SEGUNDA GUERRA PÚNICA",
+      "camera": "subir",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mediterraneo",
+        "destaques": [
+          "IT",
+          "TN"
+        ],
+        "setas": [
+          [
+            "TN",
+            "IT"
+          ]
+        ],
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "raiva",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Dois anos antes desta batalha, Aníbal fez o impensável.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "DOIS ANOS ANTES",
+      "camera": "descer",
+      "visual": {
+        "tipo": "numero",
+        "valor": 2,
+        "prefixo": "",
+        "sufixo": " anos",
+        "legenda": "A Marcha",
+        "fundo": "neve"
+      }
+    },
+    {
+      "texto": "Atravessou os Alpes gelados com elefantes de guerra e mercenários.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ELEFANTES",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "europa",
+        "destaques": [
+          "ES",
+          "FR",
+          "IT"
+        ],
+        "setas": [
+          [
+            "ES",
+            "FR"
+          ],
+          [
+            "FR",
+            "IT"
+          ]
+        ],
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "medo",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "O frio e as avalanches dizimaram parte do seu exército no caminho.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "FRIO",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "neve",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "triste",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Ainda assim, ele apareceu no norte da península Itálica.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ITÁLIA",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "italia",
+        "destaques": [
+          "IT"
+        ],
+        "setas": [],
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "raiva",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "E os romanos começaram a entrar em pânico.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PÂNICO",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "cidade_antiga",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Roma perdeu dezenas de milhares de homens nas batalhas anteriores.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "DEZENAS DE MILHARES",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "numero",
+        "valor": 50000,
+        "prefixo": "+",
+        "sufixo": " mortos",
+        "legenda": "Derrotas romanas",
+        "fundo": "campo_batalha"
+      }
+    },
+    {
+      "texto": "Trebbia e o Lago Trasimeno foram massacres absolutos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MASSACRES",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "barras",
+        "titulo": "Baixas Romanas",
+        "itens": [
+          [
+            "Trebbia",
+            30
+          ],
+          [
+            "Trasimeno",
+            15
+          ]
+        ]
+      }
+    },
+    {
+      "texto": "O exército de Aníbal parecia imparável em solo inimigo.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "IMPARÁVEL",
+      "camera": "subir",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "normal",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Mas Cartago estava longe e sem reforços diretos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SEM REFORÇOS",
+      "camera": "descer",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mediterraneo",
+        "destaques": [
+          "IT",
+          "TN"
+        ],
+        "setas": [],
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "triste",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Aníbal dependia apenas da sua genialidade tática e da astúcia.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "GENIALIDADE TÁTICA",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "acampamento",
+        "bonecos": [
+          {
+            "roupa": "#8B0000",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Do outro lado, a superpotência romana não aceitava a humilhação.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SUPERPOTÊNCIA",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "palacio",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "O orgulho de Roma exigia uma vitória rápida e esmagadora.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ORGULHO",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "escritorio",
+        "bonecos": [
+          {
+            "roupa": "#800080",
+            "expressao": "raiva",
+            "mulher": false,
+            "chapeu": "cartola"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "As legiões precisavam de apagar a mancha no seu historial.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "LEGIÕES",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "A tensão acumulada atingiu o limite absoluto no sul da península.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "LIMITE ABSOLUTO",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "italia",
+        "destaques": [
+          "IT"
+        ],
+        "setas": [],
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          },
+          {
+            "pais": "CARTAGO",
+            "expressao": "raiva",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Chegara o momento de um confronto definitivo e colossal.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CONFRONTO DEFINITIVO",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          },
+          {
+            "pais": "CARTAGO",
+            "expressao": "raiva",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "O que levou o senado romano a juntar o maior exército de sempre?",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MAIOR EXÉRCITO",
+      "camera": "subir",
+      "visual": {
+        "tipo": "documento",
+        "titulo": "SENATUS POPULUSQUE",
+        "linhas": [
+          "Mobilização geral",
+          "Comando consular duplo",
+          "Força máxima autorizada"
+        ],
+        "carimbo": "URGENTE"
+      }
+    },
+    {
+      "texto": "O senado romano não poupou recursos. Juntou uma força colossal para esmagar Cartago de uma vez por todas.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MAIOR EXÉRCITO",
+      "camera": "descer",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "acampamento",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Dois cônsules assumiram o comando supremo. Emulo Paulo e Terêncio Varrão.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "DOIS CÔNSULES",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "escritorio",
+        "bonecos": [
+          {
+            "roupa": "#8B0000",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": "capacete"
+          },
+          {
+            "roupa": "#8B0000",
+            "expressao": "raiva",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "No total, os historiadores estimam que Roma colocou em campo cerca de oitenta mil infantes.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "OITENTA MIL",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "numero",
+        "valor": 80000,
+        "prefixo": "",
+        "sufixo": " infantes",
+        "legenda": "A infantaria de Roma",
+        "fundo": "campo_batalha"
+      }
+    },
+    {
+      "texto": "A essa imensa massa de soldados de infantaria somavam-se seis mil cavaleiros pesados.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SEIS MIL",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "numero",
+        "valor": 6000,
+        "prefixo": "",
+        "sufixo": " cavaleiros",
+        "legenda": "Cavalaria romana",
+        "fundo": "campo_batalha"
+      }
+    },
+    {
+      "texto": "A legião romana era uma máquina de guerra disciplinada. Homens livres unidos pela honra e pelo dever.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MÁQUINA DE GUERRA",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "acampamento",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "normal",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Marchavam em formações cerradas, protegidos por grandes escudos retangulares e armados com o gládio.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "FORMAÇÕES CERRADAS",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#B22222",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": "capacete"
+          },
+          {
+            "roupa": "#B22222",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Eram cidadãos ferrenhos, convencidos da sua superioridade numérica e moral.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CIDADÃOS FERRENHOS",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "acampamento",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Mas do outro lado estava um exército completamente diferente. Um mosaico de povos unidos apenas pelo líder.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MOSAICO DE POVOS",
+      "camera": "subir",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "deserto",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "normal",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Cartago contava com cerca de quarenta mil infantes experientes.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "QUARENTA MIL",
+      "camera": "descer",
+      "visual": {
+        "tipo": "numero",
+        "valor": 40000,
+        "prefixo": "",
+        "sufixo": " infantes",
+        "legenda": "Infantaria cartaginesa",
+        "fundo": "deserto"
+      }
+    },
+    {
+      "texto": "Eram veteranos endurecidos que tinham atravessado os Alpes com Aníbal e sobrevivido a tudo.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "VETERANOS ENDURECIDOS",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "neve",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "raiva",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "A estes somavam-se dez mil cavaleiros muito superiores aos romanos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "DEZ MIL",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "numero",
+        "valor": 10000,
+        "prefixo": "",
+        "sufixo": " cavaleiros",
+        "legenda": "Cavalaria de Aníbal",
+        "fundo": "deserto"
+      }
+    },
+    {
+      "texto": "A cavalaria cartaginesa incluía os temidos cavaleiros númidas, mestres da mobilidade e do ataque rápido.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CAVALEIROS NÚMIDAS",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "deserto",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "normal",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Aníbal comandava este exército heterogêneo com uma mistura de carisma, medo e respeito absoluto.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "RESPEITO ABSOLUTO",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "acampamento",
+        "bonecos": [
+          {
+            "roupa": "#DAA520",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Hispânicos, gauleses, africanos e fenícios lutavam sob a mesma bandeira não por pátria, mas por ouro e glória.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "OURO E GLÓRIA",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "acampamento",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "feliz",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Vamos comparar os dois exércitos lado a lado para entender a enormidade do desafio.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "COMPARAR",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "barras",
+        "titulo": "Infantaria em Campo",
+        "itens": [
+          [
+            "Roma",
+            80000
+          ],
+          [
+            "Cartago",
+            40000
+          ]
+        ]
+      }
+    },
+    {
+      "texto": "Na infantaria, os romanos levavam uma vantagem de dois para um.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "DOIS PARA UM",
+      "camera": "subir",
+      "visual": {
+        "tipo": "numero",
+        "valor": 2,
+        "prefixo": "",
+        "sufixo": ":1",
+        "legenda": "Vantagem numérica romana",
+        "fundo": "campo_batalha"
+      }
+    },
+    {
+      "texto": "Eram o dobro dos homens no terreno, prontos para esmagar o centro inimigo.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "O DOBRO",
+      "camera": "descer",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          },
+          {
+            "pais": "ROMA",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Mas nas alas a história mudava radicalmente de figura.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "NAS ALAS",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "barras",
+        "titulo": "Cavalaria",
+        "itens": [
+          [
+            "Cartago",
+            10000
+          ],
+          [
+            "Roma",
+            6000
+          ]
+        ]
+      }
+    },
+    {
+      "texto": "A cavalaria de Aníbal era superior em número e em qualidade tática.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SUPERIORIDADE",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "deserto",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "feliz",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Enquanto os romanos confiavam na força bruta da sua infantaria maciça...",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "FORÇA BRUTA",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "acampamento",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "...Aníbal apostava na mobilidade e na genialidade do seu comando.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "GENIALIDADE",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "acampamento",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "normal",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Os números mostravam um exército romano gigantesco contra forças cartaginesas reduzidas.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "FORÇAS REDUZIDAS",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "numero",
+        "valor": 50,
+        "prefixo": "",
+        "sufixo": "%",
+        "legenda": "Desvantagem de Aníbal",
+        "fundo": "campo_batalha"
+      }
+    },
+    {
+      "texto": "Qualquer general sensato teria recuado perante tal superioridade numérica.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "TERIA RECUADO",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "acampamento",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "triste",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Mas Aníbal Barca não era um general comum. Ele conhecia cada fraqueza dos seus oponentes.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "NÃO ERA COMUM",
+      "camera": "subir",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "escritorio",
+        "bonecos": [
+          {
+            "roupa": "#DAA520",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Com uma desvantagem numérica tão brutal, como Aníbal planeava vencer?",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "COMO PLANEAVA VENCER?",
+      "camera": "descer",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mediterraneo",
+        "destaques": [
+          "IT",
+          "TN"
+        ],
+        "setas": [
+          [
+            "TN",
+            "IT"
+          ]
+        ],
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "normal",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Ele olhou para a sua tropa desigual e desenhou o plano mais audacioso da história militar.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "LINHA CONVEXA",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mediterraneo",
+        "destaques": [
+          "IT",
+          "TN"
+        ],
+        "setas": [],
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Aníbal sabia que os romanos eram previsíveis na força bruta.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Eles avançavam sempre em linha reta, empurrando tudo pela frente como uma muralha de escudos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MURALHA",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#ff0000",
+            "expressao": "raiva",
+            "mulher": false,
+            "chapeu": "capacete"
+          },
+          {
+            "roupa": "#ff0000",
+            "expressao": "raiva",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Para usar isso contra eles, o general cartaginês fez o oposto de tudo o que era esperado.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "acampamento",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "normal",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Em vez de uma linha reta, ele organizou o seu exército numa curva virada para a frente.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CURVA",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mediterraneo",
+        "destaques": [
+          "IT"
+        ],
+        "setas": [],
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "normal",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Parecia uma barriga esticada em direção aos romanos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#d4af37",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Nos extremos dessa curva, nas asas do exército, Aníbal colocou os seus melhores guerreiros.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MELHORES GUERREIROS",
+      "camera": "subir",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Eram veteranos africanos e cavaleiros ibéricos hipertreinados para o combate corpo a corpo.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "descer",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#ffffff",
+            "expressao": "raiva",
+            "mulher": false,
+            "chapeu": "capacete"
+          },
+          {
+            "roupa": "#ffffff",
+            "expressao": "raiva",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Mas no centro exato da formação, bem na ponta da barriga convexa...",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CENTRO",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "medo",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Ele colocou os mercenários celtas e gauleses.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CELTAS E GAULESES",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#008000",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          },
+          {
+            "roupa": "#008000",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Tropas ferozes, sim, mas conhecidas por indisciplina e menor resistência.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "triste",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Muitos historiadores apontam este ponto como o sacrifício planeado de Aníbal.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SACRIFÍCIO PLANEADO",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "documento",
+        "titulo": "ESTRATÉGIA",
+        "linhas": [
+          "Centro frágil",
+          "Asas blindadas",
+          "Armadilha mortal"
+        ],
+        "carimbo": "GENIAL"
+      }
+    },
+    {
+      "texto": "A ordem dada a esses guerreiros do centro parecia pura loucura.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "acampamento",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "medo",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Eles deveriam absorver o impacto frontal da imensa infantaria romana.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "IMPACTO FRONTAL",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#ff0000",
+            "expressao": "raiva",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "E depois, ceder lentamente terreno, recuando passo a passo sob pressão.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CEDER TERRENO",
+      "camera": "subir",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mediterraneo",
+        "destaques": [
+          "IT"
+        ],
+        "setas": [
+          [
+            "IT",
+            "IT"
+          ]
+        ],
+        "bolas": []
+      }
+    },
+    {
+      "texto": "Pense nisso: o comandante ordena ao seu próprio centro que recue perante o inimigo.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "descer",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "acampamento",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "normal",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Para qualquer exército normal, isso significava uma derrota iminente e pânico geral.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "medo",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Mas Aníbal calculou cada segundo do movimento.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "documento",
+        "titulo": "CÁLCULO",
+        "linhas": [
+          "Tempo de recuo",
+          "Pressão romana",
+          "Fecho da pinça"
+        ],
+        "carimbo": "EXATO"
+      }
+    },
+    {
+      "texto": "À medida que os romanos batessem no centro, a linha convexa empurrada para fora...",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "LINHA CONVEXA",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mediterraneo",
+        "destaques": [
+          "IT"
+        ],
+        "setas": [],
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Começaria a endireitar-se e, em seguida, a curvar-se para dentro.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#d4af37",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Uma armadilha elástica perfeita, feita de carne humana e sangue.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ARMADILHA ELÁSTICA",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Os romanos cairiam cegamente na ilusão de que estavam a vencer a batalha.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ILUSÃO",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "feliz",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Enquanto isso, as poderosas asas cartaginesas manter-se-iam firmes nas laterais.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ASAS FIRMES",
+      "camera": "subir",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#ffffff",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "O que aconteceu quando a linha central começou a recuar?",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "LINHA CENTRAL",
+      "camera": "descer",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mediterraneo",
+        "destaques": [
+          "IT"
+        ],
+        "setas": [],
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "medo",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "O terreno enche-se de uma espessa nuvem de poeira e gritos. Os oitenta mil romanos avançam com força total.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "80 MIL",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mediterraneo",
+        "destaques": [
+          "ROMA",
+          "CARTAGO"
+        ],
+        "setas": [
+          [
+            "ROMA",
+            "CARTAGO"
+          ]
+        ],
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Eles entram na armadilha exatamente como Aníbal tinha calculado. A linha central cartaginesa começa a recuar lentamente.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "RECUAR",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "medo",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Para os generais romanos, aquilo parece uma vitória certa. Eles empurram os cartagineses para trás com desespero.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#b22222",
+            "expressao": "feliz",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": true
+      }
+    },
+    {
+      "texto": "Mas o peso de oitenta mil romanos concentra-se numa área incrivelmente estreita. O espaço desaparece por completo.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ÁREA ESTREITA",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "numero",
+        "valor": 80000,
+        "prefixo": "",
+        "sufixo": " romanos",
+        "legenda": "apertados no centro",
+        "fundo": "campo_batalha"
+      }
+    },
+    {
+      "texto": "A massa humana esmaga-se a si mesma. Os soldados já não conseguem usar as espadas nem levantar os escudos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#a00000",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": "capacete"
+          },
+          {
+            "roupa": "#a00000",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "A mobilidade de toda a legião é totalmente anulada pela sua própria quantidade. Estão presos na sua própria força.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ANULADA",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "documento",
+        "titulo": "Relatório Tático",
+        "linhas": [
+          "Perda total de mobilidade",
+          "Aperto extremo no centro"
+        ],
+        "carimbo": "FALHA"
+      }
+    },
+    {
+      "texto": "Enquanto o centro cede de forma controlada, a lua convexa de Aníbal vai ficando reta. A armadilha estica-se.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "subir",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mediterraneo",
+        "destaques": [
+          "CARTAGO"
+        ],
+        "setas": [],
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "normal",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "A poeira cega os olhos dos romanos. Eles não conseguem ver o perigo que se aproxima pelas laterais.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CEGOS",
+      "camera": "descer",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "deserto",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Nas alas, a cavalaria cartaginesa avança com uma violência implacável. O choque de ferro é ensurdecedor.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "barras",
+        "titulo": "Força nas Alas",
+        "itens": [
+          [
+            "Cavalaria",
+            100
+          ],
+          [
+            "Infantaria",
+            50
+          ]
+        ]
+      }
+    },
+    {
+      "texto": "A cavalaria romana, colocada na ala oposta, tenta resistir, mas é rapidamente superada e posta em fuga.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "EM FUGA",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mediterraneo",
+        "destaques": [
+          "ROMA",
+          "CARTAGO"
+        ],
+        "setas": [
+          [
+            "ROMA",
+            "CARTAGO"
+          ]
+        ],
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "A vitória dos cavaleiros de Aníbal nos flancos é total e rápida. O caminho para a retaguarda romana fica livre.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#000080",
+            "expressao": "raiva",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": true
+      }
+    },
+    {
+      "texto": "A cavalaria cartaginesa destrói a ala oposta sem piedade. Ninguém consegue escapar daquele cerco em movimento.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "DESTRUÍDA",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "numero",
+        "valor": 100,
+        "prefixo": "",
+        "sufixo": "%",
+        "legenda": "Ala oposta desfeita",
+        "fundo": "campo_batalha"
+      }
+    },
+    {
+      "texto": "Com os flancos limpos, os cavaleiros fazem uma manobra brilhante. Eles dão a volta por trás do exército inimigo.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MANOBRA",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mediterraneo",
+        "destaques": [
+          "CARTAGO"
+        ],
+        "setas": [
+          [
+            "CARTAGO",
+            "ROMA"
+          ]
+        ],
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "feliz",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "A armadilha começa a fechar-se na retaguarda dos romanos. O que parecia avanço vira uma sentença de morte.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "RETAGUARDA",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "raiva",
+            "chapeu": ""
+          },
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Os veteranos africanos, posicionados nas pontas da linha, param o avanço e viram-se para dentro.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "VETERANOS",
+      "camera": "subir",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#ffd700",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Forma-se uma muralha humana intransponível em redor de todo o exército romano. A pinça está completa.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MURALHA",
+      "camera": "descer",
+      "visual": {
+        "tipo": "documento",
+        "titulo": "Ordem de Batalha",
+        "linhas": [
+          "Fecho da pinça",
+          "Cerco total a 360 graus"
+        ],
+        "carimbo": "CERCADOS"
+      }
+    },
+    {
+      "texto": "Nenhum soldado romano percebeu a manobra a tempo. A poeira escondeu o movimento até ser tarde demais.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "TARDE DEMAIS",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "numero",
+        "valor": 0,
+        "prefixo": "",
+        "sufixo": " tempo",
+        "legenda": "para reagir",
+        "fundo": "campo_batalha"
+      }
+    },
+    {
+      "texto": "De repente, os flancos romanos deixam de existir. Eles estão agora rodeados por inimigos em todas as direções.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "RODEADOS",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mediterraneo",
+        "destaques": [
+          "ROMA"
+        ],
+        "setas": [],
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "O centro cartaginês, que tinha recuado tanto, agora para e aguenta a pressão. A curva inverte-se por completo.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "normal",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "A formação romana fica comprimida num espaço cada vez menor. Os homens tropeçam nos corpos dos companheiros.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "COMPRIMIDA",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#b22222",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": "capacete"
+          },
+          {
+            "roupa": "#b22222",
+            "expressao": "triste",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "A genialidade tática de Aníbal transforma a maior força de Roma na sua maior fraqueza no campo.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "GENIALIDADE",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "documento",
+        "titulo": "Análise Militar",
+        "linhas": [
+          "Uso da força do inimigo contra ele",
+          "Armadilha perfeita"
+        ],
+        "carimbo": "MESTRE"
+      }
+    },
+    {
+      "texto": "O pânico espalha-se pelas fileiras com a velocidade do vento. O caos absoluto toma conta do exército romano.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PÂNICO",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Com a retaguarda fechada pela cavalaria e os flancos cercados, a carnificina está prestes a começar.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CARNIFICINA",
+      "camera": "subir",
+      "visual": {
+        "tipo": "numero",
+        "valor": 360,
+        "prefixo": "",
+        "sufixo": " graus",
+        "legenda": "de cerco inimigo",
+        "fundo": "campo_batalha"
+      }
+    },
+    {
+      "texto": "Como se reage quando percebes que estás completamente cercado?",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CERCADO",
+      "camera": "descer",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "O laço aperta-se de vez. A cavalaria cartaginesa fecha a única rota de fuga na retaguarda.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "LAÇO APERTA-SE",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mediterraneo",
+        "destaques": [
+          "ROMA",
+          "CARTAGO"
+        ],
+        "setas": [
+          [
+            "ROMA",
+            "CARTAGO"
+          ]
+        ],
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          },
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "O exército de Roma está numa armadilha mortal. Cercados por todos os lados num espaço minúsculo.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ARMADILHA MORTAL",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          },
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Os soldados romanos ficam tão apertados que mal conseguem levantar as espadas.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MAL CONSEGUEM LEVANTAR",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#a00000",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": "capacete"
+          },
+          {
+            "roupa": "#a00000",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Perdem a mobilidade por completo. Estão esmagados uns contra os outros numa massa humana.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          },
+          {
+            "pais": "CARTAGO",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "A infantaria de Aníbal avança em formato de pinça fechada. É um massacre sistemático.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MASSACRE SISTEMÁTICO",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mediterraneo",
+        "destaques": [
+          "ROMA"
+        ],
+        "setas": [
+          [
+            "ROMA",
+            "CARTAGO"
+          ]
+        ],
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Não há clemência. Os cartagineses atacam de frente, pelos flancos e por trás.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#d4af37",
+            "expressao": "raiva",
+            "mulher": false,
+            "chapeu": "capacete"
+          },
+          {
+            "roupa": "#a00000",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Os romanos lutam sem formação. Apenas tentam sobreviver a cada segundo.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SEM FORMAÇÃO",
+      "camera": "subir",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Mas o espaço é tão reduzido que os escudos atrapalham mais do que ajudam.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "descer",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#a00000",
+            "expressao": "triste",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Morrem em média quinhentos romanos por minuto durante horas de combate.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "QUINHENTOS POR MINUTO",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "numero",
+        "valor": 500,
+        "prefixo": "",
+        "sufixo": "/min",
+        "legenda": "mortes por minuto",
+        "fundo": "campo_batalha"
+      }
+    },
+    {
+      "texto": "Imagina o horror. O campo de Cannas transforma-se num verdadeiro matadouro humano.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MATADOURO HUMANO",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          },
+          {
+            "pais": "CARTAGO",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "O pó mistura-se com sangue e suor. A visibilidade é quase nula.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#a00000",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Muitos romanos tentam cavar a terra com as mãos para se esconderem entre os corpos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CAVAR A TERRA",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#a00000",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "É inútil. A pressão da multidão esmaga quem cai ao chão antes de receber um golpe.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "triste",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Os oficiais romanos tentam manter a ordem, mas gritam para ouvidos moucos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#a00000",
+            "expressao": "raiva",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Ninguém ouve ordens. Cada homem luta apenas pela própria vida.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PELA PRÓPRIA VIDA",
+      "camera": "subir",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "As horas passam e o sol escaldante castiga os exaustos combatentes.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "descer",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#d4af37",
+            "expressao": "normal",
+            "mulher": false,
+            "chapeu": "capacete"
+          },
+          {
+            "roupa": "#a00000",
+            "expressao": "triste",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Mas os cartagineses mantêm a disciplina férrea exigida por Aníbal.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "DISCIPLINA FÉRREA",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "normal",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "A execução da tática é perfeita do primeiro ao último minuto.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mediterraneo",
+        "destaques": [
+          "CARTAGO"
+        ],
+        "setas": [],
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "feliz",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "O anel de ferro fecha-se totalmente sobre o orgulho de Roma.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ANEL DE FERRO",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          },
+          {
+            "pais": "CARTAGO",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "O sangue corre em rios pela planície árida da Apúlia.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#a00000",
+            "expressao": "triste",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Nenhum plano romano previa um desastre desta magnitude.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "documento",
+        "titulo": "RELATÓRIO",
+        "linhas": [
+          "Sem previsão",
+          "Desastre total"
+        ],
+        "carimbo": "ERRO"
+      }
+    },
+    {
+      "texto": "A República está a beira da extinção militar num único dia.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "BEIRA DA EXTINÇÃO",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "triste",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "O massacre continua até quase não restar ninguém de pé.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "",
+      "camera": "subir",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "campo_batalha",
+        "bonecos": [
+          {
+            "roupa": "#a00000",
+            "expressao": "medo",
+            "mulher": false,
+            "chapeu": "capacete"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Quantos generais romanos escaparam com vida desta tragédia?",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "QUANTOS GENERAIS",
+      "camera": "descer",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Quantos generais romanos escaparam com vida desta tragédia?",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "QUANTOS",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "A resposta choca. Apenas uma fração minúscula de oficiais conseguiu fugir do campo de morte.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "UMA FRAÇÃO",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "triste",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "O campo de Cannas transformou-se num mar de cadáveres sob o sol escaldante.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MAR DE CADÁVERES",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mediterraneo",
+        "destaques": [
+          "IT",
+          "TN"
+        ],
+        "setas": [],
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "morto",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Os historiadores estimam que cerca de setenta mil romanos perderam a vida.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SETENTA MIL",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "numero",
+        "valor": 70000,
+        "prefixo": "",
+        "sufixo": " romanos",
+        "legenda": "mortos em Cannas",
+        "fundo": "campo_batalha"
+      }
+    },
+    {
+      "texto": "Setenta mil homens num único dia de combate.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ÚNICO DIA",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "numero",
+        "valor": 1,
+        "prefixo": "",
+        "sufixo": " dia",
+        "legenda": "duração do massacre",
+        "fundo": "campo_batalha"
+      }
+    },
+    {
+      "texto": "Entre os mortos estava o cônsul Lúcio Emílio Paulo.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "EMÍLIO PAULO",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "morto",
+            "chapeu": "coroa"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Ele recusou a cavalgada de fuga. Preferiu morrer com os seus soldados.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "RECUSOU A FUGA",
+      "camera": "subir",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "triste",
+            "chapeu": "coroa"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "O outro cônsul, Varrão, conseguiu escapar por pouco com um punhado de cavaleiros.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ESCAPAR POR POUCO",
+      "camera": "descer",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "italia",
+        "destaques": [
+          "IT"
+        ],
+        "setas": [
+          [
+            "IT",
+            "IT"
+          ]
+        ],
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Varrão chegou a Vênus com apenas setenta homens desmoralizados.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SETENTA HOMENS",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "numero",
+        "valor": 70,
+        "prefixo": "",
+        "sufixo": " sobreviventes",
+        "legenda": "com Varrão",
+        "fundo": "acampamento"
+      }
+    },
+    {
+      "texto": "Em Roma, o pânico foi total. Não havia uma única família sem luto.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PÂNICO TOTAL",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "cidade_vazia",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "As portas da cidade fecharam-se. As mulheres choravam nas ruas desertas.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PORTAS FECHARAM",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "cidade_vazia",
+        "bonecos": [
+          {
+            "roupa": "#a00000",
+            "expressao": "medo",
+            "mulher": true,
+            "chapeu": ""
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "O Senado romano decretou silêncio absoluto sobre o número de baixas.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SILÊNCIO ABSOLUTO",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "documento",
+        "titulo": "SENATUS",
+        "linhas": [
+          "DECRETO DE LUTO",
+          "PROIBIDO CHORAR",
+          "EM PÚBLICO"
+        ],
+        "carimbo": "SIGILO"
+      }
+    },
+    {
+      "texto": "Ninguém podia lamentar os mortos em praça pública para não quebrar o moral.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SEM LUTO PÚBLICO",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "cidade_vazia",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "triste",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Do lado cartaginês, a vitória custou um preço incrivelmente baixo.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PREÇO BAIXO",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "feliz",
+            "chapeu": "coroa"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Aníbal perdeu apenas cerca de seis mil homens em toda a batalha.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SEIS MIL",
+      "camera": "subir",
+      "visual": {
+        "tipo": "numero",
+        "valor": 6000,
+        "prefixo": "",
+        "sufixo": " baixas",
+        "legenda": "exército cartaginês",
+        "fundo": "campo_batalha"
+      }
+    },
+    {
+      "texto": "A maioria esmagadora eram mercenários gauleses posicionados no centro.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "GAULESES",
+      "camera": "descer",
+      "visual": {
+        "tipo": "barras",
+        "titulo": "Baixas em Cannas",
+        "itens": [
+          [
+            "Romanos",
+            70000
+          ],
+          [
+            "Cartagineses",
+            6000
+          ]
+        ]
+      }
+    },
+    {
+      "texto": "Aquela infantaria sacrificada cumpriu exatamente o plano mortal de Aníbal.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PLANO MORTAL",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "italia",
+        "destaques": [
+          "IT"
+        ],
+        "setas": [],
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "normal",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Os veteranos africanos e ibéricos nas alas saíram quase intactos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ALAS INTACTAS",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "feliz",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "A máquina de guerra cartaginesa estava mais eficiente do que nunca.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MAIS EFICIENTE",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "feliz",
+            "chapeu": "coroa"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Os anais da história militar nunca tinham visto uma proporção tão desigual.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PROPORÇÃO DESIGUAL",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "documento",
+        "titulo": "HISTORIA",
+        "linhas": [
+          "70.000 vs 6.000",
+          "DESTRUIÇÃO TOTAL"
+        ],
+        "carimbo": "RECORD"
+      }
+    },
+    {
+      "texto": "Roma estava politicamente isolada. Os aliados italianos começavam a hesitar.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "ALIADOS HESITAM",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "italia",
+        "destaques": [
+          "IT"
+        ],
+        "setas": [],
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "O caminho para a capital estava totalmente aberto e sem defesas.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CAMINHO ABERTO",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "italia",
+        "destaques": [
+          "IT"
+        ],
+        "setas": [
+          [
+            "IT",
+            "IT"
+          ]
+        ],
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "raiva",
+            "chapeu": "coroa"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "O general cartaginês tinha o destino do mundo antigo nas suas mãos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "DESTINO DO MUNDO",
+      "camera": "subir",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "normal",
+            "chapeu": "coroa"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Porém, um silêncio tenso pairou sobre o acampamento vencedor após a carnificina.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "SILÊNCIO TENSO",
+      "camera": "descer",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "acampamento",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "normal",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Porque é que Cartago não marchou logo a seguir para destruir a cidade de Roma?",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "DESTRUIR ROMA",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "italia",
+        "destaques": [
+          "IT"
+        ],
+        "setas": [],
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "raiva",
+            "chapeu": "coroa"
+          },
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Cartago hesitou. E esse erro custou a guerra inteira.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "GUERRA INTEIRA",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "acampamento",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "medo",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "A brilhante manobra de Cannas tornou-se o padrão de ouro de cerco militar.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PADRÃO DE OURO",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "documento",
+        "titulo": "TÁTICA MILITAR",
+        "linhas": [
+          "Envolvimento duplo",
+          "Aniquilação total",
+          "Estudo obrigatório"
+        ],
+        "carimbo": "ESTUDO"
+      }
+    },
+    {
+      "texto": "Generais ao longo dos séculos copiaram o plano de Aníbal.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "COPIARAM O PLANO",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mediterraneo",
+        "destaques": [
+          "IT",
+          "TN"
+        ],
+        "setas": [
+          [
+            "TN",
+            "IT"
+          ]
+        ],
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "triste",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "De Napoleão a estrategistas modernos, todos estudam o massacre.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "TODOS ESTUDAM",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "quadro_negro",
+        "bolas": [
+          {
+            "pais": "FR",
+            "expressao": "normal",
+            "chapeu": "cartola"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Mas Roma aprendeu a lição da maneira mais dura possível.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MANEIRA MAIS DURA",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "cidade_antiga",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "raiva",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Os romanos perceberam que nunca mais podiam enfrentar Aníbal em campo aberto.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CAMPO ABERTO",
+      "camera": "subir",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "europa_ocidental",
+        "destaques": [
+          "IT"
+        ],
+        "setas": [],
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "medo",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Mudaram radicalmente a sua estratégia militar.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "MUDARAM",
+      "camera": "descer",
+      "visual": {
+        "tipo": "documento",
+        "titulo": "NOVA ESTRATÉGIA",
+        "linhas": [
+          "Evitar combate direto",
+          "Atacar linhas de suprimento",
+          "Cansaço do inimigo"
+        ],
+        "carimbo": "MUDANÇA"
+      }
+    },
+    {
+      "texto": "A nova doutrina romana focou-se em evitar combates decisivos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "EVITAR COMBATES",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "campo_batalha",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "normal",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Em vez disso, passaram a desgastar lentamente o exército cartaginês.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "DESGASTAR LENTAMENTE",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "barras",
+        "titulo": "Desgaste",
+        "itens": [
+          [
+            "Roma",
+            90
+          ],
+          [
+            "Cartago",
+            40
+          ]
+        ]
+      }
+    },
+    {
+      "texto": "Anos mais tarde, emergiu um novo e brilhante líder romano.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "NOVO LÍDER",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bonecos",
+        "fundo": "palacio",
+        "bonecos": [
+          {
+            "roupa": "#a00000",
+            "expressao": "feliz",
+            "mulher": false,
+            "chapeu": "coroa"
+          }
+        ],
+        "andar": false
+      }
+    },
+    {
+      "texto": "Cipião Africano adaptou as próprias táticas de Aníbal.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "CIPIÃO AFRICANO",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "cidade_antiga",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "feliz",
+            "chapeu": "capacete"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Ele levou a guerra diretamente para o território de Cartago.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "TERRITÓRIO DE CARTAGO",
+      "camera": "pan_esquerda",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "norte_africa",
+        "destaques": [
+          "IT",
+          "TN"
+        ],
+        "setas": [
+          [
+            "IT",
+            "TN"
+          ]
+        ],
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "medo",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Na Batalha de Zama, anos depois, Cipião derrotou finalmente Aníbal.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "BATALHA DE ZAMA",
+      "camera": "pan_direita",
+      "visual": {
+        "tipo": "numero",
+        "valor": 202,
+        "prefixo": "Ano ",
+        "sufixo": " a.C.",
+        "legenda": "Fim da guerra",
+        "fundo": "campo_batalha"
+      }
+    },
+    {
+      "texto": "A audácia cartaginesa foi esmagada pela resiliência implacável de Roma.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "RESILIÊNCIA IMPLACÁVEL",
+      "camera": "subir",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "cidade_antiga",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "feliz",
+            "chapeu": "capacete"
+          },
+          {
+            "pais": "CARTAGO",
+            "expressao": "triste",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Cannas provou que a genialidade tática nem sempre vence guerras longas.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "GUERRAS LONGAS",
+      "camera": "descer",
+      "visual": {
+        "tipo": "documento",
+        "titulo": "LIÇÃO FINAL",
+        "linhas": [
+          "Tática vs Logística",
+          "A vitória exige recursos",
+          "Roma sobreviveu"
+        ],
+        "carimbo": "FIM"
+      }
+    },
+    {
+      "texto": "A logística e a capacidade de absorver perdas decidiram o império.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "DECIDIRAM O IMPÉRIO",
+      "camera": "orbita",
+      "visual": {
+        "tipo": "numero",
+        "valor": 50000,
+        "prefixo": "",
+        "sufixo": " mortos",
+        "legenda": "O custo de Cannas",
+        "fundo": "campo_batalha"
+      }
+    },
+    {
+      "texto": "Roma ergueu-se sobre as cinzas para dominar o mundo mediterrâneo.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "DOMINAR O MUNDO",
+      "camera": "tremor",
+      "visual": {
+        "tipo": "mapa",
+        "regiao": "mediterraneo",
+        "destaques": [
+          "IT"
+        ],
+        "setas": [],
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "feliz",
+            "chapeu": "coroa"
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Enquanto Cartago acabou completamente apagada dos mapas históricos.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "APAGADA DOS MAPAS",
+      "camera": "zoom_in",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "rua_noite",
+        "bolas": [
+          {
+            "pais": "CARTAGO",
+            "expressao": "triste",
+            "chapeu": ""
+          }
+        ]
+      }
+    },
+    {
+      "texto": "Quer perceber como uma única falha de inteligência militar destruiu outro grande império? Veja o nosso próximo vídeo.",
+      "busca_video": "",
+      "busca_imagem": "",
+      "prompt_ia": "",
+      "destaque": "PRÓXIMO VÍDEO",
+      "camera": "zoom_out",
+      "visual": {
+        "tipo": "bolas",
+        "fundo": "quarto",
+        "bolas": [
+          {
+            "pais": "ROMA",
+            "expressao": "normal",
+            "chapeu": ""
+          }
+        ]
+      }
+    }
+  ],
+  "capitulos": [
+    {
+      "titulo": "Introdução",
+      "cena": 0
+    },
+    {
+      "titulo": "O Contexto",
+      "cena": 14
+    },
+    {
+      "titulo": "As Forças",
+      "cena": 37
+    },
+    {
+      "titulo": "O Plano de Aníbal",
+      "cena": 62
+    },
+    {
+      "titulo": "A Armadilha",
+      "cena": 86
+    },
+    {
+      "titulo": "O Cerco e a Carnificina",
+      "cena": 110
+    },
+    {
+      "titulo": "O Desfecho",
+      "cena": 134
+    },
+    {
+      "titulo": "Consequências",
+      "cena": 159
+    }
+  ]
+}

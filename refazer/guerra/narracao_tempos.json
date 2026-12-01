@@ -1,0 +1,11002 @@
+{
+  "audio": "narracao.m4a",
+  "duracao": 868.8,
+  "provedor": "gemini (Algenib)",
+  "palavras": [
+    {
+      "texto": "Como",
+      "inicio": 0.0,
+      "fim": 0.16
+    },
+    {
+      "texto": "é",
+      "inicio": 0.16,
+      "fim": 0.36
+    },
+    {
+      "texto": "que",
+      "inicio": 0.36,
+      "fim": 0.48
+    },
+    {
+      "texto": "um",
+      "inicio": 0.48,
+      "fim": 0.58
+    },
+    {
+      "texto": "exército",
+      "inicio": 0.58,
+      "fim": 1.04
+    },
+    {
+      "texto": "menor",
+      "inicio": 1.04,
+      "fim": 1.42
+    },
+    {
+      "texto": "consegue",
+      "inicio": 1.42,
+      "fim": 1.88
+    },
+    {
+      "texto": "cercar",
+      "inicio": 1.88,
+      "fim": 2.56
+    },
+    {
+      "texto": "e",
+      "inicio": 2.56,
+      "fim": 2.7
+    },
+    {
+      "texto": "aniquilar",
+      "inicio": 2.7,
+      "fim": 3.28
+    },
+    {
+      "texto": "uma",
+      "inicio": 3.28,
+      "fim": 3.5
+    },
+    {
+      "texto": "força",
+      "inicio": 3.5,
+      "fim": 3.82
+    },
+    {
+      "texto": "dupla",
+      "inicio": 3.82,
+      "fim": 4.38
+    },
+    {
+      "texto": "sem",
+      "inicio": 4.38,
+      "fim": 4.7
+    },
+    {
+      "texto": "usar",
+      "inicio": 4.7,
+      "fim": 4.96
+    },
+    {
+      "texto": "armas",
+      "inicio": 4.96,
+      "fim": 5.24
+    },
+    {
+      "texto": "de",
+      "inicio": 5.24,
+      "fim": 5.42
+    },
+    {
+      "texto": "fogo?",
+      "inicio": 5.42,
+      "fim": 5.78
+    },
+    {
+      "texto": "A",
+      "inicio": 6.18,
+      "fim": 6.32
+    },
+    {
+      "texto": "resposta",
+      "inicio": 6.32,
+      "fim": 6.64
+    },
+    {
+      "texto": "aconteceu",
+      "inicio": 6.64,
+      "fim": 7.22
+    },
+    {
+      "texto": "no",
+      "inicio": 7.22,
+      "fim": 7.4
+    },
+    {
+      "texto": "dia",
+      "inicio": 7.4,
+      "fim": 7.6
+    },
+    {
+      "texto": "dois",
+      "inicio": 7.6,
+      "fim": 7.92
+    },
+    {
+      "texto": "de",
+      "inicio": 7.92,
+      "fim": 8.1
+    },
+    {
+      "texto": "agosto",
+      "inicio": 8.1,
+      "fim": 8.5
+    },
+    {
+      "texto": "do",
+      "inicio": 8.5,
+      "fim": 8.74
+    },
+    {
+      "texto": "ano",
+      "inicio": 8.74,
+      "fim": 8.88
+    },
+    {
+      "texto": "duzentos",
+      "inicio": 8.88,
+      "fim": 9.595
+    },
+    {
+      "texto": "e",
+      "inicio": 9.595,
+      "fim": 10.31
+    },
+    {
+      "texto": "dezasseis",
+      "inicio": 10.31,
+      "fim": 11.025
+    },
+    {
+      "texto": "antes",
+      "inicio": 11.025,
+      "fim": 11.74
+    },
+    {
+      "texto": "de",
+      "inicio": 11.74,
+      "fim": 11.96
+    },
+    {
+      "texto": "Cristo,",
+      "inicio": 11.96,
+      "fim": 12.052
+    },
+    {
+      "texto": "na",
+      "inicio": 12.052,
+      "fim": 12.144
+    },
+    {
+      "texto": "planície",
+      "inicio": 12.144,
+      "fim": 12.236
+    },
+    {
+      "texto": "de",
+      "inicio": 12.236,
+      "fim": 12.328
+    },
+    {
+      "texto": "Cannas.",
+      "inicio": 12.328,
+      "fim": 12.42
+    },
+    {
+      "texto": "O",
+      "inicio": 12.9,
+      "fim": 13.02
+    },
+    {
+      "texto": "sol",
+      "inicio": 13.02,
+      "fim": 13.22
+    },
+    {
+      "texto": "escaldante",
+      "inicio": 13.22,
+      "fim": 13.88
+    },
+    {
+      "texto": "soprava",
+      "inicio": 13.88,
+      "fim": 14.38
+    },
+    {
+      "texto": "vento",
+      "inicio": 14.38,
+      "fim": 14.7
+    },
+    {
+      "texto": "carregado",
+      "inicio": 14.7,
+      "fim": 15.3
+    },
+    {
+      "texto": "de",
+      "inicio": 15.3,
+      "fim": 15.48
+    },
+    {
+      "texto": "poeira",
+      "inicio": 15.48,
+      "fim": 15.84
+    },
+    {
+      "texto": "diretamente",
+      "inicio": 15.84,
+      "fim": 16.56
+    },
+    {
+      "texto": "contra",
+      "inicio": 16.56,
+      "fim": 16.88
+    },
+    {
+      "texto": "os",
+      "inicio": 16.88,
+      "fim": 17.12
+    },
+    {
+      "texto": "olhos",
+      "inicio": 17.12,
+      "fim": 17.34
+    },
+    {
+      "texto": "dos",
+      "inicio": 17.34,
+      "fim": 17.56
+    },
+    {
+      "texto": "romanos.",
+      "inicio": 17.56,
+      "fim": 18.04
+    },
+    {
+      "texto": "Os",
+      "inicio": 18.74,
+      "fim": 18.92
+    },
+    {
+      "texto": "historiadores",
+      "inicio": 18.92,
+      "fim": 19.4
+    },
+    {
+      "texto": "estimam",
+      "inicio": 19.4,
+      "fim": 20.06
+    },
+    {
+      "texto": "que",
+      "inicio": 20.06,
+      "fim": 20.22
+    },
+    {
+      "texto": "os",
+      "inicio": 20.22,
+      "fim": 20.36
+    },
+    {
+      "texto": "romanos",
+      "inicio": 20.36,
+      "fim": 20.72
+    },
+    {
+      "texto": "alinharam",
+      "inicio": 20.72,
+      "fim": 21.22
+    },
+    {
+      "texto": "o",
+      "inicio": 21.22,
+      "fim": 21.32
+    },
+    {
+      "texto": "maior",
+      "inicio": 21.32,
+      "fim": 21.58
+    },
+    {
+      "texto": "exército",
+      "inicio": 21.58,
+      "fim": 22.2
+    },
+    {
+      "texto": "da",
+      "inicio": 22.2,
+      "fim": 22.38
+    },
+    {
+      "texto": "sua",
+      "inicio": 22.38,
+      "fim": 22.58
+    },
+    {
+      "texto": "história",
+      "inicio": 22.58,
+      "fim": 23.06
+    },
+    {
+      "texto": "até",
+      "inicio": 23.06,
+      "fim": 23.26
+    },
+    {
+      "texto": "então.",
+      "inicio": 23.26,
+      "fim": 23.66
+    },
+    {
+      "texto": "Eram",
+      "inicio": 23.66,
+      "fim": 24.24
+    },
+    {
+      "texto": "cerca",
+      "inicio": 24.24,
+      "fim": 24.52
+    },
+    {
+      "texto": "de",
+      "inicio": 24.52,
+      "fim": 24.72
+    },
+    {
+      "texto": "oitenta",
+      "inicio": 24.72,
+      "fim": 24.913
+    },
+    {
+      "texto": "e",
+      "inicio": 24.913,
+      "fim": 25.107
+    },
+    {
+      "texto": "seis",
+      "inicio": 25.107,
+      "fim": 25.3
+    },
+    {
+      "texto": "mil",
+      "inicio": 25.3,
+      "fim": 25.66
+    },
+    {
+      "texto": "homens",
+      "inicio": 25.66,
+      "fim": 26.2
+    },
+    {
+      "texto": "sedentos",
+      "inicio": 26.2,
+      "fim": 26.94
+    },
+    {
+      "texto": "por",
+      "inicio": 26.94,
+      "fim": 27.12
+    },
+    {
+      "texto": "esmagar",
+      "inicio": 27.12,
+      "fim": 27.48
+    },
+    {
+      "texto": "Cartago",
+      "inicio": 27.48,
+      "fim": 28.12
+    },
+    {
+      "texto": "de",
+      "inicio": 28.12,
+      "fim": 28.28
+    },
+    {
+      "texto": "uma",
+      "inicio": 28.28,
+      "fim": 28.42
+    },
+    {
+      "texto": "vez",
+      "inicio": 28.42,
+      "fim": 28.66
+    },
+    {
+      "texto": "por",
+      "inicio": 28.66,
+      "fim": 28.84
+    },
+    {
+      "texto": "todas.",
+      "inicio": 28.84,
+      "fim": 29.12
+    },
+    {
+      "texto": "Do",
+      "inicio": 29.62,
+      "fim": 29.9
+    },
+    {
+      "texto": "outro",
+      "inicio": 29.9,
+      "fim": 30.16
+    },
+    {
+      "texto": "lado,",
+      "inicio": 30.16,
+      "fim": 30.48
+    },
+    {
+      "texto": "o",
+      "inicio": 30.76,
+      "fim": 30.82
+    },
+    {
+      "texto": "general",
+      "inicio": 30.82,
+      "fim": 31.1
+    },
+    {
+      "texto": "cartaginês",
+      "inicio": 31.1,
+      "fim": 31.65
+    },
+    {
+      "texto": "Aníbal",
+      "inicio": 31.65,
+      "fim": 32.2
+    },
+    {
+      "texto": "Barca",
+      "inicio": 32.2,
+      "fim": 32.64
+    },
+    {
+      "texto": "esperava",
+      "inicio": 32.64,
+      "fim": 33.2
+    },
+    {
+      "texto": "com",
+      "inicio": 33.2,
+      "fim": 33.38
+    },
+    {
+      "texto": "apenas",
+      "inicio": 33.38,
+      "fim": 33.62
+    },
+    {
+      "texto": "cinquenta",
+      "inicio": 33.62,
+      "fim": 34.16
+    },
+    {
+      "texto": "mil",
+      "inicio": 34.16,
+      "fim": 34.48
+    },
+    {
+      "texto": "combatentes.",
+      "inicio": 34.48,
+      "fim": 35.08
+    },
+    {
+      "texto": "A",
+      "inicio": 35.9,
+      "fim": 36.1
+    },
+    {
+      "texto": "superioridade",
+      "inicio": 36.1,
+      "fim": 36.76
+    },
+    {
+      "texto": "numérica",
+      "inicio": 36.76,
+      "fim": 37.26
+    },
+    {
+      "texto": "de",
+      "inicio": 37.26,
+      "fim": 37.46
+    },
+    {
+      "texto": "Roma",
+      "inicio": 37.46,
+      "fim": 37.74
+    },
+    {
+      "texto": "era",
+      "inicio": 37.74,
+      "fim": 37.98
+    },
+    {
+      "texto": "esmagadora",
+      "inicio": 37.98,
+      "fim": 38.68
+    },
+    {
+      "texto": "e",
+      "inicio": 38.68,
+      "fim": 38.98
+    },
+    {
+      "texto": "visível",
+      "inicio": 38.98,
+      "fim": 39.48
+    },
+    {
+      "texto": "a",
+      "inicio": 39.48,
+      "fim": 39.6
+    },
+    {
+      "texto": "quilómetros",
+      "inicio": 39.6,
+      "fim": 40.16
+    },
+    {
+      "texto": "de",
+      "inicio": 40.16,
+      "fim": 40.36
+    },
+    {
+      "texto": "distância.",
+      "inicio": 40.36,
+      "fim": 40.86
+    },
+    {
+      "texto": "A",
+      "inicio": 41.42,
+      "fim": 41.68
+    },
+    {
+      "texto": "terra",
+      "inicio": 41.68,
+      "fim": 41.94
+    },
+    {
+      "texto": "tremia",
+      "inicio": 41.94,
+      "fim": 42.58
+    },
+    {
+      "texto": "com",
+      "inicio": 42.58,
+      "fim": 42.78
+    },
+    {
+      "texto": "o",
+      "inicio": 42.78,
+      "fim": 42.9
+    },
+    {
+      "texto": "passo",
+      "inicio": 42.9,
+      "fim": 43.08
+    },
+    {
+      "texto": "das",
+      "inicio": 43.08,
+      "fim": 43.32
+    },
+    {
+      "texto": "legiões",
+      "inicio": 43.32,
+      "fim": 43.78
+    },
+    {
+      "texto": "avançando",
+      "inicio": 43.78,
+      "fim": 44.38
+    },
+    {
+      "texto": "em",
+      "inicio": 44.38,
+      "fim": 44.753
+    },
+    {
+      "texto": "formação",
+      "inicio": 44.753,
+      "fim": 45.127
+    },
+    {
+      "texto": "cerrada",
+      "inicio": 45.127,
+      "fim": 45.5
+    },
+    {
+      "texto": "e",
+      "inicio": 45.5,
+      "fim": 45.64
+    },
+    {
+      "texto": "compacta.",
+      "inicio": 45.64,
+      "fim": 46.18
+    },
+    {
+      "texto": "Para",
+      "inicio": 46.76,
+      "fim": 47.04
+    },
+    {
+      "texto": "os",
+      "inicio": 47.04,
+      "fim": 47.16
+    },
+    {
+      "texto": "comandantes",
+      "inicio": 47.16,
+      "fim": 47.58
+    },
+    {
+      "texto": "romanos,",
+      "inicio": 47.58,
+      "fim": 48.14
+    },
+    {
+      "texto": "a",
+      "inicio": 48.4,
+      "fim": 48.46
+    },
+    {
+      "texto": "vitória",
+      "inicio": 48.46,
+      "fim": 48.76
+    },
+    {
+      "texto": "parecia",
+      "inicio": 48.76,
+      "fim": 49.3
+    },
+    {
+      "texto": "apenas",
+      "inicio": 49.3,
+      "fim": 49.62
+    },
+    {
+      "texto": "uma",
+      "inicio": 49.62,
+      "fim": 49.86
+    },
+    {
+      "texto": "mera",
+      "inicio": 49.86,
+      "fim": 50.18
+    },
+    {
+      "texto": "questão",
+      "inicio": 50.18,
+      "fim": 50.54
+    },
+    {
+      "texto": "de",
+      "inicio": 50.54,
+      "fim": 50.74
+    },
+    {
+      "texto": "tempo.",
+      "inicio": 50.74,
+      "fim": 51.04
+    },
+    {
+      "texto": "Ninguém",
+      "inicio": 51.04,
+      "fim": 52.08
+    },
+    {
+      "texto": "na",
+      "inicio": 52.08,
+      "fim": 52.36
+    },
+    {
+      "texto": "repúblicana",
+      "inicio": 52.36,
+      "fim": 52.72
+    },
+    {
+      "texto": "Roma",
+      "inicio": 52.72,
+      "fim": 53.14
+    },
+    {
+      "texto": "imaginava",
+      "inicio": 53.14,
+      "fim": 53.82
+    },
+    {
+      "texto": "o",
+      "inicio": 53.82,
+      "fim": 53.96
+    },
+    {
+      "texto": "pesadelo",
+      "inicio": 53.96,
+      "fim": 54.48
+    },
+    {
+      "texto": "que",
+      "inicio": 54.48,
+      "fim": 54.66
+    },
+    {
+      "texto": "estava",
+      "inicio": 54.66,
+      "fim": 54.9
+    },
+    {
+      "texto": "prestes",
+      "inicio": 54.9,
+      "fim": 55.44
+    },
+    {
+      "texto": "a",
+      "inicio": 55.44,
+      "fim": 55.54
+    },
+    {
+      "texto": "desenhar-se",
+      "inicio": 55.54,
+      "fim": 56.12
+    },
+    {
+      "texto": "no",
+      "inicio": 56.12,
+      "fim": 56.24
+    },
+    {
+      "texto": "horizonte.",
+      "inicio": 56.24,
+      "fim": 56.7
+    },
+    {
+      "texto": "Aníbal",
+      "inicio": 57.34,
+      "fim": 57.78
+    },
+    {
+      "texto": "não",
+      "inicio": 57.78,
+      "fim": 58.02
+    },
+    {
+      "texto": "planeava",
+      "inicio": 58.02,
+      "fim": 58.54
+    },
+    {
+      "texto": "apenas",
+      "inicio": 58.54,
+      "fim": 58.84
+    },
+    {
+      "texto": "resistir",
+      "inicio": 58.84,
+      "fim": 59.48
+    },
+    {
+      "texto": "ao",
+      "inicio": 59.48,
+      "fim": 59.6
+    },
+    {
+      "texto": "ataque,",
+      "inicio": 59.6,
+      "fim": 59.92
+    },
+    {
+      "texto": "mas",
+      "inicio": 60.42,
+      "fim": 60.62
+    },
+    {
+      "texto": "usar",
+      "inicio": 60.62,
+      "fim": 60.88
+    },
+    {
+      "texto": "a",
+      "inicio": 60.88,
+      "fim": 60.96
+    },
+    {
+      "texto": "própria",
+      "inicio": 60.96,
+      "fim": 61.32
+    },
+    {
+      "texto": "força",
+      "inicio": 61.32,
+      "fim": 61.72
+    },
+    {
+      "texto": "de",
+      "inicio": 61.72,
+      "fim": 61.94
+    },
+    {
+      "texto": "Roma",
+      "inicio": 61.94,
+      "fim": 62.22
+    },
+    {
+      "texto": "contra",
+      "inicio": 62.22,
+      "fim": 62.68
+    },
+    {
+      "texto": "ela",
+      "inicio": 62.68,
+      "fim": 62.98
+    },
+    {
+      "texto": "mesma.",
+      "inicio": 62.98,
+      "fim": 63.3
+    },
+    {
+      "texto": "Foi",
+      "inicio": 63.96,
+      "fim": 64.18
+    },
+    {
+      "texto": "uma",
+      "inicio": 64.18,
+      "fim": 64.34
+    },
+    {
+      "texto": "armadilha",
+      "inicio": 64.34,
+      "fim": 64.84
+    },
+    {
+      "texto": "psicológica",
+      "inicio": 64.84,
+      "fim": 65.7
+    },
+    {
+      "texto": "e",
+      "inicio": 65.7,
+      "fim": 65.84
+    },
+    {
+      "texto": "tática",
+      "inicio": 65.84,
+      "fim": 66.26
+    },
+    {
+      "texto": "estudada",
+      "inicio": 66.26,
+      "fim": 66.88
+    },
+    {
+      "texto": "até",
+      "inicio": 66.88,
+      "fim": 67.18
+    },
+    {
+      "texto": "hoje",
+      "inicio": 67.18,
+      "fim": 67.52
+    },
+    {
+      "texto": "nas",
+      "inicio": 67.52,
+      "fim": 67.74
+    },
+    {
+      "texto": "academias",
+      "inicio": 67.74,
+      "fim": 68.26
+    },
+    {
+      "texto": "militares",
+      "inicio": 68.26,
+      "fim": 68.88
+    },
+    {
+      "texto": "do",
+      "inicio": 68.88,
+      "fim": 69.06
+    },
+    {
+      "texto": "mundo",
+      "inicio": 69.06,
+      "fim": 69.36
+    },
+    {
+      "texto": "inteiro.",
+      "inicio": 69.36,
+      "fim": 69.72
+    },
+    {
+      "texto": "Em",
+      "inicio": 70.48,
+      "fim": 70.64
+    },
+    {
+      "texto": "poucas",
+      "inicio": 70.64,
+      "fim": 70.96
+    },
+    {
+      "texto": "horas,",
+      "inicio": 70.96,
+      "fim": 71.28
+    },
+    {
+      "texto": "dezenas",
+      "inicio": 71.64,
+      "fim": 72.1
+    },
+    {
+      "texto": "de",
+      "inicio": 72.1,
+      "fim": 72.24
+    },
+    {
+      "texto": "milhares",
+      "inicio": 72.24,
+      "fim": 72.7
+    },
+    {
+      "texto": "de",
+      "inicio": 72.7,
+      "fim": 72.9
+    },
+    {
+      "texto": "vidas",
+      "inicio": 72.9,
+      "fim": 73.2
+    },
+    {
+      "texto": "seriam",
+      "inicio": 73.2,
+      "fim": 73.54
+    },
+    {
+      "texto": "apagadas",
+      "inicio": 73.54,
+      "fim": 74.14
+    },
+    {
+      "texto": "num",
+      "inicio": 74.14,
+      "fim": 74.36
+    },
+    {
+      "texto": "massacre",
+      "inicio": 74.36,
+      "fim": 74.86
+    },
+    {
+      "texto": "sem",
+      "inicio": 74.86,
+      "fim": 75.16
+    },
+    {
+      "texto": "precedentes.",
+      "inicio": 75.16,
+      "fim": 75.8
+    },
+    {
+      "texto": "Mas",
+      "inicio": 76.44,
+      "fim": 76.76
+    },
+    {
+      "texto": "como",
+      "inicio": 76.76,
+      "fim": 77.1
+    },
+    {
+      "texto": "é",
+      "inicio": 77.1,
+      "fim": 77.34
+    },
+    {
+      "texto": "que",
+      "inicio": 77.34,
+      "fim": 77.48
+    },
+    {
+      "texto": "Roma",
+      "inicio": 77.48,
+      "fim": 77.86
+    },
+    {
+      "texto": "cometeu",
+      "inicio": 77.86,
+      "fim": 78.44
+    },
+    {
+      "texto": "o",
+      "inicio": 78.44,
+      "fim": 78.56
+    },
+    {
+      "texto": "pior",
+      "inicio": 78.56,
+      "fim": 78.82
+    },
+    {
+      "texto": "erro",
+      "inicio": 78.82,
+      "fim": 79.18
+    },
+    {
+      "texto": "da",
+      "inicio": 79.18,
+      "fim": 79.38
+    },
+    {
+      "texto": "sua",
+      "inicio": 79.38,
+      "fim": 79.54
+    },
+    {
+      "texto": "história",
+      "inicio": 79.54,
+      "fim": 79.9
+    },
+    {
+      "texto": "militar?",
+      "inicio": 79.9,
+      "fim": 80.3
+    },
+    {
+      "texto": "Tudo",
+      "inicio": 80.3,
+      "fim": 81.32
+    },
+    {
+      "texto": "começou",
+      "inicio": 81.32,
+      "fim": 81.74
+    },
+    {
+      "texto": "vinte",
+      "inicio": 81.74,
+      "fim": 81.92
+    },
+    {
+      "texto": "e",
+      "inicio": 81.92,
+      "fim": 82.1
+    },
+    {
+      "texto": "três",
+      "inicio": 82.1,
+      "fim": 82.28
+    },
+    {
+      "texto": "anos",
+      "inicio": 82.28,
+      "fim": 82.64
+    },
+    {
+      "texto": "antes.",
+      "inicio": 82.64,
+      "fim": 82.96
+    },
+    {
+      "texto": "Cartago",
+      "inicio": 83.42,
+      "fim": 84.04
+    },
+    {
+      "texto": "perdeu",
+      "inicio": 84.04,
+      "fim": 84.5
+    },
+    {
+      "texto": "a",
+      "inicio": 84.5,
+      "fim": 84.56
+    },
+    {
+      "texto": "Sicília",
+      "inicio": 84.56,
+      "fim": 85.02
+    },
+    {
+      "texto": "e",
+      "inicio": 85.02,
+      "fim": 85.3
+    },
+    {
+      "texto": "ficou",
+      "inicio": 85.3,
+      "fim": 85.5
+    },
+    {
+      "texto": "de",
+      "inicio": 85.5,
+      "fim": 85.66
+    },
+    {
+      "texto": "joelhos",
+      "inicio": 85.66,
+      "fim": 86.12
+    },
+    {
+      "texto": "perante",
+      "inicio": 86.12,
+      "fim": 86.5
+    },
+    {
+      "texto": "a",
+      "inicio": 86.5,
+      "fim": 86.62
+    },
+    {
+      "texto": "República",
+      "inicio": 86.62,
+      "fim": 87.0
+    },
+    {
+      "texto": "Romana.",
+      "inicio": 87.0,
+      "fim": 87.52
+    },
+    {
+      "texto": "O",
+      "inicio": 88.02,
+      "fim": 88.32
+    },
+    {
+      "texto": "tratado",
+      "inicio": 88.32,
+      "fim": 88.72
+    },
+    {
+      "texto": "de",
+      "inicio": 88.72,
+      "fim": 88.88
+    },
+    {
+      "texto": "paz",
+      "inicio": 88.88,
+      "fim": 89.14
+    },
+    {
+      "texto": "impôs",
+      "inicio": 89.14,
+      "fim": 89.52
+    },
+    {
+      "texto": "indemnizações",
+      "inicio": 89.52,
+      "fim": 90.14
+    },
+    {
+      "texto": "financeiras",
+      "inicio": 90.14,
+      "fim": 90.76
+    },
+    {
+      "texto": "esmagadoras.",
+      "inicio": 90.76,
+      "fim": 91.6
+    },
+    {
+      "texto": "Mas",
+      "inicio": 92.04,
+      "fim": 92.3
+    },
+    {
+      "texto": "a",
+      "inicio": 92.3,
+      "fim": 92.44
+    },
+    {
+      "texto": "fúria",
+      "inicio": 92.44,
+      "fim": 92.72
+    },
+    {
+      "texto": "cartaginesa",
+      "inicio": 92.72,
+      "fim": 93.42
+    },
+    {
+      "texto": "não",
+      "inicio": 93.42,
+      "fim": 93.66
+    },
+    {
+      "texto": "morreu.",
+      "inicio": 93.66,
+      "fim": 94.02
+    },
+    {
+      "texto": "Um",
+      "inicio": 94.64,
+      "fim": 94.82
+    },
+    {
+      "texto": "general",
+      "inicio": 94.82,
+      "fim": 95.14
+    },
+    {
+      "texto": "jovem",
+      "inicio": 95.14,
+      "fim": 95.66
+    },
+    {
+      "texto": "jurou",
+      "inicio": 95.66,
+      "fim": 95.96
+    },
+    {
+      "texto": "vingança",
+      "inicio": 95.96,
+      "fim": 96.46
+    },
+    {
+      "texto": "eterna",
+      "inicio": 96.46,
+      "fim": 97.0
+    },
+    {
+      "texto": "ao",
+      "inicio": 97.0,
+      "fim": 97.16
+    },
+    {
+      "texto": "império",
+      "inicio": 97.16,
+      "fim": 97.46
+    },
+    {
+      "texto": "romano.",
+      "inicio": 97.46,
+      "fim": 97.86
+    },
+    {
+      "texto": "O",
+      "inicio": 98.44,
+      "fim": 98.58
+    },
+    {
+      "texto": "seu",
+      "inicio": 98.58,
+      "fim": 98.7
+    },
+    {
+      "texto": "nome",
+      "inicio": 98.7,
+      "fim": 98.98
+    },
+    {
+      "texto": "era",
+      "inicio": 98.98,
+      "fim": 99.24
+    },
+    {
+      "texto": "Aníbal",
+      "inicio": 99.24,
+      "fim": 99.62
+    },
+    {
+      "texto": "Barca.",
+      "inicio": 99.62,
+      "fim": 100.04
+    },
+    {
+      "texto": "A",
+      "inicio": 100.78,
+      "fim": 100.9
+    },
+    {
+      "texto": "Segunda",
+      "inicio": 100.9,
+      "fim": 101.24
+    },
+    {
+      "texto": "Guerra",
+      "inicio": 101.24,
+      "fim": 101.54
+    },
+    {
+      "texto": "Púnica",
+      "inicio": 101.54,
+      "fim": 102.06
+    },
+    {
+      "texto": "rebentou",
+      "inicio": 102.06,
+      "fim": 102.6
+    },
+    {
+      "texto": "com",
+      "inicio": 102.6,
+      "fim": 102.76
+    },
+    {
+      "texto": "força",
+      "inicio": 102.76,
+      "fim": 103.12
+    },
+    {
+      "texto": "total.",
+      "inicio": 103.12,
+      "fim": 103.5
+    },
+    {
+      "texto": "Dois",
+      "inicio": 104.16,
+      "fim": 104.48
+    },
+    {
+      "texto": "anos",
+      "inicio": 104.48,
+      "fim": 104.64
+    },
+    {
+      "texto": "antes",
+      "inicio": 104.64,
+      "fim": 104.98
+    },
+    {
+      "texto": "desta",
+      "inicio": 104.98,
+      "fim": 105.3
+    },
+    {
+      "texto": "batalha,",
+      "inicio": 105.3,
+      "fim": 105.78
+    },
+    {
+      "texto": "Aníbal",
+      "inicio": 105.98,
+      "fim": 106.28
+    },
+    {
+      "texto": "fez",
+      "inicio": 106.28,
+      "fim": 106.56
+    },
+    {
+      "texto": "o",
+      "inicio": 106.56,
+      "fim": 106.72
+    },
+    {
+      "texto": "impensável.",
+      "inicio": 106.72,
+      "fim": 107.34
+    },
+    {
+      "texto": "Atravessou",
+      "inicio": 107.34,
+      "fim": 108.4
+    },
+    {
+      "texto": "os",
+      "inicio": 108.4,
+      "fim": 108.6
+    },
+    {
+      "texto": "Alpes",
+      "inicio": 108.6,
+      "fim": 108.9
+    },
+    {
+      "texto": "gelados",
+      "inicio": 108.9,
+      "fim": 109.44
+    },
+    {
+      "texto": "com",
+      "inicio": 109.44,
+      "fim": 109.68
+    },
+    {
+      "texto": "elefantes",
+      "inicio": 109.68,
+      "fim": 110.18
+    },
+    {
+      "texto": "de",
+      "inicio": 110.18,
+      "fim": 110.42
+    },
+    {
+      "texto": "guerra",
+      "inicio": 110.42,
+      "fim": 110.7
+    },
+    {
+      "texto": "e",
+      "inicio": 110.7,
+      "fim": 110.84
+    },
+    {
+      "texto": "mercenários.",
+      "inicio": 110.84,
+      "fim": 111.32
+    },
+    {
+      "texto": "O",
+      "inicio": 111.92,
+      "fim": 112.22
+    },
+    {
+      "texto": "frio",
+      "inicio": 112.22,
+      "fim": 112.54
+    },
+    {
+      "texto": "e",
+      "inicio": 112.54,
+      "fim": 112.66
+    },
+    {
+      "texto": "as",
+      "inicio": 112.66,
+      "fim": 112.78
+    },
+    {
+      "texto": "avalanches",
+      "inicio": 112.78,
+      "fim": 113.3
+    },
+    {
+      "texto": "dizimaram",
+      "inicio": 113.3,
+      "fim": 113.94
+    },
+    {
+      "texto": "parte",
+      "inicio": 113.94,
+      "fim": 114.18
+    },
+    {
+      "texto": "do",
+      "inicio": 114.18,
+      "fim": 114.42
+    },
+    {
+      "texto": "seu",
+      "inicio": 114.42,
+      "fim": 114.54
+    },
+    {
+      "texto": "exército",
+      "inicio": 114.54,
+      "fim": 114.98
+    },
+    {
+      "texto": "no",
+      "inicio": 114.98,
+      "fim": 115.14
+    },
+    {
+      "texto": "caminho.",
+      "inicio": 115.14,
+      "fim": 115.36
+    },
+    {
+      "texto": "Ainda",
+      "inicio": 116.14,
+      "fim": 116.5
+    },
+    {
+      "texto": "assim,",
+      "inicio": 116.5,
+      "fim": 116.8
+    },
+    {
+      "texto": "ele",
+      "inicio": 117.1,
+      "fim": 117.2
+    },
+    {
+      "texto": "apareceu",
+      "inicio": 117.2,
+      "fim": 117.62
+    },
+    {
+      "texto": "no",
+      "inicio": 117.62,
+      "fim": 117.74
+    },
+    {
+      "texto": "norte",
+      "inicio": 117.74,
+      "fim": 118.04
+    },
+    {
+      "texto": "da",
+      "inicio": 118.04,
+      "fim": 118.24
+    },
+    {
+      "texto": "península",
+      "inicio": 118.24,
+      "fim": 118.68
+    },
+    {
+      "texto": "Itálica.",
+      "inicio": 118.68,
+      "fim": 119.1
+    },
+    {
+      "texto": "E",
+      "inicio": 119.74,
+      "fim": 119.86
+    },
+    {
+      "texto": "os",
+      "inicio": 119.86,
+      "fim": 119.98
+    },
+    {
+      "texto": "romanos",
+      "inicio": 119.98,
+      "fim": 120.42
+    },
+    {
+      "texto": "começaram",
+      "inicio": 120.42,
+      "fim": 120.92
+    },
+    {
+      "texto": "a",
+      "inicio": 120.92,
+      "fim": 121.06
+    },
+    {
+      "texto": "entrar",
+      "inicio": 121.06,
+      "fim": 121.32
+    },
+    {
+      "texto": "em",
+      "inicio": 121.32,
+      "fim": 121.5
+    },
+    {
+      "texto": "pânico.",
+      "inicio": 121.5,
+      "fim": 121.92
+    },
+    {
+      "texto": "Roma",
+      "inicio": 122.58,
+      "fim": 122.9
+    },
+    {
+      "texto": "perdeu",
+      "inicio": 122.9,
+      "fim": 123.34
+    },
+    {
+      "texto": "dezenas",
+      "inicio": 123.34,
+      "fim": 123.84
+    },
+    {
+      "texto": "de",
+      "inicio": 123.84,
+      "fim": 123.98
+    },
+    {
+      "texto": "milhares",
+      "inicio": 123.98,
+      "fim": 124.4
+    },
+    {
+      "texto": "de",
+      "inicio": 124.4,
+      "fim": 124.58
+    },
+    {
+      "texto": "homens",
+      "inicio": 124.58,
+      "fim": 124.88
+    },
+    {
+      "texto": "nas",
+      "inicio": 124.88,
+      "fim": 125.08
+    },
+    {
+      "texto": "batalhas",
+      "inicio": 125.08,
+      "fim": 125.5
+    },
+    {
+      "texto": "anteriores.",
+      "inicio": 125.5,
+      "fim": 126.06
+    },
+    {
+      "texto": "Trebbia",
+      "inicio": 126.7,
+      "fim": 127.12
+    },
+    {
+      "texto": "e",
+      "inicio": 127.12,
+      "fim": 127.3
+    },
+    {
+      "texto": "o",
+      "inicio": 127.3,
+      "fim": 127.4
+    },
+    {
+      "texto": "Lago",
+      "inicio": 127.4,
+      "fim": 127.62
+    },
+    {
+      "texto": "Trasimeno",
+      "inicio": 127.62,
+      "fim": 128.24
+    },
+    {
+      "texto": "foram",
+      "inicio": 128.24,
+      "fim": 128.48
+    },
+    {
+      "texto": "massacres",
+      "inicio": 128.48,
+      "fim": 129.12
+    },
+    {
+      "texto": "absolutos.",
+      "inicio": 129.12,
+      "fim": 129.82
+    },
+    {
+      "texto": "O",
+      "inicio": 130.4,
+      "fim": 130.54
+    },
+    {
+      "texto": "exército",
+      "inicio": 130.54,
+      "fim": 130.98
+    },
+    {
+      "texto": "de",
+      "inicio": 130.98,
+      "fim": 131.18
+    },
+    {
+      "texto": "Aníbal",
+      "inicio": 131.18,
+      "fim": 131.5
+    },
+    {
+      "texto": "parecia",
+      "inicio": 131.5,
+      "fim": 131.94
+    },
+    {
+      "texto": "imparável",
+      "inicio": 131.94,
+      "fim": 132.6
+    },
+    {
+      "texto": "em",
+      "inicio": 132.6,
+      "fim": 132.78
+    },
+    {
+      "texto": "solo",
+      "inicio": 132.78,
+      "fim": 132.94
+    },
+    {
+      "texto": "inimigo.",
+      "inicio": 132.94,
+      "fim": 133.4
+    },
+    {
+      "texto": "Mas",
+      "inicio": 133.4,
+      "fim": 134.2
+    },
+    {
+      "texto": "Cartago",
+      "inicio": 134.2,
+      "fim": 134.74
+    },
+    {
+      "texto": "estava",
+      "inicio": 134.74,
+      "fim": 135.0
+    },
+    {
+      "texto": "longe",
+      "inicio": 135.0,
+      "fim": 135.44
+    },
+    {
+      "texto": "e",
+      "inicio": 135.44,
+      "fim": 135.62
+    },
+    {
+      "texto": "sem",
+      "inicio": 135.62,
+      "fim": 135.82
+    },
+    {
+      "texto": "reforços",
+      "inicio": 135.82,
+      "fim": 136.3
+    },
+    {
+      "texto": "diretos.",
+      "inicio": 136.3,
+      "fim": 136.84
+    },
+    {
+      "texto": "Aníbal",
+      "inicio": 137.4,
+      "fim": 137.82
+    },
+    {
+      "texto": "dependia",
+      "inicio": 137.82,
+      "fim": 138.4
+    },
+    {
+      "texto": "apenas",
+      "inicio": 138.4,
+      "fim": 138.7
+    },
+    {
+      "texto": "da",
+      "inicio": 138.7,
+      "fim": 138.92
+    },
+    {
+      "texto": "sua",
+      "inicio": 138.92,
+      "fim": 139.08
+    },
+    {
+      "texto": "genialidade",
+      "inicio": 139.08,
+      "fim": 139.78
+    },
+    {
+      "texto": "tática",
+      "inicio": 139.78,
+      "fim": 140.3
+    },
+    {
+      "texto": "e",
+      "inicio": 140.3,
+      "fim": 140.54
+    },
+    {
+      "texto": "da",
+      "inicio": 140.54,
+      "fim": 140.62
+    },
+    {
+      "texto": "astúcia.",
+      "inicio": 140.62,
+      "fim": 141.06
+    },
+    {
+      "texto": "Do",
+      "inicio": 141.78,
+      "fim": 141.94
+    },
+    {
+      "texto": "outro",
+      "inicio": 141.94,
+      "fim": 142.22
+    },
+    {
+      "texto": "lado,",
+      "inicio": 142.22,
+      "fim": 142.52
+    },
+    {
+      "texto": "a",
+      "inicio": 142.82,
+      "fim": 142.86
+    },
+    {
+      "texto": "superpotência",
+      "inicio": 142.86,
+      "fim": 143.5
+    },
+    {
+      "texto": "romana",
+      "inicio": 143.5,
+      "fim": 144.0
+    },
+    {
+      "texto": "não",
+      "inicio": 144.0,
+      "fim": 144.24
+    },
+    {
+      "texto": "aceitava",
+      "inicio": 144.24,
+      "fim": 144.82
+    },
+    {
+      "texto": "a",
+      "inicio": 144.82,
+      "fim": 144.87
+    },
+    {
+      "texto": "humilhação.",
+      "inicio": 144.82,
+      "fim": 145.44
+    },
+    {
+      "texto": "O",
+      "inicio": 146.02,
+      "fim": 146.22
+    },
+    {
+      "texto": "orgulho",
+      "inicio": 146.22,
+      "fim": 146.66
+    },
+    {
+      "texto": "de",
+      "inicio": 146.66,
+      "fim": 146.82
+    },
+    {
+      "texto": "Roma",
+      "inicio": 146.82,
+      "fim": 147.08
+    },
+    {
+      "texto": "exigia",
+      "inicio": 147.08,
+      "fim": 147.6
+    },
+    {
+      "texto": "uma",
+      "inicio": 147.6,
+      "fim": 147.74
+    },
+    {
+      "texto": "vitória",
+      "inicio": 147.74,
+      "fim": 148.1
+    },
+    {
+      "texto": "rápida",
+      "inicio": 148.1,
+      "fim": 148.64
+    },
+    {
+      "texto": "e",
+      "inicio": 148.64,
+      "fim": 148.78
+    },
+    {
+      "texto": "esmagadora.",
+      "inicio": 148.78,
+      "fim": 149.26
+    },
+    {
+      "texto": "As",
+      "inicio": 149.98,
+      "fim": 150.12
+    },
+    {
+      "texto": "legiões",
+      "inicio": 150.12,
+      "fim": 150.54
+    },
+    {
+      "texto": "precisavam",
+      "inicio": 150.54,
+      "fim": 151.12
+    },
+    {
+      "texto": "de",
+      "inicio": 151.12,
+      "fim": 151.26
+    },
+    {
+      "texto": "apagar",
+      "inicio": 151.26,
+      "fim": 151.64
+    },
+    {
+      "texto": "a",
+      "inicio": 151.64,
+      "fim": 151.82
+    },
+    {
+      "texto": "mancha",
+      "inicio": 151.82,
+      "fim": 152.18
+    },
+    {
+      "texto": "no",
+      "inicio": 152.18,
+      "fim": 152.3
+    },
+    {
+      "texto": "seu",
+      "inicio": 152.3,
+      "fim": 152.46
+    },
+    {
+      "texto": "historial.",
+      "inicio": 152.46,
+      "fim": 152.9
+    },
+    {
+      "texto": "A",
+      "inicio": 153.04,
+      "fim": 153.3
+    },
+    {
+      "texto": "tensão",
+      "inicio": 153.3,
+      "fim": 153.56
+    },
+    {
+      "texto": "acumulada",
+      "inicio": 153.56,
+      "fim": 154.3
+    },
+    {
+      "texto": "atingiu",
+      "inicio": 154.3,
+      "fim": 154.96
+    },
+    {
+      "texto": "o",
+      "inicio": 154.96,
+      "fim": 155.1
+    },
+    {
+      "texto": "limite",
+      "inicio": 155.1,
+      "fim": 155.24
+    },
+    {
+      "texto": "absoluto",
+      "inicio": 155.24,
+      "fim": 156.16
+    },
+    {
+      "texto": "no",
+      "inicio": 156.16,
+      "fim": 156.26
+    },
+    {
+      "texto": "sul",
+      "inicio": 156.26,
+      "fim": 156.44
+    },
+    {
+      "texto": "da",
+      "inicio": 156.44,
+      "fim": 156.56
+    },
+    {
+      "texto": "península.",
+      "inicio": 156.56,
+      "fim": 157.06
+    },
+    {
+      "texto": "Chegara",
+      "inicio": 157.44,
+      "fim": 157.76
+    },
+    {
+      "texto": "o",
+      "inicio": 157.76,
+      "fim": 158.08
+    },
+    {
+      "texto": "momento",
+      "inicio": 158.08,
+      "fim": 158.4
+    },
+    {
+      "texto": "de",
+      "inicio": 158.4,
+      "fim": 158.66
+    },
+    {
+      "texto": "um",
+      "inicio": 158.66,
+      "fim": 158.76
+    },
+    {
+      "texto": "confronto",
+      "inicio": 158.76,
+      "fim": 159.18
+    },
+    {
+      "texto": "definitivo",
+      "inicio": 159.18,
+      "fim": 160.2
+    },
+    {
+      "texto": "e",
+      "inicio": 160.2,
+      "fim": 160.48
+    },
+    {
+      "texto": "colossal.",
+      "inicio": 160.48,
+      "fim": 161.1
+    },
+    {
+      "texto": "O",
+      "inicio": 161.1,
+      "fim": 161.7
+    },
+    {
+      "texto": "que",
+      "inicio": 161.7,
+      "fim": 161.82
+    },
+    {
+      "texto": "levou",
+      "inicio": 161.82,
+      "fim": 162.16
+    },
+    {
+      "texto": "o",
+      "inicio": 162.16,
+      "fim": 162.3
+    },
+    {
+      "texto": "senado",
+      "inicio": 162.3,
+      "fim": 162.56
+    },
+    {
+      "texto": "romano",
+      "inicio": 162.56,
+      "fim": 162.94
+    },
+    {
+      "texto": "a",
+      "inicio": 162.94,
+      "fim": 163.08
+    },
+    {
+      "texto": "juntar",
+      "inicio": 163.08,
+      "fim": 163.36
+    },
+    {
+      "texto": "o",
+      "inicio": 163.36,
+      "fim": 163.52
+    },
+    {
+      "texto": "maior",
+      "inicio": 163.52,
+      "fim": 163.78
+    },
+    {
+      "texto": "exército",
+      "inicio": 163.78,
+      "fim": 164.34
+    },
+    {
+      "texto": "de",
+      "inicio": 164.34,
+      "fim": 164.54
+    },
+    {
+      "texto": "sempre?",
+      "inicio": 164.54,
+      "fim": 164.86
+    },
+    {
+      "texto": "O",
+      "inicio": 165.38,
+      "fim": 165.5
+    },
+    {
+      "texto": "senado",
+      "inicio": 165.5,
+      "fim": 165.9
+    },
+    {
+      "texto": "romano",
+      "inicio": 165.9,
+      "fim": 166.32
+    },
+    {
+      "texto": "não",
+      "inicio": 166.32,
+      "fim": 166.52
+    },
+    {
+      "texto": "poupou",
+      "inicio": 166.52,
+      "fim": 167.0
+    },
+    {
+      "texto": "recursos.",
+      "inicio": 167.0,
+      "fim": 167.5
+    },
+    {
+      "texto": "Juntou",
+      "inicio": 167.9,
+      "fim": 168.3
+    },
+    {
+      "texto": "uma",
+      "inicio": 168.3,
+      "fim": 168.46
+    },
+    {
+      "texto": "força",
+      "inicio": 168.46,
+      "fim": 168.78
+    },
+    {
+      "texto": "colossal",
+      "inicio": 168.78,
+      "fim": 169.52
+    },
+    {
+      "texto": "para",
+      "inicio": 169.52,
+      "fim": 169.8
+    },
+    {
+      "texto": "esmagar",
+      "inicio": 169.8,
+      "fim": 170.24
+    },
+    {
+      "texto": "Cartago",
+      "inicio": 170.24,
+      "fim": 170.9
+    },
+    {
+      "texto": "de",
+      "inicio": 170.9,
+      "fim": 171.04
+    },
+    {
+      "texto": "uma",
+      "inicio": 171.04,
+      "fim": 171.16
+    },
+    {
+      "texto": "vez",
+      "inicio": 171.16,
+      "fim": 171.56
+    },
+    {
+      "texto": "por",
+      "inicio": 171.56,
+      "fim": 171.76
+    },
+    {
+      "texto": "todas.",
+      "inicio": 171.76,
+      "fim": 172.06
+    },
+    {
+      "texto": "Dois",
+      "inicio": 172.66,
+      "fim": 173.1
+    },
+    {
+      "texto": "cônsules",
+      "inicio": 173.1,
+      "fim": 173.48
+    },
+    {
+      "texto": "assumiram",
+      "inicio": 173.48,
+      "fim": 174.24
+    },
+    {
+      "texto": "o",
+      "inicio": 174.24,
+      "fim": 174.38
+    },
+    {
+      "texto": "comando",
+      "inicio": 174.38,
+      "fim": 174.76
+    },
+    {
+      "texto": "supremo.",
+      "inicio": 174.76,
+      "fim": 175.2
+    },
+    {
+      "texto": "Emulo",
+      "inicio": 175.68,
+      "fim": 175.9
+    },
+    {
+      "texto": "Paulo",
+      "inicio": 175.9,
+      "fim": 176.22
+    },
+    {
+      "texto": "e",
+      "inicio": 176.22,
+      "fim": 176.64
+    },
+    {
+      "texto": "Terêncio",
+      "inicio": 176.64,
+      "fim": 177.08
+    },
+    {
+      "texto": "Varrão.",
+      "inicio": 177.08,
+      "fim": 177.46
+    },
+    {
+      "texto": "No",
+      "inicio": 178.0,
+      "fim": 178.16
+    },
+    {
+      "texto": "total,",
+      "inicio": 178.16,
+      "fim": 178.46
+    },
+    {
+      "texto": "os",
+      "inicio": 178.84,
+      "fim": 178.9
+    },
+    {
+      "texto": "historiadores",
+      "inicio": 178.9,
+      "fim": 179.34
+    },
+    {
+      "texto": "estimam",
+      "inicio": 179.34,
+      "fim": 179.94
+    },
+    {
+      "texto": "que",
+      "inicio": 179.94,
+      "fim": 180.1
+    },
+    {
+      "texto": "Roma",
+      "inicio": 180.1,
+      "fim": 180.34
+    },
+    {
+      "texto": "colocou",
+      "inicio": 180.34,
+      "fim": 180.74
+    },
+    {
+      "texto": "em",
+      "inicio": 180.74,
+      "fim": 180.88
+    },
+    {
+      "texto": "campo",
+      "inicio": 180.88,
+      "fim": 181.2
+    },
+    {
+      "texto": "cerca",
+      "inicio": 181.2,
+      "fim": 181.68
+    },
+    {
+      "texto": "de",
+      "inicio": 181.68,
+      "fim": 181.92
+    },
+    {
+      "texto": "oitenta",
+      "inicio": 181.92,
+      "fim": 182.4
+    },
+    {
+      "texto": "mil",
+      "inicio": 182.4,
+      "fim": 182.8
+    },
+    {
+      "texto": "infantes.",
+      "inicio": 182.8,
+      "fim": 183.3
+    },
+    {
+      "texto": "A",
+      "inicio": 183.88,
+      "fim": 184.06
+    },
+    {
+      "texto": "essa",
+      "inicio": 184.06,
+      "fim": 184.26
+    },
+    {
+      "texto": "imensa",
+      "inicio": 184.26,
+      "fim": 184.7
+    },
+    {
+      "texto": "massa",
+      "inicio": 184.7,
+      "fim": 185.08
+    },
+    {
+      "texto": "de",
+      "inicio": 185.08,
+      "fim": 185.26
+    },
+    {
+      "texto": "soldados",
+      "inicio": 185.26,
+      "fim": 185.68
+    },
+    {
+      "texto": "de",
+      "inicio": 185.68,
+      "fim": 185.86
+    },
+    {
+      "texto": "infantaria",
+      "inicio": 185.86,
+      "fim": 186.34
+    },
+    {
+      "texto": "somavam-se",
+      "inicio": 186.34,
+      "fim": 187.03
+    },
+    {
+      "texto": "seis",
+      "inicio": 187.03,
+      "fim": 187.72
+    },
+    {
+      "texto": "mil",
+      "inicio": 187.72,
+      "fim": 187.98
+    },
+    {
+      "texto": "cavaleiros",
+      "inicio": 187.98,
+      "fim": 188.56
+    },
+    {
+      "texto": "pesados.",
+      "inicio": 188.56,
+      "fim": 189.04
+    },
+    {
+      "texto": "A",
+      "inicio": 189.04,
+      "fim": 190.06
+    },
+    {
+      "texto": "legião",
+      "inicio": 190.06,
+      "fim": 190.46
+    },
+    {
+      "texto": "romana",
+      "inicio": 190.46,
+      "fim": 190.94
+    },
+    {
+      "texto": "era",
+      "inicio": 190.94,
+      "fim": 191.26
+    },
+    {
+      "texto": "uma",
+      "inicio": 191.26,
+      "fim": 191.4
+    },
+    {
+      "texto": "máquina",
+      "inicio": 191.4,
+      "fim": 191.78
+    },
+    {
+      "texto": "de",
+      "inicio": 191.78,
+      "fim": 192.0
+    },
+    {
+      "texto": "guerra",
+      "inicio": 192.0,
+      "fim": 192.28
+    },
+    {
+      "texto": "disciplinada.",
+      "inicio": 192.28,
+      "fim": 193.0
+    },
+    {
+      "texto": "Homens",
+      "inicio": 193.42,
+      "fim": 193.74
+    },
+    {
+      "texto": "livres",
+      "inicio": 193.74,
+      "fim": 194.14
+    },
+    {
+      "texto": "unidos",
+      "inicio": 194.14,
+      "fim": 194.76
+    },
+    {
+      "texto": "pela",
+      "inicio": 194.76,
+      "fim": 195.02
+    },
+    {
+      "texto": "honra",
+      "inicio": 195.02,
+      "fim": 195.48
+    },
+    {
+      "texto": "e",
+      "inicio": 195.48,
+      "fim": 195.64
+    },
+    {
+      "texto": "pelo",
+      "inicio": 195.64,
+      "fim": 195.84
+    },
+    {
+      "texto": "dever.",
+      "inicio": 195.84,
+      "fim": 196.12
+    },
+    {
+      "texto": "Marchavam",
+      "inicio": 196.7,
+      "fim": 197.047
+    },
+    {
+      "texto": "em",
+      "inicio": 197.047,
+      "fim": 197.393
+    },
+    {
+      "texto": "formações",
+      "inicio": 197.393,
+      "fim": 197.74
+    },
+    {
+      "texto": "cerradas,",
+      "inicio": 197.74,
+      "fim": 198.36
+    },
+    {
+      "texto": "protegidos",
+      "inicio": 198.36,
+      "fim": 199.18
+    },
+    {
+      "texto": "por",
+      "inicio": 199.18,
+      "fim": 199.42
+    },
+    {
+      "texto": "grandes",
+      "inicio": 199.42,
+      "fim": 199.78
+    },
+    {
+      "texto": "escudos",
+      "inicio": 199.78,
+      "fim": 200.22
+    },
+    {
+      "texto": "retangulares",
+      "inicio": 200.22,
+      "fim": 200.8
+    },
+    {
+      "texto": "e",
+      "inicio": 200.8,
+      "fim": 201.34
+    },
+    {
+      "texto": "armados",
+      "inicio": 201.34,
+      "fim": 201.8
+    },
+    {
+      "texto": "com",
+      "inicio": 201.8,
+      "fim": 202.02
+    },
+    {
+      "texto": "o",
+      "inicio": 202.02,
+      "fim": 202.14
+    },
+    {
+      "texto": "gládio.",
+      "inicio": 202.14,
+      "fim": 202.46
+    },
+    {
+      "texto": "Eram",
+      "inicio": 202.92,
+      "fim": 203.18
+    },
+    {
+      "texto": "cidadãos",
+      "inicio": 203.18,
+      "fim": 203.64
+    },
+    {
+      "texto": "ferrenhos,",
+      "inicio": 203.64,
+      "fim": 204.36
+    },
+    {
+      "texto": "convencidos",
+      "inicio": 204.36,
+      "fim": 205.14
+    },
+    {
+      "texto": "da",
+      "inicio": 205.14,
+      "fim": 205.38
+    },
+    {
+      "texto": "sua",
+      "inicio": 205.38,
+      "fim": 205.56
+    },
+    {
+      "texto": "superioridade",
+      "inicio": 205.56,
+      "fim": 206.28
+    },
+    {
+      "texto": "numérica",
+      "inicio": 206.28,
+      "fim": 206.9
+    },
+    {
+      "texto": "e",
+      "inicio": 206.9,
+      "fim": 207.2
+    },
+    {
+      "texto": "moral.",
+      "inicio": 207.2,
+      "fim": 207.44
+    },
+    {
+      "texto": "Mas",
+      "inicio": 208.02,
+      "fim": 208.36
+    },
+    {
+      "texto": "do",
+      "inicio": 208.36,
+      "fim": 208.52
+    },
+    {
+      "texto": "outro",
+      "inicio": 208.52,
+      "fim": 208.72
+    },
+    {
+      "texto": "lado",
+      "inicio": 208.72,
+      "fim": 209.06
+    },
+    {
+      "texto": "estava",
+      "inicio": 209.2,
+      "fim": 209.6
+    },
+    {
+      "texto": "um",
+      "inicio": 209.6,
+      "fim": 209.78
+    },
+    {
+      "texto": "exército",
+      "inicio": 209.78,
+      "fim": 210.26
+    },
+    {
+      "texto": "completamente",
+      "inicio": 210.26,
+      "fim": 211.0
+    },
+    {
+      "texto": "diferente.",
+      "inicio": 211.0,
+      "fim": 211.68
+    },
+    {
+      "texto": "Um",
+      "inicio": 212.34,
+      "fim": 212.62
+    },
+    {
+      "texto": "mosaico",
+      "inicio": 212.62,
+      "fim": 213.12
+    },
+    {
+      "texto": "de",
+      "inicio": 213.12,
+      "fim": 213.26
+    },
+    {
+      "texto": "povos",
+      "inicio": 213.26,
+      "fim": 213.72
+    },
+    {
+      "texto": "unidos",
+      "inicio": 213.72,
+      "fim": 214.24
+    },
+    {
+      "texto": "apenas",
+      "inicio": 214.24,
+      "fim": 214.72
+    },
+    {
+      "texto": "pelo",
+      "inicio": 214.72,
+      "fim": 215.04
+    },
+    {
+      "texto": "líder.",
+      "inicio": 215.04,
+      "fim": 215.32
+    },
+    {
+      "texto": "Cartago",
+      "inicio": 215.32,
+      "fim": 216.56
+    },
+    {
+      "texto": "contava",
+      "inicio": 216.56,
+      "fim": 217.06
+    },
+    {
+      "texto": "com",
+      "inicio": 217.06,
+      "fim": 217.24
+    },
+    {
+      "texto": "cerca",
+      "inicio": 217.24,
+      "fim": 217.48
+    },
+    {
+      "texto": "de",
+      "inicio": 217.48,
+      "fim": 217.66
+    },
+    {
+      "texto": "quarenta",
+      "inicio": 217.66,
+      "fim": 218.08
+    },
+    {
+      "texto": "mil",
+      "inicio": 218.08,
+      "fim": 218.42
+    },
+    {
+      "texto": "infantes",
+      "inicio": 218.42,
+      "fim": 218.9
+    },
+    {
+      "texto": "experientes.",
+      "inicio": 218.9,
+      "fim": 219.62
+    },
+    {
+      "texto": "Eram",
+      "inicio": 220.1,
+      "fim": 220.32
+    },
+    {
+      "texto": "veteranos",
+      "inicio": 220.32,
+      "fim": 220.88
+    },
+    {
+      "texto": "endurecidos",
+      "inicio": 220.88,
+      "fim": 221.56
+    },
+    {
+      "texto": "que",
+      "inicio": 221.56,
+      "fim": 221.98
+    },
+    {
+      "texto": "tinham",
+      "inicio": 221.98,
+      "fim": 222.2
+    },
+    {
+      "texto": "atravessado",
+      "inicio": 222.2,
+      "fim": 222.8
+    },
+    {
+      "texto": "os",
+      "inicio": 222.8,
+      "fim": 223.0
+    },
+    {
+      "texto": "Alpes",
+      "inicio": 223.0,
+      "fim": 223.26
+    },
+    {
+      "texto": "com",
+      "inicio": 223.26,
+      "fim": 223.46
+    },
+    {
+      "texto": "Aníbal",
+      "inicio": 223.46,
+      "fim": 223.84
+    },
+    {
+      "texto": "e",
+      "inicio": 223.84,
+      "fim": 224.06
+    },
+    {
+      "texto": "sobrevivido",
+      "inicio": 224.06,
+      "fim": 224.74
+    },
+    {
+      "texto": "a",
+      "inicio": 224.74,
+      "fim": 224.84
+    },
+    {
+      "texto": "tudo.",
+      "inicio": 224.84,
+      "fim": 225.08
+    },
+    {
+      "texto": "A",
+      "inicio": 225.76,
+      "fim": 225.96
+    },
+    {
+      "texto": "estes",
+      "inicio": 225.96,
+      "fim": 226.36
+    },
+    {
+      "texto": "somavam-se",
+      "inicio": 226.36,
+      "fim": 226.88
+    },
+    {
+      "texto": "dez",
+      "inicio": 226.88,
+      "fim": 227.4
+    },
+    {
+      "texto": "mil",
+      "inicio": 227.4,
+      "fim": 227.74
+    },
+    {
+      "texto": "cavaleiros",
+      "inicio": 227.74,
+      "fim": 228.3
+    },
+    {
+      "texto": "muito",
+      "inicio": 228.3,
+      "fim": 228.76
+    },
+    {
+      "texto": "superiores",
+      "inicio": 228.76,
+      "fim": 229.4
+    },
+    {
+      "texto": "aos",
+      "inicio": 229.4,
+      "fim": 229.56
+    },
+    {
+      "texto": "romanos.",
+      "inicio": 229.56,
+      "fim": 230.02
+    },
+    {
+      "texto": "A",
+      "inicio": 230.54,
+      "fim": 230.7
+    },
+    {
+      "texto": "cavalaria",
+      "inicio": 230.7,
+      "fim": 231.16
+    },
+    {
+      "texto": "cartaginesa",
+      "inicio": 231.16,
+      "fim": 231.9
+    },
+    {
+      "texto": "incluía",
+      "inicio": 231.9,
+      "fim": 232.54
+    },
+    {
+      "texto": "os",
+      "inicio": 232.54,
+      "fim": 232.7
+    },
+    {
+      "texto": "temidos",
+      "inicio": 232.7,
+      "fim": 233.06
+    },
+    {
+      "texto": "cavaleiros",
+      "inicio": 233.06,
+      "fim": 233.58
+    },
+    {
+      "texto": "númidas,",
+      "inicio": 233.58,
+      "fim": 234.14
+    },
+    {
+      "texto": "mestres",
+      "inicio": 234.54,
+      "fim": 234.88
+    },
+    {
+      "texto": "da",
+      "inicio": 234.88,
+      "fim": 235.04
+    },
+    {
+      "texto": "mobilidade",
+      "inicio": 235.04,
+      "fim": 235.66
+    },
+    {
+      "texto": "e",
+      "inicio": 235.66,
+      "fim": 235.96
+    },
+    {
+      "texto": "do",
+      "inicio": 235.96,
+      "fim": 236.08
+    },
+    {
+      "texto": "ataque",
+      "inicio": 236.08,
+      "fim": 236.42
+    },
+    {
+      "texto": "rápido.",
+      "inicio": 236.42,
+      "fim": 236.84
+    },
+    {
+      "texto": "Aníbal",
+      "inicio": 237.56,
+      "fim": 237.98
+    },
+    {
+      "texto": "comandava",
+      "inicio": 237.98,
+      "fim": 238.42
+    },
+    {
+      "texto": "este",
+      "inicio": 238.42,
+      "fim": 238.66
+    },
+    {
+      "texto": "exército",
+      "inicio": 238.66,
+      "fim": 239.06
+    },
+    {
+      "texto": "heterogêneo",
+      "inicio": 239.06,
+      "fim": 239.64
+    },
+    {
+      "texto": "com",
+      "inicio": 239.64,
+      "fim": 239.92
+    },
+    {
+      "texto": "uma",
+      "inicio": 239.92,
+      "fim": 240.04
+    },
+    {
+      "texto": "mistura",
+      "inicio": 240.04,
+      "fim": 240.36
+    },
+    {
+      "texto": "de",
+      "inicio": 240.36,
+      "fim": 240.48
+    },
+    {
+      "texto": "carisma,",
+      "inicio": 240.48,
+      "fim": 241.02
+    },
+    {
+      "texto": "medo",
+      "inicio": 241.32,
+      "fim": 241.66
+    },
+    {
+      "texto": "e",
+      "inicio": 241.66,
+      "fim": 242.0
+    },
+    {
+      "texto": "respeito",
+      "inicio": 242.0,
+      "fim": 242.5
+    },
+    {
+      "texto": "absoluto.",
+      "inicio": 242.5,
+      "fim": 243.16
+    },
+    {
+      "texto": "Hispânicos,",
+      "inicio": 243.16,
+      "fim": 244.24
+    },
+    {
+      "texto": "gauleses,",
+      "inicio": 244.68,
+      "fim": 245.24
+    },
+    {
+      "texto": "africanos",
+      "inicio": 245.54,
+      "fim": 246.12
+    },
+    {
+      "texto": "e",
+      "inicio": 246.12,
+      "fim": 246.44
+    },
+    {
+      "texto": "fenícios",
+      "inicio": 246.44,
+      "fim": 246.9
+    },
+    {
+      "texto": "lutavam",
+      "inicio": 246.9,
+      "fim": 247.62
+    },
+    {
+      "texto": "sob",
+      "inicio": 247.62,
+      "fim": 247.9
+    },
+    {
+      "texto": "a",
+      "inicio": 247.9,
+      "fim": 248.0
+    },
+    {
+      "texto": "mesma",
+      "inicio": 248.0,
+      "fim": 248.3
+    },
+    {
+      "texto": "bandeira",
+      "inicio": 248.3,
+      "fim": 248.86
+    },
+    {
+      "texto": "não",
+      "inicio": 249.04,
+      "fim": 249.24
+    },
+    {
+      "texto": "por",
+      "inicio": 249.24,
+      "fim": 249.4
+    },
+    {
+      "texto": "pátria,",
+      "inicio": 249.4,
+      "fim": 249.8
+    },
+    {
+      "texto": "mas",
+      "inicio": 249.98,
+      "fim": 250.18
+    },
+    {
+      "texto": "por",
+      "inicio": 250.18,
+      "fim": 250.36
+    },
+    {
+      "texto": "ouro",
+      "inicio": 250.36,
+      "fim": 250.78
+    },
+    {
+      "texto": "e",
+      "inicio": 250.78,
+      "fim": 251.0
+    },
+    {
+      "texto": "glória.",
+      "inicio": 251.0,
+      "fim": 251.32
+    },
+    {
+      "texto": "Vamos",
+      "inicio": 252.1,
+      "fim": 252.42
+    },
+    {
+      "texto": "comparar",
+      "inicio": 252.42,
+      "fim": 252.9
+    },
+    {
+      "texto": "os",
+      "inicio": 252.9,
+      "fim": 253.04
+    },
+    {
+      "texto": "dois",
+      "inicio": 253.04,
+      "fim": 253.2
+    },
+    {
+      "texto": "exércitos",
+      "inicio": 253.2,
+      "fim": 253.78
+    },
+    {
+      "texto": "lado",
+      "inicio": 253.78,
+      "fim": 254.08
+    },
+    {
+      "texto": "a",
+      "inicio": 254.08,
+      "fim": 254.18
+    },
+    {
+      "texto": "lado",
+      "inicio": 254.18,
+      "fim": 254.44
+    },
+    {
+      "texto": "para",
+      "inicio": 254.44,
+      "fim": 254.76
+    },
+    {
+      "texto": "entender",
+      "inicio": 254.76,
+      "fim": 255.1
+    },
+    {
+      "texto": "a",
+      "inicio": 255.1,
+      "fim": 255.3
+    },
+    {
+      "texto": "enormidade",
+      "inicio": 255.3,
+      "fim": 255.9
+    },
+    {
+      "texto": "do",
+      "inicio": 255.9,
+      "fim": 256.1
+    },
+    {
+      "texto": "desafio.",
+      "inicio": 256.1,
+      "fim": 256.56
+    },
+    {
+      "texto": "Na",
+      "inicio": 257.12,
+      "fim": 257.32
+    },
+    {
+      "texto": "infantaria,",
+      "inicio": 257.32,
+      "fim": 257.82
+    },
+    {
+      "texto": "os",
+      "inicio": 258.2,
+      "fim": 258.26
+    },
+    {
+      "texto": "romanos",
+      "inicio": 258.26,
+      "fim": 258.66
+    },
+    {
+      "texto": "levavam",
+      "inicio": 258.66,
+      "fim": 259.04
+    },
+    {
+      "texto": "uma",
+      "inicio": 259.04,
+      "fim": 259.2
+    },
+    {
+      "texto": "vantagem",
+      "inicio": 259.2,
+      "fim": 259.66
+    },
+    {
+      "texto": "de",
+      "inicio": 259.66,
+      "fim": 259.8
+    },
+    {
+      "texto": "dois",
+      "inicio": 259.8,
+      "fim": 260.18
+    },
+    {
+      "texto": "para",
+      "inicio": 260.18,
+      "fim": 260.38
+    },
+    {
+      "texto": "um.",
+      "inicio": 261.18,
+      "fim": 261.32
+    },
+    {
+      "texto": "Eram",
+      "inicio": 261.32,
+      "fim": 261.345
+    },
+    {
+      "texto": "o",
+      "inicio": 261.345,
+      "fim": 261.37
+    },
+    {
+      "texto": "dobro",
+      "inicio": 261.32,
+      "fim": 261.72
+    },
+    {
+      "texto": "dos",
+      "inicio": 261.72,
+      "fim": 261.92
+    },
+    {
+      "texto": "homens",
+      "inicio": 261.92,
+      "fim": 262.22
+    },
+    {
+      "texto": "no",
+      "inicio": 262.22,
+      "fim": 262.38
+    },
+    {
+      "texto": "terreno,",
+      "inicio": 262.38,
+      "fim": 262.76
+    },
+    {
+      "texto": "prontos",
+      "inicio": 263.0,
+      "fim": 263.38
+    },
+    {
+      "texto": "para",
+      "inicio": 263.38,
+      "fim": 263.56
+    },
+    {
+      "texto": "esmagar",
+      "inicio": 263.56,
+      "fim": 263.98
+    },
+    {
+      "texto": "o",
+      "inicio": 263.98,
+      "fim": 264.2
+    },
+    {
+      "texto": "centro",
+      "inicio": 264.2,
+      "fim": 264.42
+    },
+    {
+      "texto": "inimigo.",
+      "inicio": 264.42,
+      "fim": 264.92
+    },
+    {
+      "texto": "Mas",
+      "inicio": 265.38,
+      "fim": 265.66
+    },
+    {
+      "texto": "nas",
+      "inicio": 265.66,
+      "fim": 265.84
+    },
+    {
+      "texto": "alas",
+      "inicio": 265.84,
+      "fim": 266.26
+    },
+    {
+      "texto": "a",
+      "inicio": 266.48,
+      "fim": 266.52
+    },
+    {
+      "texto": "história",
+      "inicio": 266.52,
+      "fim": 266.78
+    },
+    {
+      "texto": "mudava",
+      "inicio": 266.78,
+      "fim": 267.2
+    },
+    {
+      "texto": "radicalmente",
+      "inicio": 267.2,
+      "fim": 268.12
+    },
+    {
+      "texto": "de",
+      "inicio": 268.12,
+      "fim": 268.3
+    },
+    {
+      "texto": "figura.",
+      "inicio": 268.3,
+      "fim": 268.62
+    },
+    {
+      "texto": "A",
+      "inicio": 268.62,
+      "fim": 269.32
+    },
+    {
+      "texto": "cavalaria",
+      "inicio": 269.32,
+      "fim": 269.78
+    },
+    {
+      "texto": "de",
+      "inicio": 269.78,
+      "fim": 269.94
+    },
+    {
+      "texto": "Aníbal",
+      "inicio": 269.94,
+      "fim": 270.26
+    },
+    {
+      "texto": "era",
+      "inicio": 270.26,
+      "fim": 270.5
+    },
+    {
+      "texto": "superior",
+      "inicio": 270.5,
+      "fim": 270.88
+    },
+    {
+      "texto": "em",
+      "inicio": 270.88,
+      "fim": 271.16
+    },
+    {
+      "texto": "número",
+      "inicio": 271.16,
+      "fim": 271.48
+    },
+    {
+      "texto": "e",
+      "inicio": 271.48,
+      "fim": 271.78
+    },
+    {
+      "texto": "em",
+      "inicio": 271.78,
+      "fim": 271.92
+    },
+    {
+      "texto": "qualidade",
+      "inicio": 271.92,
+      "fim": 272.36
+    },
+    {
+      "texto": "tática.",
+      "inicio": 272.36,
+      "fim": 272.88
+    },
+    {
+      "texto": "Enquanto",
+      "inicio": 273.14,
+      "fim": 273.84
+    },
+    {
+      "texto": "os",
+      "inicio": 273.84,
+      "fim": 273.98
+    },
+    {
+      "texto": "romanos",
+      "inicio": 273.98,
+      "fim": 274.36
+    },
+    {
+      "texto": "confiavam",
+      "inicio": 274.36,
+      "fim": 274.9
+    },
+    {
+      "texto": "na",
+      "inicio": 274.9,
+      "fim": 275.02
+    },
+    {
+      "texto": "força",
+      "inicio": 275.02,
+      "fim": 275.28
+    },
+    {
+      "texto": "bruta",
+      "inicio": 275.28,
+      "fim": 275.72
+    },
+    {
+      "texto": "da",
+      "inicio": 275.72,
+      "fim": 275.9
+    },
+    {
+      "texto": "sua",
+      "inicio": 275.9,
+      "fim": 276.06
+    },
+    {
+      "texto": "infantaria",
+      "inicio": 276.06,
+      "fim": 276.5
+    },
+    {
+      "texto": "maciça...",
+      "inicio": 276.5,
+      "fim": 277.1
+    },
+    {
+      "texto": "...Aníbal",
+      "inicio": 277.52,
+      "fim": 277.88
+    },
+    {
+      "texto": "apostava",
+      "inicio": 277.88,
+      "fim": 278.4
+    },
+    {
+      "texto": "na",
+      "inicio": 278.4,
+      "fim": 278.54
+    },
+    {
+      "texto": "mobilidade",
+      "inicio": 278.54,
+      "fim": 279.24
+    },
+    {
+      "texto": "e",
+      "inicio": 279.24,
+      "fim": 279.58
+    },
+    {
+      "texto": "na",
+      "inicio": 279.58,
+      "fim": 279.66
+    },
+    {
+      "texto": "genialidade",
+      "inicio": 279.66,
+      "fim": 280.3
+    },
+    {
+      "texto": "do",
+      "inicio": 280.3,
+      "fim": 280.48
+    },
+    {
+      "texto": "seu",
+      "inicio": 280.48,
+      "fim": 280.62
+    },
+    {
+      "texto": "comando.",
+      "inicio": 280.62,
+      "fim": 281.0
+    },
+    {
+      "texto": "Os",
+      "inicio": 281.7,
+      "fim": 281.86
+    },
+    {
+      "texto": "números",
+      "inicio": 281.86,
+      "fim": 282.1
+    },
+    {
+      "texto": "mostravam",
+      "inicio": 282.1,
+      "fim": 282.64
+    },
+    {
+      "texto": "um",
+      "inicio": 282.64,
+      "fim": 282.78
+    },
+    {
+      "texto": "exército",
+      "inicio": 282.78,
+      "fim": 283.16
+    },
+    {
+      "texto": "romano",
+      "inicio": 283.16,
+      "fim": 283.58
+    },
+    {
+      "texto": "gigantesco",
+      "inicio": 283.58,
+      "fim": 284.38
+    },
+    {
+      "texto": "contra",
+      "inicio": 284.38,
+      "fim": 284.78
+    },
+    {
+      "texto": "forças",
+      "inicio": 284.78,
+      "fim": 285.16
+    },
+    {
+      "texto": "cartaginesas",
+      "inicio": 285.16,
+      "fim": 285.84
+    },
+    {
+      "texto": "reduzidas.",
+      "inicio": 285.84,
+      "fim": 286.44
+    },
+    {
+      "texto": "Qualquer",
+      "inicio": 287.0,
+      "fim": 287.34
+    },
+    {
+      "texto": "general",
+      "inicio": 287.34,
+      "fim": 287.64
+    },
+    {
+      "texto": "sensato",
+      "inicio": 287.64,
+      "fim": 288.14
+    },
+    {
+      "texto": "teria",
+      "inicio": 288.14,
+      "fim": 288.4
+    },
+    {
+      "texto": "recuado",
+      "inicio": 288.4,
+      "fim": 288.9
+    },
+    {
+      "texto": "perante",
+      "inicio": 288.9,
+      "fim": 289.24
+    },
+    {
+      "texto": "tal",
+      "inicio": 289.24,
+      "fim": 289.5
+    },
+    {
+      "texto": "superioridade",
+      "inicio": 289.5,
+      "fim": 290.14
+    },
+    {
+      "texto": "numérica.",
+      "inicio": 290.14,
+      "fim": 290.58
+    },
+    {
+      "texto": "Mas",
+      "inicio": 291.1,
+      "fim": 291.28
+    },
+    {
+      "texto": "Aníbal",
+      "inicio": 291.28,
+      "fim": 291.58
+    },
+    {
+      "texto": "Barca",
+      "inicio": 291.58,
+      "fim": 291.98
+    },
+    {
+      "texto": "não",
+      "inicio": 291.98,
+      "fim": 292.34
+    },
+    {
+      "texto": "era",
+      "inicio": 292.34,
+      "fim": 292.52
+    },
+    {
+      "texto": "um",
+      "inicio": 292.52,
+      "fim": 292.64
+    },
+    {
+      "texto": "general",
+      "inicio": 292.64,
+      "fim": 292.92
+    },
+    {
+      "texto": "comum.",
+      "inicio": 292.92,
+      "fim": 293.26
+    },
+    {
+      "texto": "Ele",
+      "inicio": 293.72,
+      "fim": 293.88
+    },
+    {
+      "texto": "conhecia",
+      "inicio": 293.88,
+      "fim": 294.38
+    },
+    {
+      "texto": "cada",
+      "inicio": 294.38,
+      "fim": 294.78
+    },
+    {
+      "texto": "fraqueza",
+      "inicio": 294.78,
+      "fim": 295.44
+    },
+    {
+      "texto": "dos",
+      "inicio": 295.44,
+      "fim": 295.56
+    },
+    {
+      "texto": "seus",
+      "inicio": 295.56,
+      "fim": 295.7
+    },
+    {
+      "texto": "oponentes.",
+      "inicio": 295.7,
+      "fim": 296.2
+    },
+    {
+      "texto": "Com",
+      "inicio": 296.2,
+      "fim": 296.96
+    },
+    {
+      "texto": "uma",
+      "inicio": 296.96,
+      "fim": 297.1
+    },
+    {
+      "texto": "desvantagem",
+      "inicio": 297.1,
+      "fim": 297.66
+    },
+    {
+      "texto": "numérica",
+      "inicio": 297.66,
+      "fim": 298.02
+    },
+    {
+      "texto": "tão",
+      "inicio": 298.02,
+      "fim": 298.34
+    },
+    {
+      "texto": "brutal,",
+      "inicio": 298.34,
+      "fim": 298.64
+    },
+    {
+      "texto": "como",
+      "inicio": 299.1,
+      "fim": 299.26
+    },
+    {
+      "texto": "Aníbal",
+      "inicio": 299.26,
+      "fim": 299.67
+    },
+    {
+      "texto": "planeava",
+      "inicio": 299.67,
+      "fim": 300.08
+    },
+    {
+      "texto": "vencer?",
+      "inicio": 300.08,
+      "fim": 300.4
+    },
+    {
+      "texto": "Ele",
+      "inicio": 300.96,
+      "fim": 301.12
+    },
+    {
+      "texto": "olhou",
+      "inicio": 301.12,
+      "fim": 301.34
+    },
+    {
+      "texto": "para",
+      "inicio": 301.34,
+      "fim": 301.54
+    },
+    {
+      "texto": "a",
+      "inicio": 301.54,
+      "fim": 301.59
+    },
+    {
+      "texto": "sua",
+      "inicio": 301.54,
+      "fim": 301.7
+    },
+    {
+      "texto": "tropa",
+      "inicio": 301.7,
+      "fim": 302.04
+    },
+    {
+      "texto": "desigual",
+      "inicio": 302.04,
+      "fim": 302.46
+    },
+    {
+      "texto": "e",
+      "inicio": 302.46,
+      "fim": 302.82
+    },
+    {
+      "texto": "desenhou",
+      "inicio": 302.82,
+      "fim": 303.18
+    },
+    {
+      "texto": "o",
+      "inicio": 303.18,
+      "fim": 303.3
+    },
+    {
+      "texto": "plano",
+      "inicio": 303.3,
+      "fim": 303.46
+    },
+    {
+      "texto": "mais",
+      "inicio": 303.46,
+      "fim": 303.8
+    },
+    {
+      "texto": "audacioso",
+      "inicio": 303.8,
+      "fim": 304.36
+    },
+    {
+      "texto": "da",
+      "inicio": 304.36,
+      "fim": 304.62
+    },
+    {
+      "texto": "história",
+      "inicio": 304.62,
+      "fim": 305.04
+    },
+    {
+      "texto": "militar.",
+      "inicio": 305.04,
+      "fim": 305.44
+    },
+    {
+      "texto": "Aníbal",
+      "inicio": 305.7,
+      "fim": 306.24
+    },
+    {
+      "texto": "sabia",
+      "inicio": 306.24,
+      "fim": 306.56
+    },
+    {
+      "texto": "que",
+      "inicio": 306.56,
+      "fim": 306.88
+    },
+    {
+      "texto": "os",
+      "inicio": 306.88,
+      "fim": 307.02
+    },
+    {
+      "texto": "romanos",
+      "inicio": 307.02,
+      "fim": 307.44
+    },
+    {
+      "texto": "eram",
+      "inicio": 307.44,
+      "fim": 307.64
+    },
+    {
+      "texto": "previsíveis",
+      "inicio": 307.64,
+      "fim": 308.34
+    },
+    {
+      "texto": "na",
+      "inicio": 308.34,
+      "fim": 308.58
+    },
+    {
+      "texto": "força",
+      "inicio": 308.58,
+      "fim": 308.82
+    },
+    {
+      "texto": "bruta.",
+      "inicio": 308.82,
+      "fim": 309.26
+    },
+    {
+      "texto": "Eles",
+      "inicio": 309.74,
+      "fim": 309.9
+    },
+    {
+      "texto": "avançavam",
+      "inicio": 309.9,
+      "fim": 310.48
+    },
+    {
+      "texto": "sempre",
+      "inicio": 310.48,
+      "fim": 310.9
+    },
+    {
+      "texto": "em",
+      "inicio": 310.9,
+      "fim": 311.1
+    },
+    {
+      "texto": "linha",
+      "inicio": 311.1,
+      "fim": 311.26
+    },
+    {
+      "texto": "reta,",
+      "inicio": 311.26,
+      "fim": 311.68
+    },
+    {
+      "texto": "empurrando",
+      "inicio": 312.0,
+      "fim": 312.38
+    },
+    {
+      "texto": "tudo",
+      "inicio": 312.38,
+      "fim": 312.74
+    },
+    {
+      "texto": "pela",
+      "inicio": 312.74,
+      "fim": 313.06
+    },
+    {
+      "texto": "frente",
+      "inicio": 313.06,
+      "fim": 313.42
+    },
+    {
+      "texto": "como",
+      "inicio": 313.42,
+      "fim": 313.66
+    },
+    {
+      "texto": "uma",
+      "inicio": 313.66,
+      "fim": 313.84
+    },
+    {
+      "texto": "muralha",
+      "inicio": 313.84,
+      "fim": 314.26
+    },
+    {
+      "texto": "de",
+      "inicio": 314.26,
+      "fim": 314.38
+    },
+    {
+      "texto": "escudos.",
+      "inicio": 314.38,
+      "fim": 314.72
+    },
+    {
+      "texto": "Para",
+      "inicio": 315.42,
+      "fim": 315.62
+    },
+    {
+      "texto": "usar",
+      "inicio": 315.62,
+      "fim": 315.92
+    },
+    {
+      "texto": "isso",
+      "inicio": 315.92,
+      "fim": 316.18
+    },
+    {
+      "texto": "contra",
+      "inicio": 316.18,
+      "fim": 316.48
+    },
+    {
+      "texto": "eles,",
+      "inicio": 316.48,
+      "fim": 316.82
+    },
+    {
+      "texto": "o",
+      "inicio": 317.2,
+      "fim": 317.28
+    },
+    {
+      "texto": "general",
+      "inicio": 317.28,
+      "fim": 317.56
+    },
+    {
+      "texto": "cartaginês",
+      "inicio": 317.56,
+      "fim": 318.32
+    },
+    {
+      "texto": "fez",
+      "inicio": 318.32,
+      "fim": 318.52
+    },
+    {
+      "texto": "o",
+      "inicio": 318.52,
+      "fim": 318.72
+    },
+    {
+      "texto": "oposto",
+      "inicio": 318.72,
+      "fim": 319.14
+    },
+    {
+      "texto": "de",
+      "inicio": 319.14,
+      "fim": 319.36
+    },
+    {
+      "texto": "tudo",
+      "inicio": 319.36,
+      "fim": 319.68
+    },
+    {
+      "texto": "o",
+      "inicio": 319.68,
+      "fim": 319.86
+    },
+    {
+      "texto": "que",
+      "inicio": 319.86,
+      "fim": 319.98
+    },
+    {
+      "texto": "era",
+      "inicio": 319.98,
+      "fim": 320.08
+    },
+    {
+      "texto": "esperado.",
+      "inicio": 320.08,
+      "fim": 320.6
+    },
+    {
+      "texto": "Em",
+      "inicio": 321.12,
+      "fim": 321.28
+    },
+    {
+      "texto": "vez",
+      "inicio": 321.28,
+      "fim": 321.54
+    },
+    {
+      "texto": "de",
+      "inicio": 321.54,
+      "fim": 321.68
+    },
+    {
+      "texto": "uma",
+      "inicio": 321.68,
+      "fim": 321.8
+    },
+    {
+      "texto": "linha",
+      "inicio": 321.8,
+      "fim": 322.02
+    },
+    {
+      "texto": "reta,",
+      "inicio": 322.02,
+      "fim": 322.44
+    },
+    {
+      "texto": "ele",
+      "inicio": 322.64,
+      "fim": 322.84
+    },
+    {
+      "texto": "organizou",
+      "inicio": 322.84,
+      "fim": 323.4
+    },
+    {
+      "texto": "o",
+      "inicio": 323.4,
+      "fim": 323.6
+    },
+    {
+      "texto": "seu",
+      "inicio": 323.6,
+      "fim": 323.6
+    },
+    {
+      "texto": "exército",
+      "inicio": 323.6,
+      "fim": 324.08
+    },
+    {
+      "texto": "numa",
+      "inicio": 324.08,
+      "fim": 324.34
+    },
+    {
+      "texto": "curva",
+      "inicio": 324.34,
+      "fim": 324.82
+    },
+    {
+      "texto": "virada",
+      "inicio": 324.82,
+      "fim": 325.16
+    },
+    {
+      "texto": "para",
+      "inicio": 325.16,
+      "fim": 325.34
+    },
+    {
+      "texto": "a",
+      "inicio": 325.34,
+      "fim": 325.42
+    },
+    {
+      "texto": "frente.",
+      "inicio": 325.42,
+      "fim": 325.72
+    },
+    {
+      "texto": "Parecia",
+      "inicio": 325.72,
+      "fim": 326.5
+    },
+    {
+      "texto": "uma",
+      "inicio": 326.5,
+      "fim": 326.72
+    },
+    {
+      "texto": "barriga",
+      "inicio": 326.72,
+      "fim": 327.16
+    },
+    {
+      "texto": "esticada",
+      "inicio": 327.16,
+      "fim": 327.6
+    },
+    {
+      "texto": "em",
+      "inicio": 327.6,
+      "fim": 327.74
+    },
+    {
+      "texto": "direção",
+      "inicio": 327.74,
+      "fim": 328.06
+    },
+    {
+      "texto": "aos",
+      "inicio": 328.06,
+      "fim": 328.26
+    },
+    {
+      "texto": "romanos.",
+      "inicio": 328.26,
+      "fim": 328.7
+    },
+    {
+      "texto": "Nos",
+      "inicio": 329.18,
+      "fim": 329.44
+    },
+    {
+      "texto": "extremos",
+      "inicio": 329.44,
+      "fim": 329.98
+    },
+    {
+      "texto": "dessa",
+      "inicio": 329.98,
+      "fim": 330.18
+    },
+    {
+      "texto": "curva,",
+      "inicio": 330.18,
+      "fim": 330.6
+    },
+    {
+      "texto": "nas",
+      "inicio": 330.94,
+      "fim": 331.08
+    },
+    {
+      "texto": "asas",
+      "inicio": 331.08,
+      "fim": 331.48
+    },
+    {
+      "texto": "do",
+      "inicio": 331.48,
+      "fim": 331.62
+    },
+    {
+      "texto": "exército,",
+      "inicio": 331.62,
+      "fim": 332.08
+    },
+    {
+      "texto": "Aníbal",
+      "inicio": 332.5,
+      "fim": 332.8
+    },
+    {
+      "texto": "colocou",
+      "inicio": 332.8,
+      "fim": 333.26
+    },
+    {
+      "texto": "os",
+      "inicio": 333.26,
+      "fim": 333.4
+    },
+    {
+      "texto": "seus",
+      "inicio": 333.4,
+      "fim": 333.5
+    },
+    {
+      "texto": "melhores",
+      "inicio": 333.5,
+      "fim": 333.94
+    },
+    {
+      "texto": "guerreiros.",
+      "inicio": 333.94,
+      "fim": 334.52
+    },
+    {
+      "texto": "Eram",
+      "inicio": 334.86,
+      "fim": 335.16
+    },
+    {
+      "texto": "veteranos",
+      "inicio": 335.16,
+      "fim": 335.78
+    },
+    {
+      "texto": "africanos",
+      "inicio": 335.78,
+      "fim": 336.34
+    },
+    {
+      "texto": "e",
+      "inicio": 336.34,
+      "fim": 336.52
+    },
+    {
+      "texto": "cavaleiros",
+      "inicio": 336.52,
+      "fim": 336.96
+    },
+    {
+      "texto": "ibéricos",
+      "inicio": 336.96,
+      "fim": 337.56
+    },
+    {
+      "texto": "hipertreinados",
+      "inicio": 337.56,
+      "fim": 338.34
+    },
+    {
+      "texto": "para",
+      "inicio": 338.34,
+      "fim": 338.6
+    },
+    {
+      "texto": "o",
+      "inicio": 338.6,
+      "fim": 338.7
+    },
+    {
+      "texto": "combate",
+      "inicio": 338.7,
+      "fim": 339.02
+    },
+    {
+      "texto": "corpo",
+      "inicio": 339.02,
+      "fim": 339.3
+    },
+    {
+      "texto": "a",
+      "inicio": 339.3,
+      "fim": 339.5
+    },
+    {
+      "texto": "corpo.",
+      "inicio": 339.5,
+      "fim": 339.74
+    },
+    {
+      "texto": "Mas",
+      "inicio": 340.2,
+      "fim": 340.46
+    },
+    {
+      "texto": "no",
+      "inicio": 340.46,
+      "fim": 340.62
+    },
+    {
+      "texto": "centro",
+      "inicio": 340.62,
+      "fim": 340.98
+    },
+    {
+      "texto": "exato",
+      "inicio": 340.98,
+      "fim": 341.4
+    },
+    {
+      "texto": "da",
+      "inicio": 341.4,
+      "fim": 341.54
+    },
+    {
+      "texto": "formação,",
+      "inicio": 341.54,
+      "fim": 342.0
+    },
+    {
+      "texto": "bem",
+      "inicio": 342.44,
+      "fim": 342.58
+    },
+    {
+      "texto": "na",
+      "inicio": 342.58,
+      "fim": 342.8
+    },
+    {
+      "texto": "ponta",
+      "inicio": 342.8,
+      "fim": 343.06
+    },
+    {
+      "texto": "da",
+      "inicio": 343.06,
+      "fim": 343.16
+    },
+    {
+      "texto": "barriga",
+      "inicio": 343.16,
+      "fim": 343.5
+    },
+    {
+      "texto": "convexa...",
+      "inicio": 343.5,
+      "fim": 344.02
+    },
+    {
+      "texto": "Ele",
+      "inicio": 344.44,
+      "fim": 344.56
+    },
+    {
+      "texto": "colocou",
+      "inicio": 344.56,
+      "fim": 344.96
+    },
+    {
+      "texto": "os",
+      "inicio": 344.96,
+      "fim": 345.1
+    },
+    {
+      "texto": "mercenários",
+      "inicio": 345.1,
+      "fim": 345.62
+    },
+    {
+      "texto": "celtas",
+      "inicio": 345.62,
+      "fim": 346.18
+    },
+    {
+      "texto": "e",
+      "inicio": 346.18,
+      "fim": 346.3
+    },
+    {
+      "texto": "gauleses.",
+      "inicio": 346.3,
+      "fim": 346.88
+    },
+    {
+      "texto": "Tropas",
+      "inicio": 347.28,
+      "fim": 347.64
+    },
+    {
+      "texto": "ferozes,",
+      "inicio": 347.64,
+      "fim": 348.1
+    },
+    {
+      "texto": "sim,",
+      "inicio": 348.26,
+      "fim": 348.44
+    },
+    {
+      "texto": "mas",
+      "inicio": 348.76,
+      "fim": 348.88
+    },
+    {
+      "texto": "conhecidas",
+      "inicio": 348.88,
+      "fim": 349.36
+    },
+    {
+      "texto": "por",
+      "inicio": 349.36,
+      "fim": 349.62
+    },
+    {
+      "texto": "indisciplina",
+      "inicio": 349.62,
+      "fim": 350.4
+    },
+    {
+      "texto": "e",
+      "inicio": 350.4,
+      "fim": 350.62
+    },
+    {
+      "texto": "menor",
+      "inicio": 350.62,
+      "fim": 350.88
+    },
+    {
+      "texto": "resistência.",
+      "inicio": 350.88,
+      "fim": 351.52
+    },
+    {
+      "texto": "Muitos",
+      "inicio": 351.52,
+      "fim": 352.32
+    },
+    {
+      "texto": "historiadores",
+      "inicio": 352.32,
+      "fim": 352.86
+    },
+    {
+      "texto": "apontam",
+      "inicio": 352.86,
+      "fim": 353.36
+    },
+    {
+      "texto": "este",
+      "inicio": 353.36,
+      "fim": 353.58
+    },
+    {
+      "texto": "ponto",
+      "inicio": 353.58,
+      "fim": 353.9
+    },
+    {
+      "texto": "como",
+      "inicio": 353.9,
+      "fim": 354.16
+    },
+    {
+      "texto": "o",
+      "inicio": 354.16,
+      "fim": 354.3
+    },
+    {
+      "texto": "sacrifício",
+      "inicio": 354.3,
+      "fim": 354.88
+    },
+    {
+      "texto": "planeado",
+      "inicio": 354.88,
+      "fim": 355.44
+    },
+    {
+      "texto": "de",
+      "inicio": 355.44,
+      "fim": 355.62
+    },
+    {
+      "texto": "Aníbal.",
+      "inicio": 355.62,
+      "fim": 356.02
+    },
+    {
+      "texto": "A",
+      "inicio": 356.5,
+      "fim": 356.68
+    },
+    {
+      "texto": "ordem",
+      "inicio": 356.68,
+      "fim": 357.04
+    },
+    {
+      "texto": "dada",
+      "inicio": 357.04,
+      "fim": 357.32
+    },
+    {
+      "texto": "a",
+      "inicio": 357.32,
+      "fim": 357.46
+    },
+    {
+      "texto": "esses",
+      "inicio": 357.46,
+      "fim": 357.62
+    },
+    {
+      "texto": "guerreiros",
+      "inicio": 357.62,
+      "fim": 358.08
+    },
+    {
+      "texto": "do",
+      "inicio": 358.08,
+      "fim": 358.2
+    },
+    {
+      "texto": "centro",
+      "inicio": 358.2,
+      "fim": 358.54
+    },
+    {
+      "texto": "parecia",
+      "inicio": 358.54,
+      "fim": 359.2
+    },
+    {
+      "texto": "pura",
+      "inicio": 359.2,
+      "fim": 359.58
+    },
+    {
+      "texto": "loucura.",
+      "inicio": 359.58,
+      "fim": 360.0
+    },
+    {
+      "texto": "Eles",
+      "inicio": 360.44,
+      "fim": 360.68
+    },
+    {
+      "texto": "deveriam",
+      "inicio": 360.68,
+      "fim": 361.16
+    },
+    {
+      "texto": "absorver",
+      "inicio": 361.16,
+      "fim": 361.72
+    },
+    {
+      "texto": "o",
+      "inicio": 361.72,
+      "fim": 361.84
+    },
+    {
+      "texto": "impacto",
+      "inicio": 361.84,
+      "fim": 362.16
+    },
+    {
+      "texto": "frontal",
+      "inicio": 362.16,
+      "fim": 362.66
+    },
+    {
+      "texto": "da",
+      "inicio": 362.66,
+      "fim": 362.9
+    },
+    {
+      "texto": "imensa",
+      "inicio": 362.9,
+      "fim": 363.3
+    },
+    {
+      "texto": "infantaria",
+      "inicio": 363.3,
+      "fim": 363.84
+    },
+    {
+      "texto": "romana.",
+      "inicio": 363.84,
+      "fim": 364.32
+    },
+    {
+      "texto": "E",
+      "inicio": 364.32,
+      "fim": 364.76
+    },
+    {
+      "texto": "depois,",
+      "inicio": 364.76,
+      "fim": 365.12
+    },
+    {
+      "texto": "ceder",
+      "inicio": 365.12,
+      "fim": 365.86
+    },
+    {
+      "texto": "lentamente",
+      "inicio": 365.86,
+      "fim": 366.4
+    },
+    {
+      "texto": "terreno,",
+      "inicio": 366.4,
+      "fim": 366.92
+    },
+    {
+      "texto": "recuando",
+      "inicio": 366.92,
+      "fim": 367.66
+    },
+    {
+      "texto": "passo",
+      "inicio": 367.66,
+      "fim": 368.06
+    },
+    {
+      "texto": "a",
+      "inicio": 368.06,
+      "fim": 368.24
+    },
+    {
+      "texto": "passo",
+      "inicio": 368.24,
+      "fim": 368.52
+    },
+    {
+      "texto": "sob",
+      "inicio": 368.52,
+      "fim": 368.84
+    },
+    {
+      "texto": "pressão.",
+      "inicio": 368.84,
+      "fim": 369.34
+    },
+    {
+      "texto": "Pense",
+      "inicio": 369.7,
+      "fim": 370.04
+    },
+    {
+      "texto": "nisso:",
+      "inicio": 370.04,
+      "fim": 370.4
+    },
+    {
+      "texto": "o",
+      "inicio": 370.76,
+      "fim": 370.9
+    },
+    {
+      "texto": "comandante",
+      "inicio": 370.9,
+      "fim": 371.42
+    },
+    {
+      "texto": "ordena",
+      "inicio": 371.42,
+      "fim": 371.84
+    },
+    {
+      "texto": "ao",
+      "inicio": 371.84,
+      "fim": 372.0
+    },
+    {
+      "texto": "seu",
+      "inicio": 372.0,
+      "fim": 372.16
+    },
+    {
+      "texto": "próprio",
+      "inicio": 372.16,
+      "fim": 372.54
+    },
+    {
+      "texto": "centro",
+      "inicio": 372.54,
+      "fim": 372.94
+    },
+    {
+      "texto": "que",
+      "inicio": 372.94,
+      "fim": 373.16
+    },
+    {
+      "texto": "recue",
+      "inicio": 373.16,
+      "fim": 373.62
+    },
+    {
+      "texto": "perante",
+      "inicio": 373.62,
+      "fim": 373.86
+    },
+    {
+      "texto": "o",
+      "inicio": 373.86,
+      "fim": 374.0
+    },
+    {
+      "texto": "inimigo.",
+      "inicio": 374.0,
+      "fim": 374.42
+    },
+    {
+      "texto": "Para",
+      "inicio": 374.78,
+      "fim": 374.92
+    },
+    {
+      "texto": "qualquer",
+      "inicio": 374.92,
+      "fim": 375.26
+    },
+    {
+      "texto": "exército",
+      "inicio": 375.26,
+      "fim": 375.68
+    },
+    {
+      "texto": "normal,",
+      "inicio": 375.68,
+      "fim": 376.1
+    },
+    {
+      "texto": "isso",
+      "inicio": 376.44,
+      "fim": 376.58
+    },
+    {
+      "texto": "significava",
+      "inicio": 376.58,
+      "fim": 377.16
+    },
+    {
+      "texto": "uma",
+      "inicio": 377.16,
+      "fim": 377.36
+    },
+    {
+      "texto": "derrota",
+      "inicio": 377.36,
+      "fim": 377.64
+    },
+    {
+      "texto": "iminente",
+      "inicio": 377.64,
+      "fim": 378.18
+    },
+    {
+      "texto": "e",
+      "inicio": 378.18,
+      "fim": 378.4
+    },
+    {
+      "texto": "pânico",
+      "inicio": 378.4,
+      "fim": 378.74
+    },
+    {
+      "texto": "geral.",
+      "inicio": 378.74,
+      "fim": 379.04
+    },
+    {
+      "texto": "Mas",
+      "inicio": 379.04,
+      "fim": 379.66
+    },
+    {
+      "texto": "Aníbal",
+      "inicio": 379.66,
+      "fim": 380.08
+    },
+    {
+      "texto": "calculou",
+      "inicio": 380.08,
+      "fim": 380.68
+    },
+    {
+      "texto": "cada",
+      "inicio": 380.68,
+      "fim": 380.98
+    },
+    {
+      "texto": "segundo",
+      "inicio": 380.98,
+      "fim": 381.4
+    },
+    {
+      "texto": "do",
+      "inicio": 381.4,
+      "fim": 381.58
+    },
+    {
+      "texto": "movimento.",
+      "inicio": 381.58,
+      "fim": 381.88
+    },
+    {
+      "texto": "À",
+      "inicio": 382.5,
+      "fim": 382.68
+    },
+    {
+      "texto": "medida",
+      "inicio": 382.68,
+      "fim": 382.86
+    },
+    {
+      "texto": "que",
+      "inicio": 382.86,
+      "fim": 383.1
+    },
+    {
+      "texto": "os",
+      "inicio": 383.1,
+      "fim": 383.22
+    },
+    {
+      "texto": "romanos",
+      "inicio": 383.22,
+      "fim": 383.56
+    },
+    {
+      "texto": "batessem",
+      "inicio": 383.56,
+      "fim": 384.08
+    },
+    {
+      "texto": "no",
+      "inicio": 384.08,
+      "fim": 384.18
+    },
+    {
+      "texto": "centro,",
+      "inicio": 384.18,
+      "fim": 384.46
+    },
+    {
+      "texto": "a",
+      "inicio": 384.88,
+      "fim": 384.96
+    },
+    {
+      "texto": "linha",
+      "inicio": 384.96,
+      "fim": 385.16
+    },
+    {
+      "texto": "convexa",
+      "inicio": 385.16,
+      "fim": 385.72
+    },
+    {
+      "texto": "empurrada",
+      "inicio": 385.72,
+      "fim": 386.14
+    },
+    {
+      "texto": "para",
+      "inicio": 386.14,
+      "fim": 386.36
+    },
+    {
+      "texto": "fora...",
+      "inicio": 386.36,
+      "fim": 386.68
+    },
+    {
+      "texto": "Começaria",
+      "inicio": 386.96,
+      "fim": 387.4
+    },
+    {
+      "texto": "a",
+      "inicio": 387.4,
+      "fim": 387.6
+    },
+    {
+      "texto": "endireitar-se",
+      "inicio": 387.6,
+      "fim": 388.24
+    },
+    {
+      "texto": "e,",
+      "inicio": 388.24,
+      "fim": 388.44
+    },
+    {
+      "texto": "em",
+      "inicio": 388.44,
+      "fim": 388.56
+    },
+    {
+      "texto": "seguida,",
+      "inicio": 388.56,
+      "fim": 389.02
+    },
+    {
+      "texto": "a",
+      "inicio": 389.02,
+      "fim": 389.26
+    },
+    {
+      "texto": "curvar-se",
+      "inicio": 389.26,
+      "fim": 389.76
+    },
+    {
+      "texto": "para",
+      "inicio": 389.76,
+      "fim": 389.94
+    },
+    {
+      "texto": "dentro.",
+      "inicio": 389.94,
+      "fim": 390.26
+    },
+    {
+      "texto": "Uma",
+      "inicio": 390.62,
+      "fim": 390.8
+    },
+    {
+      "texto": "armadilha",
+      "inicio": 390.8,
+      "fim": 391.28
+    },
+    {
+      "texto": "elástica",
+      "inicio": 391.28,
+      "fim": 391.88
+    },
+    {
+      "texto": "perfeita,",
+      "inicio": 391.88,
+      "fim": 392.48
+    },
+    {
+      "texto": "feita",
+      "inicio": 392.74,
+      "fim": 393.04
+    },
+    {
+      "texto": "de",
+      "inicio": 393.04,
+      "fim": 393.22
+    },
+    {
+      "texto": "carne",
+      "inicio": 393.22,
+      "fim": 393.5
+    },
+    {
+      "texto": "humana",
+      "inicio": 393.5,
+      "fim": 394.1
+    },
+    {
+      "texto": "e",
+      "inicio": 394.1,
+      "fim": 394.3
+    },
+    {
+      "texto": "sangue.",
+      "inicio": 394.3,
+      "fim": 394.76
+    },
+    {
+      "texto": "Os",
+      "inicio": 395.14,
+      "fim": 395.3
+    },
+    {
+      "texto": "romanos",
+      "inicio": 395.3,
+      "fim": 395.74
+    },
+    {
+      "texto": "cairiam",
+      "inicio": 395.74,
+      "fim": 396.18
+    },
+    {
+      "texto": "cegamente",
+      "inicio": 396.18,
+      "fim": 396.74
+    },
+    {
+      "texto": "na",
+      "inicio": 396.74,
+      "fim": 397.0
+    },
+    {
+      "texto": "ilusão",
+      "inicio": 397.0,
+      "fim": 397.38
+    },
+    {
+      "texto": "de",
+      "inicio": 397.38,
+      "fim": 397.5
+    },
+    {
+      "texto": "que",
+      "inicio": 397.5,
+      "fim": 397.58
+    },
+    {
+      "texto": "estavam",
+      "inicio": 397.58,
+      "fim": 397.84
+    },
+    {
+      "texto": "a",
+      "inicio": 397.84,
+      "fim": 398.0
+    },
+    {
+      "texto": "vencer",
+      "inicio": 398.0,
+      "fim": 398.34
+    },
+    {
+      "texto": "a",
+      "inicio": 398.34,
+      "fim": 398.44
+    },
+    {
+      "texto": "batalha.",
+      "inicio": 398.44,
+      "fim": 398.88
+    },
+    {
+      "texto": "Enquanto",
+      "inicio": 399.16,
+      "fim": 399.46
+    },
+    {
+      "texto": "isso,",
+      "inicio": 399.46,
+      "fim": 399.8
+    },
+    {
+      "texto": "as",
+      "inicio": 400.16,
+      "fim": 400.28
+    },
+    {
+      "texto": "poderosas",
+      "inicio": 400.28,
+      "fim": 400.8
+    },
+    {
+      "texto": "asas",
+      "inicio": 400.8,
+      "fim": 401.16
+    },
+    {
+      "texto": "cartaginesas",
+      "inicio": 401.16,
+      "fim": 401.9
+    },
+    {
+      "texto": "manter-se-iam",
+      "inicio": 401.9,
+      "fim": 402.64
+    },
+    {
+      "texto": "firmes",
+      "inicio": 402.64,
+      "fim": 403.06
+    },
+    {
+      "texto": "nas",
+      "inicio": 403.06,
+      "fim": 403.2
+    },
+    {
+      "texto": "laterais.",
+      "inicio": 403.2,
+      "fim": 403.7
+    },
+    {
+      "texto": "O",
+      "inicio": 403.7,
+      "fim": 404.24
+    },
+    {
+      "texto": "que",
+      "inicio": 404.24,
+      "fim": 404.34
+    },
+    {
+      "texto": "aconteceu",
+      "inicio": 404.34,
+      "fim": 404.72
+    },
+    {
+      "texto": "quando",
+      "inicio": 404.72,
+      "fim": 404.98
+    },
+    {
+      "texto": "a",
+      "inicio": 404.98,
+      "fim": 405.12
+    },
+    {
+      "texto": "linha",
+      "inicio": 405.12,
+      "fim": 405.24
+    },
+    {
+      "texto": "central",
+      "inicio": 405.24,
+      "fim": 405.58
+    },
+    {
+      "texto": "começou",
+      "inicio": 405.58,
+      "fim": 405.94
+    },
+    {
+      "texto": "a",
+      "inicio": 405.94,
+      "fim": 406.16
+    },
+    {
+      "texto": "recuar?",
+      "inicio": 406.16,
+      "fim": 406.38
+    },
+    {
+      "texto": "O",
+      "inicio": 406.78,
+      "fim": 406.9
+    },
+    {
+      "texto": "terreno",
+      "inicio": 406.9,
+      "fim": 407.26
+    },
+    {
+      "texto": "enche-se",
+      "inicio": 407.26,
+      "fim": 407.74
+    },
+    {
+      "texto": "de",
+      "inicio": 407.74,
+      "fim": 407.86
+    },
+    {
+      "texto": "uma",
+      "inicio": 407.86,
+      "fim": 407.98
+    },
+    {
+      "texto": "espessa",
+      "inicio": 407.98,
+      "fim": 408.42
+    },
+    {
+      "texto": "nuvem",
+      "inicio": 408.42,
+      "fim": 408.82
+    },
+    {
+      "texto": "de",
+      "inicio": 408.82,
+      "fim": 408.98
+    },
+    {
+      "texto": "poeira",
+      "inicio": 408.98,
+      "fim": 409.32
+    },
+    {
+      "texto": "e",
+      "inicio": 409.32,
+      "fim": 409.44
+    },
+    {
+      "texto": "gritos.",
+      "inicio": 409.44,
+      "fim": 409.76
+    },
+    {
+      "texto": "Os",
+      "inicio": 410.24,
+      "fim": 410.42
+    },
+    {
+      "texto": "oitenta",
+      "inicio": 410.42,
+      "fim": 410.74
+    },
+    {
+      "texto": "mil",
+      "inicio": 410.74,
+      "fim": 411.02
+    },
+    {
+      "texto": "romanos",
+      "inicio": 411.02,
+      "fim": 411.5
+    },
+    {
+      "texto": "avançam",
+      "inicio": 411.5,
+      "fim": 411.94
+    },
+    {
+      "texto": "com",
+      "inicio": 411.94,
+      "fim": 412.12
+    },
+    {
+      "texto": "força",
+      "inicio": 412.12,
+      "fim": 412.5
+    },
+    {
+      "texto": "total.",
+      "inicio": 412.5,
+      "fim": 412.86
+    },
+    {
+      "texto": "Eles",
+      "inicio": 413.34,
+      "fim": 413.54
+    },
+    {
+      "texto": "entram",
+      "inicio": 413.54,
+      "fim": 413.86
+    },
+    {
+      "texto": "na",
+      "inicio": 413.86,
+      "fim": 414.02
+    },
+    {
+      "texto": "armadilha",
+      "inicio": 414.02,
+      "fim": 414.42
+    },
+    {
+      "texto": "exatamente",
+      "inicio": 414.42,
+      "fim": 414.8
+    },
+    {
+      "texto": "como",
+      "inicio": 414.8,
+      "fim": 415.26
+    },
+    {
+      "texto": "Aníbal",
+      "inicio": 415.26,
+      "fim": 415.62
+    },
+    {
+      "texto": "tinha",
+      "inicio": 415.62,
+      "fim": 415.82
+    },
+    {
+      "texto": "calculado.",
+      "inicio": 415.82,
+      "fim": 416.4
+    },
+    {
+      "texto": "A",
+      "inicio": 416.82,
+      "fim": 416.92
+    },
+    {
+      "texto": "linha",
+      "inicio": 416.92,
+      "fim": 417.14
+    },
+    {
+      "texto": "central",
+      "inicio": 417.14,
+      "fim": 417.52
+    },
+    {
+      "texto": "cartaginesa",
+      "inicio": 417.52,
+      "fim": 418.18
+    },
+    {
+      "texto": "começa",
+      "inicio": 418.18,
+      "fim": 418.46
+    },
+    {
+      "texto": "a",
+      "inicio": 418.46,
+      "fim": 418.72
+    },
+    {
+      "texto": "recuar",
+      "inicio": 418.72,
+      "fim": 418.96
+    },
+    {
+      "texto": "lentamente.",
+      "inicio": 418.96,
+      "fim": 419.62
+    },
+    {
+      "texto": "Para",
+      "inicio": 419.98,
+      "fim": 420.08
+    },
+    {
+      "texto": "os",
+      "inicio": 420.08,
+      "fim": 420.2
+    },
+    {
+      "texto": "generais",
+      "inicio": 420.2,
+      "fim": 420.48
+    },
+    {
+      "texto": "romanos,",
+      "inicio": 420.48,
+      "fim": 420.98
+    },
+    {
+      "texto": "aquilo",
+      "inicio": 420.98,
+      "fim": 421.2
+    },
+    {
+      "texto": "parece",
+      "inicio": 421.2,
+      "fim": 421.46
+    },
+    {
+      "texto": "uma",
+      "inicio": 421.46,
+      "fim": 421.7
+    },
+    {
+      "texto": "vitória",
+      "inicio": 421.7,
+      "fim": 422.02
+    },
+    {
+      "texto": "certa.",
+      "inicio": 422.02,
+      "fim": 422.44
+    },
+    {
+      "texto": "Eles",
+      "inicio": 422.86,
+      "fim": 423.04
+    },
+    {
+      "texto": "empurram",
+      "inicio": 423.04,
+      "fim": 423.52
+    },
+    {
+      "texto": "os",
+      "inicio": 423.52,
+      "fim": 423.66
+    },
+    {
+      "texto": "cartagineses",
+      "inicio": 423.66,
+      "fim": 424.22
+    },
+    {
+      "texto": "para",
+      "inicio": 424.22,
+      "fim": 424.4
+    },
+    {
+      "texto": "trás",
+      "inicio": 424.4,
+      "fim": 424.64
+    },
+    {
+      "texto": "com",
+      "inicio": 424.64,
+      "fim": 424.82
+    },
+    {
+      "texto": "desespero.",
+      "inicio": 424.82,
+      "fim": 425.48
+    },
+    {
+      "texto": "Mas",
+      "inicio": 425.7,
+      "fim": 425.92
+    },
+    {
+      "texto": "o",
+      "inicio": 425.92,
+      "fim": 426.06
+    },
+    {
+      "texto": "peso",
+      "inicio": 426.06,
+      "fim": 426.34
+    },
+    {
+      "texto": "de",
+      "inicio": 426.34,
+      "fim": 426.52
+    },
+    {
+      "texto": "oitenta",
+      "inicio": 426.52,
+      "fim": 426.8
+    },
+    {
+      "texto": "mil",
+      "inicio": 426.8,
+      "fim": 427.04
+    },
+    {
+      "texto": "romanos",
+      "inicio": 427.04,
+      "fim": 427.46
+    },
+    {
+      "texto": "concentra-se",
+      "inicio": 427.46,
+      "fim": 428.02
+    },
+    {
+      "texto": "numa",
+      "inicio": 428.02,
+      "fim": 428.3
+    },
+    {
+      "texto": "área",
+      "inicio": 428.3,
+      "fim": 428.54
+    },
+    {
+      "texto": "incrivelmente",
+      "inicio": 428.54,
+      "fim": 429.16
+    },
+    {
+      "texto": "estreita.",
+      "inicio": 429.16,
+      "fim": 429.66
+    },
+    {
+      "texto": "O",
+      "inicio": 429.66,
+      "fim": 430.14
+    },
+    {
+      "texto": "espaço",
+      "inicio": 430.14,
+      "fim": 430.42
+    },
+    {
+      "texto": "desaparece",
+      "inicio": 430.42,
+      "fim": 431.1
+    },
+    {
+      "texto": "por",
+      "inicio": 431.1,
+      "fim": 431.24
+    },
+    {
+      "texto": "completo.",
+      "inicio": 431.24,
+      "fim": 431.66
+    },
+    {
+      "texto": "A",
+      "inicio": 431.94,
+      "fim": 432.1
+    },
+    {
+      "texto": "massa",
+      "inicio": 432.1,
+      "fim": 432.36
+    },
+    {
+      "texto": "humana",
+      "inicio": 432.36,
+      "fim": 432.8
+    },
+    {
+      "texto": "esmaga-se",
+      "inicio": 432.8,
+      "fim": 433.32
+    },
+    {
+      "texto": "a",
+      "inicio": 433.32,
+      "fim": 433.46
+    },
+    {
+      "texto": "si",
+      "inicio": 433.46,
+      "fim": 433.46
+    },
+    {
+      "texto": "mesma.",
+      "inicio": 433.46,
+      "fim": 433.76
+    },
+    {
+      "texto": "Os",
+      "inicio": 434.1,
+      "fim": 434.24
+    },
+    {
+      "texto": "soldados",
+      "inicio": 434.24,
+      "fim": 434.6
+    },
+    {
+      "texto": "já",
+      "inicio": 434.6,
+      "fim": 434.78
+    },
+    {
+      "texto": "não",
+      "inicio": 434.78,
+      "fim": 434.88
+    },
+    {
+      "texto": "conseguem",
+      "inicio": 434.88,
+      "fim": 435.28
+    },
+    {
+      "texto": "usar",
+      "inicio": 435.28,
+      "fim": 435.46
+    },
+    {
+      "texto": "as",
+      "inicio": 435.46,
+      "fim": 435.66
+    },
+    {
+      "texto": "espadas",
+      "inicio": 435.66,
+      "fim": 436.02
+    },
+    {
+      "texto": "nem",
+      "inicio": 436.02,
+      "fim": 436.26
+    },
+    {
+      "texto": "levantar",
+      "inicio": 436.26,
+      "fim": 436.66
+    },
+    {
+      "texto": "os",
+      "inicio": 436.66,
+      "fim": 436.82
+    },
+    {
+      "texto": "escudos.",
+      "inicio": 436.82,
+      "fim": 437.14
+    },
+    {
+      "texto": "A",
+      "inicio": 437.56,
+      "fim": 437.64
+    },
+    {
+      "texto": "mobilidade",
+      "inicio": 437.64,
+      "fim": 438.16
+    },
+    {
+      "texto": "de",
+      "inicio": 438.16,
+      "fim": 438.42
+    },
+    {
+      "texto": "toda",
+      "inicio": 438.42,
+      "fim": 438.66
+    },
+    {
+      "texto": "a",
+      "inicio": 438.66,
+      "fim": 438.8
+    },
+    {
+      "texto": "legião",
+      "inicio": 438.8,
+      "fim": 439.16
+    },
+    {
+      "texto": "é",
+      "inicio": 439.16,
+      "fim": 439.6
+    },
+    {
+      "texto": "totalmente",
+      "inicio": 439.6,
+      "fim": 439.88
+    },
+    {
+      "texto": "anulada",
+      "inicio": 439.88,
+      "fim": 440.5
+    },
+    {
+      "texto": "pela",
+      "inicio": 440.5,
+      "fim": 440.72
+    },
+    {
+      "texto": "sua",
+      "inicio": 440.72,
+      "fim": 440.94
+    },
+    {
+      "texto": "própria",
+      "inicio": 440.94,
+      "fim": 441.3
+    },
+    {
+      "texto": "quantidade.",
+      "inicio": 441.3,
+      "fim": 441.7
+    },
+    {
+      "texto": "Estão",
+      "inicio": 442.2,
+      "fim": 442.44
+    },
+    {
+      "texto": "presos",
+      "inicio": 442.44,
+      "fim": 442.92
+    },
+    {
+      "texto": "na",
+      "inicio": 442.92,
+      "fim": 443.16
+    },
+    {
+      "texto": "sua",
+      "inicio": 443.16,
+      "fim": 443.32
+    },
+    {
+      "texto": "própria",
+      "inicio": 443.32,
+      "fim": 443.7
+    },
+    {
+      "texto": "força.",
+      "inicio": 443.7,
+      "fim": 444.06
+    },
+    {
+      "texto": "Enquanto",
+      "inicio": 444.28,
+      "fim": 444.66
+    },
+    {
+      "texto": "o",
+      "inicio": 444.66,
+      "fim": 444.9
+    },
+    {
+      "texto": "centro",
+      "inicio": 444.9,
+      "fim": 445.12
+    },
+    {
+      "texto": "cede",
+      "inicio": 445.12,
+      "fim": 445.58
+    },
+    {
+      "texto": "de",
+      "inicio": 445.58,
+      "fim": 445.76
+    },
+    {
+      "texto": "forma",
+      "inicio": 445.76,
+      "fim": 446.02
+    },
+    {
+      "texto": "controlada,",
+      "inicio": 446.02,
+      "fim": 446.74
+    },
+    {
+      "texto": "a",
+      "inicio": 447.18,
+      "fim": 447.24
+    },
+    {
+      "texto": "lua",
+      "inicio": 447.24,
+      "fim": 447.4
+    },
+    {
+      "texto": "convexa",
+      "inicio": 447.4,
+      "fim": 448.04
+    },
+    {
+      "texto": "de",
+      "inicio": 448.04,
+      "fim": 448.24
+    },
+    {
+      "texto": "Aníbal",
+      "inicio": 448.24,
+      "fim": 448.58
+    },
+    {
+      "texto": "vai",
+      "inicio": 448.58,
+      "fim": 448.82
+    },
+    {
+      "texto": "ficando",
+      "inicio": 448.82,
+      "fim": 449.18
+    },
+    {
+      "texto": "reta.",
+      "inicio": 449.18,
+      "fim": 449.58
+    },
+    {
+      "texto": "A",
+      "inicio": 450.24,
+      "fim": 450.36
+    },
+    {
+      "texto": "armadilha",
+      "inicio": 450.36,
+      "fim": 450.88
+    },
+    {
+      "texto": "estica-se.",
+      "inicio": 450.88,
+      "fim": 451.6
+    },
+    {
+      "texto": "A",
+      "inicio": 452.28,
+      "fim": 452.48
+    },
+    {
+      "texto": "poeira",
+      "inicio": 452.48,
+      "fim": 452.86
+    },
+    {
+      "texto": "cega",
+      "inicio": 452.86,
+      "fim": 453.3
+    },
+    {
+      "texto": "os",
+      "inicio": 453.3,
+      "fim": 453.52
+    },
+    {
+      "texto": "olhos",
+      "inicio": 453.52,
+      "fim": 453.84
+    },
+    {
+      "texto": "dos",
+      "inicio": 453.84,
+      "fim": 454.08
+    },
+    {
+      "texto": "romanos.",
+      "inicio": 454.08,
+      "fim": 454.6
+    },
+    {
+      "texto": "Eles",
+      "inicio": 455.2,
+      "fim": 455.38
+    },
+    {
+      "texto": "não",
+      "inicio": 455.38,
+      "fim": 455.54
+    },
+    {
+      "texto": "conseguem",
+      "inicio": 455.54,
+      "fim": 456.06
+    },
+    {
+      "texto": "ver",
+      "inicio": 456.06,
+      "fim": 456.44
+    },
+    {
+      "texto": "o",
+      "inicio": 456.44,
+      "fim": 456.6
+    },
+    {
+      "texto": "perigo",
+      "inicio": 456.6,
+      "fim": 456.98
+    },
+    {
+      "texto": "que",
+      "inicio": 456.98,
+      "fim": 457.12
+    },
+    {
+      "texto": "se",
+      "inicio": 457.12,
+      "fim": 457.24
+    },
+    {
+      "texto": "aproxima",
+      "inicio": 457.24,
+      "fim": 457.76
+    },
+    {
+      "texto": "pelas",
+      "inicio": 457.76,
+      "fim": 458.02
+    },
+    {
+      "texto": "laterais.",
+      "inicio": 458.02,
+      "fim": 458.48
+    },
+    {
+      "texto": "Nas",
+      "inicio": 458.48,
+      "fim": 459.56
+    },
+    {
+      "texto": "alas,",
+      "inicio": 459.56,
+      "fim": 459.98
+    },
+    {
+      "texto": "a",
+      "inicio": 460.32,
+      "fim": 460.44
+    },
+    {
+      "texto": "cavalaria",
+      "inicio": 460.44,
+      "fim": 460.84
+    },
+    {
+      "texto": "cartaginesa",
+      "inicio": 460.84,
+      "fim": 461.6
+    },
+    {
+      "texto": "avança",
+      "inicio": 461.6,
+      "fim": 462.0
+    },
+    {
+      "texto": "com",
+      "inicio": 462.0,
+      "fim": 462.24
+    },
+    {
+      "texto": "uma",
+      "inicio": 462.24,
+      "fim": 462.4
+    },
+    {
+      "texto": "violência",
+      "inicio": 462.4,
+      "fim": 462.9
+    },
+    {
+      "texto": "implacável.",
+      "inicio": 462.9,
+      "fim": 463.7
+    },
+    {
+      "texto": "O",
+      "inicio": 464.28,
+      "fim": 464.48
+    },
+    {
+      "texto": "choque",
+      "inicio": 464.48,
+      "fim": 464.94
+    },
+    {
+      "texto": "de",
+      "inicio": 464.94,
+      "fim": 465.06
+    },
+    {
+      "texto": "ferro",
+      "inicio": 465.06,
+      "fim": 465.5
+    },
+    {
+      "texto": "é",
+      "inicio": 465.5,
+      "fim": 465.6
+    },
+    {
+      "texto": "ensurdecedor.",
+      "inicio": 465.6,
+      "fim": 466.34
+    },
+    {
+      "texto": "A",
+      "inicio": 467.02,
+      "fim": 467.12
+    },
+    {
+      "texto": "cavalaria",
+      "inicio": 467.12,
+      "fim": 467.56
+    },
+    {
+      "texto": "romana,",
+      "inicio": 467.56,
+      "fim": 468.02
+    },
+    {
+      "texto": "colocada",
+      "inicio": 468.32,
+      "fim": 468.78
+    },
+    {
+      "texto": "na",
+      "inicio": 468.78,
+      "fim": 468.96
+    },
+    {
+      "texto": "ala",
+      "inicio": 468.96,
+      "fim": 469.18
+    },
+    {
+      "texto": "oposta,",
+      "inicio": 469.18,
+      "fim": 469.66
+    },
+    {
+      "texto": "tenta",
+      "inicio": 470.04,
+      "fim": 470.3
+    },
+    {
+      "texto": "resistir,",
+      "inicio": 470.3,
+      "fim": 470.86
+    },
+    {
+      "texto": "mas",
+      "inicio": 471.28,
+      "fim": 471.46
+    },
+    {
+      "texto": "é",
+      "inicio": 471.46,
+      "fim": 471.58
+    },
+    {
+      "texto": "rapidamente",
+      "inicio": 471.58,
+      "fim": 472.24
+    },
+    {
+      "texto": "superada",
+      "inicio": 472.24,
+      "fim": 472.92
+    },
+    {
+      "texto": "e",
+      "inicio": 472.92,
+      "fim": 473.06
+    },
+    {
+      "texto": "posta",
+      "inicio": 473.06,
+      "fim": 473.5
+    },
+    {
+      "texto": "em",
+      "inicio": 473.5,
+      "fim": 473.56
+    },
+    {
+      "texto": "fuga.",
+      "inicio": 473.56,
+      "fim": 473.86
+    },
+    {
+      "texto": "A",
+      "inicio": 474.62,
+      "fim": 474.72
+    },
+    {
+      "texto": "vitória",
+      "inicio": 474.72,
+      "fim": 475.16
+    },
+    {
+      "texto": "dos",
+      "inicio": 475.16,
+      "fim": 475.36
+    },
+    {
+      "texto": "cavaleiros",
+      "inicio": 475.36,
+      "fim": 475.9
+    },
+    {
+      "texto": "de",
+      "inicio": 475.9,
+      "fim": 476.08
+    },
+    {
+      "texto": "Aníbal",
+      "inicio": 476.08,
+      "fim": 476.4
+    },
+    {
+      "texto": "nos",
+      "inicio": 476.4,
+      "fim": 476.6
+    },
+    {
+      "texto": "flancos",
+      "inicio": 476.6,
+      "fim": 477.02
+    },
+    {
+      "texto": "é",
+      "inicio": 477.02,
+      "fim": 477.14
+    },
+    {
+      "texto": "total",
+      "inicio": 477.14,
+      "fim": 477.54
+    },
+    {
+      "texto": "e",
+      "inicio": 477.54,
+      "fim": 477.9
+    },
+    {
+      "texto": "rápida.",
+      "inicio": 477.9,
+      "fim": 478.34
+    },
+    {
+      "texto": "O",
+      "inicio": 478.96,
+      "fim": 479.08
+    },
+    {
+      "texto": "caminho",
+      "inicio": 479.08,
+      "fim": 479.42
+    },
+    {
+      "texto": "para",
+      "inicio": 479.42,
+      "fim": 479.72
+    },
+    {
+      "texto": "a",
+      "inicio": 479.72,
+      "fim": 479.82
+    },
+    {
+      "texto": "retaguarda",
+      "inicio": 479.82,
+      "fim": 480.34
+    },
+    {
+      "texto": "romana",
+      "inicio": 480.34,
+      "fim": 480.72
+    },
+    {
+      "texto": "fica",
+      "inicio": 480.72,
+      "fim": 480.96
+    },
+    {
+      "texto": "livre.",
+      "inicio": 480.96,
+      "fim": 481.3
+    },
+    {
+      "texto": "A",
+      "inicio": 481.98,
+      "fim": 482.14
+    },
+    {
+      "texto": "cavalaria",
+      "inicio": 482.14,
+      "fim": 482.54
+    },
+    {
+      "texto": "cartaginesa",
+      "inicio": 482.54,
+      "fim": 483.3
+    },
+    {
+      "texto": "destrói",
+      "inicio": 483.3,
+      "fim": 483.92
+    },
+    {
+      "texto": "a",
+      "inicio": 483.92,
+      "fim": 484.02
+    },
+    {
+      "texto": "ala",
+      "inicio": 484.02,
+      "fim": 484.22
+    },
+    {
+      "texto": "oposta",
+      "inicio": 484.22,
+      "fim": 484.72
+    },
+    {
+      "texto": "sem",
+      "inicio": 484.72,
+      "fim": 484.96
+    },
+    {
+      "texto": "piedade.",
+      "inicio": 484.96,
+      "fim": 485.48
+    },
+    {
+      "texto": "Ninguém",
+      "inicio": 485.48,
+      "fim": 486.4
+    },
+    {
+      "texto": "consegue",
+      "inicio": 486.4,
+      "fim": 486.92
+    },
+    {
+      "texto": "escapar",
+      "inicio": 486.92,
+      "fim": 487.48
+    },
+    {
+      "texto": "daquele",
+      "inicio": 487.48,
+      "fim": 487.82
+    },
+    {
+      "texto": "cerco",
+      "inicio": 487.82,
+      "fim": 488.22
+    },
+    {
+      "texto": "em",
+      "inicio": 488.22,
+      "fim": 488.32
+    },
+    {
+      "texto": "movimento.",
+      "inicio": 488.32,
+      "fim": 488.68
+    },
+    {
+      "texto": "Com",
+      "inicio": 489.3,
+      "fim": 489.74
+    },
+    {
+      "texto": "os",
+      "inicio": 489.74,
+      "fim": 489.86
+    },
+    {
+      "texto": "flancos",
+      "inicio": 489.86,
+      "fim": 490.24
+    },
+    {
+      "texto": "limpos,",
+      "inicio": 490.24,
+      "fim": 490.58
+    },
+    {
+      "texto": "os",
+      "inicio": 491.02,
+      "fim": 491.14
+    },
+    {
+      "texto": "cavaleiros",
+      "inicio": 491.14,
+      "fim": 491.56
+    },
+    {
+      "texto": "fazem",
+      "inicio": 491.56,
+      "fim": 491.88
+    },
+    {
+      "texto": "uma",
+      "inicio": 491.88,
+      "fim": 492.1
+    },
+    {
+      "texto": "manobra",
+      "inicio": 492.1,
+      "fim": 492.48
+    },
+    {
+      "texto": "brilhante.",
+      "inicio": 492.48,
+      "fim": 493.06
+    },
+    {
+      "texto": "Eles",
+      "inicio": 493.6,
+      "fim": 493.84
+    },
+    {
+      "texto": "dão",
+      "inicio": 493.84,
+      "fim": 494.02
+    },
+    {
+      "texto": "a",
+      "inicio": 494.02,
+      "fim": 494.16
+    },
+    {
+      "texto": "volta",
+      "inicio": 494.16,
+      "fim": 494.54
+    },
+    {
+      "texto": "por",
+      "inicio": 494.54,
+      "fim": 494.8
+    },
+    {
+      "texto": "trás",
+      "inicio": 494.8,
+      "fim": 495.14
+    },
+    {
+      "texto": "do",
+      "inicio": 495.14,
+      "fim": 495.36
+    },
+    {
+      "texto": "exército",
+      "inicio": 495.36,
+      "fim": 495.72
+    },
+    {
+      "texto": "inimigo.",
+      "inicio": 495.72,
+      "fim": 496.2
+    },
+    {
+      "texto": "A",
+      "inicio": 496.82,
+      "fim": 496.98
+    },
+    {
+      "texto": "armadilha",
+      "inicio": 496.98,
+      "fim": 497.52
+    },
+    {
+      "texto": "começa",
+      "inicio": 497.52,
+      "fim": 497.78
+    },
+    {
+      "texto": "a",
+      "inicio": 497.78,
+      "fim": 498.04
+    },
+    {
+      "texto": "fechar-se",
+      "inicio": 498.04,
+      "fim": 498.72
+    },
+    {
+      "texto": "na",
+      "inicio": 498.72,
+      "fim": 498.84
+    },
+    {
+      "texto": "retaguarda",
+      "inicio": 498.84,
+      "fim": 499.42
+    },
+    {
+      "texto": "dos",
+      "inicio": 499.42,
+      "fim": 499.56
+    },
+    {
+      "texto": "romanos.",
+      "inicio": 499.56,
+      "fim": 500.0
+    },
+    {
+      "texto": "O",
+      "inicio": 500.52,
+      "fim": 500.7
+    },
+    {
+      "texto": "que",
+      "inicio": 500.7,
+      "fim": 500.8
+    },
+    {
+      "texto": "parecia",
+      "inicio": 500.8,
+      "fim": 501.22
+    },
+    {
+      "texto": "avanço",
+      "inicio": 501.22,
+      "fim": 501.74
+    },
+    {
+      "texto": "vira",
+      "inicio": 501.74,
+      "fim": 502.06
+    },
+    {
+      "texto": "uma",
+      "inicio": 502.06,
+      "fim": 502.18
+    },
+    {
+      "texto": "sentença",
+      "inicio": 502.18,
+      "fim": 502.8
+    },
+    {
+      "texto": "de",
+      "inicio": 502.8,
+      "fim": 502.98
+    },
+    {
+      "texto": "morte.",
+      "inicio": 502.98,
+      "fim": 503.26
+    },
+    {
+      "texto": "Os",
+      "inicio": 504.1,
+      "fim": 504.22
+    },
+    {
+      "texto": "veteranos",
+      "inicio": 504.22,
+      "fim": 504.74
+    },
+    {
+      "texto": "africanos,",
+      "inicio": 504.74,
+      "fim": 505.24
+    },
+    {
+      "texto": "posicionados",
+      "inicio": 505.6,
+      "fim": 506.16
+    },
+    {
+      "texto": "nas",
+      "inicio": 506.16,
+      "fim": 506.4
+    },
+    {
+      "texto": "pontas",
+      "inicio": 506.4,
+      "fim": 506.86
+    },
+    {
+      "texto": "da",
+      "inicio": 506.86,
+      "fim": 507.0
+    },
+    {
+      "texto": "linha,",
+      "inicio": 507.0,
+      "fim": 507.24
+    },
+    {
+      "texto": "param",
+      "inicio": 507.68,
+      "fim": 507.92
+    },
+    {
+      "texto": "o",
+      "inicio": 507.92,
+      "fim": 508.1
+    },
+    {
+      "texto": "avanço",
+      "inicio": 508.1,
+      "fim": 508.56
+    },
+    {
+      "texto": "e",
+      "inicio": 508.56,
+      "fim": 508.8
+    },
+    {
+      "texto": "viram-se",
+      "inicio": 508.8,
+      "fim": 509.2
+    },
+    {
+      "texto": "para",
+      "inicio": 509.2,
+      "fim": 509.38
+    },
+    {
+      "texto": "dentro.",
+      "inicio": 509.38,
+      "fim": 509.72
+    },
+    {
+      "texto": "Forma-se",
+      "inicio": 510.28,
+      "fim": 510.76
+    },
+    {
+      "texto": "uma",
+      "inicio": 510.76,
+      "fim": 510.9
+    },
+    {
+      "texto": "muralha",
+      "inicio": 510.9,
+      "fim": 511.38
+    },
+    {
+      "texto": "humana",
+      "inicio": 511.38,
+      "fim": 511.82
+    },
+    {
+      "texto": "intransponível",
+      "inicio": 511.82,
+      "fim": 512.56
+    },
+    {
+      "texto": "em",
+      "inicio": 512.56,
+      "fim": 512.76
+    },
+    {
+      "texto": "redor",
+      "inicio": 512.76,
+      "fim": 513.06
+    },
+    {
+      "texto": "de",
+      "inicio": 513.06,
+      "fim": 513.22
+    },
+    {
+      "texto": "todo",
+      "inicio": 513.22,
+      "fim": 513.52
+    },
+    {
+      "texto": "o",
+      "inicio": 513.52,
+      "fim": 513.7
+    },
+    {
+      "texto": "exército",
+      "inicio": 513.7,
+      "fim": 514.14
+    },
+    {
+      "texto": "romano.",
+      "inicio": 514.14,
+      "fim": 514.56
+    },
+    {
+      "texto": "A",
+      "inicio": 514.56,
+      "fim": 515.32
+    },
+    {
+      "texto": "pinça",
+      "inicio": 515.32,
+      "fim": 515.76
+    },
+    {
+      "texto": "está",
+      "inicio": 515.76,
+      "fim": 515.98
+    },
+    {
+      "texto": "completa.",
+      "inicio": 515.98,
+      "fim": 516.38
+    },
+    {
+      "texto": "Nenhum",
+      "inicio": 517.06,
+      "fim": 517.46
+    },
+    {
+      "texto": "soldado",
+      "inicio": 517.46,
+      "fim": 517.86
+    },
+    {
+      "texto": "romano",
+      "inicio": 517.86,
+      "fim": 518.28
+    },
+    {
+      "texto": "percebeu",
+      "inicio": 518.28,
+      "fim": 518.82
+    },
+    {
+      "texto": "a",
+      "inicio": 518.82,
+      "fim": 518.88
+    },
+    {
+      "texto": "manobra",
+      "inicio": 518.88,
+      "fim": 519.2
+    },
+    {
+      "texto": "a",
+      "inicio": 519.2,
+      "fim": 519.34
+    },
+    {
+      "texto": "tempo.",
+      "inicio": 519.34,
+      "fim": 519.6
+    },
+    {
+      "texto": "A",
+      "inicio": 520.08,
+      "fim": 520.28
+    },
+    {
+      "texto": "poeira",
+      "inicio": 520.28,
+      "fim": 520.6
+    },
+    {
+      "texto": "escondeu",
+      "inicio": 520.6,
+      "fim": 521.18
+    },
+    {
+      "texto": "o",
+      "inicio": 521.18,
+      "fim": 521.26
+    },
+    {
+      "texto": "movimento",
+      "inicio": 521.26,
+      "fim": 521.52
+    },
+    {
+      "texto": "até",
+      "inicio": 521.52,
+      "fim": 521.88
+    },
+    {
+      "texto": "ser",
+      "inicio": 521.88,
+      "fim": 522.1
+    },
+    {
+      "texto": "tarde",
+      "inicio": 522.1,
+      "fim": 522.42
+    },
+    {
+      "texto": "demais.",
+      "inicio": 522.42,
+      "fim": 522.7
+    },
+    {
+      "texto": "De",
+      "inicio": 523.48,
+      "fim": 523.66
+    },
+    {
+      "texto": "repente,",
+      "inicio": 523.66,
+      "fim": 523.98
+    },
+    {
+      "texto": "os",
+      "inicio": 524.44,
+      "fim": 524.54
+    },
+    {
+      "texto": "flancos",
+      "inicio": 524.54,
+      "fim": 524.88
+    },
+    {
+      "texto": "romanos",
+      "inicio": 524.88,
+      "fim": 525.32
+    },
+    {
+      "texto": "deixam",
+      "inicio": 525.32,
+      "fim": 525.68
+    },
+    {
+      "texto": "de",
+      "inicio": 525.68,
+      "fim": 525.8
+    },
+    {
+      "texto": "existir.",
+      "inicio": 525.8,
+      "fim": 526.26
+    },
+    {
+      "texto": "Eles",
+      "inicio": 526.76,
+      "fim": 526.94
+    },
+    {
+      "texto": "estão",
+      "inicio": 526.94,
+      "fim": 527.2
+    },
+    {
+      "texto": "agora",
+      "inicio": 527.2,
+      "fim": 527.46
+    },
+    {
+      "texto": "rodeados",
+      "inicio": 527.46,
+      "fim": 528.0
+    },
+    {
+      "texto": "por",
+      "inicio": 528.0,
+      "fim": 528.28
+    },
+    {
+      "texto": "inimigos",
+      "inicio": 528.28,
+      "fim": 528.68
+    },
+    {
+      "texto": "em",
+      "inicio": 528.68,
+      "fim": 528.88
+    },
+    {
+      "texto": "todas",
+      "inicio": 528.88,
+      "fim": 529.14
+    },
+    {
+      "texto": "as",
+      "inicio": 529.14,
+      "fim": 529.42
+    },
+    {
+      "texto": "direções.",
+      "inicio": 529.42,
+      "fim": 529.8
+    },
+    {
+      "texto": "O",
+      "inicio": 530.54,
+      "fim": 530.68
+    },
+    {
+      "texto": "centro",
+      "inicio": 530.68,
+      "fim": 530.96
+    },
+    {
+      "texto": "cartaginês,",
+      "inicio": 530.96,
+      "fim": 531.68
+    },
+    {
+      "texto": "que",
+      "inicio": 531.68,
+      "fim": 531.82
+    },
+    {
+      "texto": "tinha",
+      "inicio": 531.82,
+      "fim": 532.04
+    },
+    {
+      "texto": "recuado",
+      "inicio": 532.04,
+      "fim": 532.44
+    },
+    {
+      "texto": "tanto,",
+      "inicio": 532.44,
+      "fim": 532.76
+    },
+    {
+      "texto": "agora",
+      "inicio": 532.76,
+      "fim": 533.42
+    },
+    {
+      "texto": "para",
+      "inicio": 533.42,
+      "fim": 533.84
+    },
+    {
+      "texto": "e",
+      "inicio": 533.84,
+      "fim": 534.14
+    },
+    {
+      "texto": "aguenta",
+      "inicio": 534.14,
+      "fim": 534.52
+    },
+    {
+      "texto": "a",
+      "inicio": 534.52,
+      "fim": 534.64
+    },
+    {
+      "texto": "pressão.",
+      "inicio": 534.64,
+      "fim": 534.98
+    },
+    {
+      "texto": "A",
+      "inicio": 535.58,
+      "fim": 535.68
+    },
+    {
+      "texto": "curva",
+      "inicio": 535.68,
+      "fim": 536.02
+    },
+    {
+      "texto": "inverte-se",
+      "inicio": 536.02,
+      "fim": 536.72
+    },
+    {
+      "texto": "por",
+      "inicio": 536.72,
+      "fim": 536.88
+    },
+    {
+      "texto": "completo.",
+      "inicio": 536.88,
+      "fim": 537.24
+    },
+    {
+      "texto": "A",
+      "inicio": 537.8,
+      "fim": 537.9
+    },
+    {
+      "texto": "formação",
+      "inicio": 537.9,
+      "fim": 538.28
+    },
+    {
+      "texto": "romana",
+      "inicio": 538.28,
+      "fim": 538.7
+    },
+    {
+      "texto": "fica",
+      "inicio": 538.7,
+      "fim": 538.94
+    },
+    {
+      "texto": "comprimida",
+      "inicio": 538.94,
+      "fim": 539.56
+    },
+    {
+      "texto": "num",
+      "inicio": 539.56,
+      "fim": 539.72
+    },
+    {
+      "texto": "espaço",
+      "inicio": 539.72,
+      "fim": 540.06
+    },
+    {
+      "texto": "cada",
+      "inicio": 540.06,
+      "fim": 540.34
+    },
+    {
+      "texto": "vez",
+      "inicio": 540.34,
+      "fim": 540.62
+    },
+    {
+      "texto": "menor.",
+      "inicio": 540.62,
+      "fim": 540.88
+    },
+    {
+      "texto": "Os",
+      "inicio": 541.54,
+      "fim": 541.72
+    },
+    {
+      "texto": "homens",
+      "inicio": 541.72,
+      "fim": 541.98
+    },
+    {
+      "texto": "tropeçam",
+      "inicio": 541.98,
+      "fim": 542.62
+    },
+    {
+      "texto": "nos",
+      "inicio": 542.62,
+      "fim": 542.82
+    },
+    {
+      "texto": "corpos",
+      "inicio": 542.82,
+      "fim": 543.2
+    },
+    {
+      "texto": "dos",
+      "inicio": 543.2,
+      "fim": 543.32
+    },
+    {
+      "texto": "companheiros.",
+      "inicio": 543.32,
+      "fim": 543.9
+    },
+    {
+      "texto": "A",
+      "inicio": 543.9,
+      "fim": 544.68
+    },
+    {
+      "texto": "genialidade",
+      "inicio": 544.68,
+      "fim": 545.4
+    },
+    {
+      "texto": "tática",
+      "inicio": 545.4,
+      "fim": 545.94
+    },
+    {
+      "texto": "de",
+      "inicio": 545.94,
+      "fim": 546.14
+    },
+    {
+      "texto": "Aníbal",
+      "inicio": 546.14,
+      "fim": 546.48
+    },
+    {
+      "texto": "transforma",
+      "inicio": 546.48,
+      "fim": 547.06
+    },
+    {
+      "texto": "a",
+      "inicio": 547.06,
+      "fim": 547.16
+    },
+    {
+      "texto": "maior",
+      "inicio": 547.16,
+      "fim": 547.44
+    },
+    {
+      "texto": "força",
+      "inicio": 547.44,
+      "fim": 547.86
+    },
+    {
+      "texto": "de",
+      "inicio": 547.86,
+      "fim": 548.06
+    },
+    {
+      "texto": "Roma",
+      "inicio": 548.06,
+      "fim": 548.32
+    },
+    {
+      "texto": "na",
+      "inicio": 548.32,
+      "fim": 548.72
+    },
+    {
+      "texto": "sua",
+      "inicio": 548.72,
+      "fim": 548.92
+    },
+    {
+      "texto": "maior",
+      "inicio": 548.92,
+      "fim": 549.28
+    },
+    {
+      "texto": "fraqueza",
+      "inicio": 549.28,
+      "fim": 549.9
+    },
+    {
+      "texto": "no",
+      "inicio": 549.9,
+      "fim": 550.04
+    },
+    {
+      "texto": "campo.",
+      "inicio": 550.04,
+      "fim": 550.32
+    },
+    {
+      "texto": "O",
+      "inicio": 550.94,
+      "fim": 551.08
+    },
+    {
+      "texto": "pânico",
+      "inicio": 551.08,
+      "fim": 551.44
+    },
+    {
+      "texto": "espalha-se",
+      "inicio": 551.44,
+      "fim": 552.06
+    },
+    {
+      "texto": "pelas",
+      "inicio": 552.06,
+      "fim": 552.36
+    },
+    {
+      "texto": "fileiras",
+      "inicio": 552.36,
+      "fim": 552.78
+    },
+    {
+      "texto": "com",
+      "inicio": 552.78,
+      "fim": 552.94
+    },
+    {
+      "texto": "a",
+      "inicio": 552.94,
+      "fim": 553.04
+    },
+    {
+      "texto": "velocidade",
+      "inicio": 553.04,
+      "fim": 553.58
+    },
+    {
+      "texto": "do",
+      "inicio": 553.58,
+      "fim": 553.86
+    },
+    {
+      "texto": "vento.",
+      "inicio": 553.86,
+      "fim": 554.22
+    },
+    {
+      "texto": "O",
+      "inicio": 554.72,
+      "fim": 554.8
+    },
+    {
+      "texto": "caos",
+      "inicio": 554.8,
+      "fim": 555.08
+    },
+    {
+      "texto": "absoluto",
+      "inicio": 555.08,
+      "fim": 555.72
+    },
+    {
+      "texto": "toma",
+      "inicio": 555.72,
+      "fim": 555.9
+    },
+    {
+      "texto": "conta",
+      "inicio": 555.9,
+      "fim": 556.24
+    },
+    {
+      "texto": "do",
+      "inicio": 556.24,
+      "fim": 556.4
+    },
+    {
+      "texto": "exército",
+      "inicio": 556.4,
+      "fim": 556.78
+    },
+    {
+      "texto": "romano.",
+      "inicio": 556.78,
+      "fim": 557.22
+    },
+    {
+      "texto": "Com",
+      "inicio": 557.82,
+      "fim": 557.98
+    },
+    {
+      "texto": "a",
+      "inicio": 557.98,
+      "fim": 558.08
+    },
+    {
+      "texto": "retaguarda",
+      "inicio": 558.08,
+      "fim": 558.6
+    },
+    {
+      "texto": "fechada",
+      "inicio": 558.6,
+      "fim": 559.08
+    },
+    {
+      "texto": "pela",
+      "inicio": 559.08,
+      "fim": 559.34
+    },
+    {
+      "texto": "cavalaria",
+      "inicio": 559.34,
+      "fim": 559.86
+    },
+    {
+      "texto": "e",
+      "inicio": 559.86,
+      "fim": 560.34
+    },
+    {
+      "texto": "os",
+      "inicio": 560.34,
+      "fim": 560.48
+    },
+    {
+      "texto": "flancos",
+      "inicio": 560.48,
+      "fim": 560.82
+    },
+    {
+      "texto": "cercados,",
+      "inicio": 560.82,
+      "fim": 561.32
+    },
+    {
+      "texto": "a",
+      "inicio": 561.8,
+      "fim": 561.84
+    },
+    {
+      "texto": "carnificina",
+      "inicio": 561.84,
+      "fim": 562.58
+    },
+    {
+      "texto": "está",
+      "inicio": 562.58,
+      "fim": 562.8
+    },
+    {
+      "texto": "prestes",
+      "inicio": 562.8,
+      "fim": 563.32
+    },
+    {
+      "texto": "a",
+      "inicio": 563.32,
+      "fim": 563.4
+    },
+    {
+      "texto": "começar.",
+      "inicio": 563.4,
+      "fim": 563.72
+    },
+    {
+      "texto": "Como",
+      "inicio": 564.46,
+      "fim": 564.76
+    },
+    {
+      "texto": "se",
+      "inicio": 564.76,
+      "fim": 564.94
+    },
+    {
+      "texto": "reage",
+      "inicio": 564.94,
+      "fim": 565.36
+    },
+    {
+      "texto": "quando",
+      "inicio": 565.36,
+      "fim": 565.6
+    },
+    {
+      "texto": "percebes",
+      "inicio": 565.6,
+      "fim": 566.14
+    },
+    {
+      "texto": "que",
+      "inicio": 566.14,
+      "fim": 566.3
+    },
+    {
+      "texto": "estás",
+      "inicio": 566.3,
+      "fim": 566.5
+    },
+    {
+      "texto": "completamente",
+      "inicio": 566.5,
+      "fim": 567.02
+    },
+    {
+      "texto": "cercado?",
+      "inicio": 567.02,
+      "fim": 567.66
+    },
+    {
+      "texto": "O",
+      "inicio": 568.24,
+      "fim": 568.4
+    },
+    {
+      "texto": "laço",
+      "inicio": 568.4,
+      "fim": 568.66
+    },
+    {
+      "texto": "aperta-se",
+      "inicio": 568.66,
+      "fim": 569.26
+    },
+    {
+      "texto": "de",
+      "inicio": 569.26,
+      "fim": 569.38
+    },
+    {
+      "texto": "vez.",
+      "inicio": 569.38,
+      "fim": 569.56
+    },
+    {
+      "texto": "A",
+      "inicio": 569.56,
+      "fim": 570.28
+    },
+    {
+      "texto": "cavalaria",
+      "inicio": 570.28,
+      "fim": 570.72
+    },
+    {
+      "texto": "cartaginesa",
+      "inicio": 570.72,
+      "fim": 571.44
+    },
+    {
+      "texto": "fecha",
+      "inicio": 571.44,
+      "fim": 571.82
+    },
+    {
+      "texto": "a",
+      "inicio": 571.82,
+      "fim": 571.96
+    },
+    {
+      "texto": "única",
+      "inicio": 571.96,
+      "fim": 572.22
+    },
+    {
+      "texto": "rota",
+      "inicio": 572.22,
+      "fim": 572.72
+    },
+    {
+      "texto": "de",
+      "inicio": 572.72,
+      "fim": 572.84
+    },
+    {
+      "texto": "fuga",
+      "inicio": 572.84,
+      "fim": 573.16
+    },
+    {
+      "texto": "na",
+      "inicio": 573.16,
+      "fim": 573.3
+    },
+    {
+      "texto": "retaguarda.",
+      "inicio": 573.3,
+      "fim": 573.92
+    },
+    {
+      "texto": "O",
+      "inicio": 574.36,
+      "fim": 574.52
+    },
+    {
+      "texto": "exército",
+      "inicio": 574.52,
+      "fim": 574.9
+    },
+    {
+      "texto": "de",
+      "inicio": 574.9,
+      "fim": 575.1
+    },
+    {
+      "texto": "Roma",
+      "inicio": 575.1,
+      "fim": 575.32
+    },
+    {
+      "texto": "está",
+      "inicio": 575.32,
+      "fim": 575.56
+    },
+    {
+      "texto": "numa",
+      "inicio": 575.56,
+      "fim": 575.72
+    },
+    {
+      "texto": "armadilha",
+      "inicio": 575.72,
+      "fim": 576.24
+    },
+    {
+      "texto": "mortal.",
+      "inicio": 576.24,
+      "fim": 576.56
+    },
+    {
+      "texto": "Cercados",
+      "inicio": 577.04,
+      "fim": 577.68
+    },
+    {
+      "texto": "por",
+      "inicio": 577.68,
+      "fim": 577.9
+    },
+    {
+      "texto": "todos",
+      "inicio": 577.9,
+      "fim": 578.26
+    },
+    {
+      "texto": "os",
+      "inicio": 578.26,
+      "fim": 578.52
+    },
+    {
+      "texto": "lados",
+      "inicio": 578.52,
+      "fim": 578.74
+    },
+    {
+      "texto": "num",
+      "inicio": 578.74,
+      "fim": 578.98
+    },
+    {
+      "texto": "espaço",
+      "inicio": 578.98,
+      "fim": 579.36
+    },
+    {
+      "texto": "minúsculo.",
+      "inicio": 579.36,
+      "fim": 579.94
+    },
+    {
+      "texto": "Os",
+      "inicio": 580.56,
+      "fim": 580.68
+    },
+    {
+      "texto": "soldados",
+      "inicio": 580.68,
+      "fim": 581.0
+    },
+    {
+      "texto": "romanos",
+      "inicio": 581.0,
+      "fim": 581.52
+    },
+    {
+      "texto": "ficam",
+      "inicio": 581.52,
+      "fim": 581.8
+    },
+    {
+      "texto": "tão",
+      "inicio": 581.8,
+      "fim": 582.04
+    },
+    {
+      "texto": "apertados",
+      "inicio": 582.04,
+      "fim": 582.64
+    },
+    {
+      "texto": "que",
+      "inicio": 582.64,
+      "fim": 583.04
+    },
+    {
+      "texto": "mal",
+      "inicio": 583.04,
+      "fim": 583.22
+    },
+    {
+      "texto": "conseguem",
+      "inicio": 583.22,
+      "fim": 583.7
+    },
+    {
+      "texto": "levantar",
+      "inicio": 583.7,
+      "fim": 584.22
+    },
+    {
+      "texto": "as",
+      "inicio": 584.22,
+      "fim": 584.36
+    },
+    {
+      "texto": "espadas.",
+      "inicio": 584.36,
+      "fim": 584.74
+    },
+    {
+      "texto": "Perdem",
+      "inicio": 585.3,
+      "fim": 585.64
+    },
+    {
+      "texto": "a",
+      "inicio": 585.64,
+      "fim": 585.76
+    },
+    {
+      "texto": "mobilidade",
+      "inicio": 585.76,
+      "fim": 586.28
+    },
+    {
+      "texto": "por",
+      "inicio": 586.28,
+      "fim": 586.52
+    },
+    {
+      "texto": "completo.",
+      "inicio": 586.52,
+      "fim": 586.92
+    },
+    {
+      "texto": "Estão",
+      "inicio": 587.42,
+      "fim": 587.66
+    },
+    {
+      "texto": "esmagados",
+      "inicio": 587.66,
+      "fim": 588.28
+    },
+    {
+      "texto": "uns",
+      "inicio": 588.28,
+      "fim": 588.5
+    },
+    {
+      "texto": "contra",
+      "inicio": 588.5,
+      "fim": 588.84
+    },
+    {
+      "texto": "os",
+      "inicio": 588.84,
+      "fim": 589.0
+    },
+    {
+      "texto": "outros",
+      "inicio": 589.0,
+      "fim": 589.2
+    },
+    {
+      "texto": "numa",
+      "inicio": 589.2,
+      "fim": 589.44
+    },
+    {
+      "texto": "massa",
+      "inicio": 589.44,
+      "fim": 589.82
+    },
+    {
+      "texto": "humana.",
+      "inicio": 589.82,
+      "fim": 590.22
+    },
+    {
+      "texto": "A",
+      "inicio": 590.84,
+      "fim": 590.96
+    },
+    {
+      "texto": "infantaria",
+      "inicio": 590.96,
+      "fim": 591.44
+    },
+    {
+      "texto": "de",
+      "inicio": 591.44,
+      "fim": 591.64
+    },
+    {
+      "texto": "Aníbal",
+      "inicio": 591.64,
+      "fim": 591.96
+    },
+    {
+      "texto": "avança",
+      "inicio": 591.96,
+      "fim": 592.4
+    },
+    {
+      "texto": "em",
+      "inicio": 592.4,
+      "fim": 592.58
+    },
+    {
+      "texto": "formato",
+      "inicio": 592.58,
+      "fim": 592.98
+    },
+    {
+      "texto": "de",
+      "inicio": 592.98,
+      "fim": 593.16
+    },
+    {
+      "texto": "pinça",
+      "inicio": 593.16,
+      "fim": 593.5
+    },
+    {
+      "texto": "fechada.",
+      "inicio": 593.5,
+      "fim": 593.96
+    },
+    {
+      "texto": "É",
+      "inicio": 594.44,
+      "fim": 594.58
+    },
+    {
+      "texto": "um",
+      "inicio": 594.58,
+      "fim": 594.7
+    },
+    {
+      "texto": "massacre",
+      "inicio": 594.7,
+      "fim": 595.04
+    },
+    {
+      "texto": "sistemático.",
+      "inicio": 595.04,
+      "fim": 595.8
+    },
+    {
+      "texto": "Não",
+      "inicio": 596.22,
+      "fim": 596.42
+    },
+    {
+      "texto": "há",
+      "inicio": 596.42,
+      "fim": 596.56
+    },
+    {
+      "texto": "clemência.",
+      "inicio": 596.56,
+      "fim": 597.04
+    },
+    {
+      "texto": "Os",
+      "inicio": 597.04,
+      "fim": 597.68
+    },
+    {
+      "texto": "cartagineses",
+      "inicio": 597.68,
+      "fim": 598.32
+    },
+    {
+      "texto": "atacam",
+      "inicio": 598.32,
+      "fim": 598.76
+    },
+    {
+      "texto": "de",
+      "inicio": 598.76,
+      "fim": 598.92
+    },
+    {
+      "texto": "frente,",
+      "inicio": 598.92,
+      "fim": 599.2
+    },
+    {
+      "texto": "pelos",
+      "inicio": 599.54,
+      "fim": 599.82
+    },
+    {
+      "texto": "flancos",
+      "inicio": 599.82,
+      "fim": 600.3
+    },
+    {
+      "texto": "e",
+      "inicio": 600.3,
+      "fim": 600.56
+    },
+    {
+      "texto": "por",
+      "inicio": 600.56,
+      "fim": 600.72
+    },
+    {
+      "texto": "trás.",
+      "inicio": 600.72,
+      "fim": 600.94
+    },
+    {
+      "texto": "Os",
+      "inicio": 601.16,
+      "fim": 601.28
+    },
+    {
+      "texto": "romanos",
+      "inicio": 601.28,
+      "fim": 601.76
+    },
+    {
+      "texto": "lutam",
+      "inicio": 601.76,
+      "fim": 602.14
+    },
+    {
+      "texto": "sem",
+      "inicio": 602.14,
+      "fim": 602.4
+    },
+    {
+      "texto": "formação.",
+      "inicio": 602.4,
+      "fim": 603.04
+    },
+    {
+      "texto": "Apenas",
+      "inicio": 603.42,
+      "fim": 603.86
+    },
+    {
+      "texto": "tentam",
+      "inicio": 603.86,
+      "fim": 604.22
+    },
+    {
+      "texto": "sobreviver",
+      "inicio": 604.22,
+      "fim": 604.96
+    },
+    {
+      "texto": "a",
+      "inicio": 604.96,
+      "fim": 605.12
+    },
+    {
+      "texto": "cada",
+      "inicio": 605.12,
+      "fim": 605.46
+    },
+    {
+      "texto": "segundo.",
+      "inicio": 605.46,
+      "fim": 605.96
+    },
+    {
+      "texto": "Mas",
+      "inicio": 606.34,
+      "fim": 606.62
+    },
+    {
+      "texto": "o",
+      "inicio": 606.62,
+      "fim": 606.72
+    },
+    {
+      "texto": "espaço",
+      "inicio": 606.72,
+      "fim": 607.02
+    },
+    {
+      "texto": "é",
+      "inicio": 607.02,
+      "fim": 607.24
+    },
+    {
+      "texto": "tão",
+      "inicio": 607.24,
+      "fim": 607.5
+    },
+    {
+      "texto": "reduzido",
+      "inicio": 607.5,
+      "fim": 608.12
+    },
+    {
+      "texto": "que",
+      "inicio": 608.12,
+      "fim": 608.5
+    },
+    {
+      "texto": "os",
+      "inicio": 608.5,
+      "fim": 608.62
+    },
+    {
+      "texto": "escudos",
+      "inicio": 608.62,
+      "fim": 609.0
+    },
+    {
+      "texto": "atrapalham",
+      "inicio": 609.0,
+      "fim": 609.58
+    },
+    {
+      "texto": "mais",
+      "inicio": 609.58,
+      "fim": 609.88
+    },
+    {
+      "texto": "do",
+      "inicio": 609.88,
+      "fim": 610.02
+    },
+    {
+      "texto": "que",
+      "inicio": 610.02,
+      "fim": 610.14
+    },
+    {
+      "texto": "ajudam.",
+      "inicio": 610.14,
+      "fim": 610.54
+    },
+    {
+      "texto": "Morrem",
+      "inicio": 610.96,
+      "fim": 611.4
+    },
+    {
+      "texto": "em",
+      "inicio": 611.4,
+      "fim": 611.56
+    },
+    {
+      "texto": "média",
+      "inicio": 611.56,
+      "fim": 611.86
+    },
+    {
+      "texto": "quinhentos",
+      "inicio": 611.86,
+      "fim": 612.32
+    },
+    {
+      "texto": "romanos",
+      "inicio": 612.32,
+      "fim": 613.08
+    },
+    {
+      "texto": "por",
+      "inicio": 613.08,
+      "fim": 613.28
+    },
+    {
+      "texto": "minuto",
+      "inicio": 613.28,
+      "fim": 613.84
+    },
+    {
+      "texto": "durante",
+      "inicio": 613.96,
+      "fim": 614.12
+    },
+    {
+      "texto": "horas",
+      "inicio": 614.12,
+      "fim": 614.66
+    },
+    {
+      "texto": "de",
+      "inicio": 614.66,
+      "fim": 614.82
+    },
+    {
+      "texto": "combate.",
+      "inicio": 614.82,
+      "fim": 615.32
+    },
+    {
+      "texto": "Imagina",
+      "inicio": 615.84,
+      "fim": 616.46
+    },
+    {
+      "texto": "o",
+      "inicio": 616.46,
+      "fim": 616.64
+    },
+    {
+      "texto": "horror.",
+      "inicio": 616.64,
+      "fim": 616.86
+    },
+    {
+      "texto": "O",
+      "inicio": 617.6,
+      "fim": 617.74
+    },
+    {
+      "texto": "campo",
+      "inicio": 617.74,
+      "fim": 618.02
+    },
+    {
+      "texto": "de",
+      "inicio": 618.02,
+      "fim": 618.22
+    },
+    {
+      "texto": "Cannas",
+      "inicio": 618.22,
+      "fim": 618.79
+    },
+    {
+      "texto": "transforma-se",
+      "inicio": 618.79,
+      "fim": 619.36
+    },
+    {
+      "texto": "num",
+      "inicio": 619.36,
+      "fim": 619.48
+    },
+    {
+      "texto": "verdadeiro",
+      "inicio": 619.48,
+      "fim": 620.16
+    },
+    {
+      "texto": "matadouro",
+      "inicio": 620.16,
+      "fim": 620.82
+    },
+    {
+      "texto": "humano.",
+      "inicio": 620.82,
+      "fim": 621.16
+    },
+    {
+      "texto": "O",
+      "inicio": 621.88,
+      "fim": 622.02
+    },
+    {
+      "texto": "pó",
+      "inicio": 622.02,
+      "fim": 622.26
+    },
+    {
+      "texto": "mistura-se",
+      "inicio": 622.26,
+      "fim": 622.88
+    },
+    {
+      "texto": "com",
+      "inicio": 622.88,
+      "fim": 623.04
+    },
+    {
+      "texto": "sangue",
+      "inicio": 623.04,
+      "fim": 623.58
+    },
+    {
+      "texto": "e",
+      "inicio": 623.58,
+      "fim": 623.72
+    },
+    {
+      "texto": "suor.",
+      "inicio": 623.72,
+      "fim": 623.98
+    },
+    {
+      "texto": "A",
+      "inicio": 624.46,
+      "fim": 624.58
+    },
+    {
+      "texto": "visibilidade",
+      "inicio": 624.58,
+      "fim": 625.28
+    },
+    {
+      "texto": "é",
+      "inicio": 625.28,
+      "fim": 625.44
+    },
+    {
+      "texto": "quase",
+      "inicio": 625.44,
+      "fim": 625.74
+    },
+    {
+      "texto": "nula.",
+      "inicio": 625.74,
+      "fim": 626.16
+    },
+    {
+      "texto": "Muitos",
+      "inicio": 626.16,
+      "fim": 626.96
+    },
+    {
+      "texto": "romanos",
+      "inicio": 626.96,
+      "fim": 627.48
+    },
+    {
+      "texto": "tentam",
+      "inicio": 627.48,
+      "fim": 627.8
+    },
+    {
+      "texto": "cavar",
+      "inicio": 627.8,
+      "fim": 628.24
+    },
+    {
+      "texto": "a",
+      "inicio": 628.24,
+      "fim": 628.38
+    },
+    {
+      "texto": "terra",
+      "inicio": 628.38,
+      "fim": 628.6
+    },
+    {
+      "texto": "com",
+      "inicio": 628.6,
+      "fim": 628.8
+    },
+    {
+      "texto": "as",
+      "inicio": 628.8,
+      "fim": 628.96
+    },
+    {
+      "texto": "mãos",
+      "inicio": 628.96,
+      "fim": 629.26
+    },
+    {
+      "texto": "para",
+      "inicio": 629.26,
+      "fim": 629.42
+    },
+    {
+      "texto": "se",
+      "inicio": 629.42,
+      "fim": 629.58
+    },
+    {
+      "texto": "esconderem",
+      "inicio": 629.58,
+      "fim": 630.14
+    },
+    {
+      "texto": "entre",
+      "inicio": 630.14,
+      "fim": 630.4
+    },
+    {
+      "texto": "os",
+      "inicio": 630.4,
+      "fim": 630.58
+    },
+    {
+      "texto": "corpos.",
+      "inicio": 630.58,
+      "fim": 631.0
+    },
+    {
+      "texto": "É",
+      "inicio": 631.3,
+      "fim": 631.6
+    },
+    {
+      "texto": "inútil.",
+      "inicio": 631.6,
+      "fim": 631.98
+    },
+    {
+      "texto": "A",
+      "inicio": 632.42,
+      "fim": 632.54
+    },
+    {
+      "texto": "pressão",
+      "inicio": 632.54,
+      "fim": 632.96
+    },
+    {
+      "texto": "da",
+      "inicio": 632.96,
+      "fim": 633.06
+    },
+    {
+      "texto": "multidão",
+      "inicio": 633.06,
+      "fim": 633.54
+    },
+    {
+      "texto": "esmaga",
+      "inicio": 633.54,
+      "fim": 634.02
+    },
+    {
+      "texto": "quem",
+      "inicio": 634.02,
+      "fim": 634.28
+    },
+    {
+      "texto": "cai",
+      "inicio": 634.28,
+      "fim": 634.5
+    },
+    {
+      "texto": "ao",
+      "inicio": 634.5,
+      "fim": 634.64
+    },
+    {
+      "texto": "chão",
+      "inicio": 634.64,
+      "fim": 634.94
+    },
+    {
+      "texto": "antes",
+      "inicio": 634.94,
+      "fim": 635.4
+    },
+    {
+      "texto": "de",
+      "inicio": 635.4,
+      "fim": 635.56
+    },
+    {
+      "texto": "receber",
+      "inicio": 635.56,
+      "fim": 635.94
+    },
+    {
+      "texto": "um",
+      "inicio": 635.94,
+      "fim": 636.12
+    },
+    {
+      "texto": "golpe.",
+      "inicio": 636.12,
+      "fim": 636.42
+    },
+    {
+      "texto": "Os",
+      "inicio": 636.98,
+      "fim": 637.12
+    },
+    {
+      "texto": "oficiais",
+      "inicio": 637.12,
+      "fim": 637.62
+    },
+    {
+      "texto": "romanos",
+      "inicio": 637.62,
+      "fim": 638.1
+    },
+    {
+      "texto": "tentam",
+      "inicio": 638.1,
+      "fim": 638.46
+    },
+    {
+      "texto": "manter",
+      "inicio": 638.46,
+      "fim": 638.74
+    },
+    {
+      "texto": "a",
+      "inicio": 638.74,
+      "fim": 638.86
+    },
+    {
+      "texto": "ordem,",
+      "inicio": 638.86,
+      "fim": 639.22
+    },
+    {
+      "texto": "mas",
+      "inicio": 639.44,
+      "fim": 639.6
+    },
+    {
+      "texto": "gritam",
+      "inicio": 639.6,
+      "fim": 640.02
+    },
+    {
+      "texto": "para",
+      "inicio": 640.02,
+      "fim": 640.24
+    },
+    {
+      "texto": "ouvidos",
+      "inicio": 640.24,
+      "fim": 640.6
+    },
+    {
+      "texto": "moucos.",
+      "inicio": 640.6,
+      "fim": 641.02
+    },
+    {
+      "texto": "Ninguém",
+      "inicio": 641.52,
+      "fim": 641.92
+    },
+    {
+      "texto": "ouve",
+      "inicio": 641.92,
+      "fim": 642.3
+    },
+    {
+      "texto": "ordens.",
+      "inicio": 642.3,
+      "fim": 642.7
+    },
+    {
+      "texto": "Cada",
+      "inicio": 643.1,
+      "fim": 643.34
+    },
+    {
+      "texto": "homem",
+      "inicio": 643.34,
+      "fim": 643.7
+    },
+    {
+      "texto": "luta",
+      "inicio": 643.7,
+      "fim": 644.06
+    },
+    {
+      "texto": "apenas",
+      "inicio": 644.06,
+      "fim": 644.48
+    },
+    {
+      "texto": "pela",
+      "inicio": 644.48,
+      "fim": 644.8
+    },
+    {
+      "texto": "própria",
+      "inicio": 644.8,
+      "fim": 645.24
+    },
+    {
+      "texto": "vida.",
+      "inicio": 645.24,
+      "fim": 645.62
+    },
+    {
+      "texto": "As",
+      "inicio": 646.3,
+      "fim": 646.54
+    },
+    {
+      "texto": "horas",
+      "inicio": 646.54,
+      "fim": 646.72
+    },
+    {
+      "texto": "passam",
+      "inicio": 646.72,
+      "fim": 647.24
+    },
+    {
+      "texto": "e",
+      "inicio": 647.24,
+      "fim": 647.48
+    },
+    {
+      "texto": "o",
+      "inicio": 647.48,
+      "fim": 647.58
+    },
+    {
+      "texto": "sol",
+      "inicio": 647.58,
+      "fim": 647.74
+    },
+    {
+      "texto": "escaldante",
+      "inicio": 647.74,
+      "fim": 648.36
+    },
+    {
+      "texto": "castiga",
+      "inicio": 648.36,
+      "fim": 649.0
+    },
+    {
+      "texto": "os",
+      "inicio": 649.0,
+      "fim": 649.2
+    },
+    {
+      "texto": "exaustos",
+      "inicio": 649.2,
+      "fim": 649.74
+    },
+    {
+      "texto": "combatentes.",
+      "inicio": 649.74,
+      "fim": 650.38
+    },
+    {
+      "texto": "Mas",
+      "inicio": 650.78,
+      "fim": 651.06
+    },
+    {
+      "texto": "os",
+      "inicio": 651.06,
+      "fim": 651.18
+    },
+    {
+      "texto": "cartagineses",
+      "inicio": 651.18,
+      "fim": 651.9
+    },
+    {
+      "texto": "mantêm",
+      "inicio": 651.9,
+      "fim": 652.4
+    },
+    {
+      "texto": "a",
+      "inicio": 652.4,
+      "fim": 652.5
+    },
+    {
+      "texto": "disciplina",
+      "inicio": 652.5,
+      "fim": 652.98
+    },
+    {
+      "texto": "férrea",
+      "inicio": 652.98,
+      "fim": 653.48
+    },
+    {
+      "texto": "exigida",
+      "inicio": 653.48,
+      "fim": 654.12
+    },
+    {
+      "texto": "por",
+      "inicio": 654.12,
+      "fim": 654.36
+    },
+    {
+      "texto": "Aníbal.",
+      "inicio": 654.36,
+      "fim": 654.7
+    },
+    {
+      "texto": "A",
+      "inicio": 654.7,
+      "fim": 655.34
+    },
+    {
+      "texto": "execução",
+      "inicio": 655.34,
+      "fim": 655.8
+    },
+    {
+      "texto": "da",
+      "inicio": 655.8,
+      "fim": 655.98
+    },
+    {
+      "texto": "tática",
+      "inicio": 655.98,
+      "fim": 656.36
+    },
+    {
+      "texto": "é",
+      "inicio": 656.36,
+      "fim": 656.56
+    },
+    {
+      "texto": "perfeita",
+      "inicio": 656.56,
+      "fim": 657.2
+    },
+    {
+      "texto": "do",
+      "inicio": 657.2,
+      "fim": 657.38
+    },
+    {
+      "texto": "primeiro",
+      "inicio": 657.38,
+      "fim": 657.84
+    },
+    {
+      "texto": "ao",
+      "inicio": 657.84,
+      "fim": 658.08
+    },
+    {
+      "texto": "último",
+      "inicio": 658.08,
+      "fim": 658.42
+    },
+    {
+      "texto": "minuto.",
+      "inicio": 658.42,
+      "fim": 658.92
+    },
+    {
+      "texto": "O",
+      "inicio": 659.38,
+      "fim": 659.6
+    },
+    {
+      "texto": "anel",
+      "inicio": 659.6,
+      "fim": 659.86
+    },
+    {
+      "texto": "de",
+      "inicio": 659.86,
+      "fim": 660.02
+    },
+    {
+      "texto": "ferro",
+      "inicio": 660.02,
+      "fim": 660.38
+    },
+    {
+      "texto": "fecha-se",
+      "inicio": 660.38,
+      "fim": 661.0
+    },
+    {
+      "texto": "totalmente",
+      "inicio": 661.0,
+      "fim": 661.64
+    },
+    {
+      "texto": "sobre",
+      "inicio": 661.64,
+      "fim": 662.1
+    },
+    {
+      "texto": "o",
+      "inicio": 662.1,
+      "fim": 662.2
+    },
+    {
+      "texto": "orgulho",
+      "inicio": 662.2,
+      "fim": 662.62
+    },
+    {
+      "texto": "de",
+      "inicio": 662.62,
+      "fim": 662.78
+    },
+    {
+      "texto": "Roma.",
+      "inicio": 662.78,
+      "fim": 663.04
+    },
+    {
+      "texto": "O",
+      "inicio": 663.66,
+      "fim": 663.8
+    },
+    {
+      "texto": "sangue",
+      "inicio": 663.8,
+      "fim": 664.2
+    },
+    {
+      "texto": "corre",
+      "inicio": 664.2,
+      "fim": 664.5
+    },
+    {
+      "texto": "em",
+      "inicio": 664.5,
+      "fim": 664.68
+    },
+    {
+      "texto": "rios",
+      "inicio": 664.68,
+      "fim": 664.94
+    },
+    {
+      "texto": "pela",
+      "inicio": 664.94,
+      "fim": 665.22
+    },
+    {
+      "texto": "planície",
+      "inicio": 665.22,
+      "fim": 665.61
+    },
+    {
+      "texto": "árida",
+      "inicio": 665.61,
+      "fim": 666.0
+    },
+    {
+      "texto": "da",
+      "inicio": 666.0,
+      "fim": 666.26
+    },
+    {
+      "texto": "Apúlia.",
+      "inicio": 666.26,
+      "fim": 666.82
+    },
+    {
+      "texto": "Nenhum",
+      "inicio": 667.36,
+      "fim": 667.78
+    },
+    {
+      "texto": "plano",
+      "inicio": 667.78,
+      "fim": 668.18
+    },
+    {
+      "texto": "romano",
+      "inicio": 668.18,
+      "fim": 668.68
+    },
+    {
+      "texto": "previa",
+      "inicio": 668.68,
+      "fim": 669.16
+    },
+    {
+      "texto": "um",
+      "inicio": 669.16,
+      "fim": 669.28
+    },
+    {
+      "texto": "desastre",
+      "inicio": 669.28,
+      "fim": 669.94
+    },
+    {
+      "texto": "desta",
+      "inicio": 669.94,
+      "fim": 670.24
+    },
+    {
+      "texto": "magnitude.",
+      "inicio": 670.24,
+      "fim": 670.78
+    },
+    {
+      "texto": "A",
+      "inicio": 671.6,
+      "fim": 671.74
+    },
+    {
+      "texto": "República",
+      "inicio": 671.74,
+      "fim": 672.1
+    },
+    {
+      "texto": "está",
+      "inicio": 672.1,
+      "fim": 672.52
+    },
+    {
+      "texto": "a",
+      "inicio": 672.52,
+      "fim": 672.7
+    },
+    {
+      "texto": "beira",
+      "inicio": 672.7,
+      "fim": 672.92
+    },
+    {
+      "texto": "da",
+      "inicio": 672.92,
+      "fim": 673.06
+    },
+    {
+      "texto": "extinção",
+      "inicio": 673.06,
+      "fim": 673.68
+    },
+    {
+      "texto": "militar",
+      "inicio": 673.68,
+      "fim": 674.22
+    },
+    {
+      "texto": "num",
+      "inicio": 674.22,
+      "fim": 674.48
+    },
+    {
+      "texto": "único",
+      "inicio": 674.48,
+      "fim": 674.88
+    },
+    {
+      "texto": "dia.",
+      "inicio": 674.88,
+      "fim": 675.2
+    },
+    {
+      "texto": "O",
+      "inicio": 675.84,
+      "fim": 676.14
+    },
+    {
+      "texto": "massacre",
+      "inicio": 676.14,
+      "fim": 676.44
+    },
+    {
+      "texto": "continua",
+      "inicio": 676.44,
+      "fim": 677.02
+    },
+    {
+      "texto": "até",
+      "inicio": 677.16,
+      "fim": 677.4
+    },
+    {
+      "texto": "quase",
+      "inicio": 677.4,
+      "fim": 677.76
+    },
+    {
+      "texto": "não",
+      "inicio": 677.76,
+      "fim": 677.92
+    },
+    {
+      "texto": "restar",
+      "inicio": 677.92,
+      "fim": 678.34
+    },
+    {
+      "texto": "ninguém",
+      "inicio": 678.34,
+      "fim": 678.7
+    },
+    {
+      "texto": "de",
+      "inicio": 678.7,
+      "fim": 678.94
+    },
+    {
+      "texto": "pé.",
+      "inicio": 678.94,
+      "fim": 679.12
+    },
+    {
+      "texto": "Quantos",
+      "inicio": 679.78,
+      "fim": 680.24
+    },
+    {
+      "texto": "generais",
+      "inicio": 680.24,
+      "fim": 680.66
+    },
+    {
+      "texto": "romanos",
+      "inicio": 680.66,
+      "fim": 681.12
+    },
+    {
+      "texto": "escaparam",
+      "inicio": 681.12,
+      "fim": 681.64
+    },
+    {
+      "texto": "com",
+      "inicio": 681.64,
+      "fim": 681.78
+    },
+    {
+      "texto": "vida",
+      "inicio": 681.78,
+      "fim": 682.06
+    },
+    {
+      "texto": "desta",
+      "inicio": 682.06,
+      "fim": 682.087
+    },
+    {
+      "texto": "tragédia?",
+      "inicio": 682.087,
+      "fim": 682.113
+    },
+    {
+      "texto": "Quantos",
+      "inicio": 682.113,
+      "fim": 682.14
+    },
+    {
+      "texto": "generais",
+      "inicio": 682.14,
+      "fim": 682.167
+    },
+    {
+      "texto": "romanos",
+      "inicio": 682.167,
+      "fim": 682.193
+    },
+    {
+      "texto": "escaparam",
+      "inicio": 682.193,
+      "fim": 682.22
+    },
+    {
+      "texto": "com",
+      "inicio": 682.22,
+      "fim": 682.247
+    },
+    {
+      "texto": "vida",
+      "inicio": 682.247,
+      "fim": 682.273
+    },
+    {
+      "texto": "desta",
+      "inicio": 682.273,
+      "fim": 682.3
+    },
+    {
+      "texto": "tragédia?",
+      "inicio": 682.3,
+      "fim": 682.86
+    },
+    {
+      "texto": "A",
+      "inicio": 686.28,
+      "fim": 687.0
+    },
+    {
+      "texto": "resposta",
+      "inicio": 687.0,
+      "fim": 687.72
+    },
+    {
+      "texto": "choca.",
+      "inicio": 687.72,
+      "fim": 688.44
+    },
+    {
+      "texto": "Apenas",
+      "inicio": 688.92,
+      "fim": 689.48
+    },
+    {
+      "texto": "uma",
+      "inicio": 689.48,
+      "fim": 689.64
+    },
+    {
+      "texto": "fração",
+      "inicio": 689.64,
+      "fim": 690.08
+    },
+    {
+      "texto": "minúscula",
+      "inicio": 690.08,
+      "fim": 690.82
+    },
+    {
+      "texto": "de",
+      "inicio": 690.82,
+      "fim": 690.9
+    },
+    {
+      "texto": "oficiais",
+      "inicio": 690.9,
+      "fim": 691.52
+    },
+    {
+      "texto": "conseguiu",
+      "inicio": 691.52,
+      "fim": 691.98
+    },
+    {
+      "texto": "fugir",
+      "inicio": 691.98,
+      "fim": 692.44
+    },
+    {
+      "texto": "do",
+      "inicio": 692.44,
+      "fim": 692.56
+    },
+    {
+      "texto": "campo",
+      "inicio": 692.56,
+      "fim": 692.84
+    },
+    {
+      "texto": "de",
+      "inicio": 692.84,
+      "fim": 693.0
+    },
+    {
+      "texto": "morte.",
+      "inicio": 693.0,
+      "fim": 693.34
+    },
+    {
+      "texto": "O",
+      "inicio": 693.92,
+      "fim": 694.14
+    },
+    {
+      "texto": "campo",
+      "inicio": 694.14,
+      "fim": 694.44
+    },
+    {
+      "texto": "de",
+      "inicio": 694.44,
+      "fim": 694.64
+    },
+    {
+      "texto": "Cannas",
+      "inicio": 694.64,
+      "fim": 695.21
+    },
+    {
+      "texto": "transformou-se",
+      "inicio": 695.21,
+      "fim": 695.78
+    },
+    {
+      "texto": "num",
+      "inicio": 695.78,
+      "fim": 695.94
+    },
+    {
+      "texto": "mar",
+      "inicio": 695.94,
+      "fim": 696.28
+    },
+    {
+      "texto": "de",
+      "inicio": 696.28,
+      "fim": 696.44
+    },
+    {
+      "texto": "cadáveres",
+      "inicio": 696.44,
+      "fim": 697.08
+    },
+    {
+      "texto": "sob",
+      "inicio": 697.08,
+      "fim": 697.34
+    },
+    {
+      "texto": "o",
+      "inicio": 697.34,
+      "fim": 697.52
+    },
+    {
+      "texto": "sol",
+      "inicio": 697.52,
+      "fim": 697.68
+    },
+    {
+      "texto": "escaldante.",
+      "inicio": 697.68,
+      "fim": 698.32
+    },
+    {
+      "texto": "Os",
+      "inicio": 698.94,
+      "fim": 699.12
+    },
+    {
+      "texto": "historiadores",
+      "inicio": 699.12,
+      "fim": 699.58
+    },
+    {
+      "texto": "estimam",
+      "inicio": 699.58,
+      "fim": 700.26
+    },
+    {
+      "texto": "que",
+      "inicio": 700.26,
+      "fim": 700.4
+    },
+    {
+      "texto": "cerca",
+      "inicio": 700.4,
+      "fim": 700.68
+    },
+    {
+      "texto": "de",
+      "inicio": 700.68,
+      "fim": 700.88
+    },
+    {
+      "texto": "setenta",
+      "inicio": 700.88,
+      "fim": 701.38
+    },
+    {
+      "texto": "mil",
+      "inicio": 701.38,
+      "fim": 701.72
+    },
+    {
+      "texto": "romanos",
+      "inicio": 701.72,
+      "fim": 702.26
+    },
+    {
+      "texto": "perderam",
+      "inicio": 702.26,
+      "fim": 702.8
+    },
+    {
+      "texto": "a",
+      "inicio": 702.8,
+      "fim": 702.9
+    },
+    {
+      "texto": "vida.",
+      "inicio": 702.9,
+      "fim": 703.16
+    },
+    {
+      "texto": "Setenta",
+      "inicio": 703.7,
+      "fim": 704.22
+    },
+    {
+      "texto": "mil",
+      "inicio": 704.22,
+      "fim": 704.76
+    },
+    {
+      "texto": "homens",
+      "inicio": 704.76,
+      "fim": 705.2
+    },
+    {
+      "texto": "num",
+      "inicio": 705.2,
+      "fim": 705.44
+    },
+    {
+      "texto": "único",
+      "inicio": 705.44,
+      "fim": 705.88
+    },
+    {
+      "texto": "dia",
+      "inicio": 705.88,
+      "fim": 706.24
+    },
+    {
+      "texto": "de",
+      "inicio": 706.24,
+      "fim": 706.36
+    },
+    {
+      "texto": "combate.",
+      "inicio": 706.36,
+      "fim": 706.84
+    },
+    {
+      "texto": "Entre",
+      "inicio": 707.48,
+      "fim": 707.76
+    },
+    {
+      "texto": "os",
+      "inicio": 707.76,
+      "fim": 707.92
+    },
+    {
+      "texto": "mortos",
+      "inicio": 707.92,
+      "fim": 708.28
+    },
+    {
+      "texto": "estava",
+      "inicio": 708.28,
+      "fim": 708.64
+    },
+    {
+      "texto": "o",
+      "inicio": 708.64,
+      "fim": 708.84
+    },
+    {
+      "texto": "cônsul",
+      "inicio": 708.84,
+      "fim": 709.2
+    },
+    {
+      "texto": "Lúcio",
+      "inicio": 709.2,
+      "fim": 709.56
+    },
+    {
+      "texto": "Emílio",
+      "inicio": 709.56,
+      "fim": 709.9
+    },
+    {
+      "texto": "Paulo.",
+      "inicio": 709.9,
+      "fim": 710.26
+    },
+    {
+      "texto": "Ele",
+      "inicio": 710.82,
+      "fim": 711.04
+    },
+    {
+      "texto": "recusou",
+      "inicio": 711.04,
+      "fim": 711.58
+    },
+    {
+      "texto": "a",
+      "inicio": 711.58,
+      "fim": 711.72
+    },
+    {
+      "texto": "cavalgada",
+      "inicio": 711.72,
+      "fim": 712.22
+    },
+    {
+      "texto": "de",
+      "inicio": 712.22,
+      "fim": 712.4
+    },
+    {
+      "texto": "fuga.",
+      "inicio": 712.4,
+      "fim": 712.72
+    },
+    {
+      "texto": "Preferiu",
+      "inicio": 712.72,
+      "fim": 713.56
+    },
+    {
+      "texto": "morrer",
+      "inicio": 713.56,
+      "fim": 714.02
+    },
+    {
+      "texto": "com",
+      "inicio": 714.02,
+      "fim": 714.22
+    },
+    {
+      "texto": "os",
+      "inicio": 714.22,
+      "fim": 714.27
+    },
+    {
+      "texto": "seus",
+      "inicio": 714.22,
+      "fim": 714.46
+    },
+    {
+      "texto": "soldados.",
+      "inicio": 714.46,
+      "fim": 714.98
+    },
+    {
+      "texto": "O",
+      "inicio": 715.52,
+      "fim": 715.76
+    },
+    {
+      "texto": "outro",
+      "inicio": 715.76,
+      "fim": 716.0
+    },
+    {
+      "texto": "cônsul,",
+      "inicio": 716.0,
+      "fim": 716.44
+    },
+    {
+      "texto": "Varrão,",
+      "inicio": 716.58,
+      "fim": 716.9
+    },
+    {
+      "texto": "conseguiu",
+      "inicio": 717.22,
+      "fim": 717.68
+    },
+    {
+      "texto": "escapar",
+      "inicio": 717.68,
+      "fim": 718.14
+    },
+    {
+      "texto": "por",
+      "inicio": 718.14,
+      "fim": 718.34
+    },
+    {
+      "texto": "pouco",
+      "inicio": 718.34,
+      "fim": 718.8
+    },
+    {
+      "texto": "com",
+      "inicio": 718.8,
+      "fim": 719.04
+    },
+    {
+      "texto": "um",
+      "inicio": 719.04,
+      "fim": 719.2
+    },
+    {
+      "texto": "punhado",
+      "inicio": 719.2,
+      "fim": 719.56
+    },
+    {
+      "texto": "de",
+      "inicio": 719.56,
+      "fim": 719.72
+    },
+    {
+      "texto": "cavaleiros.",
+      "inicio": 719.72,
+      "fim": 720.24
+    },
+    {
+      "texto": "Varrão",
+      "inicio": 720.76,
+      "fim": 721.24
+    },
+    {
+      "texto": "chegou",
+      "inicio": 721.24,
+      "fim": 721.52
+    },
+    {
+      "texto": "a",
+      "inicio": 721.52,
+      "fim": 721.72
+    },
+    {
+      "texto": "Vênus",
+      "inicio": 721.72,
+      "fim": 722.08
+    },
+    {
+      "texto": "com",
+      "inicio": 722.08,
+      "fim": 722.24
+    },
+    {
+      "texto": "apenas",
+      "inicio": 722.24,
+      "fim": 722.56
+    },
+    {
+      "texto": "setenta",
+      "inicio": 722.56,
+      "fim": 723.12
+    },
+    {
+      "texto": "homens",
+      "inicio": 723.12,
+      "fim": 723.6
+    },
+    {
+      "texto": "desmoralizados.",
+      "inicio": 723.6,
+      "fim": 724.48
+    },
+    {
+      "texto": "Em",
+      "inicio": 725.14,
+      "fim": 725.34
+    },
+    {
+      "texto": "Roma,",
+      "inicio": 725.34,
+      "fim": 725.6
+    },
+    {
+      "texto": "o",
+      "inicio": 725.86,
+      "fim": 725.9
+    },
+    {
+      "texto": "pânico",
+      "inicio": 725.9,
+      "fim": 726.36
+    },
+    {
+      "texto": "foi",
+      "inicio": 726.36,
+      "fim": 726.6
+    },
+    {
+      "texto": "total.",
+      "inicio": 726.6,
+      "fim": 726.98
+    },
+    {
+      "texto": "Não",
+      "inicio": 727.5,
+      "fim": 727.68
+    },
+    {
+      "texto": "havia",
+      "inicio": 727.68,
+      "fim": 727.96
+    },
+    {
+      "texto": "uma",
+      "inicio": 727.96,
+      "fim": 728.2
+    },
+    {
+      "texto": "única",
+      "inicio": 728.2,
+      "fim": 728.64
+    },
+    {
+      "texto": "família",
+      "inicio": 728.64,
+      "fim": 729.18
+    },
+    {
+      "texto": "sem",
+      "inicio": 729.18,
+      "fim": 729.42
+    },
+    {
+      "texto": "luto.",
+      "inicio": 729.42,
+      "fim": 729.72
+    },
+    {
+      "texto": "As",
+      "inicio": 730.28,
+      "fim": 730.46
+    },
+    {
+      "texto": "portas",
+      "inicio": 730.46,
+      "fim": 730.86
+    },
+    {
+      "texto": "da",
+      "inicio": 730.86,
+      "fim": 730.98
+    },
+    {
+      "texto": "cidade",
+      "inicio": 730.98,
+      "fim": 731.34
+    },
+    {
+      "texto": "fecharam-se.",
+      "inicio": 731.34,
+      "fim": 732.2
+    },
+    {
+      "texto": "As",
+      "inicio": 732.6,
+      "fim": 732.74
+    },
+    {
+      "texto": "mulheres",
+      "inicio": 732.74,
+      "fim": 732.98
+    },
+    {
+      "texto": "choravam",
+      "inicio": 732.98,
+      "fim": 733.64
+    },
+    {
+      "texto": "nas",
+      "inicio": 733.64,
+      "fim": 733.9
+    },
+    {
+      "texto": "ruas",
+      "inicio": 733.9,
+      "fim": 734.18
+    },
+    {
+      "texto": "desertas.",
+      "inicio": 734.18,
+      "fim": 734.72
+    },
+    {
+      "texto": "O",
+      "inicio": 735.26,
+      "fim": 735.44
+    },
+    {
+      "texto": "Senado",
+      "inicio": 735.44,
+      "fim": 735.76
+    },
+    {
+      "texto": "romano",
+      "inicio": 735.76,
+      "fim": 736.2
+    },
+    {
+      "texto": "decretou",
+      "inicio": 736.2,
+      "fim": 736.72
+    },
+    {
+      "texto": "silêncio",
+      "inicio": 736.72,
+      "fim": 737.32
+    },
+    {
+      "texto": "absoluto",
+      "inicio": 737.32,
+      "fim": 738.08
+    },
+    {
+      "texto": "sobre",
+      "inicio": 738.08,
+      "fim": 738.34
+    },
+    {
+      "texto": "o",
+      "inicio": 738.34,
+      "fim": 738.42
+    },
+    {
+      "texto": "número",
+      "inicio": 738.42,
+      "fim": 738.74
+    },
+    {
+      "texto": "de",
+      "inicio": 738.74,
+      "fim": 738.9
+    },
+    {
+      "texto": "baixas.",
+      "inicio": 738.9,
+      "fim": 739.32
+    },
+    {
+      "texto": "Ninguém",
+      "inicio": 739.32,
+      "fim": 740.26
+    },
+    {
+      "texto": "podia",
+      "inicio": 740.26,
+      "fim": 740.74
+    },
+    {
+      "texto": "lamentar",
+      "inicio": 740.74,
+      "fim": 741.38
+    },
+    {
+      "texto": "os",
+      "inicio": 741.38,
+      "fim": 741.52
+    },
+    {
+      "texto": "mortos",
+      "inicio": 741.52,
+      "fim": 741.92
+    },
+    {
+      "texto": "em",
+      "inicio": 741.92,
+      "fim": 742.1
+    },
+    {
+      "texto": "praça",
+      "inicio": 742.1,
+      "fim": 742.42
+    },
+    {
+      "texto": "pública",
+      "inicio": 742.42,
+      "fim": 742.84
+    },
+    {
+      "texto": "para",
+      "inicio": 742.84,
+      "fim": 743.22
+    },
+    {
+      "texto": "não",
+      "inicio": 743.22,
+      "fim": 743.42
+    },
+    {
+      "texto": "quebrar",
+      "inicio": 743.42,
+      "fim": 743.8
+    },
+    {
+      "texto": "o",
+      "inicio": 743.8,
+      "fim": 743.92
+    },
+    {
+      "texto": "moral.",
+      "inicio": 743.92,
+      "fim": 744.14
+    },
+    {
+      "texto": "Do",
+      "inicio": 744.86,
+      "fim": 745.1
+    },
+    {
+      "texto": "lado",
+      "inicio": 745.1,
+      "fim": 745.32
+    },
+    {
+      "texto": "cartaginês,",
+      "inicio": 745.32,
+      "fim": 746.08
+    },
+    {
+      "texto": "a",
+      "inicio": 746.36,
+      "fim": 746.5
+    },
+    {
+      "texto": "vitória",
+      "inicio": 746.5,
+      "fim": 746.82
+    },
+    {
+      "texto": "custou",
+      "inicio": 746.82,
+      "fim": 747.26
+    },
+    {
+      "texto": "um",
+      "inicio": 747.26,
+      "fim": 747.38
+    },
+    {
+      "texto": "preço",
+      "inicio": 747.38,
+      "fim": 747.64
+    },
+    {
+      "texto": "incrivelmente",
+      "inicio": 747.64,
+      "fim": 748.34
+    },
+    {
+      "texto": "baixo.",
+      "inicio": 748.34,
+      "fim": 748.86
+    },
+    {
+      "texto": "Aníbal",
+      "inicio": 749.38,
+      "fim": 749.8
+    },
+    {
+      "texto": "perdeu",
+      "inicio": 749.8,
+      "fim": 750.22
+    },
+    {
+      "texto": "apenas",
+      "inicio": 750.22,
+      "fim": 750.4
+    },
+    {
+      "texto": "cerca",
+      "inicio": 750.4,
+      "fim": 750.9
+    },
+    {
+      "texto": "de",
+      "inicio": 750.9,
+      "fim": 751.1
+    },
+    {
+      "texto": "seis",
+      "inicio": 751.1,
+      "fim": 751.4
+    },
+    {
+      "texto": "mil",
+      "inicio": 751.4,
+      "fim": 751.62
+    },
+    {
+      "texto": "homens",
+      "inicio": 751.62,
+      "fim": 752.0
+    },
+    {
+      "texto": "em",
+      "inicio": 752.0,
+      "fim": 752.22
+    },
+    {
+      "texto": "toda",
+      "inicio": 752.22,
+      "fim": 752.38
+    },
+    {
+      "texto": "a",
+      "inicio": 752.38,
+      "fim": 752.56
+    },
+    {
+      "texto": "batalha.",
+      "inicio": 752.56,
+      "fim": 752.98
+    },
+    {
+      "texto": "A",
+      "inicio": 753.46,
+      "fim": 753.6
+    },
+    {
+      "texto": "maioria",
+      "inicio": 753.6,
+      "fim": 753.88
+    },
+    {
+      "texto": "esmagadora",
+      "inicio": 753.88,
+      "fim": 754.62
+    },
+    {
+      "texto": "eram",
+      "inicio": 754.62,
+      "fim": 754.94
+    },
+    {
+      "texto": "mercenários",
+      "inicio": 754.94,
+      "fim": 755.56
+    },
+    {
+      "texto": "gauleses",
+      "inicio": 755.56,
+      "fim": 756.22
+    },
+    {
+      "texto": "posicionados",
+      "inicio": 756.22,
+      "fim": 756.94
+    },
+    {
+      "texto": "no",
+      "inicio": 756.94,
+      "fim": 757.14
+    },
+    {
+      "texto": "centro.",
+      "inicio": 757.14,
+      "fim": 757.48
+    },
+    {
+      "texto": "Aquela",
+      "inicio": 758.08,
+      "fim": 758.48
+    },
+    {
+      "texto": "infantaria",
+      "inicio": 758.48,
+      "fim": 759.02
+    },
+    {
+      "texto": "sacrificada",
+      "inicio": 759.02,
+      "fim": 759.84
+    },
+    {
+      "texto": "cumpriu",
+      "inicio": 759.84,
+      "fim": 760.32
+    },
+    {
+      "texto": "exatamente",
+      "inicio": 760.32,
+      "fim": 760.76
+    },
+    {
+      "texto": "o",
+      "inicio": 760.76,
+      "fim": 761.22
+    },
+    {
+      "texto": "plano",
+      "inicio": 761.22,
+      "fim": 761.42
+    },
+    {
+      "texto": "mortal",
+      "inicio": 761.42,
+      "fim": 761.84
+    },
+    {
+      "texto": "de",
+      "inicio": 761.84,
+      "fim": 762.08
+    },
+    {
+      "texto": "Aníbal.",
+      "inicio": 762.08,
+      "fim": 762.46
+    },
+    {
+      "texto": "Os",
+      "inicio": 762.58,
+      "fim": 762.72
+    },
+    {
+      "texto": "veteranos",
+      "inicio": 762.72,
+      "fim": 763.18
+    },
+    {
+      "texto": "africanos",
+      "inicio": 763.18,
+      "fim": 763.7
+    },
+    {
+      "texto": "e",
+      "inicio": 763.7,
+      "fim": 763.9
+    },
+    {
+      "texto": "ibéricos",
+      "inicio": 763.9,
+      "fim": 764.34
+    },
+    {
+      "texto": "nas",
+      "inicio": 764.34,
+      "fim": 764.5
+    },
+    {
+      "texto": "alas",
+      "inicio": 764.5,
+      "fim": 764.86
+    },
+    {
+      "texto": "saíram",
+      "inicio": 764.86,
+      "fim": 765.24
+    },
+    {
+      "texto": "quase",
+      "inicio": 765.24,
+      "fim": 765.6
+    },
+    {
+      "texto": "intactos.",
+      "inicio": 765.6,
+      "fim": 766.26
+    },
+    {
+      "texto": "A",
+      "inicio": 766.26,
+      "fim": 766.74
+    },
+    {
+      "texto": "máquina",
+      "inicio": 766.74,
+      "fim": 767.06
+    },
+    {
+      "texto": "de",
+      "inicio": 767.06,
+      "fim": 767.28
+    },
+    {
+      "texto": "guerra",
+      "inicio": 767.28,
+      "fim": 767.48
+    },
+    {
+      "texto": "cartaginesa",
+      "inicio": 767.48,
+      "fim": 768.18
+    },
+    {
+      "texto": "estava",
+      "inicio": 768.18,
+      "fim": 768.46
+    },
+    {
+      "texto": "mais",
+      "inicio": 768.46,
+      "fim": 768.9
+    },
+    {
+      "texto": "eficiente",
+      "inicio": 768.9,
+      "fim": 769.36
+    },
+    {
+      "texto": "do",
+      "inicio": 769.36,
+      "fim": 769.6
+    },
+    {
+      "texto": "que",
+      "inicio": 769.6,
+      "fim": 769.72
+    },
+    {
+      "texto": "nunca.",
+      "inicio": 769.72,
+      "fim": 770.0
+    },
+    {
+      "texto": "Os",
+      "inicio": 770.48,
+      "fim": 770.72
+    },
+    {
+      "texto": "anais",
+      "inicio": 770.72,
+      "fim": 770.98
+    },
+    {
+      "texto": "da",
+      "inicio": 770.98,
+      "fim": 771.08
+    },
+    {
+      "texto": "história",
+      "inicio": 771.08,
+      "fim": 771.3
+    },
+    {
+      "texto": "militar",
+      "inicio": 771.3,
+      "fim": 771.7
+    },
+    {
+      "texto": "nunca",
+      "inicio": 771.7,
+      "fim": 772.14
+    },
+    {
+      "texto": "tinham",
+      "inicio": 772.14,
+      "fim": 772.44
+    },
+    {
+      "texto": "visto",
+      "inicio": 772.44,
+      "fim": 772.68
+    },
+    {
+      "texto": "uma",
+      "inicio": 772.68,
+      "fim": 772.88
+    },
+    {
+      "texto": "proporção",
+      "inicio": 772.88,
+      "fim": 773.36
+    },
+    {
+      "texto": "tão",
+      "inicio": 773.36,
+      "fim": 773.66
+    },
+    {
+      "texto": "desigual.",
+      "inicio": 773.66,
+      "fim": 774.14
+    },
+    {
+      "texto": "Roma",
+      "inicio": 774.7,
+      "fim": 775.04
+    },
+    {
+      "texto": "estava",
+      "inicio": 775.04,
+      "fim": 775.48
+    },
+    {
+      "texto": "politicamente",
+      "inicio": 775.48,
+      "fim": 776.14
+    },
+    {
+      "texto": "isolada.",
+      "inicio": 776.14,
+      "fim": 776.78
+    },
+    {
+      "texto": "Os",
+      "inicio": 777.18,
+      "fim": 777.32
+    },
+    {
+      "texto": "aliados",
+      "inicio": 777.32,
+      "fim": 777.68
+    },
+    {
+      "texto": "italianos",
+      "inicio": 777.68,
+      "fim": 778.24
+    },
+    {
+      "texto": "começavam",
+      "inicio": 778.24,
+      "fim": 778.84
+    },
+    {
+      "texto": "a",
+      "inicio": 778.84,
+      "fim": 779.0
+    },
+    {
+      "texto": "hesitar.",
+      "inicio": 779.0,
+      "fim": 779.34
+    },
+    {
+      "texto": "O",
+      "inicio": 779.84,
+      "fim": 779.94
+    },
+    {
+      "texto": "caminho",
+      "inicio": 779.94,
+      "fim": 780.22
+    },
+    {
+      "texto": "para",
+      "inicio": 780.22,
+      "fim": 780.44
+    },
+    {
+      "texto": "a",
+      "inicio": 780.44,
+      "fim": 780.52
+    },
+    {
+      "texto": "capital",
+      "inicio": 780.52,
+      "fim": 780.82
+    },
+    {
+      "texto": "estava",
+      "inicio": 780.82,
+      "fim": 781.2
+    },
+    {
+      "texto": "totalmente",
+      "inicio": 781.2,
+      "fim": 781.8
+    },
+    {
+      "texto": "aberto",
+      "inicio": 781.8,
+      "fim": 782.3
+    },
+    {
+      "texto": "e",
+      "inicio": 782.3,
+      "fim": 782.5
+    },
+    {
+      "texto": "sem",
+      "inicio": 782.5,
+      "fim": 782.68
+    },
+    {
+      "texto": "defesas.",
+      "inicio": 782.68,
+      "fim": 783.14
+    },
+    {
+      "texto": "O",
+      "inicio": 783.66,
+      "fim": 783.76
+    },
+    {
+      "texto": "general",
+      "inicio": 783.76,
+      "fim": 784.0
+    },
+    {
+      "texto": "cartaginês",
+      "inicio": 784.0,
+      "fim": 784.76
+    },
+    {
+      "texto": "tinha",
+      "inicio": 784.76,
+      "fim": 784.94
+    },
+    {
+      "texto": "o",
+      "inicio": 784.94,
+      "fim": 785.04
+    },
+    {
+      "texto": "destino",
+      "inicio": 785.04,
+      "fim": 785.42
+    },
+    {
+      "texto": "do",
+      "inicio": 785.42,
+      "fim": 785.58
+    },
+    {
+      "texto": "mundo",
+      "inicio": 785.58,
+      "fim": 785.82
+    },
+    {
+      "texto": "antigo",
+      "inicio": 785.82,
+      "fim": 786.22
+    },
+    {
+      "texto": "nas",
+      "inicio": 786.22,
+      "fim": 786.38
+    },
+    {
+      "texto": "suas",
+      "inicio": 786.38,
+      "fim": 786.62
+    },
+    {
+      "texto": "mãos.",
+      "inicio": 786.62,
+      "fim": 787.02
+    },
+    {
+      "texto": "Porém,",
+      "inicio": 787.44,
+      "fim": 787.9
+    },
+    {
+      "texto": "um",
+      "inicio": 788.26,
+      "fim": 788.36
+    },
+    {
+      "texto": "silêncio",
+      "inicio": 788.36,
+      "fim": 788.76
+    },
+    {
+      "texto": "tenso",
+      "inicio": 788.76,
+      "fim": 789.24
+    },
+    {
+      "texto": "pairou",
+      "inicio": 789.24,
+      "fim": 789.62
+    },
+    {
+      "texto": "sobre",
+      "inicio": 789.62,
+      "fim": 789.86
+    },
+    {
+      "texto": "o",
+      "inicio": 789.86,
+      "fim": 789.96
+    },
+    {
+      "texto": "acampamento",
+      "inicio": 789.96,
+      "fim": 790.46
+    },
+    {
+      "texto": "vencedor",
+      "inicio": 790.46,
+      "fim": 791.04
+    },
+    {
+      "texto": "após",
+      "inicio": 791.36,
+      "fim": 791.72
+    },
+    {
+      "texto": "a",
+      "inicio": 791.72,
+      "fim": 791.86
+    },
+    {
+      "texto": "carnificina.",
+      "inicio": 791.86,
+      "fim": 792.65
+    },
+    {
+      "texto": "Porque",
+      "inicio": 792.65,
+      "fim": 793.44
+    },
+    {
+      "texto": "é",
+      "inicio": 793.44,
+      "fim": 793.54
+    },
+    {
+      "texto": "que",
+      "inicio": 793.54,
+      "fim": 793.62
+    },
+    {
+      "texto": "Cartago",
+      "inicio": 793.62,
+      "fim": 794.02
+    },
+    {
+      "texto": "não",
+      "inicio": 794.02,
+      "fim": 794.2
+    },
+    {
+      "texto": "marchou",
+      "inicio": 794.2,
+      "fim": 794.54
+    },
+    {
+      "texto": "logo",
+      "inicio": 794.54,
+      "fim": 794.78
+    },
+    {
+      "texto": "a",
+      "inicio": 794.78,
+      "fim": 794.9
+    },
+    {
+      "texto": "seguir",
+      "inicio": 794.9,
+      "fim": 795.12
+    },
+    {
+      "texto": "para",
+      "inicio": 795.12,
+      "fim": 795.36
+    },
+    {
+      "texto": "destruir",
+      "inicio": 795.36,
+      "fim": 795.86
+    },
+    {
+      "texto": "a",
+      "inicio": 795.86,
+      "fim": 795.96
+    },
+    {
+      "texto": "cidade",
+      "inicio": 795.96,
+      "fim": 796.16
+    },
+    {
+      "texto": "de",
+      "inicio": 796.16,
+      "fim": 796.38
+    },
+    {
+      "texto": "Roma?",
+      "inicio": 796.38,
+      "fim": 796.58
+    },
+    {
+      "texto": "Cartago",
+      "inicio": 796.9,
+      "fim": 797.42
+    },
+    {
+      "texto": "hesitou.",
+      "inicio": 797.66,
+      "fim": 798.16
+    },
+    {
+      "texto": "E",
+      "inicio": 798.52,
+      "fim": 798.74
+    },
+    {
+      "texto": "esse",
+      "inicio": 798.74,
+      "fim": 798.94
+    },
+    {
+      "texto": "erro",
+      "inicio": 798.94,
+      "fim": 799.22
+    },
+    {
+      "texto": "custou",
+      "inicio": 799.22,
+      "fim": 799.72
+    },
+    {
+      "texto": "a",
+      "inicio": 799.72,
+      "fim": 799.84
+    },
+    {
+      "texto": "guerra",
+      "inicio": 799.84,
+      "fim": 800.06
+    },
+    {
+      "texto": "inteira.",
+      "inicio": 800.06,
+      "fim": 800.52
+    },
+    {
+      "texto": "A",
+      "inicio": 801.04,
+      "fim": 801.18
+    },
+    {
+      "texto": "brilhante",
+      "inicio": 801.18,
+      "fim": 801.5
+    },
+    {
+      "texto": "manobra",
+      "inicio": 801.5,
+      "fim": 801.86
+    },
+    {
+      "texto": "de",
+      "inicio": 801.86,
+      "fim": 802.06
+    },
+    {
+      "texto": "Cannas",
+      "inicio": 802.06,
+      "fim": 802.47
+    },
+    {
+      "texto": "tornou-se",
+      "inicio": 802.47,
+      "fim": 802.88
+    },
+    {
+      "texto": "o",
+      "inicio": 802.88,
+      "fim": 802.96
+    },
+    {
+      "texto": "padrão",
+      "inicio": 802.96,
+      "fim": 803.28
+    },
+    {
+      "texto": "de",
+      "inicio": 803.28,
+      "fim": 803.52
+    },
+    {
+      "texto": "ouro",
+      "inicio": 803.52,
+      "fim": 803.76
+    },
+    {
+      "texto": "de",
+      "inicio": 803.76,
+      "fim": 803.9
+    },
+    {
+      "texto": "cerco",
+      "inicio": 803.9,
+      "fim": 804.2
+    },
+    {
+      "texto": "militar.",
+      "inicio": 804.2,
+      "fim": 804.52
+    },
+    {
+      "texto": "Generais",
+      "inicio": 805.06,
+      "fim": 805.54
+    },
+    {
+      "texto": "ao",
+      "inicio": 805.54,
+      "fim": 805.7
+    },
+    {
+      "texto": "longo",
+      "inicio": 805.7,
+      "fim": 805.9
+    },
+    {
+      "texto": "dos",
+      "inicio": 805.9,
+      "fim": 806.06
+    },
+    {
+      "texto": "séculos",
+      "inicio": 806.06,
+      "fim": 806.4
+    },
+    {
+      "texto": "copiaram",
+      "inicio": 806.4,
+      "fim": 807.0
+    },
+    {
+      "texto": "o",
+      "inicio": 807.0,
+      "fim": 807.1
+    },
+    {
+      "texto": "plano",
+      "inicio": 807.1,
+      "fim": 807.28
+    },
+    {
+      "texto": "de",
+      "inicio": 807.28,
+      "fim": 807.46
+    },
+    {
+      "texto": "Aníbal.",
+      "inicio": 807.46,
+      "fim": 807.74
+    },
+    {
+      "texto": "De",
+      "inicio": 808.08,
+      "fim": 808.22
+    },
+    {
+      "texto": "Napoleão",
+      "inicio": 808.22,
+      "fim": 808.76
+    },
+    {
+      "texto": "a",
+      "inicio": 808.88,
+      "fim": 809.22
+    },
+    {
+      "texto": "estrategistas",
+      "inicio": 809.22,
+      "fim": 809.56
+    },
+    {
+      "texto": "modernos,",
+      "inicio": 809.56,
+      "fim": 810.12
+    },
+    {
+      "texto": "todos",
+      "inicio": 810.12,
+      "fim": 810.5
+    },
+    {
+      "texto": "estudam",
+      "inicio": 810.5,
+      "fim": 811.04
+    },
+    {
+      "texto": "o",
+      "inicio": 811.04,
+      "fim": 811.18
+    },
+    {
+      "texto": "massacre.",
+      "inicio": 811.18,
+      "fim": 811.58
+    },
+    {
+      "texto": "Mas",
+      "inicio": 812.02,
+      "fim": 812.28
+    },
+    {
+      "texto": "Roma",
+      "inicio": 812.28,
+      "fim": 812.5
+    },
+    {
+      "texto": "aprendeu",
+      "inicio": 812.5,
+      "fim": 813.02
+    },
+    {
+      "texto": "a",
+      "inicio": 813.02,
+      "fim": 813.08
+    },
+    {
+      "texto": "lição",
+      "inicio": 813.08,
+      "fim": 813.34
+    },
+    {
+      "texto": "da",
+      "inicio": 813.34,
+      "fim": 813.48
+    },
+    {
+      "texto": "maneira",
+      "inicio": 813.48,
+      "fim": 813.74
+    },
+    {
+      "texto": "mais",
+      "inicio": 813.74,
+      "fim": 814.08
+    },
+    {
+      "texto": "dura",
+      "inicio": 814.08,
+      "fim": 814.34
+    },
+    {
+      "texto": "possível.",
+      "inicio": 814.34,
+      "fim": 814.82
+    },
+    {
+      "texto": "Os",
+      "inicio": 815.38,
+      "fim": 815.54
+    },
+    {
+      "texto": "romanos",
+      "inicio": 815.54,
+      "fim": 815.9
+    },
+    {
+      "texto": "perceberam",
+      "inicio": 815.9,
+      "fim": 816.4
+    },
+    {
+      "texto": "que",
+      "inicio": 816.4,
+      "fim": 816.52
+    },
+    {
+      "texto": "nunca",
+      "inicio": 816.52,
+      "fim": 816.8
+    },
+    {
+      "texto": "mais",
+      "inicio": 816.8,
+      "fim": 817.14
+    },
+    {
+      "texto": "podiam",
+      "inicio": 817.14,
+      "fim": 817.46
+    },
+    {
+      "texto": "enfrentar",
+      "inicio": 817.46,
+      "fim": 817.9
+    },
+    {
+      "texto": "Aníbal",
+      "inicio": 817.9,
+      "fim": 818.28
+    },
+    {
+      "texto": "em",
+      "inicio": 818.28,
+      "fim": 818.46
+    },
+    {
+      "texto": "campo",
+      "inicio": 818.46,
+      "fim": 818.64
+    },
+    {
+      "texto": "aberto.",
+      "inicio": 818.64,
+      "fim": 819.0
+    },
+    {
+      "texto": "Mudaram",
+      "inicio": 819.48,
+      "fim": 819.9
+    },
+    {
+      "texto": "radicalmente",
+      "inicio": 819.9,
+      "fim": 820.58
+    },
+    {
+      "texto": "a",
+      "inicio": 820.58,
+      "fim": 820.72
+    },
+    {
+      "texto": "sua",
+      "inicio": 820.72,
+      "fim": 820.8
+    },
+    {
+      "texto": "estratégia",
+      "inicio": 820.8,
+      "fim": 821.28
+    },
+    {
+      "texto": "militar.",
+      "inicio": 821.28,
+      "fim": 821.58
+    },
+    {
+      "texto": "A",
+      "inicio": 821.58,
+      "fim": 822.34
+    },
+    {
+      "texto": "nova",
+      "inicio": 822.34,
+      "fim": 822.56
+    },
+    {
+      "texto": "doutrina",
+      "inicio": 822.56,
+      "fim": 822.96
+    },
+    {
+      "texto": "romana",
+      "inicio": 822.96,
+      "fim": 823.4
+    },
+    {
+      "texto": "focou-se",
+      "inicio": 823.4,
+      "fim": 823.9
+    },
+    {
+      "texto": "em",
+      "inicio": 823.9,
+      "fim": 824.04
+    },
+    {
+      "texto": "evitar",
+      "inicio": 824.04,
+      "fim": 824.36
+    },
+    {
+      "texto": "combates",
+      "inicio": 824.36,
+      "fim": 824.84
+    },
+    {
+      "texto": "decisivos.",
+      "inicio": 824.84,
+      "fim": 825.4
+    },
+    {
+      "texto": "Em",
+      "inicio": 825.8,
+      "fim": 825.96
+    },
+    {
+      "texto": "vez",
+      "inicio": 825.96,
+      "fim": 826.12
+    },
+    {
+      "texto": "disso,",
+      "inicio": 826.12,
+      "fim": 826.38
+    },
+    {
+      "texto": "passaram",
+      "inicio": 826.64,
+      "fim": 827.02
+    },
+    {
+      "texto": "a",
+      "inicio": 827.02,
+      "fim": 827.14
+    },
+    {
+      "texto": "desgastar",
+      "inicio": 827.14,
+      "fim": 827.62
+    },
+    {
+      "texto": "lentamente",
+      "inicio": 827.62,
+      "fim": 828.16
+    },
+    {
+      "texto": "o",
+      "inicio": 828.16,
+      "fim": 828.32
+    },
+    {
+      "texto": "exército",
+      "inicio": 828.32,
+      "fim": 828.68
+    },
+    {
+      "texto": "cartaginês.",
+      "inicio": 828.68,
+      "fim": 829.32
+    },
+    {
+      "texto": "Anos",
+      "inicio": 829.8,
+      "fim": 830.18
+    },
+    {
+      "texto": "mais",
+      "inicio": 830.18,
+      "fim": 830.32
+    },
+    {
+      "texto": "tarde,",
+      "inicio": 830.32,
+      "fim": 830.62
+    },
+    {
+      "texto": "emergiu",
+      "inicio": 830.84,
+      "fim": 831.28
+    },
+    {
+      "texto": "um",
+      "inicio": 831.28,
+      "fim": 831.46
+    },
+    {
+      "texto": "novo",
+      "inicio": 831.46,
+      "fim": 831.72
+    },
+    {
+      "texto": "e",
+      "inicio": 831.72,
+      "fim": 831.94
+    },
+    {
+      "texto": "brilhante",
+      "inicio": 831.94,
+      "fim": 832.32
+    },
+    {
+      "texto": "líder",
+      "inicio": 832.32,
+      "fim": 832.6
+    },
+    {
+      "texto": "romano.",
+      "inicio": 832.6,
+      "fim": 833.02
+    },
+    {
+      "texto": "Cipião",
+      "inicio": 833.52,
+      "fim": 833.8
+    },
+    {
+      "texto": "Africano",
+      "inicio": 833.8,
+      "fim": 834.26
+    },
+    {
+      "texto": "adaptou",
+      "inicio": 834.26,
+      "fim": 834.7
+    },
+    {
+      "texto": "as",
+      "inicio": 834.7,
+      "fim": 834.86
+    },
+    {
+      "texto": "próprias",
+      "inicio": 834.86,
+      "fim": 835.18
+    },
+    {
+      "texto": "táticas",
+      "inicio": 835.18,
+      "fim": 835.52
+    },
+    {
+      "texto": "de",
+      "inicio": 835.52,
+      "fim": 835.72
+    },
+    {
+      "texto": "Aníbal.",
+      "inicio": 835.72,
+      "fim": 836.02
+    },
+    {
+      "texto": "Ele",
+      "inicio": 836.54,
+      "fim": 836.68
+    },
+    {
+      "texto": "levou",
+      "inicio": 836.68,
+      "fim": 836.98
+    },
+    {
+      "texto": "a",
+      "inicio": 836.98,
+      "fim": 837.1
+    },
+    {
+      "texto": "guerra",
+      "inicio": 837.1,
+      "fim": 837.28
+    },
+    {
+      "texto": "diretamente",
+      "inicio": 837.28,
+      "fim": 837.98
+    },
+    {
+      "texto": "para",
+      "inicio": 837.98,
+      "fim": 838.24
+    },
+    {
+      "texto": "o",
+      "inicio": 838.24,
+      "fim": 838.32
+    },
+    {
+      "texto": "território",
+      "inicio": 838.32,
+      "fim": 838.72
+    },
+    {
+      "texto": "de",
+      "inicio": 838.72,
+      "fim": 838.86
+    },
+    {
+      "texto": "Cartago.",
+      "inicio": 838.86,
+      "fim": 839.26
+    },
+    {
+      "texto": "Na",
+      "inicio": 839.74,
+      "fim": 839.92
+    },
+    {
+      "texto": "Batalha",
+      "inicio": 839.92,
+      "fim": 840.22
+    },
+    {
+      "texto": "de",
+      "inicio": 840.22,
+      "fim": 840.36
+    },
+    {
+      "texto": "Zama,",
+      "inicio": 840.36,
+      "fim": 840.62
+    },
+    {
+      "texto": "anos",
+      "inicio": 840.84,
+      "fim": 841.02
+    },
+    {
+      "texto": "depois,",
+      "inicio": 841.02,
+      "fim": 841.3
+    },
+    {
+      "texto": "Cipião",
+      "inicio": 841.84,
+      "fim": 842.04
+    },
+    {
+      "texto": "derrotou",
+      "inicio": 842.04,
+      "fim": 842.46
+    },
+    {
+      "texto": "finalmente",
+      "inicio": 842.46,
+      "fim": 842.82
+    },
+    {
+      "texto": "Aníbal.",
+      "inicio": 842.82,
+      "fim": 843.36
+    },
+    {
+      "texto": "A",
+      "inicio": 843.84,
+      "fim": 843.98
+    },
+    {
+      "texto": "audácia",
+      "inicio": 843.98,
+      "fim": 844.3
+    },
+    {
+      "texto": "cartaginesa",
+      "inicio": 844.3,
+      "fim": 844.98
+    },
+    {
+      "texto": "foi",
+      "inicio": 844.98,
+      "fim": 845.18
+    },
+    {
+      "texto": "esmagada",
+      "inicio": 845.18,
+      "fim": 845.68
+    },
+    {
+      "texto": "pela",
+      "inicio": 845.68,
+      "fim": 845.88
+    },
+    {
+      "texto": "resiliência",
+      "inicio": 845.88,
+      "fim": 846.48
+    },
+    {
+      "texto": "implacável",
+      "inicio": 846.48,
+      "fim": 847.14
+    },
+    {
+      "texto": "de",
+      "inicio": 847.14,
+      "fim": 847.28
+    },
+    {
+      "texto": "Roma.",
+      "inicio": 847.28,
+      "fim": 847.5
+    },
+    {
+      "texto": "Cannas",
+      "inicio": 847.5,
+      "fim": 848.4
+    },
+    {
+      "texto": "provou",
+      "inicio": 848.4,
+      "fim": 848.7
+    },
+    {
+      "texto": "que",
+      "inicio": 848.7,
+      "fim": 848.82
+    },
+    {
+      "texto": "a",
+      "inicio": 848.82,
+      "fim": 848.86
+    },
+    {
+      "texto": "genialidade",
+      "inicio": 848.86,
+      "fim": 849.36
+    },
+    {
+      "texto": "tática",
+      "inicio": 849.36,
+      "fim": 849.78
+    },
+    {
+      "texto": "nem",
+      "inicio": 849.78,
+      "fim": 849.98
+    },
+    {
+      "texto": "sempre",
+      "inicio": 849.98,
+      "fim": 850.28
+    },
+    {
+      "texto": "vence",
+      "inicio": 850.28,
+      "fim": 850.56
+    },
+    {
+      "texto": "guerras",
+      "inicio": 850.56,
+      "fim": 850.86
+    },
+    {
+      "texto": "longas.",
+      "inicio": 850.86,
+      "fim": 851.24
+    },
+    {
+      "texto": "A",
+      "inicio": 851.52,
+      "fim": 851.68
+    },
+    {
+      "texto": "logística",
+      "inicio": 851.68,
+      "fim": 852.22
+    },
+    {
+      "texto": "e",
+      "inicio": 852.22,
+      "fim": 852.3
+    },
+    {
+      "texto": "a",
+      "inicio": 852.3,
+      "fim": 852.36
+    },
+    {
+      "texto": "capacidade",
+      "inicio": 852.36,
+      "fim": 852.88
+    },
+    {
+      "texto": "de",
+      "inicio": 852.88,
+      "fim": 853.02
+    },
+    {
+      "texto": "absorver",
+      "inicio": 853.02,
+      "fim": 853.48
+    },
+    {
+      "texto": "perdas",
+      "inicio": 853.48,
+      "fim": 853.9
+    },
+    {
+      "texto": "decidiram",
+      "inicio": 853.9,
+      "fim": 854.56
+    },
+    {
+      "texto": "o",
+      "inicio": 854.56,
+      "fim": 854.7
+    },
+    {
+      "texto": "império.",
+      "inicio": 854.7,
+      "fim": 855.02
+    },
+    {
+      "texto": "Roma",
+      "inicio": 855.52,
+      "fim": 855.76
+    },
+    {
+      "texto": "ergueu-se",
+      "inicio": 855.76,
+      "fim": 856.2
+    },
+    {
+      "texto": "sobre",
+      "inicio": 856.2,
+      "fim": 856.42
+    },
+    {
+      "texto": "as",
+      "inicio": 856.42,
+      "fim": 856.58
+    },
+    {
+      "texto": "cinzas",
+      "inicio": 856.58,
+      "fim": 856.82
+    },
+    {
+      "texto": "para",
+      "inicio": 856.82,
+      "fim": 857.02
+    },
+    {
+      "texto": "dominar",
+      "inicio": 857.02,
+      "fim": 857.48
+    },
+    {
+      "texto": "o",
+      "inicio": 857.48,
+      "fim": 857.58
+    },
+    {
+      "texto": "mundo",
+      "inicio": 857.58,
+      "fim": 857.78
+    },
+    {
+      "texto": "mediterrâneo.",
+      "inicio": 857.78,
+      "fim": 858.4
+    },
+    {
+      "texto": "Enquanto",
+      "inicio": 858.8,
+      "fim": 859.22
+    },
+    {
+      "texto": "Cartago",
+      "inicio": 859.22,
+      "fim": 859.7
+    },
+    {
+      "texto": "acabou",
+      "inicio": 859.7,
+      "fim": 860.22
+    },
+    {
+      "texto": "completamente",
+      "inicio": 860.22,
+      "fim": 860.86
+    },
+    {
+      "texto": "apagada",
+      "inicio": 860.86,
+      "fim": 861.5
+    },
+    {
+      "texto": "dos",
+      "inicio": 861.5,
+      "fim": 861.64
+    },
+    {
+      "texto": "mapas",
+      "inicio": 861.64,
+      "fim": 861.94
+    },
+    {
+      "texto": "históricos.",
+      "inicio": 861.94,
+      "fim": 862.62
+    },
+    {
+      "texto": "Quer",
+      "inicio": 862.64,
+      "fim": 862.84
+    },
+    {
+      "texto": "perceber",
+      "inicio": 862.84,
+      "fim": 863.22
+    },
+    {
+      "texto": "como",
+      "inicio": 863.22,
+      "fim": 863.5
+    },
+    {
+      "texto": "uma",
+      "inicio": 863.5,
+      "fim": 863.66
+    },
+    {
+      "texto": "única",
+      "inicio": 863.66,
+      "fim": 863.96
+    },
+    {
+      "texto": "falha",
+      "inicio": 863.96,
+      "fim": 864.36
+    },
+    {
+      "texto": "de",
+      "inicio": 864.36,
+      "fim": 864.44
+    },
+    {
+      "texto": "inteligência",
+      "inicio": 864.44,
+      "fim": 864.96
+    },
+    {
+      "texto": "militar",
+      "inicio": 864.96,
+      "fim": 865.3
+    },
+    {
+      "texto": "destruiu",
+      "inicio": 865.3,
+      "fim": 865.86
+    },
+    {
+      "texto": "outro",
+      "inicio": 865.86,
+      "fim": 866.12
+    },
+    {
+      "texto": "grande",
+      "inicio": 866.12,
+      "fim": 866.36
+    },
+    {
+      "texto": "império?",
+      "inicio": 866.36,
+      "fim": 866.8
+    },
+    {
+      "texto": "Veja",
+      "inicio": 867.22,
+      "fim": 867.54
+    },
+    {
+      "texto": "o",
+      "inicio": 867.54,
+      "fim": 867.64
+    },
+    {
+      "texto": "nosso",
+      "inicio": 867.64,
+      "fim": 867.76
+    },
+    {
+      "texto": "próximo",
+      "inicio": 867.76,
+      "fim": 868.06
+    },
+    {
+      "texto": "vídeo.",
+      "inicio": 868.06,
+      "fim": 868.34
+    }
+  ]
+}

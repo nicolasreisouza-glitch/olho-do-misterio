@@ -281,9 +281,9 @@ class Voz:
                 ultimo = f"ritmo impossível ({wpm:.0f} ppm em {dur:.1f}s)"
                 continue
             # ajusta o ritmo para o alvo sem mudar o timbre (rubberband preserva os formantes)
-            tempo = min(1.35, max(1.0, self.cfg.gemini_tts_wpm / wpm))
+            tempo = min(1.35, max(0.9, self.cfg.gemini_tts_wpm / wpm))  # acelera a lenta e abranda a apressada
             filtro = (f"rubberband=tempo={tempo:.3f}:formant=preserved:pitchq=quality:transients=smooth"
-                      if tempo > 1.01 else "anull")
+                      if abs(tempo - 1) > 0.01 else "anull")
             r2 = subprocess.run([self.cfg.ffmpeg, "-y", "-loglevel", "error", "-i", str(limpo), "-af", filtro,
                                  "-ar", "44100", str(saida)], capture_output=True, timeout=300)
             if r2.returncode != 0:  # ffmpeg sem librubberband: atempo (um pouco menos natural, mas funciona)

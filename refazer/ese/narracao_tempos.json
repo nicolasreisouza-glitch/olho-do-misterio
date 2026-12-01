@@ -1,0 +1,10597 @@
+{
+  "audio": "narracao.m4a",
+  "duracao": 796.230998,
+  "provedor": "gemini (Algenib)",
+  "palavras": [
+    {
+      "texto": "Existe",
+      "inicio": 0.0,
+      "fim": 0.884
+    },
+    {
+      "texto": "um",
+      "inicio": 0.884,
+      "fim": 1.053
+    },
+    {
+      "texto": "segredo",
+      "inicio": 1.053,
+      "fim": 1.747
+    },
+    {
+      "texto": "sobre",
+      "inicio": 1.747,
+      "fim": 2.063
+    },
+    {
+      "texto": "a",
+      "inicio": 2.063,
+      "fim": 2.189
+    },
+    {
+      "texto": "velocidade",
+      "inicio": 2.189,
+      "fim": 2.779
+    },
+    {
+      "texto": "da",
+      "inicio": 2.779,
+      "fim": 3.137
+    },
+    {
+      "texto": "Terra",
+      "inicio": 3.137,
+      "fim": 3.537
+    },
+    {
+      "texto": "que",
+      "inicio": 3.537,
+      "fim": 4.042
+    },
+    {
+      "texto": "explica",
+      "inicio": 4.042,
+      "fim": 4.505
+    },
+    {
+      "texto": "por",
+      "inicio": 4.505,
+      "fim": 4.737
+    },
+    {
+      "texto": "que",
+      "inicio": 4.737,
+      "fim": 5.032
+    },
+    {
+      "texto": "você",
+      "inicio": 5.032,
+      "fim": 5.326
+    },
+    {
+      "texto": "não",
+      "inicio": 5.326,
+      "fim": 5.642
+    },
+    {
+      "texto": "sai",
+      "inicio": 5.642,
+      "fim": 6.0
+    },
+    {
+      "texto": "voando",
+      "inicio": 6.0,
+      "fim": 6.421
+    },
+    {
+      "texto": "neste",
+      "inicio": 6.421,
+      "fim": 6.8
+    },
+    {
+      "texto": "momento.",
+      "inicio": 6.8,
+      "fim": 7.158
+    },
+    {
+      "texto": "Você",
+      "inicio": 7.621,
+      "fim": 8.063
+    },
+    {
+      "texto": "está",
+      "inicio": 8.063,
+      "fim": 8.295
+    },
+    {
+      "texto": "sentado",
+      "inicio": 8.295,
+      "fim": 8.737
+    },
+    {
+      "texto": "agora",
+      "inicio": 8.737,
+      "fim": 8.968
+    },
+    {
+      "texto": "mesmo,",
+      "inicio": 8.968,
+      "fim": 9.453
+    },
+    {
+      "texto": "achando",
+      "inicio": 9.453,
+      "fim": 10.126
+    },
+    {
+      "texto": "que",
+      "inicio": 10.126,
+      "fim": 10.295
+    },
+    {
+      "texto": "está",
+      "inicio": 10.295,
+      "fim": 10.505
+    },
+    {
+      "texto": "parado.",
+      "inicio": 10.505,
+      "fim": 11.011
+    },
+    {
+      "texto": "Apenas",
+      "inicio": 11.263,
+      "fim": 11.726
+    },
+    {
+      "texto": "relaxando",
+      "inicio": 11.726,
+      "fim": 12.526
+    },
+    {
+      "texto": "na",
+      "inicio": 12.526,
+      "fim": 12.674
+    },
+    {
+      "texto": "sua",
+      "inicio": 12.674,
+      "fim": 12.842
+    },
+    {
+      "texto": "cadeira.",
+      "inicio": 12.842,
+      "fim": 13.326
+    },
+    {
+      "texto": "Mas",
+      "inicio": 13.684,
+      "fim": 13.853
+    },
+    {
+      "texto": "a",
+      "inicio": 13.853,
+      "fim": 13.979
+    },
+    {
+      "texto": "verdade",
+      "inicio": 13.979,
+      "fim": 14.316
+    },
+    {
+      "texto": "é",
+      "inicio": 14.316,
+      "fim": 14.947
+    },
+    {
+      "texto": "que",
+      "inicio": 14.947,
+      "fim": 15.053
+    },
+    {
+      "texto": "o",
+      "inicio": 15.053,
+      "fim": 15.158
+    },
+    {
+      "texto": "chão",
+      "inicio": 15.158,
+      "fim": 15.368
+    },
+    {
+      "texto": "debaixo",
+      "inicio": 15.368,
+      "fim": 15.853
+    },
+    {
+      "texto": "dos",
+      "inicio": 15.853,
+      "fim": 16.042
+    },
+    {
+      "texto": "seus",
+      "inicio": 16.042,
+      "fim": 16.189
+    },
+    {
+      "texto": "pés",
+      "inicio": 16.189,
+      "fim": 16.653
+    },
+    {
+      "texto": "está",
+      "inicio": 16.653,
+      "fim": 17.284
+    },
+    {
+      "texto": "girando",
+      "inicio": 17.284,
+      "fim": 17.811
+    },
+    {
+      "texto": "a",
+      "inicio": 17.811,
+      "fim": 18.147
+    },
+    {
+      "texto": "mil",
+      "inicio": 18.147,
+      "fim": 18.489
+    },
+    {
+      "texto": "e",
+      "inicio": 18.489,
+      "fim": 18.832
+    },
+    {
+      "texto": "seiscentos",
+      "inicio": 18.832,
+      "fim": 19.174
+    },
+    {
+      "texto": "quilômetros",
+      "inicio": 19.174,
+      "fim": 19.516
+    },
+    {
+      "texto": "por",
+      "inicio": 19.516,
+      "fim": 20.147
+    },
+    {
+      "texto": "hora.",
+      "inicio": 20.147,
+      "fim": 20.4
+    },
+    {
+      "texto": "Isso",
+      "inicio": 20.8,
+      "fim": 21.221
+    },
+    {
+      "texto": "é",
+      "inicio": 21.221,
+      "fim": 21.705
+    },
+    {
+      "texto": "mais",
+      "inicio": 21.705,
+      "fim": 21.958
+    },
+    {
+      "texto": "rápido",
+      "inicio": 21.958,
+      "fim": 22.442
+    },
+    {
+      "texto": "do",
+      "inicio": 22.442,
+      "fim": 22.653
+    },
+    {
+      "texto": "que",
+      "inicio": 22.653,
+      "fim": 22.8
+    },
+    {
+      "texto": "um",
+      "inicio": 22.8,
+      "fim": 22.947
+    },
+    {
+      "texto": "avião",
+      "inicio": 22.947,
+      "fim": 23.263
+    },
+    {
+      "texto": "comercial",
+      "inicio": 23.263,
+      "fim": 24.0
+    },
+    {
+      "texto": "de",
+      "inicio": 24.0,
+      "fim": 24.232
+    },
+    {
+      "texto": "passageiros.",
+      "inicio": 24.232,
+      "fim": 24.842
+    },
+    {
+      "texto": "A",
+      "inicio": 24.842,
+      "fim": 25.579
+    },
+    {
+      "texto": "única",
+      "inicio": 25.579,
+      "fim": 25.853
+    },
+    {
+      "texto": "razão",
+      "inicio": 25.853,
+      "fim": 26.337
+    },
+    {
+      "texto": "pela",
+      "inicio": 26.337,
+      "fim": 26.568
+    },
+    {
+      "texto": "qual",
+      "inicio": 26.568,
+      "fim": 26.8
+    },
+    {
+      "texto": "você",
+      "inicio": 26.8,
+      "fim": 27.137
+    },
+    {
+      "texto": "não",
+      "inicio": 27.137,
+      "fim": 27.347
+    },
+    {
+      "texto": "sente",
+      "inicio": 27.347,
+      "fim": 27.705
+    },
+    {
+      "texto": "nada",
+      "inicio": 27.705,
+      "fim": 28.042
+    },
+    {
+      "texto": "é",
+      "inicio": 28.042,
+      "fim": 28.611
+    },
+    {
+      "texto": "porque",
+      "inicio": 28.611,
+      "fim": 28.884
+    },
+    {
+      "texto": "tudo",
+      "inicio": 28.884,
+      "fim": 29.284
+    },
+    {
+      "texto": "ao",
+      "inicio": 29.284,
+      "fim": 29.516
+    },
+    {
+      "texto": "seu",
+      "inicio": 29.516,
+      "fim": 29.684
+    },
+    {
+      "texto": "redor",
+      "inicio": 29.684,
+      "fim": 30.042
+    },
+    {
+      "texto": "viaja",
+      "inicio": 30.042,
+      "fim": 30.547
+    },
+    {
+      "texto": "na",
+      "inicio": 30.547,
+      "fim": 30.695
+    },
+    {
+      "texto": "mesma",
+      "inicio": 30.695,
+      "fim": 31.011
+    },
+    {
+      "texto": "velocidade.",
+      "inicio": 31.011,
+      "fim": 31.495
+    },
+    {
+      "texto": "O",
+      "inicio": 32.147,
+      "fim": 32.421
+    },
+    {
+      "texto": "ar,",
+      "inicio": 32.421,
+      "fim": 32.589
+    },
+    {
+      "texto": "as",
+      "inicio": 33.032,
+      "fim": 33.116
+    },
+    {
+      "texto": "paredes",
+      "inicio": 33.116,
+      "fim": 33.579
+    },
+    {
+      "texto": "da",
+      "inicio": 33.579,
+      "fim": 33.705
+    },
+    {
+      "texto": "sua",
+      "inicio": 33.705,
+      "fim": 33.874
+    },
+    {
+      "texto": "casa,",
+      "inicio": 33.874,
+      "fim": 34.211
+    },
+    {
+      "texto": "o",
+      "inicio": 34.737,
+      "fim": 34.863
+    },
+    {
+      "texto": "oceano",
+      "inicio": 34.863,
+      "fim": 35.453
+    },
+    {
+      "texto": "e",
+      "inicio": 35.453,
+      "fim": 35.747
+    },
+    {
+      "texto": "o",
+      "inicio": 35.747,
+      "fim": 35.853
+    },
+    {
+      "texto": "chão",
+      "inicio": 35.853,
+      "fim": 36.168
+    },
+    {
+      "texto": "formam",
+      "inicio": 36.168,
+      "fim": 37.032
+    },
+    {
+      "texto": "um",
+      "inicio": 37.032,
+      "fim": 37.263
+    },
+    {
+      "texto": "gigantesco",
+      "inicio": 37.263,
+      "fim": 38.084
+    },
+    {
+      "texto": "carrossel",
+      "inicio": 38.084,
+      "fim": 38.674
+    },
+    {
+      "texto": "invisível.",
+      "inicio": 38.674,
+      "fim": 39.368
+    },
+    {
+      "texto": "A",
+      "inicio": 39.853,
+      "fim": 40.042
+    },
+    {
+      "texto": "física",
+      "inicio": 40.042,
+      "fim": 40.358
+    },
+    {
+      "texto": "chama",
+      "inicio": 40.358,
+      "fim": 41.011
+    },
+    {
+      "texto": "isso",
+      "inicio": 41.011,
+      "fim": 41.347
+    },
+    {
+      "texto": "de",
+      "inicio": 41.347,
+      "fim": 41.579
+    },
+    {
+      "texto": "inércia.",
+      "inicio": 41.579,
+      "fim": 42.358
+    },
+    {
+      "texto": "Nós",
+      "inicio": 42.905,
+      "fim": 43.095
+    },
+    {
+      "texto": "continuamos",
+      "inicio": 43.095,
+      "fim": 43.789
+    },
+    {
+      "texto": "em",
+      "inicio": 43.789,
+      "fim": 44.021
+    },
+    {
+      "texto": "movimento",
+      "inicio": 44.021,
+      "fim": 44.463
+    },
+    {
+      "texto": "porque",
+      "inicio": 44.463,
+      "fim": 45.221
+    },
+    {
+      "texto": "nada",
+      "inicio": 45.221,
+      "fim": 45.579
+    },
+    {
+      "texto": "nos",
+      "inicio": 45.579,
+      "fim": 45.853
+    },
+    {
+      "texto": "diz",
+      "inicio": 45.853,
+      "fim": 46.126
+    },
+    {
+      "texto": "para",
+      "inicio": 46.126,
+      "fim": 46.358
+    },
+    {
+      "texto": "parar.",
+      "inicio": 46.358,
+      "fim": 46.695
+    },
+    {
+      "texto": "A",
+      "inicio": 47.2,
+      "fim": 47.411
+    },
+    {
+      "texto": "atmosfera",
+      "inicio": 47.411,
+      "fim": 48.0
+    },
+    {
+      "texto": "acompanha",
+      "inicio": 48.0,
+      "fim": 48.779
+    },
+    {
+      "texto": "esse",
+      "inicio": 48.779,
+      "fim": 49.011
+    },
+    {
+      "texto": "ritmo",
+      "inicio": 49.011,
+      "fim": 49.389
+    },
+    {
+      "texto": "frenético",
+      "inicio": 49.389,
+      "fim": 50.105
+    },
+    {
+      "texto": "sem",
+      "inicio": 50.105,
+      "fim": 50.8
+    },
+    {
+      "texto": "perder",
+      "inicio": 50.8,
+      "fim": 51.242
+    },
+    {
+      "texto": "o",
+      "inicio": 51.242,
+      "fim": 51.389
+    },
+    {
+      "texto": "fôlego.",
+      "inicio": 51.389,
+      "fim": 51.832
+    },
+    {
+      "texto": "Mas",
+      "inicio": 51.832,
+      "fim": 52.484
+    },
+    {
+      "texto": "pense",
+      "inicio": 52.484,
+      "fim": 52.842
+    },
+    {
+      "texto": "por",
+      "inicio": 52.842,
+      "fim": 53.116
+    },
+    {
+      "texto": "um",
+      "inicio": 53.116,
+      "fim": 53.242
+    },
+    {
+      "texto": "segundo",
+      "inicio": 53.242,
+      "fim": 53.663
+    },
+    {
+      "texto": "no",
+      "inicio": 53.663,
+      "fim": 54.147
+    },
+    {
+      "texto": "que",
+      "inicio": 54.147,
+      "fim": 54.253
+    },
+    {
+      "texto": "acontece",
+      "inicio": 54.253,
+      "fim": 54.716
+    },
+    {
+      "texto": "quando",
+      "inicio": 54.716,
+      "fim": 55.074
+    },
+    {
+      "texto": "um",
+      "inicio": 55.074,
+      "fim": 55.263
+    },
+    {
+      "texto": "carro",
+      "inicio": 55.263,
+      "fim": 55.6
+    },
+    {
+      "texto": "freia",
+      "inicio": 55.6,
+      "fim": 56.084
+    },
+    {
+      "texto": "de",
+      "inicio": 56.084,
+      "fim": 56.253
+    },
+    {
+      "texto": "repente.",
+      "inicio": 56.253,
+      "fim": 56.589
+    },
+    {
+      "texto": "Todos",
+      "inicio": 57.263,
+      "fim": 57.558
+    },
+    {
+      "texto": "os",
+      "inicio": 57.558,
+      "fim": 57.874
+    },
+    {
+      "texto": "corpos",
+      "inicio": 57.874,
+      "fim": 58.253
+    },
+    {
+      "texto": "dentro",
+      "inicio": 58.253,
+      "fim": 58.568
+    },
+    {
+      "texto": "do",
+      "inicio": 58.568,
+      "fim": 58.8
+    },
+    {
+      "texto": "veículo",
+      "inicio": 58.8,
+      "fim": 59.221
+    },
+    {
+      "texto": "são",
+      "inicio": 59.221,
+      "fim": 59.747
+    },
+    {
+      "texto": "arremessados",
+      "inicio": 59.747,
+      "fim": 60.505
+    },
+    {
+      "texto": "para",
+      "inicio": 60.505,
+      "fim": 60.779
+    },
+    {
+      "texto": "a",
+      "inicio": 60.779,
+      "fim": 60.832
+    },
+    {
+      "texto": "frente.",
+      "inicio": 60.779,
+      "fim": 61.137
+    },
+    {
+      "texto": "As",
+      "inicio": 61.747,
+      "fim": 61.916
+    },
+    {
+      "texto": "leis",
+      "inicio": 61.916,
+      "fim": 62.168
+    },
+    {
+      "texto": "da",
+      "inicio": 62.168,
+      "fim": 62.295
+    },
+    {
+      "texto": "física",
+      "inicio": 62.295,
+      "fim": 62.674
+    },
+    {
+      "texto": "não",
+      "inicio": 62.674,
+      "fim": 63.221
+    },
+    {
+      "texto": "abrem",
+      "inicio": 63.221,
+      "fim": 63.579
+    },
+    {
+      "texto": "exceções",
+      "inicio": 63.579,
+      "fim": 64.126
+    },
+    {
+      "texto": "para",
+      "inicio": 64.126,
+      "fim": 64.358
+    },
+    {
+      "texto": "planetas",
+      "inicio": 64.358,
+      "fim": 64.947
+    },
+    {
+      "texto": "inteiros.",
+      "inicio": 64.947,
+      "fim": 65.389
+    },
+    {
+      "texto": "O",
+      "inicio": 65.937,
+      "fim": 66.084
+    },
+    {
+      "texto": "caos",
+      "inicio": 66.084,
+      "fim": 66.484
+    },
+    {
+      "texto": "físico",
+      "inicio": 66.484,
+      "fim": 66.947
+    },
+    {
+      "texto": "seria",
+      "inicio": 66.947,
+      "fim": 67.284
+    },
+    {
+      "texto": "imediato,",
+      "inicio": 67.284,
+      "fim": 68.147
+    },
+    {
+      "texto": "total",
+      "inicio": 68.463,
+      "fim": 68.884
+    },
+    {
+      "texto": "e",
+      "inicio": 68.884,
+      "fim": 69.432
+    },
+    {
+      "texto": "absolutamente",
+      "inicio": 69.432,
+      "fim": 70.0
+    },
+    {
+      "texto": "implacável.",
+      "inicio": 70.0,
+      "fim": 71.158
+    },
+    {
+      "texto": "Nenhuma",
+      "inicio": 71.642,
+      "fim": 72.084
+    },
+    {
+      "texto": "estrutura",
+      "inicio": 72.084,
+      "fim": 72.653
+    },
+    {
+      "texto": "na",
+      "inicio": 72.653,
+      "fim": 72.821
+    },
+    {
+      "texto": "Terra",
+      "inicio": 72.821,
+      "fim": 73.179
+    },
+    {
+      "texto": "foi",
+      "inicio": 73.179,
+      "fim": 73.453
+    },
+    {
+      "texto": "projetada",
+      "inicio": 73.453,
+      "fim": 74.105
+    },
+    {
+      "texto": "para",
+      "inicio": 74.105,
+      "fim": 74.337
+    },
+    {
+      "texto": "suportar",
+      "inicio": 74.337,
+      "fim": 74.968
+    },
+    {
+      "texto": "esse",
+      "inicio": 74.968,
+      "fim": 75.179
+    },
+    {
+      "texto": "tipo",
+      "inicio": 75.179,
+      "fim": 75.495
+    },
+    {
+      "texto": "de",
+      "inicio": 75.495,
+      "fim": 75.621
+    },
+    {
+      "texto": "impacto.",
+      "inicio": 75.621,
+      "fim": 76.0
+    },
+    {
+      "texto": "Mas",
+      "inicio": 76.632,
+      "fim": 76.947
+    },
+    {
+      "texto": "o",
+      "inicio": 76.947,
+      "fim": 77.053
+    },
+    {
+      "texto": "que",
+      "inicio": 77.053,
+      "fim": 77.137
+    },
+    {
+      "texto": "acontece",
+      "inicio": 77.137,
+      "fim": 77.642
+    },
+    {
+      "texto": "se",
+      "inicio": 77.642,
+      "fim": 78.211
+    },
+    {
+      "texto": "esse",
+      "inicio": 78.211,
+      "fim": 78.4
+    },
+    {
+      "texto": "relógio",
+      "inicio": 78.4,
+      "fim": 78.905
+    },
+    {
+      "texto": "invisível",
+      "inicio": 78.905,
+      "fim": 79.558
+    },
+    {
+      "texto": "parar",
+      "inicio": 79.558,
+      "fim": 80.0
+    },
+    {
+      "texto": "por",
+      "inicio": 80.0,
+      "fim": 80.274
+    },
+    {
+      "texto": "apenas",
+      "inicio": 80.274,
+      "fim": 80.632
+    },
+    {
+      "texto": "um",
+      "inicio": 80.632,
+      "fim": 80.947
+    },
+    {
+      "texto": "segundo?",
+      "inicio": 80.947,
+      "fim": 81.432
+    },
+    {
+      "texto": "Acordas",
+      "inicio": 81.432,
+      "fim": 82.547
+    },
+    {
+      "texto": "numa",
+      "inicio": 82.547,
+      "fim": 82.716
+    },
+    {
+      "texto": "segunda-feira",
+      "inicio": 82.716,
+      "fim": 83.558
+    },
+    {
+      "texto": "e",
+      "inicio": 83.558,
+      "fim": 84.063
+    },
+    {
+      "texto": "o",
+      "inicio": 84.063,
+      "fim": 84.147
+    },
+    {
+      "texto": "planeta",
+      "inicio": 84.147,
+      "fim": 84.4
+    },
+    {
+      "texto": "simplesmente",
+      "inicio": 84.4,
+      "fim": 85.263
+    },
+    {
+      "texto": "para.",
+      "inicio": 85.263,
+      "fim": 85.768
+    },
+    {
+      "texto": "O",
+      "inicio": 86.253,
+      "fim": 86.463
+    },
+    {
+      "texto": "despertador",
+      "inicio": 86.463,
+      "fim": 86.989
+    },
+    {
+      "texto": "toca",
+      "inicio": 86.989,
+      "fim": 87.368
+    },
+    {
+      "texto": "na",
+      "inicio": 87.368,
+      "fim": 87.6
+    },
+    {
+      "texto": "mesa",
+      "inicio": 87.6,
+      "fim": 87.853
+    },
+    {
+      "texto": "de",
+      "inicio": 87.853,
+      "fim": 88.021
+    },
+    {
+      "texto": "cabeceira.",
+      "inicio": 88.021,
+      "fim": 88.589
+    },
+    {
+      "texto": "Mas",
+      "inicio": 88.926,
+      "fim": 89.242
+    },
+    {
+      "texto": "tu",
+      "inicio": 89.242,
+      "fim": 89.495
+    },
+    {
+      "texto": "e",
+      "inicio": 89.495,
+      "fim": 89.768
+    },
+    {
+      "texto": "o",
+      "inicio": 89.768,
+      "fim": 89.832
+    },
+    {
+      "texto": "despertador",
+      "inicio": 89.832,
+      "fim": 90.4
+    },
+    {
+      "texto": "continuam",
+      "inicio": 90.4,
+      "fim": 91.389
+    },
+    {
+      "texto": "a",
+      "inicio": 91.389,
+      "fim": 91.516
+    },
+    {
+      "texto": "mover-se.",
+      "inicio": 91.516,
+      "fim": 92.0
+    },
+    {
+      "texto": "Esta",
+      "inicio": 92.695,
+      "fim": 93.074
+    },
+    {
+      "texto": "é",
+      "inicio": 93.074,
+      "fim": 93.221
+    },
+    {
+      "texto": "a",
+      "inicio": 93.221,
+      "fim": 93.305
+    },
+    {
+      "texto": "implacável",
+      "inicio": 93.305,
+      "fim": 94.042
+    },
+    {
+      "texto": "lei",
+      "inicio": 94.042,
+      "fim": 94.316
+    },
+    {
+      "texto": "da",
+      "inicio": 94.316,
+      "fim": 94.463
+    },
+    {
+      "texto": "inércia",
+      "inicio": 94.463,
+      "fim": 94.947
+    },
+    {
+      "texto": "de",
+      "inicio": 94.947,
+      "fim": 95.116
+    },
+    {
+      "texto": "Newton",
+      "inicio": 95.116,
+      "fim": 95.432
+    },
+    {
+      "texto": "em",
+      "inicio": 95.432,
+      "fim": 95.684
+    },
+    {
+      "texto": "ação.",
+      "inicio": 95.684,
+      "fim": 96.021
+    },
+    {
+      "texto": "Objetos",
+      "inicio": 96.589,
+      "fim": 97.095
+    },
+    {
+      "texto": "em",
+      "inicio": 97.095,
+      "fim": 97.263
+    },
+    {
+      "texto": "movimento",
+      "inicio": 97.263,
+      "fim": 97.705
+    },
+    {
+      "texto": "continuam",
+      "inicio": 97.705,
+      "fim": 98.695
+    },
+    {
+      "texto": "em",
+      "inicio": 98.695,
+      "fim": 98.863
+    },
+    {
+      "texto": "movimento.",
+      "inicio": 98.863,
+      "fim": 99.347
+    },
+    {
+      "texto": "A",
+      "inicio": 100.063,
+      "fim": 100.274
+    },
+    {
+      "texto": "Terra",
+      "inicio": 100.274,
+      "fim": 100.484
+    },
+    {
+      "texto": "estava",
+      "inicio": 100.484,
+      "fim": 100.821
+    },
+    {
+      "texto": "a",
+      "inicio": 100.821,
+      "fim": 100.968
+    },
+    {
+      "texto": "girar",
+      "inicio": 100.968,
+      "fim": 101.221
+    },
+    {
+      "texto": "a",
+      "inicio": 101.221,
+      "fim": 101.347
+    },
+    {
+      "texto": "cerca",
+      "inicio": 101.347,
+      "fim": 101.558
+    },
+    {
+      "texto": "de",
+      "inicio": 101.558,
+      "fim": 101.789
+    },
+    {
+      "texto": "mil",
+      "inicio": 101.789,
+      "fim": 102.089
+    },
+    {
+      "texto": "e",
+      "inicio": 102.089,
+      "fim": 102.389
+    },
+    {
+      "texto": "seiscentos",
+      "inicio": 102.389,
+      "fim": 102.689
+    },
+    {
+      "texto": "quilómetros",
+      "inicio": 102.689,
+      "fim": 102.989
+    },
+    {
+      "texto": "por",
+      "inicio": 102.989,
+      "fim": 103.6
+    },
+    {
+      "texto": "hora",
+      "inicio": 103.6,
+      "fim": 103.768
+    },
+    {
+      "texto": "no",
+      "inicio": 103.768,
+      "fim": 103.916
+    },
+    {
+      "texto": "equador.",
+      "inicio": 103.916,
+      "fim": 104.232
+    },
+    {
+      "texto": "De",
+      "inicio": 104.842,
+      "fim": 105.011
+    },
+    {
+      "texto": "repente,",
+      "inicio": 105.011,
+      "fim": 105.389
+    },
+    {
+      "texto": "a",
+      "inicio": 105.832,
+      "fim": 105.916
+    },
+    {
+      "texto": "crosta",
+      "inicio": 105.916,
+      "fim": 106.189
+    },
+    {
+      "texto": "terrestre",
+      "inicio": 106.189,
+      "fim": 106.8
+    },
+    {
+      "texto": "trava",
+      "inicio": 106.8,
+      "fim": 107.221
+    },
+    {
+      "texto": "de",
+      "inicio": 107.221,
+      "fim": 107.432
+    },
+    {
+      "texto": "imediato.",
+      "inicio": 107.432,
+      "fim": 107.979
+    },
+    {
+      "texto": "Mas",
+      "inicio": 107.979,
+      "fim": 108.653
+    },
+    {
+      "texto": "a",
+      "inicio": 108.653,
+      "fim": 108.842
+    },
+    {
+      "texto": "atmosfera,",
+      "inicio": 108.842,
+      "fim": 109.432
+    },
+    {
+      "texto": "os",
+      "inicio": 109.747,
+      "fim": 109.937
+    },
+    {
+      "texto": "oceanos",
+      "inicio": 109.937,
+      "fim": 110.505
+    },
+    {
+      "texto": "e",
+      "inicio": 110.505,
+      "fim": 110.737
+    },
+    {
+      "texto": "tu",
+      "inicio": 110.737,
+      "fim": 110.947
+    },
+    {
+      "texto": "não",
+      "inicio": 110.947,
+      "fim": 111.453
+    },
+    {
+      "texto": "estão",
+      "inicio": 111.453,
+      "fim": 111.684
+    },
+    {
+      "texto": "presos",
+      "inicio": 111.684,
+      "fim": 112.126
+    },
+    {
+      "texto": "ao",
+      "inicio": 112.126,
+      "fim": 112.295
+    },
+    {
+      "texto": "bedrock.",
+      "inicio": 112.295,
+      "fim": 112.716
+    },
+    {
+      "texto": "Continuas",
+      "inicio": 113.137,
+      "fim": 113.853
+    },
+    {
+      "texto": "a",
+      "inicio": 113.853,
+      "fim": 114.0
+    },
+    {
+      "texto": "ser",
+      "inicio": 114.0,
+      "fim": 114.126
+    },
+    {
+      "texto": "lançado",
+      "inicio": 114.126,
+      "fim": 114.695
+    },
+    {
+      "texto": "para",
+      "inicio": 114.695,
+      "fim": 114.905
+    },
+    {
+      "texto": "a",
+      "inicio": 114.905,
+      "fim": 114.958
+    },
+    {
+      "texto": "frente",
+      "inicio": 114.905,
+      "fim": 115.284
+    },
+    {
+      "texto": "à",
+      "inicio": 115.284,
+      "fim": 115.6
+    },
+    {
+      "texto": "mesma",
+      "inicio": 115.6,
+      "fim": 115.937
+    },
+    {
+      "texto": "velocidade.",
+      "inicio": 115.937,
+      "fim": 116.484
+    },
+    {
+      "texto": "Tudo",
+      "inicio": 117.263,
+      "fim": 117.453
+    },
+    {
+      "texto": "o",
+      "inicio": 117.453,
+      "fim": 117.684
+    },
+    {
+      "texto": "que",
+      "inicio": 117.684,
+      "fim": 117.726
+    },
+    {
+      "texto": "não",
+      "inicio": 117.726,
+      "fim": 117.832
+    },
+    {
+      "texto": "está",
+      "inicio": 117.832,
+      "fim": 118.084
+    },
+    {
+      "texto": "firmemente",
+      "inicio": 118.084,
+      "fim": 118.695
+    },
+    {
+      "texto": "ancorado",
+      "inicio": 118.695,
+      "fim": 119.284
+    },
+    {
+      "texto": "à",
+      "inicio": 119.284,
+      "fim": 119.432
+    },
+    {
+      "texto": "rocha",
+      "inicio": 119.432,
+      "fim": 119.705
+    },
+    {
+      "texto": "profunda",
+      "inicio": 119.705,
+      "fim": 120.253
+    },
+    {
+      "texto": "é",
+      "inicio": 120.253,
+      "fim": 120.589
+    },
+    {
+      "texto": "catapultado.",
+      "inicio": 120.589,
+      "fim": 121.389
+    },
+    {
+      "texto": "Carros,",
+      "inicio": 121.958,
+      "fim": 122.463
+    },
+    {
+      "texto": "edifícios",
+      "inicio": 122.674,
+      "fim": 123.137
+    },
+    {
+      "texto": "e",
+      "inicio": 123.137,
+      "fim": 123.474
+    },
+    {
+      "texto": "estradas",
+      "inicio": 123.474,
+      "fim": 123.916
+    },
+    {
+      "texto": "viram",
+      "inicio": 123.916,
+      "fim": 124.611
+    },
+    {
+      "texto": "destroços",
+      "inicio": 124.611,
+      "fim": 125.221
+    },
+    {
+      "texto": "num",
+      "inicio": 125.221,
+      "fim": 125.432
+    },
+    {
+      "texto": "microssegundo.",
+      "inicio": 125.432,
+      "fim": 126.084
+    },
+    {
+      "texto": "A",
+      "inicio": 126.716,
+      "fim": 126.905
+    },
+    {
+      "texto": "física",
+      "inicio": 126.905,
+      "fim": 127.221
+    },
+    {
+      "texto": "não",
+      "inicio": 127.221,
+      "fim": 127.832
+    },
+    {
+      "texto": "negocia",
+      "inicio": 127.832,
+      "fim": 128.379
+    },
+    {
+      "texto": "com",
+      "inicio": 128.379,
+      "fim": 128.568
+    },
+    {
+      "texto": "a",
+      "inicio": 128.568,
+      "fim": 128.653
+    },
+    {
+      "texto": "biologia",
+      "inicio": 128.653,
+      "fim": 129.053
+    },
+    {
+      "texto": "humana.",
+      "inicio": 129.053,
+      "fim": 129.516
+    },
+    {
+      "texto": "O",
+      "inicio": 130.063,
+      "fim": 130.147
+    },
+    {
+      "texto": "corpo",
+      "inicio": 130.147,
+      "fim": 130.379
+    },
+    {
+      "texto": "humano",
+      "inicio": 130.379,
+      "fim": 130.716
+    },
+    {
+      "texto": "torna-se",
+      "inicio": 130.716,
+      "fim": 131.284
+    },
+    {
+      "texto": "num",
+      "inicio": 131.284,
+      "fim": 131.389
+    },
+    {
+      "texto": "projétil",
+      "inicio": 131.389,
+      "fim": 131.958
+    },
+    {
+      "texto": "supersónico.",
+      "inicio": 131.958,
+      "fim": 132.8
+    },
+    {
+      "texto": "Mesmo",
+      "inicio": 133.263,
+      "fim": 133.684
+    },
+    {
+      "texto": "nas",
+      "inicio": 133.684,
+      "fim": 133.832
+    },
+    {
+      "texto": "latitudes",
+      "inicio": 133.832,
+      "fim": 134.232
+    },
+    {
+      "texto": "médias,",
+      "inicio": 134.232,
+      "fim": 134.821
+    },
+    {
+      "texto": "a",
+      "inicio": 135.179,
+      "fim": 135.2
+    },
+    {
+      "texto": "velocidade",
+      "inicio": 135.2,
+      "fim": 135.621
+    },
+    {
+      "texto": "ainda",
+      "inicio": 135.621,
+      "fim": 136.063
+    },
+    {
+      "texto": "seria",
+      "inicio": 136.063,
+      "fim": 136.379
+    },
+    {
+      "texto": "avassaladora.",
+      "inicio": 136.379,
+      "fim": 136.737
+    },
+    {
+      "texto": "Cerca",
+      "inicio": 136.737,
+      "fim": 137.979
+    },
+    {
+      "texto": "de",
+      "inicio": 137.979,
+      "fim": 138.147
+    },
+    {
+      "texto": "mil",
+      "inicio": 138.147,
+      "fim": 138.363
+    },
+    {
+      "texto": "e",
+      "inicio": 138.363,
+      "fim": 138.579
+    },
+    {
+      "texto": "cem",
+      "inicio": 138.579,
+      "fim": 138.795
+    },
+    {
+      "texto": "quilómetros",
+      "inicio": 138.795,
+      "fim": 139.011
+    },
+    {
+      "texto": "por",
+      "inicio": 139.011,
+      "fim": 139.537
+    },
+    {
+      "texto": "hora",
+      "inicio": 139.537,
+      "fim": 139.726
+    },
+    {
+      "texto": "na",
+      "inicio": 139.726,
+      "fim": 139.853
+    },
+    {
+      "texto": "Europa.",
+      "inicio": 139.853,
+      "fim": 140.147
+    },
+    {
+      "texto": "Nenhuma",
+      "inicio": 140.674,
+      "fim": 141.221
+    },
+    {
+      "texto": "muralha",
+      "inicio": 141.221,
+      "fim": 141.663
+    },
+    {
+      "texto": "sobrevive",
+      "inicio": 141.663,
+      "fim": 142.189
+    },
+    {
+      "texto": "a",
+      "inicio": 142.189,
+      "fim": 142.316
+    },
+    {
+      "texto": "este",
+      "inicio": 142.316,
+      "fim": 142.484
+    },
+    {
+      "texto": "impacto",
+      "inicio": 142.484,
+      "fim": 142.8
+    },
+    {
+      "texto": "cinético.",
+      "inicio": 142.8,
+      "fim": 143.389
+    },
+    {
+      "texto": "A",
+      "inicio": 143.895,
+      "fim": 144.147
+    },
+    {
+      "texto": "crosta",
+      "inicio": 144.147,
+      "fim": 144.4
+    },
+    {
+      "texto": "para,",
+      "inicio": 144.4,
+      "fim": 144.779
+    },
+    {
+      "texto": "mas",
+      "inicio": 145.158,
+      "fim": 145.284
+    },
+    {
+      "texto": "a",
+      "inicio": 145.284,
+      "fim": 145.432
+    },
+    {
+      "texto": "atmosfera",
+      "inicio": 145.432,
+      "fim": 145.874
+    },
+    {
+      "texto": "gigante",
+      "inicio": 145.874,
+      "fim": 146.442
+    },
+    {
+      "texto": "decide",
+      "inicio": 146.442,
+      "fim": 146.842
+    },
+    {
+      "texto": "continuar",
+      "inicio": 146.842,
+      "fim": 147.495
+    },
+    {
+      "texto": "a",
+      "inicio": 147.495,
+      "fim": 147.663
+    },
+    {
+      "texto": "soprar.",
+      "inicio": 147.663,
+      "fim": 147.979
+    },
+    {
+      "texto": "Ventos",
+      "inicio": 148.632,
+      "fim": 148.989
+    },
+    {
+      "texto": "com",
+      "inicio": 148.989,
+      "fim": 149.158
+    },
+    {
+      "texto": "a",
+      "inicio": 149.158,
+      "fim": 149.221
+    },
+    {
+      "texto": "força",
+      "inicio": 149.221,
+      "fim": 149.474
+    },
+    {
+      "texto": "de",
+      "inicio": 149.474,
+      "fim": 149.663
+    },
+    {
+      "texto": "uma",
+      "inicio": 149.663,
+      "fim": 149.789
+    },
+    {
+      "texto": "bomba",
+      "inicio": 149.789,
+      "fim": 150.084
+    },
+    {
+      "texto": "atómica",
+      "inicio": 150.084,
+      "fim": 150.653
+    },
+    {
+      "texto": "raspam",
+      "inicio": 150.653,
+      "fim": 151.2
+    },
+    {
+      "texto": "a",
+      "inicio": 151.2,
+      "fim": 151.326
+    },
+    {
+      "texto": "superfície.",
+      "inicio": 151.326,
+      "fim": 151.874
+    },
+    {
+      "texto": "Florestas",
+      "inicio": 152.379,
+      "fim": 152.863
+    },
+    {
+      "texto": "inteiras",
+      "inicio": 152.863,
+      "fim": 153.368
+    },
+    {
+      "texto": "são",
+      "inicio": 153.368,
+      "fim": 153.579
+    },
+    {
+      "texto": "arrancadas",
+      "inicio": 153.579,
+      "fim": 154.063
+    },
+    {
+      "texto": "pelas",
+      "inicio": 154.063,
+      "fim": 154.463
+    },
+    {
+      "texto": "raízes",
+      "inicio": 154.463,
+      "fim": 154.884
+    },
+    {
+      "texto": "num",
+      "inicio": 154.884,
+      "fim": 155.074
+    },
+    {
+      "texto": "piscar",
+      "inicio": 155.074,
+      "fim": 155.516
+    },
+    {
+      "texto": "de",
+      "inicio": 155.516,
+      "fim": 155.663
+    },
+    {
+      "texto": "olhos.",
+      "inicio": 155.663,
+      "fim": 155.874
+    },
+    {
+      "texto": "O",
+      "inicio": 156.568,
+      "fim": 156.695
+    },
+    {
+      "texto": "solo",
+      "inicio": 156.695,
+      "fim": 156.968
+    },
+    {
+      "texto": "é",
+      "inicio": 156.968,
+      "fim": 157.074
+    },
+    {
+      "texto": "completamente",
+      "inicio": 157.074,
+      "fim": 157.6
+    },
+    {
+      "texto": "despojado",
+      "inicio": 157.6,
+      "fim": 158.421
+    },
+    {
+      "texto": "de",
+      "inicio": 158.421,
+      "fim": 158.568
+    },
+    {
+      "texto": "qualquer",
+      "inicio": 158.568,
+      "fim": 158.737
+    },
+    {
+      "texto": "vida.",
+      "inicio": 158.737,
+      "fim": 159.179
+    },
+    {
+      "texto": "E",
+      "inicio": 159.789,
+      "fim": 159.979
+    },
+    {
+      "texto": "ainda",
+      "inicio": 159.979,
+      "fim": 160.168
+    },
+    {
+      "texto": "falta",
+      "inicio": 160.168,
+      "fim": 160.484
+    },
+    {
+      "texto": "o",
+      "inicio": 160.484,
+      "fim": 160.653
+    },
+    {
+      "texto": "elemento",
+      "inicio": 160.653,
+      "fim": 160.947
+    },
+    {
+      "texto": "mais",
+      "inicio": 160.947,
+      "fim": 161.305
+    },
+    {
+      "texto": "pesado",
+      "inicio": 161.305,
+      "fim": 161.789
+    },
+    {
+      "texto": "de",
+      "inicio": 161.789,
+      "fim": 161.958
+    },
+    {
+      "texto": "todos.",
+      "inicio": 161.958,
+      "fim": 162.168
+    },
+    {
+      "texto": "Os",
+      "inicio": 162.821,
+      "fim": 163.032
+    },
+    {
+      "texto": "oceanos",
+      "inicio": 163.032,
+      "fim": 163.516
+    },
+    {
+      "texto": "cobrem",
+      "inicio": 163.516,
+      "fim": 163.895
+    },
+    {
+      "texto": "setenta",
+      "inicio": 163.895,
+      "fim": 164.114
+    },
+    {
+      "texto": "e",
+      "inicio": 164.114,
+      "fim": 164.333
+    },
+    {
+      "texto": "um",
+      "inicio": 164.333,
+      "fim": 164.552
+    },
+    {
+      "texto": "por",
+      "inicio": 164.552,
+      "fim": 164.771
+    },
+    {
+      "texto": "cento",
+      "inicio": 164.771,
+      "fim": 164.989
+    },
+    {
+      "texto": "do",
+      "inicio": 164.989,
+      "fim": 165.284
+    },
+    {
+      "texto": "planeta.",
+      "inicio": 165.284,
+      "fim": 165.558
+    },
+    {
+      "texto": "E",
+      "inicio": 166.147,
+      "fim": 166.421
+    },
+    {
+      "texto": "eles",
+      "inicio": 166.421,
+      "fim": 166.589
+    },
+    {
+      "texto": "também",
+      "inicio": 166.589,
+      "fim": 166.947
+    },
+    {
+      "texto": "não",
+      "inicio": 166.947,
+      "fim": 167.095
+    },
+    {
+      "texto": "querem",
+      "inicio": 167.095,
+      "fim": 167.389
+    },
+    {
+      "texto": "parar.",
+      "inicio": 167.389,
+      "fim": 167.642
+    },
+    {
+      "texto": "Como",
+      "inicio": 167.642,
+      "fim": 168.358
+    },
+    {
+      "texto": "é",
+      "inicio": 168.358,
+      "fim": 168.526
+    },
+    {
+      "texto": "que",
+      "inicio": 168.526,
+      "fim": 168.653
+    },
+    {
+      "texto": "os",
+      "inicio": 168.653,
+      "fim": 168.821
+    },
+    {
+      "texto": "oceanos",
+      "inicio": 168.821,
+      "fim": 169.326
+    },
+    {
+      "texto": "sobrevivem",
+      "inicio": 169.326,
+      "fim": 170.021
+    },
+    {
+      "texto": "a",
+      "inicio": 170.021,
+      "fim": 170.126
+    },
+    {
+      "texto": "esta",
+      "inicio": 170.126,
+      "fim": 170.358
+    },
+    {
+      "texto": "paragem?",
+      "inicio": 170.358,
+      "fim": 170.779
+    },
+    {
+      "texto": "Eles",
+      "inicio": 171.263,
+      "fim": 171.474
+    },
+    {
+      "texto": "não",
+      "inicio": 171.474,
+      "fim": 171.642
+    },
+    {
+      "texto": "sobrevivem.",
+      "inicio": 171.642,
+      "fim": 172.253
+    },
+    {
+      "texto": "Eles",
+      "inicio": 172.568,
+      "fim": 172.758
+    },
+    {
+      "texto": "continuam",
+      "inicio": 172.758,
+      "fim": 173.411
+    },
+    {
+      "texto": "a",
+      "inicio": 173.411,
+      "fim": 173.579
+    },
+    {
+      "texto": "mover-se",
+      "inicio": 173.579,
+      "fim": 173.937
+    },
+    {
+      "texto": "para",
+      "inicio": 173.937,
+      "fim": 174.211
+    },
+    {
+      "texto": "leste",
+      "inicio": 174.211,
+      "fim": 174.653
+    },
+    {
+      "texto": "a",
+      "inicio": 174.653,
+      "fim": 174.926
+    },
+    {
+      "texto": "mil",
+      "inicio": 174.926,
+      "fim": 175.242
+    },
+    {
+      "texto": "e",
+      "inicio": 175.242,
+      "fim": 175.558
+    },
+    {
+      "texto": "seiscentos",
+      "inicio": 175.558,
+      "fim": 175.874
+    },
+    {
+      "texto": "quilómetros",
+      "inicio": 175.874,
+      "fim": 176.189
+    },
+    {
+      "texto": "por",
+      "inicio": 176.189,
+      "fim": 176.8
+    },
+    {
+      "texto": "hora.",
+      "inicio": 176.8,
+      "fim": 177.011
+    },
+    {
+      "texto": "Megatsunamis",
+      "inicio": 177.663,
+      "fim": 178.358
+    },
+    {
+      "texto": "gigantescos",
+      "inicio": 178.358,
+      "fim": 179.095
+    },
+    {
+      "texto": "cruzariam",
+      "inicio": 179.095,
+      "fim": 179.726
+    },
+    {
+      "texto": "os",
+      "inicio": 179.726,
+      "fim": 179.853
+    },
+    {
+      "texto": "continentes",
+      "inicio": 179.853,
+      "fim": 180.379
+    },
+    {
+      "texto": "instantaneamente,",
+      "inicio": 180.379,
+      "fim": 181.495
+    },
+    {
+      "texto": "arrasando",
+      "inicio": 181.747,
+      "fim": 182.232
+    },
+    {
+      "texto": "tudo",
+      "inicio": 182.232,
+      "fim": 182.526
+    },
+    {
+      "texto": "à",
+      "inicio": 182.526,
+      "fim": 182.737
+    },
+    {
+      "texto": "sua",
+      "inicio": 182.737,
+      "fim": 182.884
+    },
+    {
+      "texto": "passagem.",
+      "inicio": 182.884,
+      "fim": 183.495
+    },
+    {
+      "texto": "Imagina",
+      "inicio": 183.937,
+      "fim": 184.421
+    },
+    {
+      "texto": "uma",
+      "inicio": 184.421,
+      "fim": 184.568
+    },
+    {
+      "texto": "muralha",
+      "inicio": 184.568,
+      "fim": 184.947
+    },
+    {
+      "texto": "de",
+      "inicio": 184.947,
+      "fim": 185.095
+    },
+    {
+      "texto": "água",
+      "inicio": 185.095,
+      "fim": 185.368
+    },
+    {
+      "texto": "com",
+      "inicio": 185.368,
+      "fim": 185.579
+    },
+    {
+      "texto": "quilómetros",
+      "inicio": 185.579,
+      "fim": 186.232
+    },
+    {
+      "texto": "de",
+      "inicio": 186.232,
+      "fim": 186.421
+    },
+    {
+      "texto": "altura",
+      "inicio": 186.421,
+      "fim": 186.779
+    },
+    {
+      "texto": "a",
+      "inicio": 186.779,
+      "fim": 186.947
+    },
+    {
+      "texto": "avançar",
+      "inicio": 186.947,
+      "fim": 187.389
+    },
+    {
+      "texto": "pela",
+      "inicio": 187.389,
+      "fim": 187.621
+    },
+    {
+      "texto": "terra",
+      "inicio": 187.621,
+      "fim": 187.916
+    },
+    {
+      "texto": "dentro.",
+      "inicio": 187.916,
+      "fim": 188.295
+    },
+    {
+      "texto": "Cidades",
+      "inicio": 188.842,
+      "fim": 189.2
+    },
+    {
+      "texto": "inteiras",
+      "inicio": 189.2,
+      "fim": 189.789
+    },
+    {
+      "texto": "deixam",
+      "inicio": 189.789,
+      "fim": 190.211
+    },
+    {
+      "texto": "de",
+      "inicio": 190.211,
+      "fim": 190.358
+    },
+    {
+      "texto": "existir",
+      "inicio": 190.358,
+      "fim": 190.842
+    },
+    {
+      "texto": "num",
+      "inicio": 190.842,
+      "fim": 191.032
+    },
+    {
+      "texto": "segundo.",
+      "inicio": 191.032,
+      "fim": 191.474
+    },
+    {
+      "texto": "Edifícios",
+      "inicio": 192.126,
+      "fim": 192.463
+    },
+    {
+      "texto": "de",
+      "inicio": 192.463,
+      "fim": 192.674
+    },
+    {
+      "texto": "betão",
+      "inicio": 192.674,
+      "fim": 193.011
+    },
+    {
+      "texto": "desintegram-se",
+      "inicio": 193.011,
+      "fim": 193.874
+    },
+    {
+      "texto": "como",
+      "inicio": 193.874,
+      "fim": 194.084
+    },
+    {
+      "texto": "se",
+      "inicio": 194.084,
+      "fim": 194.232
+    },
+    {
+      "texto": "fossem",
+      "inicio": 194.232,
+      "fim": 194.632
+    },
+    {
+      "texto": "feitos",
+      "inicio": 194.632,
+      "fim": 194.905
+    },
+    {
+      "texto": "de",
+      "inicio": 194.905,
+      "fim": 195.116
+    },
+    {
+      "texto": "açúcar.",
+      "inicio": 195.116,
+      "fim": 195.537
+    },
+    {
+      "texto": "A",
+      "inicio": 195.537,
+      "fim": 195.874
+    },
+    {
+      "texto": "energia",
+      "inicio": 195.874,
+      "fim": 196.526
+    },
+    {
+      "texto": "cinética",
+      "inicio": 196.526,
+      "fim": 197.095
+    },
+    {
+      "texto": "acumulada",
+      "inicio": 197.095,
+      "fim": 197.726
+    },
+    {
+      "texto": "é",
+      "inicio": 197.726,
+      "fim": 197.853
+    },
+    {
+      "texto": "simplesmente",
+      "inicio": 197.853,
+      "fim": 198.253
+    },
+    {
+      "texto": "devastadora",
+      "inicio": 198.253,
+      "fim": 199.242
+    },
+    {
+      "texto": "para",
+      "inicio": 199.242,
+      "fim": 199.495
+    },
+    {
+      "texto": "a",
+      "inicio": 199.495,
+      "fim": 199.642
+    },
+    {
+      "texto": "crosta",
+      "inicio": 199.642,
+      "fim": 199.853
+    },
+    {
+      "texto": "terrestre.",
+      "inicio": 199.853,
+      "fim": 200.484
+    },
+    {
+      "texto": "Nas",
+      "inicio": 200.968,
+      "fim": 201.137
+    },
+    {
+      "texto": "zonas",
+      "inicio": 201.137,
+      "fim": 201.389
+    },
+    {
+      "texto": "equatoriais,",
+      "inicio": 201.389,
+      "fim": 202.147
+    },
+    {
+      "texto": "a",
+      "inicio": 202.442,
+      "fim": 202.484
+    },
+    {
+      "texto": "crosta",
+      "inicio": 202.484,
+      "fim": 202.737
+    },
+    {
+      "texto": "terrestre",
+      "inicio": 202.737,
+      "fim": 203.326
+    },
+    {
+      "texto": "seria",
+      "inicio": 203.326,
+      "fim": 203.558
+    },
+    {
+      "texto": "literalmente",
+      "inicio": 203.558,
+      "fim": 204.253
+    },
+    {
+      "texto": "destruída",
+      "inicio": 204.253,
+      "fim": 204.863
+    },
+    {
+      "texto": "pelo",
+      "inicio": 204.863,
+      "fim": 205.095
+    },
+    {
+      "texto": "atrito",
+      "inicio": 205.095,
+      "fim": 205.453
+    },
+    {
+      "texto": "e",
+      "inicio": 205.453,
+      "fim": 205.705
+    },
+    {
+      "texto": "pela",
+      "inicio": 205.705,
+      "fim": 205.937
+    },
+    {
+      "texto": "força",
+      "inicio": 205.937,
+      "fim": 206.211
+    },
+    {
+      "texto": "do",
+      "inicio": 206.211,
+      "fim": 206.358
+    },
+    {
+      "texto": "impacto.",
+      "inicio": 206.358,
+      "fim": 206.716
+    },
+    {
+      "texto": "O",
+      "inicio": 207.305,
+      "fim": 207.411
+    },
+    {
+      "texto": "chão",
+      "inicio": 207.411,
+      "fim": 207.621
+    },
+    {
+      "texto": "rasga-se.",
+      "inicio": 207.621,
+      "fim": 208.253
+    },
+    {
+      "texto": "Placas",
+      "inicio": 208.653,
+      "fim": 208.842
+    },
+    {
+      "texto": "tectónicas",
+      "inicio": 208.842,
+      "fim": 209.453
+    },
+    {
+      "texto": "inteiras",
+      "inicio": 209.453,
+      "fim": 210.0
+    },
+    {
+      "texto": "colidem",
+      "inicio": 210.0,
+      "fim": 210.484
+    },
+    {
+      "texto": "umas",
+      "inicio": 210.484,
+      "fim": 210.716
+    },
+    {
+      "texto": "contra",
+      "inicio": 210.716,
+      "fim": 211.011
+    },
+    {
+      "texto": "as",
+      "inicio": 211.011,
+      "fim": 211.2
+    },
+    {
+      "texto": "outras",
+      "inicio": 211.2,
+      "fim": 211.368
+    },
+    {
+      "texto": "sem",
+      "inicio": 211.368,
+      "fim": 211.705
+    },
+    {
+      "texto": "aviso",
+      "inicio": 211.705,
+      "fim": 212.021
+    },
+    {
+      "texto": "prévio.",
+      "inicio": 212.021,
+      "fim": 212.505
+    },
+    {
+      "texto": "Terramotos",
+      "inicio": 212.968,
+      "fim": 213.516
+    },
+    {
+      "texto": "de",
+      "inicio": 213.516,
+      "fim": 213.642
+    },
+    {
+      "texto": "magnitude",
+      "inicio": 213.642,
+      "fim": 214.0
+    },
+    {
+      "texto": "nunca",
+      "inicio": 214.0,
+      "fim": 214.442
+    },
+    {
+      "texto": "antes",
+      "inicio": 214.442,
+      "fim": 214.905
+    },
+    {
+      "texto": "vista",
+      "inicio": 214.905,
+      "fim": 215.284
+    },
+    {
+      "texto": "rasgam",
+      "inicio": 215.284,
+      "fim": 215.768
+    },
+    {
+      "texto": "os",
+      "inicio": 215.768,
+      "fim": 215.916
+    },
+    {
+      "texto": "continentes",
+      "inicio": 215.916,
+      "fim": 216.463
+    },
+    {
+      "texto": "de",
+      "inicio": 216.463,
+      "fim": 216.674
+    },
+    {
+      "texto": "norte",
+      "inicio": 216.674,
+      "fim": 216.926
+    },
+    {
+      "texto": "a",
+      "inicio": 216.926,
+      "fim": 217.137
+    },
+    {
+      "texto": "sul.",
+      "inicio": 217.137,
+      "fim": 217.347
+    },
+    {
+      "texto": "Tudo",
+      "inicio": 217.768,
+      "fim": 217.979
+    },
+    {
+      "texto": "o",
+      "inicio": 217.979,
+      "fim": 218.211
+    },
+    {
+      "texto": "que",
+      "inicio": 218.211,
+      "fim": 218.253
+    },
+    {
+      "texto": "está",
+      "inicio": 218.253,
+      "fim": 218.463
+    },
+    {
+      "texto": "solto",
+      "inicio": 218.463,
+      "fim": 218.842
+    },
+    {
+      "texto": "na",
+      "inicio": 218.842,
+      "fim": 218.989
+    },
+    {
+      "texto": "superfície",
+      "inicio": 218.989,
+      "fim": 219.537
+    },
+    {
+      "texto": "ganha",
+      "inicio": 219.537,
+      "fim": 219.874
+    },
+    {
+      "texto": "asas",
+      "inicio": 219.874,
+      "fim": 220.295
+    },
+    {
+      "texto": "e",
+      "inicio": 220.295,
+      "fim": 220.484
+    },
+    {
+      "texto": "transforma-se",
+      "inicio": 220.484,
+      "fim": 221.116
+    },
+    {
+      "texto": "num",
+      "inicio": 221.116,
+      "fim": 221.242
+    },
+    {
+      "texto": "projétil",
+      "inicio": 221.242,
+      "fim": 221.895
+    },
+    {
+      "texto": "mortal.",
+      "inicio": 221.895,
+      "fim": 222.211
+    },
+    {
+      "texto": "Carros,",
+      "inicio": 222.211,
+      "fim": 223.263
+    },
+    {
+      "texto": "árvores",
+      "inicio": 223.495,
+      "fim": 223.811
+    },
+    {
+      "texto": "e",
+      "inicio": 223.811,
+      "fim": 224.105
+    },
+    {
+      "texto": "estradas",
+      "inicio": 224.105,
+      "fim": 224.463
+    },
+    {
+      "texto": "inteiras",
+      "inicio": 224.463,
+      "fim": 225.032
+    },
+    {
+      "texto": "são",
+      "inicio": 225.032,
+      "fim": 225.221
+    },
+    {
+      "texto": "arremessados",
+      "inicio": 225.221,
+      "fim": 225.853
+    },
+    {
+      "texto": "a",
+      "inicio": 225.853,
+      "fim": 226.021
+    },
+    {
+      "texto": "velocidades",
+      "inicio": 226.021,
+      "fim": 226.589
+    },
+    {
+      "texto": "supersónicas.",
+      "inicio": 226.589,
+      "fim": 227.389
+    },
+    {
+      "texto": "Nenhum",
+      "inicio": 227.853,
+      "fim": 228.295
+    },
+    {
+      "texto": "abrigo",
+      "inicio": 228.295,
+      "fim": 228.653
+    },
+    {
+      "texto": "subterrâneo",
+      "inicio": 228.653,
+      "fim": 229.242
+    },
+    {
+      "texto": "consegue",
+      "inicio": 229.242,
+      "fim": 229.579
+    },
+    {
+      "texto": "salvar",
+      "inicio": 229.579,
+      "fim": 229.916
+    },
+    {
+      "texto": "quem",
+      "inicio": 229.916,
+      "fim": 230.232
+    },
+    {
+      "texto": "quer",
+      "inicio": 230.232,
+      "fim": 230.442
+    },
+    {
+      "texto": "que",
+      "inicio": 230.442,
+      "fim": 230.589
+    },
+    {
+      "texto": "seja",
+      "inicio": 230.589,
+      "fim": 230.863
+    },
+    {
+      "texto": "desta",
+      "inicio": 230.863,
+      "fim": 231.137
+    },
+    {
+      "texto": "violência",
+      "inicio": 231.137,
+      "fim": 231.663
+    },
+    {
+      "texto": "mecânica",
+      "inicio": 231.663,
+      "fim": 232.232
+    },
+    {
+      "texto": "absoluta.",
+      "inicio": 232.232,
+      "fim": 232.884
+    },
+    {
+      "texto": "A",
+      "inicio": 233.284,
+      "fim": 233.411
+    },
+    {
+      "texto": "física",
+      "inicio": 233.411,
+      "fim": 233.705
+    },
+    {
+      "texto": "não",
+      "inicio": 233.705,
+      "fim": 234.0
+    },
+    {
+      "texto": "negoceia.",
+      "inicio": 234.0,
+      "fim": 234.463
+    },
+    {
+      "texto": "A",
+      "inicio": 234.905,
+      "fim": 235.011
+    },
+    {
+      "texto": "inércia",
+      "inicio": 235.011,
+      "fim": 235.368
+    },
+    {
+      "texto": "cobra",
+      "inicio": 235.368,
+      "fim": 235.642
+    },
+    {
+      "texto": "o",
+      "inicio": 235.642,
+      "fim": 235.811
+    },
+    {
+      "texto": "seu",
+      "inicio": 235.811,
+      "fim": 235.853
+    },
+    {
+      "texto": "preço",
+      "inicio": 235.853,
+      "fim": 236.147
+    },
+    {
+      "texto": "de",
+      "inicio": 236.147,
+      "fim": 236.337
+    },
+    {
+      "texto": "imediato",
+      "inicio": 236.337,
+      "fim": 236.947
+    },
+    {
+      "texto": "e",
+      "inicio": 236.947,
+      "fim": 237.221
+    },
+    {
+      "texto": "sem",
+      "inicio": 237.221,
+      "fim": 237.432
+    },
+    {
+      "texto": "piedade.",
+      "inicio": 237.432,
+      "fim": 237.937
+    },
+    {
+      "texto": "E",
+      "inicio": 238.358,
+      "fim": 238.505
+    },
+    {
+      "texto": "para",
+      "inicio": 238.505,
+      "fim": 238.695
+    },
+    {
+      "texto": "onde",
+      "inicio": 238.695,
+      "fim": 238.884
+    },
+    {
+      "texto": "vai",
+      "inicio": 238.884,
+      "fim": 239.116
+    },
+    {
+      "texto": "o",
+      "inicio": 239.116,
+      "fim": 239.284
+    },
+    {
+      "texto": "ar",
+      "inicio": 239.284,
+      "fim": 239.411
+    },
+    {
+      "texto": "que",
+      "inicio": 239.411,
+      "fim": 239.516
+    },
+    {
+      "texto": "respiramos?",
+      "inicio": 239.516,
+      "fim": 240.0
+    },
+    {
+      "texto": "E",
+      "inicio": 240.674,
+      "fim": 240.779
+    },
+    {
+      "texto": "para",
+      "inicio": 240.779,
+      "fim": 240.968
+    },
+    {
+      "texto": "onde",
+      "inicio": 240.968,
+      "fim": 241.2
+    },
+    {
+      "texto": "vai",
+      "inicio": 241.2,
+      "fim": 241.432
+    },
+    {
+      "texto": "o",
+      "inicio": 241.432,
+      "fim": 241.579
+    },
+    {
+      "texto": "ar",
+      "inicio": 241.579,
+      "fim": 241.705
+    },
+    {
+      "texto": "que",
+      "inicio": 241.705,
+      "fim": 241.789
+    },
+    {
+      "texto": "respiramos?",
+      "inicio": 241.789,
+      "fim": 242.295
+    },
+    {
+      "texto": "A",
+      "inicio": 242.863,
+      "fim": 243.011
+    },
+    {
+      "texto": "atmosfera",
+      "inicio": 243.011,
+      "fim": 243.474
+    },
+    {
+      "texto": "não",
+      "inicio": 243.474,
+      "fim": 243.684
+    },
+    {
+      "texto": "pára",
+      "inicio": 243.684,
+      "fim": 243.937
+    },
+    {
+      "texto": "só",
+      "inicio": 243.937,
+      "fim": 244.147
+    },
+    {
+      "texto": "porque",
+      "inicio": 244.147,
+      "fim": 244.379
+    },
+    {
+      "texto": "o",
+      "inicio": 244.379,
+      "fim": 244.484
+    },
+    {
+      "texto": "chão",
+      "inicio": 244.484,
+      "fim": 244.695
+    },
+    {
+      "texto": "decidiu",
+      "inicio": 244.695,
+      "fim": 245.095
+    },
+    {
+      "texto": "parar.",
+      "inicio": 245.095,
+      "fim": 245.305
+    },
+    {
+      "texto": "A",
+      "inicio": 245.747,
+      "fim": 245.853
+    },
+    {
+      "texto": "física",
+      "inicio": 245.853,
+      "fim": 246.105
+    },
+    {
+      "texto": "diz",
+      "inicio": 246.105,
+      "fim": 246.358
+    },
+    {
+      "texto": "que",
+      "inicio": 246.358,
+      "fim": 246.505
+    },
+    {
+      "texto": "a",
+      "inicio": 246.505,
+      "fim": 246.589
+    },
+    {
+      "texto": "atmosfera",
+      "inicio": 246.589,
+      "fim": 247.011
+    },
+    {
+      "texto": "continuaria",
+      "inicio": 247.011,
+      "fim": 247.558
+    },
+    {
+      "texto": "em",
+      "inicio": 247.558,
+      "fim": 247.747
+    },
+    {
+      "texto": "movimento",
+      "inicio": 247.747,
+      "fim": 248.063
+    },
+    {
+      "texto": "a",
+      "inicio": 248.063,
+      "fim": 248.316
+    },
+    {
+      "texto": "toda",
+      "inicio": 248.316,
+      "fim": 248.526
+    },
+    {
+      "texto": "a",
+      "inicio": 248.526,
+      "fim": 248.716
+    },
+    {
+      "texto": "velocidade",
+      "inicio": 248.716,
+      "fim": 249.095
+    },
+    {
+      "texto": "original.",
+      "inicio": 249.095,
+      "fim": 249.642
+    },
+    {
+      "texto": "Isto",
+      "inicio": 249.642,
+      "fim": 250.379
+    },
+    {
+      "texto": "transforma",
+      "inicio": 250.379,
+      "fim": 250.884
+    },
+    {
+      "texto": "o",
+      "inicio": 250.884,
+      "fim": 251.011
+    },
+    {
+      "texto": "vento",
+      "inicio": 251.011,
+      "fim": 251.242
+    },
+    {
+      "texto": "atmosférico",
+      "inicio": 251.242,
+      "fim": 251.853
+    },
+    {
+      "texto": "numa",
+      "inicio": 251.853,
+      "fim": 252.021
+    },
+    {
+      "texto": "onda",
+      "inicio": 252.021,
+      "fim": 252.337
+    },
+    {
+      "texto": "de",
+      "inicio": 252.337,
+      "fim": 252.505
+    },
+    {
+      "texto": "choque",
+      "inicio": 252.505,
+      "fim": 252.8
+    },
+    {
+      "texto": "supersónica.",
+      "inicio": 252.8,
+      "fim": 253.537
+    },
+    {
+      "texto": "Um",
+      "inicio": 253.853,
+      "fim": 253.979
+    },
+    {
+      "texto": "vento",
+      "inicio": 253.979,
+      "fim": 254.232
+    },
+    {
+      "texto": "brutal",
+      "inicio": 254.232,
+      "fim": 254.589
+    },
+    {
+      "texto": "que",
+      "inicio": 254.589,
+      "fim": 254.8
+    },
+    {
+      "texto": "raspa",
+      "inicio": 254.8,
+      "fim": 255.179
+    },
+    {
+      "texto": "literalmente",
+      "inicio": 255.179,
+      "fim": 255.789
+    },
+    {
+      "texto": "a",
+      "inicio": 255.789,
+      "fim": 255.937
+    },
+    {
+      "texto": "superfície",
+      "inicio": 255.937,
+      "fim": 256.421
+    },
+    {
+      "texto": "do",
+      "inicio": 256.421,
+      "fim": 256.547
+    },
+    {
+      "texto": "planeta.",
+      "inicio": 256.547,
+      "fim": 256.779
+    },
+    {
+      "texto": "Ventos",
+      "inicio": 257.411,
+      "fim": 257.789
+    },
+    {
+      "texto": "de",
+      "inicio": 257.789,
+      "fim": 257.937
+    },
+    {
+      "texto": "mil",
+      "inicio": 257.937,
+      "fim": 258.184
+    },
+    {
+      "texto": "e",
+      "inicio": 258.184,
+      "fim": 258.432
+    },
+    {
+      "texto": "seiscentos",
+      "inicio": 258.432,
+      "fim": 258.679
+    },
+    {
+      "texto": "quilómetros",
+      "inicio": 258.679,
+      "fim": 258.926
+    },
+    {
+      "texto": "por",
+      "inicio": 258.926,
+      "fim": 259.432
+    },
+    {
+      "texto": "hora",
+      "inicio": 259.432,
+      "fim": 259.621
+    },
+    {
+      "texto": "destroem",
+      "inicio": 259.621,
+      "fim": 260.126
+    },
+    {
+      "texto": "qualquer",
+      "inicio": 260.126,
+      "fim": 260.442
+    },
+    {
+      "texto": "estrutura",
+      "inicio": 260.442,
+      "fim": 260.989
+    },
+    {
+      "texto": "erguida",
+      "inicio": 260.989,
+      "fim": 261.389
+    },
+    {
+      "texto": "pelo",
+      "inicio": 261.389,
+      "fim": 261.621
+    },
+    {
+      "texto": "homem.",
+      "inicio": 261.621,
+      "fim": 261.874
+    },
+    {
+      "texto": "Prédios",
+      "inicio": 262.316,
+      "fim": 262.611
+    },
+    {
+      "texto": "inteiros",
+      "inicio": 262.611,
+      "fim": 263.053
+    },
+    {
+      "texto": "transformam-se",
+      "inicio": 263.053,
+      "fim": 263.768
+    },
+    {
+      "texto": "em",
+      "inicio": 263.768,
+      "fim": 263.895
+    },
+    {
+      "texto": "pó",
+      "inicio": 263.895,
+      "fim": 264.084
+    },
+    {
+      "texto": "num",
+      "inicio": 264.084,
+      "fim": 264.232
+    },
+    {
+      "texto": "segundo.",
+      "inicio": 264.232,
+      "fim": 264.526
+    },
+    {
+      "texto": "As",
+      "inicio": 265.137,
+      "fim": 265.326
+    },
+    {
+      "texto": "árvores",
+      "inicio": 265.326,
+      "fim": 265.6
+    },
+    {
+      "texto": "são",
+      "inicio": 265.6,
+      "fim": 265.811
+    },
+    {
+      "texto": "arrancadas",
+      "inicio": 265.811,
+      "fim": 266.295
+    },
+    {
+      "texto": "pela",
+      "inicio": 266.295,
+      "fim": 266.526
+    },
+    {
+      "texto": "raiz",
+      "inicio": 266.526,
+      "fim": 266.905
+    },
+    {
+      "texto": "como",
+      "inicio": 266.905,
+      "fim": 267.095
+    },
+    {
+      "texto": "se",
+      "inicio": 267.095,
+      "fim": 267.242
+    },
+    {
+      "texto": "fossem",
+      "inicio": 267.242,
+      "fim": 267.6
+    },
+    {
+      "texto": "simples",
+      "inicio": 267.6,
+      "fim": 267.895
+    },
+    {
+      "texto": "palitos.",
+      "inicio": 267.895,
+      "fim": 268.337
+    },
+    {
+      "texto": "Até",
+      "inicio": 268.842,
+      "fim": 269.095
+    },
+    {
+      "texto": "o",
+      "inicio": 269.095,
+      "fim": 269.221
+    },
+    {
+      "texto": "solo",
+      "inicio": 269.221,
+      "fim": 269.495
+    },
+    {
+      "texto": "começa",
+      "inicio": 269.495,
+      "fim": 269.811
+    },
+    {
+      "texto": "a",
+      "inicio": 269.811,
+      "fim": 270.021
+    },
+    {
+      "texto": "ser",
+      "inicio": 270.021,
+      "fim": 270.189
+    },
+    {
+      "texto": "erodido",
+      "inicio": 270.189,
+      "fim": 270.611
+    },
+    {
+      "texto": "por",
+      "inicio": 270.611,
+      "fim": 270.821
+    },
+    {
+      "texto": "esta",
+      "inicio": 270.821,
+      "fim": 270.989
+    },
+    {
+      "texto": "força",
+      "inicio": 270.989,
+      "fim": 271.263
+    },
+    {
+      "texto": "invisível",
+      "inicio": 271.263,
+      "fim": 271.916
+    },
+    {
+      "texto": "e",
+      "inicio": 271.916,
+      "fim": 272.042
+    },
+    {
+      "texto": "colossal.",
+      "inicio": 272.042,
+      "fim": 272.505
+    },
+    {
+      "texto": "Nenhum",
+      "inicio": 272.947,
+      "fim": 273.263
+    },
+    {
+      "texto": "abrigo",
+      "inicio": 273.263,
+      "fim": 273.579
+    },
+    {
+      "texto": "subterrâneo",
+      "inicio": 273.579,
+      "fim": 274.147
+    },
+    {
+      "texto": "consegue",
+      "inicio": 274.147,
+      "fim": 274.463
+    },
+    {
+      "texto": "salvar",
+      "inicio": 274.463,
+      "fim": 274.821
+    },
+    {
+      "texto": "quem",
+      "inicio": 274.821,
+      "fim": 275.116
+    },
+    {
+      "texto": "quer",
+      "inicio": 275.116,
+      "fim": 275.326
+    },
+    {
+      "texto": "que",
+      "inicio": 275.326,
+      "fim": 275.474
+    },
+    {
+      "texto": "seja",
+      "inicio": 275.474,
+      "fim": 275.705
+    },
+    {
+      "texto": "desta",
+      "inicio": 275.705,
+      "fim": 275.979
+    },
+    {
+      "texto": "violência",
+      "inicio": 275.979,
+      "fim": 276.526
+    },
+    {
+      "texto": "mecânica",
+      "inicio": 276.526,
+      "fim": 277.053
+    },
+    {
+      "texto": "absoluta.",
+      "inicio": 277.053,
+      "fim": 277.684
+    },
+    {
+      "texto": "A",
+      "inicio": 278.021,
+      "fim": 278.126
+    },
+    {
+      "texto": "física",
+      "inicio": 278.126,
+      "fim": 278.4
+    },
+    {
+      "texto": "não",
+      "inicio": 278.4,
+      "fim": 278.632
+    },
+    {
+      "texto": "negoceia",
+      "inicio": 278.632,
+      "fim": 279.095
+    },
+    {
+      "texto": "com",
+      "inicio": 279.095,
+      "fim": 279.284
+    },
+    {
+      "texto": "a",
+      "inicio": 279.284,
+      "fim": 279.368
+    },
+    {
+      "texto": "nossa",
+      "inicio": 279.368,
+      "fim": 279.516
+    },
+    {
+      "texto": "existência.",
+      "inicio": 279.516,
+      "fim": 280.063
+    },
+    {
+      "texto": "A",
+      "inicio": 280.063,
+      "fim": 280.505
+    },
+    {
+      "texto": "inércia",
+      "inicio": 280.505,
+      "fim": 280.863
+    },
+    {
+      "texto": "cobra",
+      "inicio": 280.863,
+      "fim": 281.137
+    },
+    {
+      "texto": "o",
+      "inicio": 281.137,
+      "fim": 281.242
+    },
+    {
+      "texto": "seu",
+      "inicio": 281.242,
+      "fim": 281.326
+    },
+    {
+      "texto": "preço",
+      "inicio": 281.326,
+      "fim": 281.579
+    },
+    {
+      "texto": "de",
+      "inicio": 281.579,
+      "fim": 281.768
+    },
+    {
+      "texto": "imediato",
+      "inicio": 281.768,
+      "fim": 282.337
+    },
+    {
+      "texto": "e",
+      "inicio": 282.337,
+      "fim": 282.611
+    },
+    {
+      "texto": "sem",
+      "inicio": 282.611,
+      "fim": 282.758
+    },
+    {
+      "texto": "piedade.",
+      "inicio": 282.758,
+      "fim": 283.284
+    },
+    {
+      "texto": "Mas",
+      "inicio": 283.684,
+      "fim": 283.958
+    },
+    {
+      "texto": "a",
+      "inicio": 283.958,
+      "fim": 284.168
+    },
+    {
+      "texto": "atmosfera",
+      "inicio": 284.168,
+      "fim": 284.632
+    },
+    {
+      "texto": "não",
+      "inicio": 284.632,
+      "fim": 284.863
+    },
+    {
+      "texto": "é",
+      "inicio": 284.863,
+      "fim": 284.989
+    },
+    {
+      "texto": "o",
+      "inicio": 284.989,
+      "fim": 285.095
+    },
+    {
+      "texto": "único",
+      "inicio": 285.095,
+      "fim": 285.305
+    },
+    {
+      "texto": "problema",
+      "inicio": 285.305,
+      "fim": 285.663
+    },
+    {
+      "texto": "escondido",
+      "inicio": 285.663,
+      "fim": 286.211
+    },
+    {
+      "texto": "nesta",
+      "inicio": 286.211,
+      "fim": 286.484
+    },
+    {
+      "texto": "equação",
+      "inicio": 286.484,
+      "fim": 286.842
+    },
+    {
+      "texto": "mortal.",
+      "inicio": 286.842,
+      "fim": 287.2
+    },
+    {
+      "texto": "Se",
+      "inicio": 287.579,
+      "fim": 287.811
+    },
+    {
+      "texto": "sobrevivemos",
+      "inicio": 287.811,
+      "fim": 288.463
+    },
+    {
+      "texto": "ao",
+      "inicio": 288.463,
+      "fim": 288.568
+    },
+    {
+      "texto": "impacto",
+      "inicio": 288.568,
+      "fim": 288.863
+    },
+    {
+      "texto": "e",
+      "inicio": 288.863,
+      "fim": 289.074
+    },
+    {
+      "texto": "ao",
+      "inicio": 289.074,
+      "fim": 289.179
+    },
+    {
+      "texto": "vento,",
+      "inicio": 289.179,
+      "fim": 289.537
+    },
+    {
+      "texto": "o",
+      "inicio": 289.663,
+      "fim": 289.747
+    },
+    {
+      "texto": "que",
+      "inicio": 289.747,
+      "fim": 289.811
+    },
+    {
+      "texto": "acontece",
+      "inicio": 289.811,
+      "fim": 290.189
+    },
+    {
+      "texto": "a",
+      "inicio": 290.189,
+      "fim": 290.379
+    },
+    {
+      "texto": "seguir?",
+      "inicio": 290.379,
+      "fim": 290.568
+    },
+    {
+      "texto": "Será",
+      "inicio": 291.116,
+      "fim": 291.326
+    },
+    {
+      "texto": "que",
+      "inicio": 291.326,
+      "fim": 291.495
+    },
+    {
+      "texto": "a",
+      "inicio": 291.495,
+      "fim": 291.558
+    },
+    {
+      "texto": "biologia",
+      "inicio": 291.558,
+      "fim": 291.979
+    },
+    {
+      "texto": "consegue",
+      "inicio": 291.979,
+      "fim": 292.358
+    },
+    {
+      "texto": "resistir",
+      "inicio": 292.358,
+      "fim": 292.989
+    },
+    {
+      "texto": "a",
+      "inicio": 292.989,
+      "fim": 293.074
+    },
+    {
+      "texto": "esta",
+      "inicio": 293.074,
+      "fim": 293.221
+    },
+    {
+      "texto": "força?",
+      "inicio": 293.221,
+      "fim": 293.558
+    },
+    {
+      "texto": "Mas",
+      "inicio": 294.063,
+      "fim": 294.274
+    },
+    {
+      "texto": "a",
+      "inicio": 294.274,
+      "fim": 294.4
+    },
+    {
+      "texto": "destruição",
+      "inicio": 294.4,
+      "fim": 294.842
+    },
+    {
+      "texto": "não",
+      "inicio": 294.842,
+      "fim": 295.053
+    },
+    {
+      "texto": "vem",
+      "inicio": 295.053,
+      "fim": 295.221
+    },
+    {
+      "texto": "só",
+      "inicio": 295.221,
+      "fim": 295.411
+    },
+    {
+      "texto": "de",
+      "inicio": 295.411,
+      "fim": 295.537
+    },
+    {
+      "texto": "cima.",
+      "inicio": 295.537,
+      "fim": 295.789
+    },
+    {
+      "texto": "O",
+      "inicio": 296.147,
+      "fim": 296.274
+    },
+    {
+      "texto": "verdadeiro",
+      "inicio": 296.274,
+      "fim": 296.737
+    },
+    {
+      "texto": "golpe",
+      "inicio": 296.737,
+      "fim": 296.968
+    },
+    {
+      "texto": "final",
+      "inicio": 296.968,
+      "fim": 297.284
+    },
+    {
+      "texto": "está",
+      "inicio": 297.284,
+      "fim": 297.516
+    },
+    {
+      "texto": "muito",
+      "inicio": 297.516,
+      "fim": 297.789
+    },
+    {
+      "texto": "abaixo",
+      "inicio": 297.789,
+      "fim": 298.211
+    },
+    {
+      "texto": "dos",
+      "inicio": 298.211,
+      "fim": 298.379
+    },
+    {
+      "texto": "teus",
+      "inicio": 298.379,
+      "fim": 298.568
+    },
+    {
+      "texto": "pés.",
+      "inicio": 298.568,
+      "fim": 298.779
+    },
+    {
+      "texto": "Lembras-te",
+      "inicio": 299.263,
+      "fim": 299.642
+    },
+    {
+      "texto": "do",
+      "inicio": 299.642,
+      "fim": 299.789
+    },
+    {
+      "texto": "núcleo",
+      "inicio": 299.789,
+      "fim": 300.126
+    },
+    {
+      "texto": "da",
+      "inicio": 300.126,
+      "fim": 300.232
+    },
+    {
+      "texto": "Terra?",
+      "inicio": 300.232,
+      "fim": 300.484
+    },
+    {
+      "texto": "Aquela",
+      "inicio": 300.884,
+      "fim": 301.137
+    },
+    {
+      "texto": "enorme",
+      "inicio": 301.137,
+      "fim": 301.432
+    },
+    {
+      "texto": "bola",
+      "inicio": 301.432,
+      "fim": 301.726
+    },
+    {
+      "texto": "de",
+      "inicio": 301.726,
+      "fim": 301.916
+    },
+    {
+      "texto": "ferro",
+      "inicio": 301.916,
+      "fim": 302.147
+    },
+    {
+      "texto": "fundido",
+      "inicio": 302.147,
+      "fim": 302.547
+    },
+    {
+      "texto": "que",
+      "inicio": 302.547,
+      "fim": 302.737
+    },
+    {
+      "texto": "gira",
+      "inicio": 302.737,
+      "fim": 303.032
+    },
+    {
+      "texto": "lá",
+      "inicio": 303.032,
+      "fim": 303.158
+    },
+    {
+      "texto": "no",
+      "inicio": 303.158,
+      "fim": 303.284
+    },
+    {
+      "texto": "fundo?",
+      "inicio": 303.284,
+      "fim": 303.537
+    },
+    {
+      "texto": "Com",
+      "inicio": 303.747,
+      "fim": 303.874
+    },
+    {
+      "texto": "a",
+      "inicio": 303.874,
+      "fim": 304.0
+    },
+    {
+      "texto": "paragem",
+      "inicio": 304.0,
+      "fim": 304.337
+    },
+    {
+      "texto": "da",
+      "inicio": 304.337,
+      "fim": 304.526
+    },
+    {
+      "texto": "rotação",
+      "inicio": 304.526,
+      "fim": 304.884
+    },
+    {
+      "texto": "do",
+      "inicio": 304.884,
+      "fim": 305.074
+    },
+    {
+      "texto": "planeta,",
+      "inicio": 305.074,
+      "fim": 305.389
+    },
+    {
+      "texto": "esse",
+      "inicio": 305.768,
+      "fim": 305.937
+    },
+    {
+      "texto": "motor",
+      "inicio": 305.937,
+      "fim": 306.211
+    },
+    {
+      "texto": "colossal",
+      "inicio": 306.211,
+      "fim": 306.884
+    },
+    {
+      "texto": "também",
+      "inicio": 306.884,
+      "fim": 307.221
+    },
+    {
+      "texto": "desacelera",
+      "inicio": 307.221,
+      "fim": 307.895
+    },
+    {
+      "texto": "e",
+      "inicio": 307.895,
+      "fim": 308.168
+    },
+    {
+      "texto": "desliga.",
+      "inicio": 308.168,
+      "fim": 308.611
+    },
+    {
+      "texto": "E",
+      "inicio": 308.611,
+      "fim": 309.158
+    },
+    {
+      "texto": "é",
+      "inicio": 309.158,
+      "fim": 309.326
+    },
+    {
+      "texto": "aqui",
+      "inicio": 309.326,
+      "fim": 309.579
+    },
+    {
+      "texto": "que",
+      "inicio": 309.579,
+      "fim": 309.768
+    },
+    {
+      "texto": "o",
+      "inicio": 309.768,
+      "fim": 309.874
+    },
+    {
+      "texto": "invisível",
+      "inicio": 309.874,
+      "fim": 310.463
+    },
+    {
+      "texto": "se",
+      "inicio": 310.463,
+      "fim": 310.695
+    },
+    {
+      "texto": "torna",
+      "inicio": 310.695,
+      "fim": 310.968
+    },
+    {
+      "texto": "letal.",
+      "inicio": 310.968,
+      "fim": 311.389
+    },
+    {
+      "texto": "Porque",
+      "inicio": 311.663,
+      "fim": 311.895
+    },
+    {
+      "texto": "o",
+      "inicio": 311.895,
+      "fim": 312.042
+    },
+    {
+      "texto": "movimento",
+      "inicio": 312.042,
+      "fim": 312.4
+    },
+    {
+      "texto": "desse",
+      "inicio": 312.4,
+      "fim": 312.821
+    },
+    {
+      "texto": "ferro",
+      "inicio": 312.821,
+      "fim": 313.2
+    },
+    {
+      "texto": "cria",
+      "inicio": 313.2,
+      "fim": 313.495
+    },
+    {
+      "texto": "o",
+      "inicio": 313.495,
+      "fim": 313.642
+    },
+    {
+      "texto": "nosso",
+      "inicio": 313.642,
+      "fim": 313.937
+    },
+    {
+      "texto": "campo",
+      "inicio": 313.937,
+      "fim": 314.253
+    },
+    {
+      "texto": "magnético.",
+      "inicio": 314.253,
+      "fim": 314.926
+    },
+    {
+      "texto": "Sem",
+      "inicio": 315.263,
+      "fim": 315.537
+    },
+    {
+      "texto": "rotação,",
+      "inicio": 315.537,
+      "fim": 316.042
+    },
+    {
+      "texto": "o",
+      "inicio": 316.316,
+      "fim": 316.358
+    },
+    {
+      "texto": "escudo",
+      "inicio": 316.358,
+      "fim": 316.611
+    },
+    {
+      "texto": "invisível",
+      "inicio": 316.611,
+      "fim": 317.158
+    },
+    {
+      "texto": "que",
+      "inicio": 317.158,
+      "fim": 317.326
+    },
+    {
+      "texto": "nos",
+      "inicio": 317.326,
+      "fim": 317.432
+    },
+    {
+      "texto": "protege",
+      "inicio": 317.432,
+      "fim": 317.916
+    },
+    {
+      "texto": "da",
+      "inicio": 317.916,
+      "fim": 318.021
+    },
+    {
+      "texto": "radiação",
+      "inicio": 318.021,
+      "fim": 318.505
+    },
+    {
+      "texto": "espacial",
+      "inicio": 318.505,
+      "fim": 318.968
+    },
+    {
+      "texto": "simplesmente",
+      "inicio": 318.968,
+      "fim": 319.6
+    },
+    {
+      "texto": "desaparece.",
+      "inicio": 319.6,
+      "fim": 320.547
+    },
+    {
+      "texto": "De",
+      "inicio": 321.053,
+      "fim": 321.221
+    },
+    {
+      "texto": "repente,",
+      "inicio": 321.221,
+      "fim": 321.516
+    },
+    {
+      "texto": "o",
+      "inicio": 321.958,
+      "fim": 322.0
+    },
+    {
+      "texto": "Sol",
+      "inicio": 322.0,
+      "fim": 322.189
+    },
+    {
+      "texto": "deixa",
+      "inicio": 322.189,
+      "fim": 322.442
+    },
+    {
+      "texto": "de",
+      "inicio": 322.442,
+      "fim": 322.611
+    },
+    {
+      "texto": "ser",
+      "inicio": 322.611,
+      "fim": 322.779
+    },
+    {
+      "texto": "apenas",
+      "inicio": 322.779,
+      "fim": 323.074
+    },
+    {
+      "texto": "a",
+      "inicio": 323.074,
+      "fim": 323.284
+    },
+    {
+      "texto": "estrela",
+      "inicio": 323.284,
+      "fim": 323.579
+    },
+    {
+      "texto": "calorosa",
+      "inicio": 323.579,
+      "fim": 324.126
+    },
+    {
+      "texto": "que",
+      "inicio": 324.126,
+      "fim": 324.295
+    },
+    {
+      "texto": "ilumina",
+      "inicio": 324.295,
+      "fim": 324.632
+    },
+    {
+      "texto": "os",
+      "inicio": 324.632,
+      "fim": 324.779
+    },
+    {
+      "texto": "teus",
+      "inicio": 324.779,
+      "fim": 324.947
+    },
+    {
+      "texto": "dias.",
+      "inicio": 324.947,
+      "fim": 325.179
+    },
+    {
+      "texto": "Ventos",
+      "inicio": 325.705,
+      "fim": 326.042
+    },
+    {
+      "texto": "solares",
+      "inicio": 326.042,
+      "fim": 326.421
+    },
+    {
+      "texto": "altamente",
+      "inicio": 326.421,
+      "fim": 326.905
+    },
+    {
+      "texto": "radioativos",
+      "inicio": 326.905,
+      "fim": 327.6
+    },
+    {
+      "texto": "batem",
+      "inicio": 327.6,
+      "fim": 328.126
+    },
+    {
+      "texto": "diretamente",
+      "inicio": 328.126,
+      "fim": 328.737
+    },
+    {
+      "texto": "contra",
+      "inicio": 328.737,
+      "fim": 329.095
+    },
+    {
+      "texto": "a",
+      "inicio": 329.095,
+      "fim": 329.284
+    },
+    {
+      "texto": "atmosfera",
+      "inicio": 329.284,
+      "fim": 329.684
+    },
+    {
+      "texto": "que",
+      "inicio": 329.684,
+      "fim": 329.895
+    },
+    {
+      "texto": "restou.",
+      "inicio": 329.895,
+      "fim": 330.253
+    },
+    {
+      "texto": "Não",
+      "inicio": 330.632,
+      "fim": 330.884
+    },
+    {
+      "texto": "há",
+      "inicio": 330.884,
+      "fim": 331.053
+    },
+    {
+      "texto": "aviso",
+      "inicio": 331.053,
+      "fim": 331.305
+    },
+    {
+      "texto": "prévio.",
+      "inicio": 331.305,
+      "fim": 331.705
+    },
+    {
+      "texto": "A",
+      "inicio": 331.979,
+      "fim": 332.063
+    },
+    {
+      "texto": "radiação",
+      "inicio": 332.063,
+      "fim": 332.484
+    },
+    {
+      "texto": "começa",
+      "inicio": 332.484,
+      "fim": 332.737
+    },
+    {
+      "texto": "a",
+      "inicio": 332.737,
+      "fim": 332.968
+    },
+    {
+      "texto": "ionizar",
+      "inicio": 332.968,
+      "fim": 333.389
+    },
+    {
+      "texto": "e",
+      "inicio": 333.389,
+      "fim": 333.558
+    },
+    {
+      "texto": "a",
+      "inicio": 333.558,
+      "fim": 333.6
+    },
+    {
+      "texto": "destruir",
+      "inicio": 333.6,
+      "fim": 334.042
+    },
+    {
+      "texto": "o",
+      "inicio": 334.042,
+      "fim": 334.189
+    },
+    {
+      "texto": "que",
+      "inicio": 334.189,
+      "fim": 334.274
+    },
+    {
+      "texto": "a",
+      "inicio": 334.274,
+      "fim": 334.358
+    },
+    {
+      "texto": "onda",
+      "inicio": 334.358,
+      "fim": 334.547
+    },
+    {
+      "texto": "de",
+      "inicio": 334.547,
+      "fim": 334.716
+    },
+    {
+      "texto": "choque",
+      "inicio": 334.716,
+      "fim": 334.989
+    },
+    {
+      "texto": "poupou.",
+      "inicio": 334.989,
+      "fim": 335.326
+    },
+    {
+      "texto": "As",
+      "inicio": 335.326,
+      "fim": 335.853
+    },
+    {
+      "texto": "partículas",
+      "inicio": 335.853,
+      "fim": 336.337
+    },
+    {
+      "texto": "carregadas",
+      "inicio": 336.337,
+      "fim": 336.8
+    },
+    {
+      "texto": "do",
+      "inicio": 336.8,
+      "fim": 337.032
+    },
+    {
+      "texto": "Sol",
+      "inicio": 337.032,
+      "fim": 337.305
+    },
+    {
+      "texto": "entram",
+      "inicio": 337.305,
+      "fim": 337.811
+    },
+    {
+      "texto": "na",
+      "inicio": 337.811,
+      "fim": 338.0
+    },
+    {
+      "texto": "atmosfera",
+      "inicio": 338.0,
+      "fim": 338.4
+    },
+    {
+      "texto": "como",
+      "inicio": 338.4,
+      "fim": 338.716
+    },
+    {
+      "texto": "uma",
+      "inicio": 338.716,
+      "fim": 338.905
+    },
+    {
+      "texto": "chuva",
+      "inicio": 338.905,
+      "fim": 339.221
+    },
+    {
+      "texto": "de",
+      "inicio": 339.221,
+      "fim": 339.347
+    },
+    {
+      "texto": "raios",
+      "inicio": 339.347,
+      "fim": 339.621
+    },
+    {
+      "texto": "X",
+      "inicio": 339.621,
+      "fim": 339.811
+    },
+    {
+      "texto": "invisíveis.",
+      "inicio": 339.811,
+      "fim": 340.442
+    },
+    {
+      "texto": "A",
+      "inicio": 340.8,
+      "fim": 341.011
+    },
+    {
+      "texto": "camada",
+      "inicio": 341.011,
+      "fim": 341.284
+    },
+    {
+      "texto": "de",
+      "inicio": 341.284,
+      "fim": 341.474
+    },
+    {
+      "texto": "ozônio",
+      "inicio": 341.474,
+      "fim": 341.811
+    },
+    {
+      "texto": "desfaz-se",
+      "inicio": 341.811,
+      "fim": 342.105
+    },
+    {
+      "texto": "em",
+      "inicio": 342.105,
+      "fim": 342.4
+    },
+    {
+      "texto": "semanas.",
+      "inicio": 342.4,
+      "fim": 342.737
+    },
+    {
+      "texto": "A",
+      "inicio": 343.116,
+      "fim": 343.242
+    },
+    {
+      "texto": "luz",
+      "inicio": 343.242,
+      "fim": 343.389
+    },
+    {
+      "texto": "ultravioleta",
+      "inicio": 343.389,
+      "fim": 344.105
+    },
+    {
+      "texto": "atinge",
+      "inicio": 344.105,
+      "fim": 344.484
+    },
+    {
+      "texto": "a",
+      "inicio": 344.484,
+      "fim": 344.611
+    },
+    {
+      "texto": "superfície",
+      "inicio": 344.611,
+      "fim": 345.053
+    },
+    {
+      "texto": "sem",
+      "inicio": 345.053,
+      "fim": 345.263
+    },
+    {
+      "texto": "filtro.",
+      "inicio": 345.263,
+      "fim": 345.642
+    },
+    {
+      "texto": "Qualquer",
+      "inicio": 346.0,
+      "fim": 346.295
+    },
+    {
+      "texto": "planta",
+      "inicio": 346.295,
+      "fim": 346.653
+    },
+    {
+      "texto": "exposta",
+      "inicio": 346.653,
+      "fim": 346.884
+    },
+    {
+      "texto": "à",
+      "inicio": 346.884,
+      "fim": 347.095
+    },
+    {
+      "texto": "luz",
+      "inicio": 347.095,
+      "fim": 347.221
+    },
+    {
+      "texto": "do",
+      "inicio": 347.221,
+      "fim": 347.389
+    },
+    {
+      "texto": "dia",
+      "inicio": 347.389,
+      "fim": 347.579
+    },
+    {
+      "texto": "começa",
+      "inicio": 347.579,
+      "fim": 347.874
+    },
+    {
+      "texto": "a",
+      "inicio": 347.874,
+      "fim": 348.063
+    },
+    {
+      "texto": "secar",
+      "inicio": 348.063,
+      "fim": 348.421
+    },
+    {
+      "texto": "e",
+      "inicio": 348.421,
+      "fim": 348.611
+    },
+    {
+      "texto": "a",
+      "inicio": 348.611,
+      "fim": 348.674
+    },
+    {
+      "texto": "morrer",
+      "inicio": 348.674,
+      "fim": 348.926
+    },
+    {
+      "texto": "em",
+      "inicio": 348.926,
+      "fim": 349.095
+    },
+    {
+      "texto": "poucas",
+      "inicio": 349.095,
+      "fim": 349.347
+    },
+    {
+      "texto": "horas.",
+      "inicio": 349.347,
+      "fim": 349.6
+    },
+    {
+      "texto": "A",
+      "inicio": 350.021,
+      "fim": 350.084
+    },
+    {
+      "texto": "fotossíntese",
+      "inicio": 350.084,
+      "fim": 350.474
+    },
+    {
+      "texto": "para",
+      "inicio": 350.474,
+      "fim": 350.863
+    },
+    {
+      "texto": "globalmente.",
+      "inicio": 350.863,
+      "fim": 351.558
+    },
+    {
+      "texto": "A",
+      "inicio": 351.832,
+      "fim": 351.916
+    },
+    {
+      "texto": "base",
+      "inicio": 351.916,
+      "fim": 352.126
+    },
+    {
+      "texto": "de",
+      "inicio": 352.126,
+      "fim": 352.295
+    },
+    {
+      "texto": "toda",
+      "inicio": 352.295,
+      "fim": 352.442
+    },
+    {
+      "texto": "a",
+      "inicio": 352.442,
+      "fim": 352.611
+    },
+    {
+      "texto": "cadeia",
+      "inicio": 352.611,
+      "fim": 352.863
+    },
+    {
+      "texto": "alimentar",
+      "inicio": 352.863,
+      "fim": 353.305
+    },
+    {
+      "texto": "terrestre",
+      "inicio": 353.305,
+      "fim": 353.811
+    },
+    {
+      "texto": "evapora-se.",
+      "inicio": 353.811,
+      "fim": 354.547
+    },
+    {
+      "texto": "Para",
+      "inicio": 354.989,
+      "fim": 355.137
+    },
+    {
+      "texto": "os",
+      "inicio": 355.137,
+      "fim": 355.242
+    },
+    {
+      "texto": "humanos",
+      "inicio": 355.242,
+      "fim": 355.453
+    },
+    {
+      "texto": "que",
+      "inicio": 355.453,
+      "fim": 355.642
+    },
+    {
+      "texto": "conseguiram",
+      "inicio": 355.642,
+      "fim": 356.105
+    },
+    {
+      "texto": "sobreviver",
+      "inicio": 356.105,
+      "fim": 356.547
+    },
+    {
+      "texto": "aos",
+      "inicio": 356.547,
+      "fim": 356.716
+    },
+    {
+      "texto": "ventos",
+      "inicio": 356.716,
+      "fim": 357.095
+    },
+    {
+      "texto": "e",
+      "inicio": 357.095,
+      "fim": 357.2
+    },
+    {
+      "texto": "à",
+      "inicio": 357.2,
+      "fim": 357.263
+    },
+    {
+      "texto": "queda",
+      "inicio": 357.263,
+      "fim": 357.453
+    },
+    {
+      "texto": "de",
+      "inicio": 357.453,
+      "fim": 357.642
+    },
+    {
+      "texto": "edifícios,",
+      "inicio": 357.642,
+      "fim": 358.063
+    },
+    {
+      "texto": "o",
+      "inicio": 358.316,
+      "fim": 358.4
+    },
+    {
+      "texto": "verdadeiro",
+      "inicio": 358.4,
+      "fim": 358.842
+    },
+    {
+      "texto": "pesadelo",
+      "inicio": 358.842,
+      "fim": 359.242
+    },
+    {
+      "texto": "começa.",
+      "inicio": 359.242,
+      "fim": 359.6
+    },
+    {
+      "texto": "Ficar",
+      "inicio": 360.063,
+      "fim": 360.295
+    },
+    {
+      "texto": "ao",
+      "inicio": 360.295,
+      "fim": 360.442
+    },
+    {
+      "texto": "ar",
+      "inicio": 360.442,
+      "fim": 360.568
+    },
+    {
+      "texto": "livre",
+      "inicio": 360.568,
+      "fim": 360.8
+    },
+    {
+      "texto": "significa",
+      "inicio": 360.8,
+      "fim": 361.137
+    },
+    {
+      "texto": "queimaduras",
+      "inicio": 361.137,
+      "fim": 361.747
+    },
+    {
+      "texto": "graves",
+      "inicio": 361.747,
+      "fim": 362.063
+    },
+    {
+      "texto": "na",
+      "inicio": 362.063,
+      "fim": 362.295
+    },
+    {
+      "texto": "pele",
+      "inicio": 362.295,
+      "fim": 362.463
+    },
+    {
+      "texto": "em",
+      "inicio": 362.463,
+      "fim": 362.632
+    },
+    {
+      "texto": "minutos",
+      "inicio": 362.632,
+      "fim": 362.905
+    },
+    {
+      "texto": "devido",
+      "inicio": 362.905,
+      "fim": 363.326
+    },
+    {
+      "texto": "aos",
+      "inicio": 363.326,
+      "fim": 363.474
+    },
+    {
+      "texto": "raios",
+      "inicio": 363.474,
+      "fim": 363.726
+    },
+    {
+      "texto": "cósmicos.",
+      "inicio": 363.726,
+      "fim": 364.189
+    },
+    {
+      "texto": "A",
+      "inicio": 364.189,
+      "fim": 364.674
+    },
+    {
+      "texto": "única",
+      "inicio": 364.674,
+      "fim": 364.842
+    },
+    {
+      "texto": "salvação",
+      "inicio": 364.842,
+      "fim": 365.389
+    },
+    {
+      "texto": "temporária",
+      "inicio": 365.389,
+      "fim": 365.895
+    },
+    {
+      "texto": "seria",
+      "inicio": 365.895,
+      "fim": 366.147
+    },
+    {
+      "texto": "cavar",
+      "inicio": 366.147,
+      "fim": 366.568
+    },
+    {
+      "texto": "profundamente",
+      "inicio": 366.568,
+      "fim": 367.242
+    },
+    {
+      "texto": "na",
+      "inicio": 367.242,
+      "fim": 367.368
+    },
+    {
+      "texto": "terra",
+      "inicio": 367.368,
+      "fim": 367.642
+    },
+    {
+      "texto": "ou",
+      "inicio": 367.642,
+      "fim": 367.895
+    },
+    {
+      "texto": "fugir",
+      "inicio": 367.895,
+      "fim": 368.232
+    },
+    {
+      "texto": "para",
+      "inicio": 368.232,
+      "fim": 368.421
+    },
+    {
+      "texto": "bunkers",
+      "inicio": 368.421,
+      "fim": 368.779
+    },
+    {
+      "texto": "subterrâneos.",
+      "inicio": 368.779,
+      "fim": 369.495
+    },
+    {
+      "texto": "Mas",
+      "inicio": 369.747,
+      "fim": 369.979
+    },
+    {
+      "texto": "a",
+      "inicio": 369.979,
+      "fim": 370.084
+    },
+    {
+      "texto": "comida",
+      "inicio": 370.084,
+      "fim": 370.253
+    },
+    {
+      "texto": "enlatada",
+      "inicio": 370.253,
+      "fim": 370.674
+    },
+    {
+      "texto": "acaba",
+      "inicio": 370.674,
+      "fim": 371.032
+    },
+    {
+      "texto": "e",
+      "inicio": 371.032,
+      "fim": 371.326
+    },
+    {
+      "texto": "a",
+      "inicio": 371.326,
+      "fim": 371.411
+    },
+    {
+      "texto": "água",
+      "inicio": 371.411,
+      "fim": 371.516
+    },
+    {
+      "texto": "potável",
+      "inicio": 371.516,
+      "fim": 371.958
+    },
+    {
+      "texto": "contamina-se",
+      "inicio": 371.958,
+      "fim": 372.611
+    },
+    {
+      "texto": "com",
+      "inicio": 372.611,
+      "fim": 372.737
+    },
+    {
+      "texto": "a",
+      "inicio": 372.737,
+      "fim": 372.842
+    },
+    {
+      "texto": "radiação",
+      "inicio": 372.842,
+      "fim": 373.263
+    },
+    {
+      "texto": "atmosférica.",
+      "inicio": 373.263,
+      "fim": 373.874
+    },
+    {
+      "texto": "Os",
+      "inicio": 374.295,
+      "fim": 374.421
+    },
+    {
+      "texto": "cientistas",
+      "inicio": 374.421,
+      "fim": 374.8
+    },
+    {
+      "texto": "estimam",
+      "inicio": 374.8,
+      "fim": 375.221
+    },
+    {
+      "texto": "que,",
+      "inicio": 375.221,
+      "fim": 375.389
+    },
+    {
+      "texto": "sem",
+      "inicio": 375.389,
+      "fim": 375.537
+    },
+    {
+      "texto": "o",
+      "inicio": 375.537,
+      "fim": 375.663
+    },
+    {
+      "texto": "campo",
+      "inicio": 375.663,
+      "fim": 375.853
+    },
+    {
+      "texto": "magnético,",
+      "inicio": 375.853,
+      "fim": 376.4
+    },
+    {
+      "texto": "a",
+      "inicio": 376.589,
+      "fim": 376.632
+    },
+    {
+      "texto": "superfície",
+      "inicio": 376.632,
+      "fim": 377.074
+    },
+    {
+      "texto": "da",
+      "inicio": 377.074,
+      "fim": 377.221
+    },
+    {
+      "texto": "Terra",
+      "inicio": 377.221,
+      "fim": 377.474
+    },
+    {
+      "texto": "seria",
+      "inicio": 377.474,
+      "fim": 377.768
+    },
+    {
+      "texto": "totalmente",
+      "inicio": 377.768,
+      "fim": 378.316
+    },
+    {
+      "texto": "esterilizada.",
+      "inicio": 378.316,
+      "fim": 378.968
+    },
+    {
+      "texto": "A",
+      "inicio": 379.368,
+      "fim": 379.474
+    },
+    {
+      "texto": "vida",
+      "inicio": 379.474,
+      "fim": 379.642
+    },
+    {
+      "texto": "multicelular",
+      "inicio": 379.642,
+      "fim": 380.337
+    },
+    {
+      "texto": "na",
+      "inicio": 380.337,
+      "fim": 380.484
+    },
+    {
+      "texto": "superfície",
+      "inicio": 380.484,
+      "fim": 380.947
+    },
+    {
+      "texto": "simplesmente",
+      "inicio": 380.947,
+      "fim": 381.284
+    },
+    {
+      "texto": "não",
+      "inicio": 381.284,
+      "fim": 381.684
+    },
+    {
+      "texto": "conseguiria",
+      "inicio": 381.684,
+      "fim": 382.211
+    },
+    {
+      "texto": "adaptar-se",
+      "inicio": 382.211,
+      "fim": 382.716
+    },
+    {
+      "texto": "a",
+      "inicio": 382.716,
+      "fim": 382.779
+    },
+    {
+      "texto": "uma",
+      "inicio": 382.779,
+      "fim": 382.863
+    },
+    {
+      "texto": "mudança",
+      "inicio": 382.863,
+      "fim": 383.221
+    },
+    {
+      "texto": "tão",
+      "inicio": 383.221,
+      "fim": 383.453
+    },
+    {
+      "texto": "drástica.",
+      "inicio": 383.453,
+      "fim": 383.937
+    },
+    {
+      "texto": "A",
+      "inicio": 384.337,
+      "fim": 384.4
+    },
+    {
+      "texto": "atmosfera",
+      "inicio": 384.4,
+      "fim": 384.758
+    },
+    {
+      "texto": "restante",
+      "inicio": 384.758,
+      "fim": 385.137
+    },
+    {
+      "texto": "continuaria",
+      "inicio": 385.137,
+      "fim": 385.684
+    },
+    {
+      "texto": "a",
+      "inicio": 385.684,
+      "fim": 385.853
+    },
+    {
+      "texto": "ser",
+      "inicio": 385.853,
+      "fim": 385.979
+    },
+    {
+      "texto": "lentamente",
+      "inicio": 385.979,
+      "fim": 386.484
+    },
+    {
+      "texto": "arrancada",
+      "inicio": 386.484,
+      "fim": 386.926
+    },
+    {
+      "texto": "para",
+      "inicio": 386.926,
+      "fim": 387.116
+    },
+    {
+      "texto": "o",
+      "inicio": 387.116,
+      "fim": 387.179
+    },
+    {
+      "texto": "espaço",
+      "inicio": 387.179,
+      "fim": 387.474
+    },
+    {
+      "texto": "pelos",
+      "inicio": 387.474,
+      "fim": 387.768
+    },
+    {
+      "texto": "ventos",
+      "inicio": 387.768,
+      "fim": 388.042
+    },
+    {
+      "texto": "solares",
+      "inicio": 388.042,
+      "fim": 388.421
+    },
+    {
+      "texto": "desimpedidos.",
+      "inicio": 388.421,
+      "fim": 389.011
+    },
+    {
+      "texto": "O",
+      "inicio": 389.474,
+      "fim": 389.579
+    },
+    {
+      "texto": "nosso",
+      "inicio": 389.579,
+      "fim": 389.726
+    },
+    {
+      "texto": "planeta",
+      "inicio": 389.726,
+      "fim": 390.021
+    },
+    {
+      "texto": "azul",
+      "inicio": 390.021,
+      "fim": 390.379
+    },
+    {
+      "texto": "tornar-se-ia",
+      "inicio": 390.379,
+      "fim": 390.695
+    },
+    {
+      "texto": "rapidamente",
+      "inicio": 390.695,
+      "fim": 391.495
+    },
+    {
+      "texto": "num",
+      "inicio": 391.495,
+      "fim": 391.684
+    },
+    {
+      "texto": "gémeo",
+      "inicio": 391.684,
+      "fim": 392.042
+    },
+    {
+      "texto": "seco",
+      "inicio": 392.042,
+      "fim": 392.379
+    },
+    {
+      "texto": "e",
+      "inicio": 392.379,
+      "fim": 392.442
+    },
+    {
+      "texto": "morto",
+      "inicio": 392.442,
+      "fim": 392.737
+    },
+    {
+      "texto": "de",
+      "inicio": 392.737,
+      "fim": 392.863
+    },
+    {
+      "texto": "Marte.",
+      "inicio": 392.863,
+      "fim": 393.368
+    },
+    {
+      "texto": "Mesmo",
+      "inicio": 393.368,
+      "fim": 393.811
+    },
+    {
+      "texto": "que",
+      "inicio": 393.811,
+      "fim": 393.916
+    },
+    {
+      "texto": "ficassem",
+      "inicio": 393.916,
+      "fim": 394.337
+    },
+    {
+      "texto": "alguns",
+      "inicio": 394.337,
+      "fim": 394.526
+    },
+    {
+      "texto": "micróbios",
+      "inicio": 394.526,
+      "fim": 395.032
+    },
+    {
+      "texto": "nas",
+      "inicio": 395.032,
+      "fim": 395.158
+    },
+    {
+      "texto": "profundezas",
+      "inicio": 395.158,
+      "fim": 395.705
+    },
+    {
+      "texto": "da",
+      "inicio": 395.705,
+      "fim": 395.853
+    },
+    {
+      "texto": "crosta,",
+      "inicio": 395.853,
+      "fim": 396.147
+    },
+    {
+      "texto": "a",
+      "inicio": 396.379,
+      "fim": 396.421
+    },
+    {
+      "texto": "humanidade",
+      "inicio": 396.421,
+      "fim": 396.821
+    },
+    {
+      "texto": "estaria",
+      "inicio": 396.821,
+      "fim": 397.2
+    },
+    {
+      "texto": "extinta.",
+      "inicio": 397.2,
+      "fim": 397.558
+    },
+    {
+      "texto": "E",
+      "inicio": 397.916,
+      "fim": 398.126
+    },
+    {
+      "texto": "perante",
+      "inicio": 398.126,
+      "fim": 398.379
+    },
+    {
+      "texto": "este",
+      "inicio": 398.379,
+      "fim": 398.589
+    },
+    {
+      "texto": "cenário",
+      "inicio": 398.589,
+      "fim": 398.905
+    },
+    {
+      "texto": "apocalíptico",
+      "inicio": 398.905,
+      "fim": 399.621
+    },
+    {
+      "texto": "de",
+      "inicio": 399.621,
+      "fim": 399.768
+    },
+    {
+      "texto": "fim",
+      "inicio": 399.768,
+      "fim": 399.916
+    },
+    {
+      "texto": "total",
+      "inicio": 399.916,
+      "fim": 400.189
+    },
+    {
+      "texto": "da",
+      "inicio": 400.189,
+      "fim": 400.421
+    },
+    {
+      "texto": "vida",
+      "inicio": 400.421,
+      "fim": 400.589
+    },
+    {
+      "texto": "na",
+      "inicio": 400.589,
+      "fim": 400.758
+    },
+    {
+      "texto": "Terra...",
+      "inicio": 400.758,
+      "fim": 401.011
+    },
+    {
+      "texto": "Qual",
+      "inicio": 401.411,
+      "fim": 401.537
+    },
+    {
+      "texto": "é",
+      "inicio": 401.537,
+      "fim": 401.705
+    },
+    {
+      "texto": "a",
+      "inicio": 401.705,
+      "fim": 401.789
+    },
+    {
+      "texto": "única",
+      "inicio": 401.789,
+      "fim": 402.0
+    },
+    {
+      "texto": "zona",
+      "inicio": 402.0,
+      "fim": 402.316
+    },
+    {
+      "texto": "do",
+      "inicio": 402.316,
+      "fim": 402.484
+    },
+    {
+      "texto": "planeta",
+      "inicio": 402.484,
+      "fim": 402.758
+    },
+    {
+      "texto": "que",
+      "inicio": 402.758,
+      "fim": 403.032
+    },
+    {
+      "texto": "teria",
+      "inicio": 403.032,
+      "fim": 403.179
+    },
+    {
+      "texto": "uma",
+      "inicio": 403.179,
+      "fim": 403.389
+    },
+    {
+      "texto": "pequena",
+      "inicio": 403.389,
+      "fim": 403.684
+    },
+    {
+      "texto": "chance?",
+      "inicio": 403.684,
+      "fim": 403.937
+    },
+    {
+      "texto": "Os",
+      "inicio": 404.463,
+      "fim": 404.611
+    },
+    {
+      "texto": "cientistas",
+      "inicio": 404.611,
+      "fim": 404.989
+    },
+    {
+      "texto": "estimam",
+      "inicio": 404.989,
+      "fim": 405.389
+    },
+    {
+      "texto": "que",
+      "inicio": 405.389,
+      "fim": 405.516
+    },
+    {
+      "texto": "a",
+      "inicio": 405.516,
+      "fim": 405.621
+    },
+    {
+      "texto": "extinção",
+      "inicio": 405.621,
+      "fim": 405.895
+    },
+    {
+      "texto": "da",
+      "inicio": 405.895,
+      "fim": 406.021
+    },
+    {
+      "texto": "humanidade",
+      "inicio": 406.021,
+      "fim": 406.442
+    },
+    {
+      "texto": "seria",
+      "inicio": 406.442,
+      "fim": 406.695
+    },
+    {
+      "texto": "quase",
+      "inicio": 406.695,
+      "fim": 406.989
+    },
+    {
+      "texto": "total",
+      "inicio": 406.989,
+      "fim": 407.305
+    },
+    {
+      "texto": "em",
+      "inicio": 407.305,
+      "fim": 407.516
+    },
+    {
+      "texto": "poucos",
+      "inicio": 407.516,
+      "fim": 407.768
+    },
+    {
+      "texto": "minutos.",
+      "inicio": 407.768,
+      "fim": 408.126
+    },
+    {
+      "texto": "A",
+      "inicio": 408.484,
+      "fim": 408.568
+    },
+    {
+      "texto": "única",
+      "inicio": 408.568,
+      "fim": 408.758
+    },
+    {
+      "texto": "zona",
+      "inicio": 408.758,
+      "fim": 409.032
+    },
+    {
+      "texto": "do",
+      "inicio": 409.032,
+      "fim": 409.179
+    },
+    {
+      "texto": "planeta",
+      "inicio": 409.179,
+      "fim": 409.453
+    },
+    {
+      "texto": "com",
+      "inicio": 409.453,
+      "fim": 409.663
+    },
+    {
+      "texto": "alguma",
+      "inicio": 409.663,
+      "fim": 409.916
+    },
+    {
+      "texto": "pequena",
+      "inicio": 409.916,
+      "fim": 410.253
+    },
+    {
+      "texto": "chance",
+      "inicio": 410.253,
+      "fim": 410.547
+    },
+    {
+      "texto": "seria",
+      "inicio": 410.547,
+      "fim": 410.842
+    },
+    {
+      "texto": "nos",
+      "inicio": 410.842,
+      "fim": 411.011
+    },
+    {
+      "texto": "polos",
+      "inicio": 411.011,
+      "fim": 411.305
+    },
+    {
+      "texto": "geográficos.",
+      "inicio": 411.305,
+      "fim": 411.979
+    },
+    {
+      "texto": "Mesmo",
+      "inicio": 412.274,
+      "fim": 412.568
+    },
+    {
+      "texto": "lá,",
+      "inicio": 412.568,
+      "fim": 412.758
+    },
+    {
+      "texto": "a",
+      "inicio": 412.989,
+      "fim": 412.989
+    },
+    {
+      "texto": "atmosfera",
+      "inicio": 412.989,
+      "fim": 413.368
+    },
+    {
+      "texto": "rarefeita",
+      "inicio": 413.368,
+      "fim": 413.916
+    },
+    {
+      "texto": "e",
+      "inicio": 413.916,
+      "fim": 414.021
+    },
+    {
+      "texto": "o",
+      "inicio": 414.021,
+      "fim": 414.105
+    },
+    {
+      "texto": "frio",
+      "inicio": 414.105,
+      "fim": 414.211
+    },
+    {
+      "texto": "extremo",
+      "inicio": 414.211,
+      "fim": 414.589
+    },
+    {
+      "texto": "fariam",
+      "inicio": 414.589,
+      "fim": 414.863
+    },
+    {
+      "texto": "o",
+      "inicio": 414.863,
+      "fim": 414.947
+    },
+    {
+      "texto": "dia",
+      "inicio": 414.947,
+      "fim": 415.074
+    },
+    {
+      "texto": "a",
+      "inicio": 415.074,
+      "fim": 415.158
+    },
+    {
+      "texto": "dia",
+      "inicio": 415.158,
+      "fim": 415.242
+    },
+    {
+      "texto": "impossível.",
+      "inicio": 415.242,
+      "fim": 415.768
+    },
+    {
+      "texto": "E",
+      "inicio": 416.063,
+      "fim": 416.211
+    },
+    {
+      "texto": "a",
+      "inicio": 416.211,
+      "fim": 416.295
+    },
+    {
+      "texto": "própria",
+      "inicio": 416.295,
+      "fim": 416.442
+    },
+    {
+      "texto": "crosta",
+      "inicio": 416.442,
+      "fim": 416.8
+    },
+    {
+      "texto": "terrestre",
+      "inicio": 416.8,
+      "fim": 417.284
+    },
+    {
+      "texto": "demoraria",
+      "inicio": 417.284,
+      "fim": 417.705
+    },
+    {
+      "texto": "séculos",
+      "inicio": 417.705,
+      "fim": 418.084
+    },
+    {
+      "texto": "a",
+      "inicio": 418.084,
+      "fim": 418.295
+    },
+    {
+      "texto": "recuperar",
+      "inicio": 418.295,
+      "fim": 418.674
+    },
+    {
+      "texto": "uma",
+      "inicio": 418.674,
+      "fim": 418.821
+    },
+    {
+      "texto": "forma",
+      "inicio": 418.821,
+      "fim": 419.074
+    },
+    {
+      "texto": "esférica",
+      "inicio": 419.074,
+      "fim": 419.432
+    },
+    {
+      "texto": "estável.",
+      "inicio": 419.432,
+      "fim": 419.895
+    },
+    {
+      "texto": "Sem",
+      "inicio": 420.189,
+      "fim": 420.421
+    },
+    {
+      "texto": "a",
+      "inicio": 420.421,
+      "fim": 420.526
+    },
+    {
+      "texto": "rotação",
+      "inicio": 420.526,
+      "fim": 420.8
+    },
+    {
+      "texto": "da",
+      "inicio": 420.8,
+      "fim": 420.947
+    },
+    {
+      "texto": "Terra,",
+      "inicio": 420.947,
+      "fim": 421.2
+    },
+    {
+      "texto": "a",
+      "inicio": 421.411,
+      "fim": 421.411
+    },
+    {
+      "texto": "atmosfera",
+      "inicio": 421.411,
+      "fim": 421.768
+    },
+    {
+      "texto": "continuaria",
+      "inicio": 421.768,
+      "fim": 422.316
+    },
+    {
+      "texto": "a",
+      "inicio": 422.316,
+      "fim": 422.484
+    },
+    {
+      "texto": "girar",
+      "inicio": 422.484,
+      "fim": 422.737
+    },
+    {
+      "texto": "a",
+      "inicio": 422.737,
+      "fim": 422.821
+    },
+    {
+      "texto": "mais",
+      "inicio": 422.821,
+      "fim": 422.989
+    },
+    {
+      "texto": "de",
+      "inicio": 422.989,
+      "fim": 423.116
+    },
+    {
+      "texto": "mil",
+      "inicio": 423.116,
+      "fim": 423.284
+    },
+    {
+      "texto": "quilômetros",
+      "inicio": 423.284,
+      "fim": 423.747
+    },
+    {
+      "texto": "por",
+      "inicio": 423.747,
+      "fim": 423.979
+    },
+    {
+      "texto": "hora.",
+      "inicio": 423.979,
+      "fim": 424.147
+    },
+    {
+      "texto": "Isso",
+      "inicio": 424.147,
+      "fim": 424.463
+    },
+    {
+      "texto": "geraria",
+      "inicio": 424.463,
+      "fim": 424.989
+    },
+    {
+      "texto": "ventos",
+      "inicio": 424.989,
+      "fim": 425.558
+    },
+    {
+      "texto": "com",
+      "inicio": 425.558,
+      "fim": 425.726
+    },
+    {
+      "texto": "força",
+      "inicio": 425.726,
+      "fim": 426.084
+    },
+    {
+      "texto": "superior",
+      "inicio": 426.084,
+      "fim": 426.716
+    },
+    {
+      "texto": "à",
+      "inicio": 426.716,
+      "fim": 426.863
+    },
+    {
+      "texto": "de",
+      "inicio": 426.863,
+      "fim": 427.011
+    },
+    {
+      "texto": "qualquer",
+      "inicio": 427.011,
+      "fim": 427.263
+    },
+    {
+      "texto": "furacão",
+      "inicio": 427.263,
+      "fim": 428.021
+    },
+    {
+      "texto": "já",
+      "inicio": 428.021,
+      "fim": 428.316
+    },
+    {
+      "texto": "registrado",
+      "inicio": 428.316,
+      "fim": 428.947
+    },
+    {
+      "texto": "na",
+      "inicio": 428.947,
+      "fim": 429.137
+    },
+    {
+      "texto": "história.",
+      "inicio": 429.137,
+      "fim": 429.495
+    },
+    {
+      "texto": "Qualquer",
+      "inicio": 430.063,
+      "fim": 430.484
+    },
+    {
+      "texto": "construção",
+      "inicio": 430.484,
+      "fim": 431.032
+    },
+    {
+      "texto": "erguida",
+      "inicio": 431.032,
+      "fim": 431.516
+    },
+    {
+      "texto": "pelo",
+      "inicio": 431.516,
+      "fim": 431.726
+    },
+    {
+      "texto": "ser",
+      "inicio": 431.726,
+      "fim": 431.937
+    },
+    {
+      "texto": "humano",
+      "inicio": 431.937,
+      "fim": 432.274
+    },
+    {
+      "texto": "seria",
+      "inicio": 432.274,
+      "fim": 432.611
+    },
+    {
+      "texto": "varrida",
+      "inicio": 432.611,
+      "fim": 433.242
+    },
+    {
+      "texto": "da",
+      "inicio": 433.242,
+      "fim": 433.411
+    },
+    {
+      "texto": "superfície",
+      "inicio": 433.411,
+      "fim": 434.084
+    },
+    {
+      "texto": "em",
+      "inicio": 434.084,
+      "fim": 434.274
+    },
+    {
+      "texto": "poucos",
+      "inicio": 434.274,
+      "fim": 434.589
+    },
+    {
+      "texto": "segundos.",
+      "inicio": 434.589,
+      "fim": 434.989
+    },
+    {
+      "texto": "A",
+      "inicio": 435.663,
+      "fim": 435.811
+    },
+    {
+      "texto": "física",
+      "inicio": 435.811,
+      "fim": 436.126
+    },
+    {
+      "texto": "nos",
+      "inicio": 436.126,
+      "fim": 436.421
+    },
+    {
+      "texto": "mostra",
+      "inicio": 436.421,
+      "fim": 436.779
+    },
+    {
+      "texto": "que",
+      "inicio": 436.779,
+      "fim": 437.011
+    },
+    {
+      "texto": "o",
+      "inicio": 437.011,
+      "fim": 437.095
+    },
+    {
+      "texto": "momento",
+      "inicio": 437.095,
+      "fim": 437.347
+    },
+    {
+      "texto": "angular",
+      "inicio": 437.347,
+      "fim": 437.811
+    },
+    {
+      "texto": "não",
+      "inicio": 437.811,
+      "fim": 438.021
+    },
+    {
+      "texto": "desaparece",
+      "inicio": 438.021,
+      "fim": 438.695
+    },
+    {
+      "texto": "do",
+      "inicio": 438.695,
+      "fim": 438.863
+    },
+    {
+      "texto": "nada.",
+      "inicio": 438.863,
+      "fim": 439.053
+    },
+    {
+      "texto": "Na",
+      "inicio": 439.537,
+      "fim": 439.726
+    },
+    {
+      "texto": "verdade,",
+      "inicio": 439.726,
+      "fim": 440.105
+    },
+    {
+      "texto": "a",
+      "inicio": 440.253,
+      "fim": 440.316
+    },
+    {
+      "texto": "energia",
+      "inicio": 440.316,
+      "fim": 440.653
+    },
+    {
+      "texto": "cinética",
+      "inicio": 440.653,
+      "fim": 441.284
+    },
+    {
+      "texto": "seria",
+      "inicio": 441.284,
+      "fim": 441.621
+    },
+    {
+      "texto": "convertida",
+      "inicio": 441.621,
+      "fim": 442.358
+    },
+    {
+      "texto": "em",
+      "inicio": 442.358,
+      "fim": 442.484
+    },
+    {
+      "texto": "calor",
+      "inicio": 442.484,
+      "fim": 442.758
+    },
+    {
+      "texto": "extremo",
+      "inicio": 442.758,
+      "fim": 443.389
+    },
+    {
+      "texto": "nas",
+      "inicio": 443.389,
+      "fim": 443.558
+    },
+    {
+      "texto": "camadas",
+      "inicio": 443.558,
+      "fim": 443.979
+    },
+    {
+      "texto": "superficiais.",
+      "inicio": 443.979,
+      "fim": 444.326
+    },
+    {
+      "texto": "Grandes",
+      "inicio": 445.347,
+      "fim": 445.874
+    },
+    {
+      "texto": "incêndios",
+      "inicio": 445.874,
+      "fim": 446.337
+    },
+    {
+      "texto": "florestais",
+      "inicio": 446.337,
+      "fim": 446.926
+    },
+    {
+      "texto": "consumiriam",
+      "inicio": 446.926,
+      "fim": 447.642
+    },
+    {
+      "texto": "continentes",
+      "inicio": 447.642,
+      "fim": 448.295
+    },
+    {
+      "texto": "inteiros",
+      "inicio": 448.295,
+      "fim": 448.926
+    },
+    {
+      "texto": "de",
+      "inicio": 448.926,
+      "fim": 449.116
+    },
+    {
+      "texto": "forma",
+      "inicio": 449.116,
+      "fim": 449.389
+    },
+    {
+      "texto": "simultânea.",
+      "inicio": 449.389,
+      "fim": 449.737
+    },
+    {
+      "texto": "As",
+      "inicio": 450.463,
+      "fim": 450.632
+    },
+    {
+      "texto": "florestas",
+      "inicio": 450.632,
+      "fim": 451.074
+    },
+    {
+      "texto": "tropicais",
+      "inicio": 451.074,
+      "fim": 451.6
+    },
+    {
+      "texto": "da",
+      "inicio": 451.6,
+      "fim": 451.789
+    },
+    {
+      "texto": "Amazônia",
+      "inicio": 451.789,
+      "fim": 452.274
+    },
+    {
+      "texto": "e",
+      "inicio": 452.274,
+      "fim": 452.379
+    },
+    {
+      "texto": "do",
+      "inicio": 452.379,
+      "fim": 452.484
+    },
+    {
+      "texto": "Congo",
+      "inicio": 452.484,
+      "fim": 452.779
+    },
+    {
+      "texto": "virariam",
+      "inicio": 452.779,
+      "fim": 453.326
+    },
+    {
+      "texto": "cinzas",
+      "inicio": 453.326,
+      "fim": 453.789
+    },
+    {
+      "texto": "em",
+      "inicio": 453.789,
+      "fim": 453.979
+    },
+    {
+      "texto": "dias.",
+      "inicio": 453.979,
+      "fim": 454.253
+    },
+    {
+      "texto": "O",
+      "inicio": 454.253,
+      "fim": 454.884
+    },
+    {
+      "texto": "campo",
+      "inicio": 454.884,
+      "fim": 455.2
+    },
+    {
+      "texto": "magnético",
+      "inicio": 455.2,
+      "fim": 455.789
+    },
+    {
+      "texto": "da",
+      "inicio": 455.789,
+      "fim": 455.979
+    },
+    {
+      "texto": "Terra,",
+      "inicio": 455.979,
+      "fim": 456.295
+    },
+    {
+      "texto": "gerado",
+      "inicio": 456.295,
+      "fim": 456.737
+    },
+    {
+      "texto": "pelo",
+      "inicio": 456.737,
+      "fim": 456.947
+    },
+    {
+      "texto": "núcleo",
+      "inicio": 456.947,
+      "fim": 457.368
+    },
+    {
+      "texto": "metálico",
+      "inicio": 457.368,
+      "fim": 457.937
+    },
+    {
+      "texto": "em",
+      "inicio": 457.937,
+      "fim": 458.063
+    },
+    {
+      "texto": "movimento,",
+      "inicio": 458.063,
+      "fim": 458.484
+    },
+    {
+      "texto": "também",
+      "inicio": 458.484,
+      "fim": 459.053
+    },
+    {
+      "texto": "falharia.",
+      "inicio": 459.053,
+      "fim": 459.663
+    },
+    {
+      "texto": "Sem",
+      "inicio": 460.105,
+      "fim": 460.379
+    },
+    {
+      "texto": "essa",
+      "inicio": 460.379,
+      "fim": 460.568
+    },
+    {
+      "texto": "proteção",
+      "inicio": 460.568,
+      "fim": 461.011
+    },
+    {
+      "texto": "invisível,",
+      "inicio": 461.011,
+      "fim": 461.6
+    },
+    {
+      "texto": "a",
+      "inicio": 461.916,
+      "fim": 462.0
+    },
+    {
+      "texto": "radiação",
+      "inicio": 462.0,
+      "fim": 462.442
+    },
+    {
+      "texto": "solar",
+      "inicio": 462.442,
+      "fim": 462.758
+    },
+    {
+      "texto": "esterilizaria",
+      "inicio": 462.758,
+      "fim": 463.705
+    },
+    {
+      "texto": "o",
+      "inicio": 463.705,
+      "fim": 463.874
+    },
+    {
+      "texto": "lado",
+      "inicio": 463.874,
+      "fim": 464.084
+    },
+    {
+      "texto": "voltado",
+      "inicio": 464.084,
+      "fim": 464.611
+    },
+    {
+      "texto": "para",
+      "inicio": 464.611,
+      "fim": 464.821
+    },
+    {
+      "texto": "o",
+      "inicio": 464.821,
+      "fim": 464.926
+    },
+    {
+      "texto": "sol.",
+      "inicio": 464.926,
+      "fim": 465.095
+    },
+    {
+      "texto": "Os",
+      "inicio": 465.537,
+      "fim": 465.705
+    },
+    {
+      "texto": "cientistas",
+      "inicio": 465.705,
+      "fim": 466.168
+    },
+    {
+      "texto": "estimam",
+      "inicio": 466.168,
+      "fim": 466.695
+    },
+    {
+      "texto": "que",
+      "inicio": 466.695,
+      "fim": 466.821
+    },
+    {
+      "texto": "a",
+      "inicio": 466.821,
+      "fim": 466.926
+    },
+    {
+      "texto": "camada",
+      "inicio": 466.926,
+      "fim": 467.221
+    },
+    {
+      "texto": "de",
+      "inicio": 467.221,
+      "fim": 467.368
+    },
+    {
+      "texto": "ozônio",
+      "inicio": 467.368,
+      "fim": 467.747
+    },
+    {
+      "texto": "seria",
+      "inicio": 467.747,
+      "fim": 467.979
+    },
+    {
+      "texto": "destruída",
+      "inicio": 467.979,
+      "fim": 468.589
+    },
+    {
+      "texto": "quase",
+      "inicio": 468.589,
+      "fim": 468.947
+    },
+    {
+      "texto": "instantaneamente.",
+      "inicio": 468.947,
+      "fim": 469.937
+    },
+    {
+      "texto": "Pensa",
+      "inicio": 470.421,
+      "fim": 470.737
+    },
+    {
+      "texto": "na",
+      "inicio": 470.737,
+      "fim": 470.905
+    },
+    {
+      "texto": "energia",
+      "inicio": 470.905,
+      "fim": 471.221
+    },
+    {
+      "texto": "cinética",
+      "inicio": 471.221,
+      "fim": 471.832
+    },
+    {
+      "texto": "acumulada.",
+      "inicio": 471.832,
+      "fim": 472.484
+    },
+    {
+      "texto": "Se",
+      "inicio": 472.989,
+      "fim": 473.116
+    },
+    {
+      "texto": "o",
+      "inicio": 473.116,
+      "fim": 473.2
+    },
+    {
+      "texto": "planeta",
+      "inicio": 473.2,
+      "fim": 473.411
+    },
+    {
+      "texto": "parar",
+      "inicio": 473.411,
+      "fim": 473.874
+    },
+    {
+      "texto": "de",
+      "inicio": 473.874,
+      "fim": 474.063
+    },
+    {
+      "texto": "repente,",
+      "inicio": 474.063,
+      "fim": 474.4
+    },
+    {
+      "texto": "tudo",
+      "inicio": 474.779,
+      "fim": 474.905
+    },
+    {
+      "texto": "o",
+      "inicio": 474.905,
+      "fim": 475.074
+    },
+    {
+      "texto": "que",
+      "inicio": 475.074,
+      "fim": 475.116
+    },
+    {
+      "texto": "não",
+      "inicio": 475.116,
+      "fim": 475.221
+    },
+    {
+      "texto": "estiver",
+      "inicio": 475.221,
+      "fim": 475.495
+    },
+    {
+      "texto": "preso",
+      "inicio": 475.495,
+      "fim": 476.021
+    },
+    {
+      "texto": "à",
+      "inicio": 476.021,
+      "fim": 476.126
+    },
+    {
+      "texto": "rocha",
+      "inicio": 476.126,
+      "fim": 476.463
+    },
+    {
+      "texto": "vira",
+      "inicio": 476.463,
+      "fim": 476.8
+    },
+    {
+      "texto": "projétil.",
+      "inicio": 476.8,
+      "fim": 477.326
+    },
+    {
+      "texto": "Um",
+      "inicio": 477.789,
+      "fim": 477.979
+    },
+    {
+      "texto": "carro",
+      "inicio": 477.979,
+      "fim": 478.295
+    },
+    {
+      "texto": "a",
+      "inicio": 478.295,
+      "fim": 478.4
+    },
+    {
+      "texto": "cem",
+      "inicio": 478.4,
+      "fim": 478.547
+    },
+    {
+      "texto": "por",
+      "inicio": 478.547,
+      "fim": 478.779
+    },
+    {
+      "texto": "hora",
+      "inicio": 478.779,
+      "fim": 478.989
+    },
+    {
+      "texto": "que",
+      "inicio": 478.989,
+      "fim": 479.158
+    },
+    {
+      "texto": "bate",
+      "inicio": 479.158,
+      "fim": 479.389
+    },
+    {
+      "texto": "num",
+      "inicio": 479.389,
+      "fim": 479.558
+    },
+    {
+      "texto": "muro",
+      "inicio": 479.558,
+      "fim": 479.895
+    },
+    {
+      "texto": "causa",
+      "inicio": 479.895,
+      "fim": 480.126
+    },
+    {
+      "texto": "estragos",
+      "inicio": 480.126,
+      "fim": 480.674
+    },
+    {
+      "texto": "enormes.",
+      "inicio": 480.674,
+      "fim": 481.179
+    },
+    {
+      "texto": "Imagina",
+      "inicio": 481.558,
+      "fim": 481.958
+    },
+    {
+      "texto": "isso",
+      "inicio": 481.958,
+      "fim": 482.211
+    },
+    {
+      "texto": "aplicado",
+      "inicio": 482.211,
+      "fim": 482.737
+    },
+    {
+      "texto": "a",
+      "inicio": 482.737,
+      "fim": 482.821
+    },
+    {
+      "texto": "um",
+      "inicio": 482.821,
+      "fim": 482.905
+    },
+    {
+      "texto": "continente",
+      "inicio": 482.905,
+      "fim": 483.474
+    },
+    {
+      "texto": "inteiro.",
+      "inicio": 483.474,
+      "fim": 483.874
+    },
+    {
+      "texto": "A",
+      "inicio": 483.874,
+      "fim": 484.421
+    },
+    {
+      "texto": "atmosfera",
+      "inicio": 484.421,
+      "fim": 485.011
+    },
+    {
+      "texto": "continua",
+      "inicio": 485.011,
+      "fim": 485.558
+    },
+    {
+      "texto": "a",
+      "inicio": 485.558,
+      "fim": 485.747
+    },
+    {
+      "texto": "mover-se",
+      "inicio": 485.747,
+      "fim": 486.168
+    },
+    {
+      "texto": "por",
+      "inicio": 486.168,
+      "fim": 486.442
+    },
+    {
+      "texto": "inércia.",
+      "inicio": 486.442,
+      "fim": 486.863
+    },
+    {
+      "texto": "O",
+      "inicio": 487.326,
+      "fim": 487.432
+    },
+    {
+      "texto": "vento",
+      "inicio": 487.432,
+      "fim": 487.811
+    },
+    {
+      "texto": "rasga",
+      "inicio": 487.811,
+      "fim": 488.253
+    },
+    {
+      "texto": "a",
+      "inicio": 488.253,
+      "fim": 488.379
+    },
+    {
+      "texto": "superfície",
+      "inicio": 488.379,
+      "fim": 488.821
+    },
+    {
+      "texto": "terrestre",
+      "inicio": 488.821,
+      "fim": 489.368
+    },
+    {
+      "texto": "com",
+      "inicio": 489.368,
+      "fim": 489.537
+    },
+    {
+      "texto": "uma",
+      "inicio": 489.537,
+      "fim": 489.705
+    },
+    {
+      "texto": "violência",
+      "inicio": 489.705,
+      "fim": 490.189
+    },
+    {
+      "texto": "sem",
+      "inicio": 490.189,
+      "fim": 490.505
+    },
+    {
+      "texto": "precedentes.",
+      "inicio": 490.505,
+      "fim": 491.074
+    },
+    {
+      "texto": "Em",
+      "inicio": 491.495,
+      "fim": 491.684
+    },
+    {
+      "texto": "segundos,",
+      "inicio": 491.684,
+      "fim": 492.021
+    },
+    {
+      "texto": "a",
+      "inicio": 492.484,
+      "fim": 492.568
+    },
+    {
+      "texto": "fricção",
+      "inicio": 492.568,
+      "fim": 492.905
+    },
+    {
+      "texto": "do",
+      "inicio": 492.905,
+      "fim": 493.074
+    },
+    {
+      "texto": "ar",
+      "inicio": 493.074,
+      "fim": 493.263
+    },
+    {
+      "texto": "gera",
+      "inicio": 493.263,
+      "fim": 493.474
+    },
+    {
+      "texto": "calor",
+      "inicio": 493.474,
+      "fim": 493.874
+    },
+    {
+      "texto": "extremo,",
+      "inicio": 493.874,
+      "fim": 494.421
+    },
+    {
+      "texto": "mas",
+      "inicio": 494.695,
+      "fim": 494.905
+    },
+    {
+      "texto": "cientistas",
+      "inicio": 494.905,
+      "fim": 495.368
+    },
+    {
+      "texto": "não",
+      "inicio": 495.368,
+      "fim": 495.6
+    },
+    {
+      "texto": "afirmam",
+      "inicio": 495.6,
+      "fim": 496.063
+    },
+    {
+      "texto": "que",
+      "inicio": 496.063,
+      "fim": 496.189
+    },
+    {
+      "texto": "os",
+      "inicio": 496.189,
+      "fim": 496.295
+    },
+    {
+      "texto": "oceanos",
+      "inicio": 496.295,
+      "fim": 496.695
+    },
+    {
+      "texto": "ferveriam",
+      "inicio": 496.695,
+      "fim": 497.263
+    },
+    {
+      "texto": "nas",
+      "inicio": 497.263,
+      "fim": 497.432
+    },
+    {
+      "texto": "zonas",
+      "inicio": 497.432,
+      "fim": 497.6
+    },
+    {
+      "texto": "tropicais",
+      "inicio": 497.6,
+      "fim": 498.126
+    },
+    {
+      "texto": "por",
+      "inicio": 498.126,
+      "fim": 498.358
+    },
+    {
+      "texto": "essa",
+      "inicio": 498.358,
+      "fim": 498.505
+    },
+    {
+      "texto": "razão.",
+      "inicio": 498.505,
+      "fim": 498.821
+    },
+    {
+      "texto": "As",
+      "inicio": 499.242,
+      "fim": 499.495
+    },
+    {
+      "texto": "árvores",
+      "inicio": 499.495,
+      "fim": 499.811
+    },
+    {
+      "texto": "entram",
+      "inicio": 499.811,
+      "fim": 500.189
+    },
+    {
+      "texto": "em",
+      "inicio": 500.189,
+      "fim": 500.379
+    },
+    {
+      "texto": "combustão",
+      "inicio": 500.379,
+      "fim": 500.821
+    },
+    {
+      "texto": "espontânea.",
+      "inicio": 500.821,
+      "fim": 501.411
+    },
+    {
+      "texto": "Florestas",
+      "inicio": 501.832,
+      "fim": 502.253
+    },
+    {
+      "texto": "inteiras",
+      "inicio": 502.253,
+      "fim": 502.737
+    },
+    {
+      "texto": "desaparecem",
+      "inicio": 502.737,
+      "fim": 503.432
+    },
+    {
+      "texto": "em",
+      "inicio": 503.432,
+      "fim": 503.6
+    },
+    {
+      "texto": "menos",
+      "inicio": 503.6,
+      "fim": 503.853
+    },
+    {
+      "texto": "de",
+      "inicio": 503.853,
+      "fim": 504.042
+    },
+    {
+      "texto": "um",
+      "inicio": 504.042,
+      "fim": 504.126
+    },
+    {
+      "texto": "dia.",
+      "inicio": 504.126,
+      "fim": 504.337
+    },
+    {
+      "texto": "Sem",
+      "inicio": 504.8,
+      "fim": 505.011
+    },
+    {
+      "texto": "a",
+      "inicio": 505.011,
+      "fim": 505.137
+    },
+    {
+      "texto": "rotação,",
+      "inicio": 505.137,
+      "fim": 505.558
+    },
+    {
+      "texto": "o",
+      "inicio": 505.958,
+      "fim": 506.021
+    },
+    {
+      "texto": "núcleo",
+      "inicio": 506.021,
+      "fim": 506.337
+    },
+    {
+      "texto": "de",
+      "inicio": 506.337,
+      "fim": 506.442
+    },
+    {
+      "texto": "ferro",
+      "inicio": 506.442,
+      "fim": 506.8
+    },
+    {
+      "texto": "deixa",
+      "inicio": 506.8,
+      "fim": 507.137
+    },
+    {
+      "texto": "de",
+      "inicio": 507.137,
+      "fim": 507.305
+    },
+    {
+      "texto": "gerar",
+      "inicio": 507.305,
+      "fim": 507.6
+    },
+    {
+      "texto": "o",
+      "inicio": 507.6,
+      "fim": 507.726
+    },
+    {
+      "texto": "campo",
+      "inicio": 507.726,
+      "fim": 507.937
+    },
+    {
+      "texto": "magnético",
+      "inicio": 507.937,
+      "fim": 508.526
+    },
+    {
+      "texto": "que",
+      "inicio": 508.526,
+      "fim": 508.716
+    },
+    {
+      "texto": "nos",
+      "inicio": 508.716,
+      "fim": 508.842
+    },
+    {
+      "texto": "protege.",
+      "inicio": 508.842,
+      "fim": 509.284
+    },
+    {
+      "texto": "A",
+      "inicio": 509.684,
+      "fim": 509.832
+    },
+    {
+      "texto": "radiação",
+      "inicio": 509.832,
+      "fim": 510.232
+    },
+    {
+      "texto": "cósmica",
+      "inicio": 510.232,
+      "fim": 510.716
+    },
+    {
+      "texto": "atinge",
+      "inicio": 510.716,
+      "fim": 511.053
+    },
+    {
+      "texto": "a",
+      "inicio": 511.053,
+      "fim": 511.158
+    },
+    {
+      "texto": "superfície",
+      "inicio": 511.158,
+      "fim": 511.684
+    },
+    {
+      "texto": "sem",
+      "inicio": 511.684,
+      "fim": 511.895
+    },
+    {
+      "texto": "filtro.",
+      "inicio": 511.895,
+      "fim": 512.316
+    },
+    {
+      "texto": "Nenhuma",
+      "inicio": 512.316,
+      "fim": 513.053
+    },
+    {
+      "texto": "célula",
+      "inicio": 513.053,
+      "fim": 513.474
+    },
+    {
+      "texto": "sobrevive",
+      "inicio": 513.474,
+      "fim": 514.084
+    },
+    {
+      "texto": "a",
+      "inicio": 514.084,
+      "fim": 514.211
+    },
+    {
+      "texto": "essa",
+      "inicio": 514.211,
+      "fim": 514.337
+    },
+    {
+      "texto": "exposição",
+      "inicio": 514.337,
+      "fim": 514.821
+    },
+    {
+      "texto": "direta.",
+      "inicio": 514.821,
+      "fim": 515.263
+    },
+    {
+      "texto": "Enquanto",
+      "inicio": 515.642,
+      "fim": 516.021
+    },
+    {
+      "texto": "isso,",
+      "inicio": 516.021,
+      "fim": 516.316
+    },
+    {
+      "texto": "os",
+      "inicio": 516.611,
+      "fim": 516.779
+    },
+    {
+      "texto": "oceanos",
+      "inicio": 516.779,
+      "fim": 517.2
+    },
+    {
+      "texto": "começam",
+      "inicio": 517.2,
+      "fim": 517.621
+    },
+    {
+      "texto": "uma",
+      "inicio": 517.621,
+      "fim": 517.789
+    },
+    {
+      "texto": "viagem",
+      "inicio": 517.789,
+      "fim": 518.105
+    },
+    {
+      "texto": "dramática",
+      "inicio": 518.105,
+      "fim": 518.716
+    },
+    {
+      "texto": "em",
+      "inicio": 518.716,
+      "fim": 518.905
+    },
+    {
+      "texto": "direção",
+      "inicio": 518.905,
+      "fim": 519.221
+    },
+    {
+      "texto": "aos",
+      "inicio": 519.221,
+      "fim": 519.432
+    },
+    {
+      "texto": "polos,",
+      "inicio": 519.432,
+      "fim": 519.811
+    },
+    {
+      "texto": "guiados",
+      "inicio": 520.189,
+      "fim": 520.484
+    },
+    {
+      "texto": "pela",
+      "inicio": 520.484,
+      "fim": 520.716
+    },
+    {
+      "texto": "antiga",
+      "inicio": 520.716,
+      "fim": 521.116
+    },
+    {
+      "texto": "força",
+      "inicio": 521.116,
+      "fim": 521.453
+    },
+    {
+      "texto": "centrífuga.",
+      "inicio": 521.453,
+      "fim": 522.063
+    },
+    {
+      "texto": "O",
+      "inicio": 522.505,
+      "fim": 522.611
+    },
+    {
+      "texto": "fundo",
+      "inicio": 522.611,
+      "fim": 522.842
+    },
+    {
+      "texto": "do",
+      "inicio": 522.842,
+      "fim": 523.011
+    },
+    {
+      "texto": "mar",
+      "inicio": 523.011,
+      "fim": 523.2
+    },
+    {
+      "texto": "fica",
+      "inicio": 523.2,
+      "fim": 523.495
+    },
+    {
+      "texto": "a",
+      "inicio": 523.495,
+      "fim": 523.547
+    },
+    {
+      "texto": "descoberto,",
+      "inicio": 523.495,
+      "fim": 524.253
+    },
+    {
+      "texto": "expondo",
+      "inicio": 524.568,
+      "fim": 524.905
+    },
+    {
+      "texto": "vales",
+      "inicio": 524.905,
+      "fim": 525.326
+    },
+    {
+      "texto": "submersos",
+      "inicio": 525.326,
+      "fim": 525.916
+    },
+    {
+      "texto": "que",
+      "inicio": 525.916,
+      "fim": 526.126
+    },
+    {
+      "texto": "nunca",
+      "inicio": 526.126,
+      "fim": 526.379
+    },
+    {
+      "texto": "viram",
+      "inicio": 526.379,
+      "fim": 526.821
+    },
+    {
+      "texto": "a",
+      "inicio": 526.821,
+      "fim": 526.926
+    },
+    {
+      "texto": "luz",
+      "inicio": 526.926,
+      "fim": 527.053
+    },
+    {
+      "texto": "do",
+      "inicio": 527.053,
+      "fim": 527.2
+    },
+    {
+      "texto": "sol.",
+      "inicio": 527.2,
+      "fim": 527.411
+    },
+    {
+      "texto": "A",
+      "inicio": 527.874,
+      "fim": 527.979
+    },
+    {
+      "texto": "pressão",
+      "inicio": 527.979,
+      "fim": 528.316
+    },
+    {
+      "texto": "descomunal",
+      "inicio": 528.316,
+      "fim": 528.779
+    },
+    {
+      "texto": "deixa",
+      "inicio": 528.779,
+      "fim": 529.221
+    },
+    {
+      "texto": "de",
+      "inicio": 529.221,
+      "fim": 529.389
+    },
+    {
+      "texto": "existir",
+      "inicio": 529.389,
+      "fim": 529.811
+    },
+    {
+      "texto": "para",
+      "inicio": 529.811,
+      "fim": 529.979
+    },
+    {
+      "texto": "as",
+      "inicio": 529.979,
+      "fim": 530.126
+    },
+    {
+      "texto": "criaturas",
+      "inicio": 530.126,
+      "fim": 530.505
+    },
+    {
+      "texto": "abissais.",
+      "inicio": 530.505,
+      "fim": 531.095
+    },
+    {
+      "texto": "O",
+      "inicio": 531.516,
+      "fim": 531.621
+    },
+    {
+      "texto": "colapso",
+      "inicio": 531.621,
+      "fim": 532.042
+    },
+    {
+      "texto": "biológico",
+      "inicio": 532.042,
+      "fim": 532.632
+    },
+    {
+      "texto": "é",
+      "inicio": 532.632,
+      "fim": 532.737
+    },
+    {
+      "texto": "instantâneo.",
+      "inicio": 532.737,
+      "fim": 533.326
+    },
+    {
+      "texto": "A",
+      "inicio": 533.789,
+      "fim": 533.937
+    },
+    {
+      "texto": "crosta",
+      "inicio": 533.937,
+      "fim": 534.232
+    },
+    {
+      "texto": "terrestre,",
+      "inicio": 534.232,
+      "fim": 534.842
+    },
+    {
+      "texto": "livre",
+      "inicio": 535.137,
+      "fim": 535.347
+    },
+    {
+      "texto": "do",
+      "inicio": 535.347,
+      "fim": 535.537
+    },
+    {
+      "texto": "peso",
+      "inicio": 535.537,
+      "fim": 535.747
+    },
+    {
+      "texto": "colossal",
+      "inicio": 535.747,
+      "fim": 536.4
+    },
+    {
+      "texto": "da",
+      "inicio": 536.4,
+      "fim": 536.547
+    },
+    {
+      "texto": "água",
+      "inicio": 536.547,
+      "fim": 536.821
+    },
+    {
+      "texto": "no",
+      "inicio": 536.821,
+      "fim": 536.947
+    },
+    {
+      "texto": "equador,",
+      "inicio": 536.947,
+      "fim": 537.684
+    },
+    {
+      "texto": "sacode-se",
+      "inicio": 537.684,
+      "fim": 538.421
+    },
+    {
+      "texto": "num",
+      "inicio": 538.421,
+      "fim": 538.547
+    },
+    {
+      "texto": "reajuste",
+      "inicio": 538.547,
+      "fim": 539.039
+    },
+    {
+      "texto": "sísmico",
+      "inicio": 539.039,
+      "fim": 539.529
+    },
+    {
+      "texto": "brutal.",
+      "inicio": 539.529,
+      "fim": 540.021
+    },
+    {
+      "texto": "Placas",
+      "inicio": 540.021,
+      "fim": 540.758
+    },
+    {
+      "texto": "tectónicas",
+      "inicio": 540.758,
+      "fim": 541.389
+    },
+    {
+      "texto": "embatem",
+      "inicio": 541.389,
+      "fim": 541.916
+    },
+    {
+      "texto": "umas",
+      "inicio": 541.916,
+      "fim": 542.168
+    },
+    {
+      "texto": "nas",
+      "inicio": 542.168,
+      "fim": 542.358
+    },
+    {
+      "texto": "outras.",
+      "inicio": 542.358,
+      "fim": 542.653
+    },
+    {
+      "texto": "Novas",
+      "inicio": 543.2,
+      "fim": 543.453
+    },
+    {
+      "texto": "cordilheiras",
+      "inicio": 543.453,
+      "fim": 543.836
+    },
+    {
+      "texto": "erguem-se",
+      "inicio": 543.836,
+      "fim": 544.219
+    },
+    {
+      "texto": "onde",
+      "inicio": 544.219,
+      "fim": 544.602
+    },
+    {
+      "texto": "antes",
+      "inicio": 544.602,
+      "fim": 544.985
+    },
+    {
+      "texto": "havia",
+      "inicio": 544.985,
+      "fim": 545.368
+    },
+    {
+      "texto": "planícies.",
+      "inicio": 545.368,
+      "fim": 545.832
+    },
+    {
+      "texto": "A",
+      "inicio": 546.316,
+      "fim": 546.442
+    },
+    {
+      "texto": "geografia",
+      "inicio": 546.442,
+      "fim": 546.989
+    },
+    {
+      "texto": "que",
+      "inicio": 546.989,
+      "fim": 547.116
+    },
+    {
+      "texto": "conhecemos",
+      "inicio": 547.116,
+      "fim": 547.6
+    },
+    {
+      "texto": "apaga-se",
+      "inicio": 547.6,
+      "fim": 548.274
+    },
+    {
+      "texto": "para",
+      "inicio": 548.274,
+      "fim": 548.421
+    },
+    {
+      "texto": "sempre.",
+      "inicio": 548.421,
+      "fim": 548.779
+    },
+    {
+      "texto": "O",
+      "inicio": 549.263,
+      "fim": 549.368
+    },
+    {
+      "texto": "planeta",
+      "inicio": 549.368,
+      "fim": 549.663
+    },
+    {
+      "texto": "ganha",
+      "inicio": 549.663,
+      "fim": 550.084
+    },
+    {
+      "texto": "uma",
+      "inicio": 550.084,
+      "fim": 550.232
+    },
+    {
+      "texto": "forma",
+      "inicio": 550.232,
+      "fim": 550.547
+    },
+    {
+      "texto": "ligeiramente",
+      "inicio": 550.547,
+      "fim": 551.263
+    },
+    {
+      "texto": "mais",
+      "inicio": 551.263,
+      "fim": 551.495
+    },
+    {
+      "texto": "arredondada.",
+      "inicio": 551.495,
+      "fim": 552.126
+    },
+    {
+      "texto": "Sobram",
+      "inicio": 552.632,
+      "fim": 553.011
+    },
+    {
+      "texto": "apenas",
+      "inicio": 553.011,
+      "fim": 553.305
+    },
+    {
+      "texto": "microrganismos",
+      "inicio": 553.305,
+      "fim": 554.442
+    },
+    {
+      "texto": "nos",
+      "inicio": 554.442,
+      "fim": 554.568
+    },
+    {
+      "texto": "polos",
+      "inicio": 554.568,
+      "fim": 554.884
+    },
+    {
+      "texto": "extremos,",
+      "inicio": 554.884,
+      "fim": 555.432
+    },
+    {
+      "texto": "lutando",
+      "inicio": 555.747,
+      "fim": 556.105
+    },
+    {
+      "texto": "contra",
+      "inicio": 556.105,
+      "fim": 556.4
+    },
+    {
+      "texto": "o",
+      "inicio": 556.4,
+      "fim": 556.547
+    },
+    {
+      "texto": "frio",
+      "inicio": 556.547,
+      "fim": 556.758
+    },
+    {
+      "texto": "absoluto",
+      "inicio": 556.758,
+      "fim": 557.368
+    },
+    {
+      "texto": "e",
+      "inicio": 557.368,
+      "fim": 557.474
+    },
+    {
+      "texto": "a",
+      "inicio": 557.474,
+      "fim": 557.558
+    },
+    {
+      "texto": "falta",
+      "inicio": 557.558,
+      "fim": 557.789
+    },
+    {
+      "texto": "de",
+      "inicio": 557.789,
+      "fim": 557.979
+    },
+    {
+      "texto": "luz.",
+      "inicio": 557.979,
+      "fim": 558.189
+    },
+    {
+      "texto": "Enquanto",
+      "inicio": 558.632,
+      "fim": 559.011
+    },
+    {
+      "texto": "isso,",
+      "inicio": 559.011,
+      "fim": 559.326
+    },
+    {
+      "texto": "os",
+      "inicio": 559.726,
+      "fim": 559.832
+    },
+    {
+      "texto": "oceanos",
+      "inicio": 559.832,
+      "fim": 560.253
+    },
+    {
+      "texto": "migrantes",
+      "inicio": 560.253,
+      "fim": 560.779
+    },
+    {
+      "texto": "esculpiriam",
+      "inicio": 560.779,
+      "fim": 561.411
+    },
+    {
+      "texto": "novas",
+      "inicio": 561.411,
+      "fim": 561.811
+    },
+    {
+      "texto": "paisagens",
+      "inicio": 561.811,
+      "fim": 562.274
+    },
+    {
+      "texto": "submarinas",
+      "inicio": 562.274,
+      "fim": 562.905
+    },
+    {
+      "texto": "nos",
+      "inicio": 562.905,
+      "fim": 563.095
+    },
+    {
+      "texto": "polos.",
+      "inicio": 563.095,
+      "fim": 563.495
+    },
+    {
+      "texto": "O",
+      "inicio": 563.895,
+      "fim": 564.042
+    },
+    {
+      "texto": "fundo",
+      "inicio": 564.042,
+      "fim": 564.274
+    },
+    {
+      "texto": "do",
+      "inicio": 564.274,
+      "fim": 564.442
+    },
+    {
+      "texto": "mar,",
+      "inicio": 564.442,
+      "fim": 564.632
+    },
+    {
+      "texto": "antes",
+      "inicio": 564.926,
+      "fim": 565.221
+    },
+    {
+      "texto": "coberto",
+      "inicio": 565.221,
+      "fim": 565.663
+    },
+    {
+      "texto": "por",
+      "inicio": 565.663,
+      "fim": 565.853
+    },
+    {
+      "texto": "água,",
+      "inicio": 565.853,
+      "fim": 566.063
+    },
+    {
+      "texto": "ficaria",
+      "inicio": 566.442,
+      "fim": 566.821
+    },
+    {
+      "texto": "exposto",
+      "inicio": 566.821,
+      "fim": 567.179
+    },
+    {
+      "texto": "ao",
+      "inicio": 567.179,
+      "fim": 567.347
+    },
+    {
+      "texto": "vácuo",
+      "inicio": 567.347,
+      "fim": 567.916
+    },
+    {
+      "texto": "e",
+      "inicio": 567.916,
+      "fim": 568.084
+    },
+    {
+      "texto": "ao",
+      "inicio": 568.084,
+      "fim": 568.189
+    },
+    {
+      "texto": "ar",
+      "inicio": 568.189,
+      "fim": 568.337
+    },
+    {
+      "texto": "seco.",
+      "inicio": 568.337,
+      "fim": 568.758
+    },
+    {
+      "texto": "Espécies",
+      "inicio": 568.758,
+      "fim": 569.368
+    },
+    {
+      "texto": "marinhas",
+      "inicio": 569.368,
+      "fim": 569.832
+    },
+    {
+      "texto": "adaptadas",
+      "inicio": 569.832,
+      "fim": 570.505
+    },
+    {
+      "texto": "à",
+      "inicio": 570.505,
+      "fim": 570.674
+    },
+    {
+      "texto": "pressão",
+      "inicio": 570.674,
+      "fim": 570.989
+    },
+    {
+      "texto": "profunda",
+      "inicio": 570.989,
+      "fim": 571.537
+    },
+    {
+      "texto": "morreriam",
+      "inicio": 571.537,
+      "fim": 572.4
+    },
+    {
+      "texto": "encalhadas",
+      "inicio": 572.4,
+      "fim": 573.053
+    },
+    {
+      "texto": "em",
+      "inicio": 573.053,
+      "fim": 573.284
+    },
+    {
+      "texto": "fossas",
+      "inicio": 573.284,
+      "fim": 573.768
+    },
+    {
+      "texto": "abissais.",
+      "inicio": 573.768,
+      "fim": 574.253
+    },
+    {
+      "texto": "A",
+      "inicio": 575.032,
+      "fim": 575.284
+    },
+    {
+      "texto": "crosta",
+      "inicio": 575.284,
+      "fim": 575.558
+    },
+    {
+      "texto": "terrestre,",
+      "inicio": 575.558,
+      "fim": 576.189
+    },
+    {
+      "texto": "aliviada",
+      "inicio": 576.379,
+      "fim": 576.884
+    },
+    {
+      "texto": "do",
+      "inicio": 576.884,
+      "fim": 577.053
+    },
+    {
+      "texto": "peso",
+      "inicio": 577.053,
+      "fim": 577.263
+    },
+    {
+      "texto": "das",
+      "inicio": 577.263,
+      "fim": 577.495
+    },
+    {
+      "texto": "águas",
+      "inicio": 577.495,
+      "fim": 577.832
+    },
+    {
+      "texto": "equatoriais,",
+      "inicio": 577.832,
+      "fim": 578.589
+    },
+    {
+      "texto": "sofreria",
+      "inicio": 578.842,
+      "fim": 579.347
+    },
+    {
+      "texto": "sismos",
+      "inicio": 579.347,
+      "fim": 580.021
+    },
+    {
+      "texto": "massivos.",
+      "inicio": 580.021,
+      "fim": 580.589
+    },
+    {
+      "texto": "Placas",
+      "inicio": 581.474,
+      "fim": 581.747
+    },
+    {
+      "texto": "tectônicas",
+      "inicio": 581.747,
+      "fim": 582.421
+    },
+    {
+      "texto": "colidiriam",
+      "inicio": 582.421,
+      "fim": 583.2
+    },
+    {
+      "texto": "novamente,",
+      "inicio": 583.2,
+      "fim": 583.726
+    },
+    {
+      "texto": "redefinindo",
+      "inicio": 584.253,
+      "fim": 584.821
+    },
+    {
+      "texto": "os",
+      "inicio": 584.821,
+      "fim": 585.032
+    },
+    {
+      "texto": "continentes",
+      "inicio": 585.032,
+      "fim": 585.558
+    },
+    {
+      "texto": "em",
+      "inicio": 585.558,
+      "fim": 585.779
+    },
+    {
+      "texto": "formações",
+      "inicio": 585.779,
+      "fim": 586.0
+    },
+    {
+      "texto": "bizarras.",
+      "inicio": 586.0,
+      "fim": 587.095
+    },
+    {
+      "texto": "O",
+      "inicio": 587.958,
+      "fim": 588.105
+    },
+    {
+      "texto": "relevo",
+      "inicio": 588.105,
+      "fim": 588.484
+    },
+    {
+      "texto": "da",
+      "inicio": 588.484,
+      "fim": 588.632
+    },
+    {
+      "texto": "Terra",
+      "inicio": 588.632,
+      "fim": 588.926
+    },
+    {
+      "texto": "demoraria",
+      "inicio": 588.926,
+      "fim": 589.474
+    },
+    {
+      "texto": "milhões",
+      "inicio": 589.474,
+      "fim": 589.853
+    },
+    {
+      "texto": "de",
+      "inicio": 589.853,
+      "fim": 590.189
+    },
+    {
+      "texto": "anos",
+      "inicio": 590.189,
+      "fim": 590.484
+    },
+    {
+      "texto": "para",
+      "inicio": 590.484,
+      "fim": 590.695
+    },
+    {
+      "texto": "encontrar",
+      "inicio": 590.695,
+      "fim": 591.053
+    },
+    {
+      "texto": "um",
+      "inicio": 591.053,
+      "fim": 591.305
+    },
+    {
+      "texto": "novo",
+      "inicio": 591.305,
+      "fim": 591.621
+    },
+    {
+      "texto": "equilíbrio",
+      "inicio": 591.621,
+      "fim": 592.189
+    },
+    {
+      "texto": "hidrostático.",
+      "inicio": 592.189,
+      "fim": 592.926
+    },
+    {
+      "texto": "Nenhuma",
+      "inicio": 593.747,
+      "fim": 594.253
+    },
+    {
+      "texto": "forma",
+      "inicio": 594.253,
+      "fim": 594.589
+    },
+    {
+      "texto": "de",
+      "inicio": 594.589,
+      "fim": 594.821
+    },
+    {
+      "texto": "vida",
+      "inicio": 594.821,
+      "fim": 594.989
+    },
+    {
+      "texto": "complexa",
+      "inicio": 594.989,
+      "fim": 595.684
+    },
+    {
+      "texto": "resistiria",
+      "inicio": 595.684,
+      "fim": 596.421
+    },
+    {
+      "texto": "a",
+      "inicio": 596.421,
+      "fim": 596.547
+    },
+    {
+      "texto": "essa",
+      "inicio": 596.547,
+      "fim": 596.737
+    },
+    {
+      "texto": "sequência",
+      "inicio": 596.737,
+      "fim": 597.242
+    },
+    {
+      "texto": "de",
+      "inicio": 597.242,
+      "fim": 597.432
+    },
+    {
+      "texto": "eventos",
+      "inicio": 597.432,
+      "fim": 597.853
+    },
+    {
+      "texto": "extremos.",
+      "inicio": 597.853,
+      "fim": 598.379
+    },
+    {
+      "texto": "Apenas",
+      "inicio": 598.379,
+      "fim": 599.326
+    },
+    {
+      "texto": "alguns",
+      "inicio": 599.326,
+      "fim": 599.579
+    },
+    {
+      "texto": "microrganismos",
+      "inicio": 599.579,
+      "fim": 600.589
+    },
+    {
+      "texto": "extremófilos",
+      "inicio": 600.589,
+      "fim": 601.347
+    },
+    {
+      "texto": "nos",
+      "inicio": 601.347,
+      "fim": 601.558
+    },
+    {
+      "texto": "polos",
+      "inicio": 601.558,
+      "fim": 602.042
+    },
+    {
+      "texto": "poderiam",
+      "inicio": 602.042,
+      "fim": 602.716
+    },
+    {
+      "texto": "guardar",
+      "inicio": 602.716,
+      "fim": 603.2
+    },
+    {
+      "texto": "a",
+      "inicio": 603.2,
+      "fim": 603.305
+    },
+    {
+      "texto": "memória",
+      "inicio": 603.305,
+      "fim": 603.684
+    },
+    {
+      "texto": "biológica.",
+      "inicio": 603.684,
+      "fim": 604.379
+    },
+    {
+      "texto": "Mesmo",
+      "inicio": 605.032,
+      "fim": 605.495
+    },
+    {
+      "texto": "assim,",
+      "inicio": 605.495,
+      "fim": 605.705
+    },
+    {
+      "texto": "a",
+      "inicio": 606.126,
+      "fim": 606.189
+    },
+    {
+      "texto": "falta",
+      "inicio": 606.189,
+      "fim": 606.4
+    },
+    {
+      "texto": "de",
+      "inicio": 606.4,
+      "fim": 606.653
+    },
+    {
+      "texto": "luz",
+      "inicio": 606.653,
+      "fim": 606.779
+    },
+    {
+      "texto": "solar",
+      "inicio": 606.779,
+      "fim": 606.989
+    },
+    {
+      "texto": "estável",
+      "inicio": 606.989,
+      "fim": 607.579
+    },
+    {
+      "texto": "tornaria",
+      "inicio": 607.579,
+      "fim": 608.063
+    },
+    {
+      "texto": "a",
+      "inicio": 608.063,
+      "fim": 608.116
+    },
+    {
+      "texto": "sobrevivência",
+      "inicio": 608.063,
+      "fim": 608.842
+    },
+    {
+      "texto": "deles",
+      "inicio": 608.842,
+      "fim": 609.2
+    },
+    {
+      "texto": "quase",
+      "inicio": 609.2,
+      "fim": 609.558
+    },
+    {
+      "texto": "nula.",
+      "inicio": 609.558,
+      "fim": 610.0
+    },
+    {
+      "texto": "O",
+      "inicio": 610.842,
+      "fim": 611.011
+    },
+    {
+      "texto": "planeta",
+      "inicio": 611.011,
+      "fim": 611.242
+    },
+    {
+      "texto": "azul",
+      "inicio": 611.242,
+      "fim": 611.684
+    },
+    {
+      "texto": "se",
+      "inicio": 611.684,
+      "fim": 611.874
+    },
+    {
+      "texto": "tornaria",
+      "inicio": 611.874,
+      "fim": 612.295
+    },
+    {
+      "texto": "um",
+      "inicio": 612.295,
+      "fim": 612.442
+    },
+    {
+      "texto": "corpo",
+      "inicio": 612.442,
+      "fim": 612.695
+    },
+    {
+      "texto": "rochoso",
+      "inicio": 612.695,
+      "fim": 613.242
+    },
+    {
+      "texto": "silencioso,",
+      "inicio": 613.242,
+      "fim": 614.084
+    },
+    {
+      "texto": "orbitando",
+      "inicio": 614.505,
+      "fim": 615.074
+    },
+    {
+      "texto": "a",
+      "inicio": 615.074,
+      "fim": 615.179
+    },
+    {
+      "texto": "estrela",
+      "inicio": 615.179,
+      "fim": 615.6
+    },
+    {
+      "texto": "sem",
+      "inicio": 615.6,
+      "fim": 615.789
+    },
+    {
+      "texto": "propósito.",
+      "inicio": 615.789,
+      "fim": 616.379
+    },
+    {
+      "texto": "Enquanto",
+      "inicio": 617.095,
+      "fim": 617.6
+    },
+    {
+      "texto": "a",
+      "inicio": 617.6,
+      "fim": 617.747
+    },
+    {
+      "texto": "Terra",
+      "inicio": 617.747,
+      "fim": 617.874
+    },
+    {
+      "texto": "girava,",
+      "inicio": 617.874,
+      "fim": 618.358
+    },
+    {
+      "texto": "a",
+      "inicio": 618.653,
+      "fim": 618.674
+    },
+    {
+      "texto": "força",
+      "inicio": 618.674,
+      "fim": 618.884
+    },
+    {
+      "texto": "centrífuga",
+      "inicio": 618.884,
+      "fim": 619.537
+    },
+    {
+      "texto": "mantinha",
+      "inicio": 619.537,
+      "fim": 620.0
+    },
+    {
+      "texto": "os",
+      "inicio": 620.0,
+      "fim": 620.147
+    },
+    {
+      "texto": "oceanos",
+      "inicio": 620.147,
+      "fim": 620.611
+    },
+    {
+      "texto": "acumulados",
+      "inicio": 620.611,
+      "fim": 621.221
+    },
+    {
+      "texto": "no",
+      "inicio": 621.221,
+      "fim": 621.389
+    },
+    {
+      "texto": "equador.",
+      "inicio": 621.389,
+      "fim": 621.747
+    },
+    {
+      "texto": "Sem",
+      "inicio": 622.505,
+      "fim": 622.779
+    },
+    {
+      "texto": "rotação,",
+      "inicio": 622.779,
+      "fim": 623.263
+    },
+    {
+      "texto": "essa",
+      "inicio": 623.684,
+      "fim": 623.874
+    },
+    {
+      "texto": "água",
+      "inicio": 623.874,
+      "fim": 624.105
+    },
+    {
+      "texto": "toda",
+      "inicio": 624.105,
+      "fim": 624.4
+    },
+    {
+      "texto": "desabaria",
+      "inicio": 624.4,
+      "fim": 625.011
+    },
+    {
+      "texto": "em",
+      "inicio": 625.011,
+      "fim": 625.221
+    },
+    {
+      "texto": "direção",
+      "inicio": 625.221,
+      "fim": 625.579
+    },
+    {
+      "texto": "aos",
+      "inicio": 625.579,
+      "fim": 625.811
+    },
+    {
+      "texto": "polos",
+      "inicio": 625.811,
+      "fim": 626.211
+    },
+    {
+      "texto": "numa",
+      "inicio": 626.211,
+      "fim": 626.4
+    },
+    {
+      "texto": "catástrofe",
+      "inicio": 626.4,
+      "fim": 627.116
+    },
+    {
+      "texto": "global.",
+      "inicio": 627.116,
+      "fim": 627.411
+    },
+    {
+      "texto": "O",
+      "inicio": 627.411,
+      "fim": 628.021
+    },
+    {
+      "texto": "resultado",
+      "inicio": 628.021,
+      "fim": 628.8
+    },
+    {
+      "texto": "final",
+      "inicio": 628.8,
+      "fim": 629.179
+    },
+    {
+      "texto": "é",
+      "inicio": 629.179,
+      "fim": 629.579
+    },
+    {
+      "texto": "um",
+      "inicio": 629.579,
+      "fim": 629.663
+    },
+    {
+      "texto": "planeta",
+      "inicio": 629.663,
+      "fim": 630.0
+    },
+    {
+      "texto": "irreconhecível,",
+      "inicio": 630.0,
+      "fim": 631.053
+    },
+    {
+      "texto": "mudo",
+      "inicio": 631.305,
+      "fim": 631.726
+    },
+    {
+      "texto": "e",
+      "inicio": 631.726,
+      "fim": 632.042
+    },
+    {
+      "texto": "completamente",
+      "inicio": 632.042,
+      "fim": 632.674
+    },
+    {
+      "texto": "vazio.",
+      "inicio": 632.674,
+      "fim": 633.284
+    },
+    {
+      "texto": "E",
+      "inicio": 633.789,
+      "fim": 634.316
+    },
+    {
+      "texto": "se",
+      "inicio": 634.316,
+      "fim": 634.4
+    },
+    {
+      "texto": "isso",
+      "inicio": 634.4,
+      "fim": 634.611
+    },
+    {
+      "texto": "acontecesse",
+      "inicio": 634.611,
+      "fim": 635.242
+    },
+    {
+      "texto": "enquanto",
+      "inicio": 635.242,
+      "fim": 635.495
+    },
+    {
+      "texto": "estás",
+      "inicio": 635.495,
+      "fim": 635.853
+    },
+    {
+      "texto": "a",
+      "inicio": 635.853,
+      "fim": 636.105
+    },
+    {
+      "texto": "ler",
+      "inicio": 636.105,
+      "fim": 636.232
+    },
+    {
+      "texto": "este",
+      "inicio": 636.232,
+      "fim": 636.484
+    },
+    {
+      "texto": "texto?",
+      "inicio": 636.484,
+      "fim": 636.842
+    },
+    {
+      "texto": "Mas",
+      "inicio": 637.768,
+      "fim": 637.979
+    },
+    {
+      "texto": "podes",
+      "inicio": 637.979,
+      "fim": 638.4
+    },
+    {
+      "texto": "respirar",
+      "inicio": 638.4,
+      "fim": 638.926
+    },
+    {
+      "texto": "de",
+      "inicio": 638.926,
+      "fim": 639.032
+    },
+    {
+      "texto": "alívio.",
+      "inicio": 639.032,
+      "fim": 639.368
+    },
+    {
+      "texto": "A",
+      "inicio": 640.126,
+      "fim": 640.274
+    },
+    {
+      "texto": "Terra",
+      "inicio": 640.274,
+      "fim": 640.463
+    },
+    {
+      "texto": "continua",
+      "inicio": 640.463,
+      "fim": 640.905
+    },
+    {
+      "texto": "a",
+      "inicio": 640.905,
+      "fim": 641.032
+    },
+    {
+      "texto": "girar",
+      "inicio": 641.032,
+      "fim": 641.284
+    },
+    {
+      "texto": "perfeitamente",
+      "inicio": 641.284,
+      "fim": 641.979
+    },
+    {
+      "texto": "a",
+      "inicio": 641.979,
+      "fim": 642.147
+    },
+    {
+      "texto": "cada",
+      "inicio": 642.147,
+      "fim": 642.4
+    },
+    {
+      "texto": "segundo",
+      "inicio": 642.4,
+      "fim": 642.779
+    },
+    {
+      "texto": "que",
+      "inicio": 642.779,
+      "fim": 642.989
+    },
+    {
+      "texto": "passa.",
+      "inicio": 642.989,
+      "fim": 643.284
+    },
+    {
+      "texto": "A",
+      "inicio": 643.958,
+      "fim": 644.105
+    },
+    {
+      "texto": "tua",
+      "inicio": 644.105,
+      "fim": 644.189
+    },
+    {
+      "texto": "cadeira",
+      "inicio": 644.189,
+      "fim": 644.568
+    },
+    {
+      "texto": "está",
+      "inicio": 644.568,
+      "fim": 644.695
+    },
+    {
+      "texto": "segura.",
+      "inicio": 644.695,
+      "fim": 645.053
+    },
+    {
+      "texto": "O",
+      "inicio": 645.453,
+      "fim": 645.6
+    },
+    {
+      "texto": "teu",
+      "inicio": 645.6,
+      "fim": 645.684
+    },
+    {
+      "texto": "café",
+      "inicio": 645.684,
+      "fim": 645.958
+    },
+    {
+      "texto": "não",
+      "inicio": 645.958,
+      "fim": 646.168
+    },
+    {
+      "texto": "vai",
+      "inicio": 646.168,
+      "fim": 646.379
+    },
+    {
+      "texto": "voar",
+      "inicio": 646.379,
+      "fim": 646.653
+    },
+    {
+      "texto": "pela",
+      "inicio": 646.653,
+      "fim": 646.8
+    },
+    {
+      "texto": "janela.",
+      "inicio": 646.8,
+      "fim": 647.242
+    },
+    {
+      "texto": "E",
+      "inicio": 647.705,
+      "fim": 647.916
+    },
+    {
+      "texto": "a",
+      "inicio": 647.916,
+      "fim": 647.979
+    },
+    {
+      "texto": "gravidade",
+      "inicio": 647.979,
+      "fim": 648.421
+    },
+    {
+      "texto": "continua",
+      "inicio": 648.421,
+      "fim": 648.947
+    },
+    {
+      "texto": "a",
+      "inicio": 648.947,
+      "fim": 649.032
+    },
+    {
+      "texto": "fazer",
+      "inicio": 649.032,
+      "fim": 649.284
+    },
+    {
+      "texto": "o",
+      "inicio": 649.284,
+      "fim": 649.432
+    },
+    {
+      "texto": "seu",
+      "inicio": 649.432,
+      "fim": 649.516
+    },
+    {
+      "texto": "trabalho",
+      "inicio": 649.516,
+      "fim": 649.811
+    },
+    {
+      "texto": "invisível.",
+      "inicio": 649.811,
+      "fim": 650.379
+    },
+    {
+      "texto": "A",
+      "inicio": 651.137,
+      "fim": 651.411
+    },
+    {
+      "texto": "física",
+      "inicio": 651.411,
+      "fim": 651.747
+    },
+    {
+      "texto": "que",
+      "inicio": 651.747,
+      "fim": 652.021
+    },
+    {
+      "texto": "nos",
+      "inicio": 652.021,
+      "fim": 652.147
+    },
+    {
+      "texto": "mantém",
+      "inicio": 652.147,
+      "fim": 652.442
+    },
+    {
+      "texto": "colados",
+      "inicio": 652.442,
+      "fim": 652.947
+    },
+    {
+      "texto": "ao",
+      "inicio": 652.947,
+      "fim": 653.116
+    },
+    {
+      "texto": "chão...",
+      "inicio": 653.116,
+      "fim": 653.453
+    },
+    {
+      "texto": "...é",
+      "inicio": 653.453,
+      "fim": 654.379
+    },
+    {
+      "texto": "a",
+      "inicio": 654.379,
+      "fim": 654.484
+    },
+    {
+      "texto": "mesma",
+      "inicio": 654.484,
+      "fim": 654.758
+    },
+    {
+      "texto": "que",
+      "inicio": 654.758,
+      "fim": 654.968
+    },
+    {
+      "texto": "nos",
+      "inicio": 654.968,
+      "fim": 655.095
+    },
+    {
+      "texto": "garante",
+      "inicio": 655.095,
+      "fim": 655.516
+    },
+    {
+      "texto": "mais",
+      "inicio": 655.516,
+      "fim": 655.853
+    },
+    {
+      "texto": "um",
+      "inicio": 655.853,
+      "fim": 656.063
+    },
+    {
+      "texto": "dia",
+      "inicio": 656.063,
+      "fim": 656.274
+    },
+    {
+      "texto": "normal",
+      "inicio": 656.274,
+      "fim": 656.589
+    },
+    {
+      "texto": "de",
+      "inicio": 656.589,
+      "fim": 656.821
+    },
+    {
+      "texto": "trabalho.",
+      "inicio": 656.821,
+      "fim": 657.2
+    },
+    {
+      "texto": "Para",
+      "inicio": 657.2,
+      "fim": 658.274
+    },
+    {
+      "texto": "a",
+      "inicio": 658.274,
+      "fim": 658.421
+    },
+    {
+      "texto": "Terra",
+      "inicio": 658.421,
+      "fim": 658.526
+    },
+    {
+      "texto": "parar",
+      "inicio": 658.526,
+      "fim": 658.842
+    },
+    {
+      "texto": "de",
+      "inicio": 658.842,
+      "fim": 659.074
+    },
+    {
+      "texto": "girar",
+      "inicio": 659.074,
+      "fim": 659.347
+    },
+    {
+      "texto": "de",
+      "inicio": 659.347,
+      "fim": 659.474
+    },
+    {
+      "texto": "repente,",
+      "inicio": 659.474,
+      "fim": 659.832
+    },
+    {
+      "texto": "a",
+      "inicio": 660.232,
+      "fim": 660.295
+    },
+    {
+      "texto": "desaceleração",
+      "inicio": 660.295,
+      "fim": 661.074
+    },
+    {
+      "texto": "seria",
+      "inicio": 661.074,
+      "fim": 661.305
+    },
+    {
+      "texto": "brutal.",
+      "inicio": 661.305,
+      "fim": 661.853
+    },
+    {
+      "texto": "No",
+      "inicio": 662.547,
+      "fim": 662.926
+    },
+    {
+      "texto": "equador,",
+      "inicio": 662.926,
+      "fim": 663.305
+    },
+    {
+      "texto": "tudo",
+      "inicio": 663.621,
+      "fim": 663.726
+    },
+    {
+      "texto": "o",
+      "inicio": 663.726,
+      "fim": 663.895
+    },
+    {
+      "texto": "que",
+      "inicio": 663.895,
+      "fim": 663.916
+    },
+    {
+      "texto": "não",
+      "inicio": 663.916,
+      "fim": 664.021
+    },
+    {
+      "texto": "está",
+      "inicio": 664.021,
+      "fim": 664.232
+    },
+    {
+      "texto": "preso",
+      "inicio": 664.232,
+      "fim": 664.589
+    },
+    {
+      "texto": "ao",
+      "inicio": 664.589,
+      "fim": 664.674
+    },
+    {
+      "texto": "chão",
+      "inicio": 664.674,
+      "fim": 664.905
+    },
+    {
+      "texto": "continuaria",
+      "inicio": 664.905,
+      "fim": 665.495
+    },
+    {
+      "texto": "a",
+      "inicio": 665.495,
+      "fim": 665.663
+    },
+    {
+      "texto": "mover-se",
+      "inicio": 665.663,
+      "fim": 666.063
+    },
+    {
+      "texto": "a",
+      "inicio": 666.063,
+      "fim": 666.232
+    },
+    {
+      "texto": "essa",
+      "inicio": 666.232,
+      "fim": 666.4
+    },
+    {
+      "texto": "velocidade.",
+      "inicio": 666.4,
+      "fim": 666.842
+    },
+    {
+      "texto": "Isso",
+      "inicio": 667.789,
+      "fim": 668.084
+    },
+    {
+      "texto": "inclui",
+      "inicio": 668.084,
+      "fim": 668.4
+    },
+    {
+      "texto": "os",
+      "inicio": 668.4,
+      "fim": 668.484
+    },
+    {
+      "texto": "oceanos,",
+      "inicio": 668.484,
+      "fim": 668.989
+    },
+    {
+      "texto": "criando",
+      "inicio": 669.158,
+      "fim": 669.474
+    },
+    {
+      "texto": "ondas",
+      "inicio": 669.474,
+      "fim": 669.811
+    },
+    {
+      "texto": "gigantescas",
+      "inicio": 669.811,
+      "fim": 670.589
+    },
+    {
+      "texto": "que",
+      "inicio": 670.589,
+      "fim": 670.779
+    },
+    {
+      "texto": "varrerm",
+      "inicio": 670.779,
+      "fim": 671.137
+    },
+    {
+      "texto": "os",
+      "inicio": 671.137,
+      "fim": 671.263
+    },
+    {
+      "texto": "continentes.",
+      "inicio": 671.263,
+      "fim": 671.768
+    },
+    {
+      "texto": "Os",
+      "inicio": 672.695,
+      "fim": 672.842
+    },
+    {
+      "texto": "cientistas",
+      "inicio": 672.842,
+      "fim": 673.242
+    },
+    {
+      "texto": "calculam",
+      "inicio": 673.242,
+      "fim": 673.768
+    },
+    {
+      "texto": "que",
+      "inicio": 673.768,
+      "fim": 673.895
+    },
+    {
+      "texto": "a",
+      "inicio": 673.895,
+      "fim": 673.979
+    },
+    {
+      "texto": "energia",
+      "inicio": 673.979,
+      "fim": 674.274
+    },
+    {
+      "texto": "liberada",
+      "inicio": 674.274,
+      "fim": 674.821
+    },
+    {
+      "texto": "geraria",
+      "inicio": 674.821,
+      "fim": 675.263
+    },
+    {
+      "texto": "ventos",
+      "inicio": 675.263,
+      "fim": 675.768
+    },
+    {
+      "texto": "com",
+      "inicio": 675.768,
+      "fim": 675.937
+    },
+    {
+      "texto": "a",
+      "inicio": 675.937,
+      "fim": 676.042
+    },
+    {
+      "texto": "força",
+      "inicio": 676.042,
+      "fim": 676.379
+    },
+    {
+      "texto": "de",
+      "inicio": 676.379,
+      "fim": 676.547
+    },
+    {
+      "texto": "uma",
+      "inicio": 676.547,
+      "fim": 676.674
+    },
+    {
+      "texto": "bomba",
+      "inicio": 676.674,
+      "fim": 677.032
+    },
+    {
+      "texto": "atómica.",
+      "inicio": 677.032,
+      "fim": 677.516
+    },
+    {
+      "texto": "A",
+      "inicio": 678.253,
+      "fim": 678.484
+    },
+    {
+      "texto": "atmosfera",
+      "inicio": 678.484,
+      "fim": 678.989
+    },
+    {
+      "texto": "não",
+      "inicio": 678.989,
+      "fim": 679.2
+    },
+    {
+      "texto": "pararia,",
+      "inicio": 679.2,
+      "fim": 679.642
+    },
+    {
+      "texto": "criando",
+      "inicio": 679.895,
+      "fim": 680.211
+    },
+    {
+      "texto": "superciclones",
+      "inicio": 680.211,
+      "fim": 681.074
+    },
+    {
+      "texto": "nunca",
+      "inicio": 681.074,
+      "fim": 681.453
+    },
+    {
+      "texto": "vistos",
+      "inicio": 681.453,
+      "fim": 681.958
+    },
+    {
+      "texto": "na",
+      "inicio": 681.958,
+      "fim": 682.126
+    },
+    {
+      "texto": "história",
+      "inicio": 682.126,
+      "fim": 682.421
+    },
+    {
+      "texto": "da",
+      "inicio": 682.421,
+      "fim": 682.568
+    },
+    {
+      "texto": "humanidade.",
+      "inicio": 682.568,
+      "fim": 683.053
+    },
+    {
+      "texto": "A",
+      "inicio": 683.579,
+      "fim": 684.084
+    },
+    {
+      "texto": "boa",
+      "inicio": 684.084,
+      "fim": 684.253
+    },
+    {
+      "texto": "notícia",
+      "inicio": 684.253,
+      "fim": 684.632
+    },
+    {
+      "texto": "é",
+      "inicio": 684.632,
+      "fim": 684.842
+    },
+    {
+      "texto": "que",
+      "inicio": 684.842,
+      "fim": 684.905
+    },
+    {
+      "texto": "os",
+      "inicio": 684.905,
+      "fim": 685.011
+    },
+    {
+      "texto": "astrónomos",
+      "inicio": 685.011,
+      "fim": 685.505
+    },
+    {
+      "texto": "confirmam",
+      "inicio": 685.505,
+      "fim": 686.0
+    },
+    {
+      "texto": "que",
+      "inicio": 686.0,
+      "fim": 686.168
+    },
+    {
+      "texto": "nenhum",
+      "inicio": 686.168,
+      "fim": 686.442
+    },
+    {
+      "texto": "evento",
+      "inicio": 686.442,
+      "fim": 686.821
+    },
+    {
+      "texto": "conhecido",
+      "inicio": 686.821,
+      "fim": 687.411
+    },
+    {
+      "texto": "pode",
+      "inicio": 687.411,
+      "fim": 687.663
+    },
+    {
+      "texto": "travar",
+      "inicio": 687.663,
+      "fim": 688.021
+    },
+    {
+      "texto": "a",
+      "inicio": 688.021,
+      "fim": 688.147
+    },
+    {
+      "texto": "Terra",
+      "inicio": 688.147,
+      "fim": 688.379
+    },
+    {
+      "texto": "nos",
+      "inicio": 688.379,
+      "fim": 688.589
+    },
+    {
+      "texto": "próximos",
+      "inicio": 688.589,
+      "fim": 689.053
+    },
+    {
+      "texto": "milhares",
+      "inicio": 689.053,
+      "fim": 689.495
+    },
+    {
+      "texto": "de",
+      "inicio": 689.495,
+      "fim": 689.642
+    },
+    {
+      "texto": "milhões",
+      "inicio": 689.642,
+      "fim": 689.874
+    },
+    {
+      "texto": "de",
+      "inicio": 689.874,
+      "fim": 690.084
+    },
+    {
+      "texto": "anos.",
+      "inicio": 690.084,
+      "fim": 690.295
+    },
+    {
+      "texto": "Se",
+      "inicio": 691.158,
+      "fim": 691.432
+    },
+    {
+      "texto": "o",
+      "inicio": 691.432,
+      "fim": 691.495
+    },
+    {
+      "texto": "planeta",
+      "inicio": 691.495,
+      "fim": 691.663
+    },
+    {
+      "texto": "parasse",
+      "inicio": 691.663,
+      "fim": 692.211
+    },
+    {
+      "texto": "de",
+      "inicio": 692.211,
+      "fim": 692.358
+    },
+    {
+      "texto": "repente,",
+      "inicio": 692.358,
+      "fim": 692.674
+    },
+    {
+      "texto": "tudo",
+      "inicio": 693.053,
+      "fim": 693.158
+    },
+    {
+      "texto": "o",
+      "inicio": 693.158,
+      "fim": 693.326
+    },
+    {
+      "texto": "que",
+      "inicio": 693.326,
+      "fim": 693.368
+    },
+    {
+      "texto": "não",
+      "inicio": 693.368,
+      "fim": 693.474
+    },
+    {
+      "texto": "está",
+      "inicio": 693.474,
+      "fim": 693.684
+    },
+    {
+      "texto": "preso",
+      "inicio": 693.684,
+      "fim": 694.042
+    },
+    {
+      "texto": "ao",
+      "inicio": 694.042,
+      "fim": 694.126
+    },
+    {
+      "texto": "solo",
+      "inicio": 694.126,
+      "fim": 694.421
+    },
+    {
+      "texto": "seria",
+      "inicio": 694.421,
+      "fim": 694.695
+    },
+    {
+      "texto": "lançado",
+      "inicio": 694.695,
+      "fim": 695.263
+    },
+    {
+      "texto": "para",
+      "inicio": 695.263,
+      "fim": 695.432
+    },
+    {
+      "texto": "o",
+      "inicio": 695.432,
+      "fim": 695.537
+    },
+    {
+      "texto": "leste.",
+      "inicio": 695.537,
+      "fim": 695.768
+    },
+    {
+      "texto": "Isso",
+      "inicio": 696.632,
+      "fim": 696.842
+    },
+    {
+      "texto": "inclui",
+      "inicio": 696.842,
+      "fim": 697.179
+    },
+    {
+      "texto": "nós",
+      "inicio": 697.179,
+      "fim": 697.305
+    },
+    {
+      "texto": "próprios,",
+      "inicio": 697.305,
+      "fim": 697.684
+    },
+    {
+      "texto": "que",
+      "inicio": 697.684,
+      "fim": 698.021
+    },
+    {
+      "texto": "nos",
+      "inicio": 698.021,
+      "fim": 698.147
+    },
+    {
+      "texto": "transformaríamos",
+      "inicio": 698.147,
+      "fim": 698.884
+    },
+    {
+      "texto": "em",
+      "inicio": 698.884,
+      "fim": 699.053
+    },
+    {
+      "texto": "projéteis",
+      "inicio": 699.053,
+      "fim": 699.579
+    },
+    {
+      "texto": "a",
+      "inicio": 699.579,
+      "fim": 699.768
+    },
+    {
+      "texto": "essa",
+      "inicio": 699.768,
+      "fim": 699.937
+    },
+    {
+      "texto": "mesma",
+      "inicio": 699.937,
+      "fim": 700.232
+    },
+    {
+      "texto": "velocidade.",
+      "inicio": 700.232,
+      "fim": 700.653
+    },
+    {
+      "texto": "Para",
+      "inicio": 701.621,
+      "fim": 701.789
+    },
+    {
+      "texto": "termos",
+      "inicio": 701.789,
+      "fim": 702.105
+    },
+    {
+      "texto": "uma",
+      "inicio": 702.105,
+      "fim": 702.253
+    },
+    {
+      "texto": "ideia,",
+      "inicio": 702.253,
+      "fim": 702.505
+    },
+    {
+      "texto": "a",
+      "inicio": 702.863,
+      "fim": 702.863
+    },
+    {
+      "texto": "velocidade",
+      "inicio": 702.863,
+      "fim": 703.158
+    },
+    {
+      "texto": "máxima",
+      "inicio": 703.158,
+      "fim": 703.853
+    },
+    {
+      "texto": "de",
+      "inicio": 703.853,
+      "fim": 703.958
+    },
+    {
+      "texto": "um",
+      "inicio": 703.958,
+      "fim": 704.063
+    },
+    {
+      "texto": "caça",
+      "inicio": 704.063,
+      "fim": 704.253
+    },
+    {
+      "texto": "militar",
+      "inicio": 704.253,
+      "fim": 704.589
+    },
+    {
+      "texto": "ronda",
+      "inicio": 704.589,
+      "fim": 705.053
+    },
+    {
+      "texto": "os",
+      "inicio": 705.053,
+      "fim": 705.242
+    },
+    {
+      "texto": "dois",
+      "inicio": 705.242,
+      "fim": 705.474
+    },
+    {
+      "texto": "mil",
+      "inicio": 705.474,
+      "fim": 705.726
+    },
+    {
+      "texto": "quilómetros",
+      "inicio": 705.726,
+      "fim": 706.295
+    },
+    {
+      "texto": "por",
+      "inicio": 706.295,
+      "fim": 706.526
+    },
+    {
+      "texto": "hora.",
+      "inicio": 706.526,
+      "fim": 706.716
+    },
+    {
+      "texto": "A",
+      "inicio": 707.516,
+      "fim": 707.768
+    },
+    {
+      "texto": "inércia",
+      "inicio": 707.768,
+      "fim": 708.189
+    },
+    {
+      "texto": "é",
+      "inicio": 708.189,
+      "fim": 708.316
+    },
+    {
+      "texto": "a",
+      "inicio": 708.316,
+      "fim": 708.337
+    },
+    {
+      "texto": "lei",
+      "inicio": 708.337,
+      "fim": 708.526
+    },
+    {
+      "texto": "da",
+      "inicio": 708.526,
+      "fim": 708.674
+    },
+    {
+      "texto": "física",
+      "inicio": 708.674,
+      "fim": 709.011
+    },
+    {
+      "texto": "que",
+      "inicio": 709.011,
+      "fim": 709.242
+    },
+    {
+      "texto": "garante",
+      "inicio": 709.242,
+      "fim": 709.621
+    },
+    {
+      "texto": "que",
+      "inicio": 709.621,
+      "fim": 709.768
+    },
+    {
+      "texto": "continuas",
+      "inicio": 709.768,
+      "fim": 710.253
+    },
+    {
+      "texto": "em",
+      "inicio": 710.253,
+      "fim": 710.442
+    },
+    {
+      "texto": "movimento",
+      "inicio": 710.442,
+      "fim": 710.821
+    },
+    {
+      "texto": "quando",
+      "inicio": 710.821,
+      "fim": 711.179
+    },
+    {
+      "texto": "um",
+      "inicio": 711.179,
+      "fim": 711.389
+    },
+    {
+      "texto": "veículo",
+      "inicio": 711.389,
+      "fim": 711.684
+    },
+    {
+      "texto": "trava",
+      "inicio": 711.684,
+      "fim": 712.021
+    },
+    {
+      "texto": "de",
+      "inicio": 712.021,
+      "fim": 712.232
+    },
+    {
+      "texto": "repente.",
+      "inicio": 712.232,
+      "fim": 712.568
+    },
+    {
+      "texto": "No",
+      "inicio": 712.568,
+      "fim": 712.863
+    },
+    {
+      "texto": "caso",
+      "inicio": 712.863,
+      "fim": 713.874
+    },
+    {
+      "texto": "do",
+      "inicio": 713.874,
+      "fim": 714.042
+    },
+    {
+      "texto": "planeta,",
+      "inicio": 714.042,
+      "fim": 714.316
+    },
+    {
+      "texto": "a",
+      "inicio": 714.716,
+      "fim": 714.8
+    },
+    {
+      "texto": "desaceleração",
+      "inicio": 714.8,
+      "fim": 715.537
+    },
+    {
+      "texto": "seria",
+      "inicio": 715.537,
+      "fim": 715.789
+    },
+    {
+      "texto": "instantânea",
+      "inicio": 715.789,
+      "fim": 716.547
+    },
+    {
+      "texto": "à",
+      "inicio": 716.547,
+      "fim": 716.695
+    },
+    {
+      "texto": "escala",
+      "inicio": 716.695,
+      "fim": 716.947
+    },
+    {
+      "texto": "cósmica,",
+      "inicio": 716.947,
+      "fim": 717.474
+    },
+    {
+      "texto": "mas",
+      "inicio": 717.789,
+      "fim": 718.0
+    },
+    {
+      "texto": "letal",
+      "inicio": 718.0,
+      "fim": 718.379
+    },
+    {
+      "texto": "para",
+      "inicio": 718.379,
+      "fim": 718.547
+    },
+    {
+      "texto": "a",
+      "inicio": 718.547,
+      "fim": 718.6
+    },
+    {
+      "texto": "vida.",
+      "inicio": 718.547,
+      "fim": 718.8
+    },
+    {
+      "texto": "Os",
+      "inicio": 718.863,
+      "fim": 718.989
+    },
+    {
+      "texto": "oceanos",
+      "inicio": 718.989,
+      "fim": 719.516
+    },
+    {
+      "texto": "continuariam",
+      "inicio": 719.516,
+      "fim": 720.379
+    },
+    {
+      "texto": "a",
+      "inicio": 720.379,
+      "fim": 720.568
+    },
+    {
+      "texto": "avançar",
+      "inicio": 720.568,
+      "fim": 721.053
+    },
+    {
+      "texto": "terra",
+      "inicio": 721.053,
+      "fim": 721.347
+    },
+    {
+      "texto": "adentro",
+      "inicio": 721.347,
+      "fim": 721.853
+    },
+    {
+      "texto": "arrasando",
+      "inicio": 722.084,
+      "fim": 722.611
+    },
+    {
+      "texto": "tudo",
+      "inicio": 722.611,
+      "fim": 722.947
+    },
+    {
+      "texto": "o",
+      "inicio": 722.947,
+      "fim": 723.179
+    },
+    {
+      "texto": "que",
+      "inicio": 723.179,
+      "fim": 723.221
+    },
+    {
+      "texto": "encontrassem",
+      "inicio": 723.221,
+      "fim": 723.853
+    },
+    {
+      "texto": "pelo",
+      "inicio": 723.853,
+      "fim": 724.063
+    },
+    {
+      "texto": "caminho.",
+      "inicio": 724.063,
+      "fim": 724.337
+    },
+    {
+      "texto": "A",
+      "inicio": 724.968,
+      "fim": 725.095
+    },
+    {
+      "texto": "energia",
+      "inicio": 725.095,
+      "fim": 725.453
+    },
+    {
+      "texto": "cinética",
+      "inicio": 725.453,
+      "fim": 726.084
+    },
+    {
+      "texto": "acumulada",
+      "inicio": 726.084,
+      "fim": 726.779
+    },
+    {
+      "texto": "geraria",
+      "inicio": 726.779,
+      "fim": 727.389
+    },
+    {
+      "texto": "um",
+      "inicio": 727.389,
+      "fim": 727.516
+    },
+    {
+      "texto": "calor",
+      "inicio": 727.516,
+      "fim": 727.832
+    },
+    {
+      "texto": "tão",
+      "inicio": 727.832,
+      "fim": 728.126
+    },
+    {
+      "texto": "intenso",
+      "inicio": 728.126,
+      "fim": 728.716
+    },
+    {
+      "texto": "que",
+      "inicio": 728.716,
+      "fim": 728.947
+    },
+    {
+      "texto": "a",
+      "inicio": 728.947,
+      "fim": 729.095
+    },
+    {
+      "texto": "crosta",
+      "inicio": 729.095,
+      "fim": 729.389
+    },
+    {
+      "texto": "terrestre",
+      "inicio": 729.389,
+      "fim": 730.021
+    },
+    {
+      "texto": "começaria",
+      "inicio": 730.021,
+      "fim": 730.611
+    },
+    {
+      "texto": "a",
+      "inicio": 730.611,
+      "fim": 730.758
+    },
+    {
+      "texto": "fundir.",
+      "inicio": 730.758,
+      "fim": 731.305
+    },
+    {
+      "texto": "Mesmo",
+      "inicio": 731.642,
+      "fim": 732.189
+    },
+    {
+      "texto": "a",
+      "inicio": 732.189,
+      "fim": 732.274
+    },
+    {
+      "texto": "milhares",
+      "inicio": 732.274,
+      "fim": 732.716
+    },
+    {
+      "texto": "de",
+      "inicio": 732.716,
+      "fim": 732.8
+    },
+    {
+      "texto": "quilómetros",
+      "inicio": 732.8,
+      "fim": 733.411
+    },
+    {
+      "texto": "de",
+      "inicio": 733.411,
+      "fim": 733.579
+    },
+    {
+      "texto": "distância",
+      "inicio": 733.579,
+      "fim": 734.147
+    },
+    {
+      "texto": "do",
+      "inicio": 734.147,
+      "fim": 734.316
+    },
+    {
+      "texto": "impacto",
+      "inicio": 734.316,
+      "fim": 734.653
+    },
+    {
+      "texto": "inicial,",
+      "inicio": 734.653,
+      "fim": 735.2
+    },
+    {
+      "texto": "o",
+      "inicio": 735.516,
+      "fim": 735.579
+    },
+    {
+      "texto": "vento",
+      "inicio": 735.579,
+      "fim": 735.916
+    },
+    {
+      "texto": "destruiria",
+      "inicio": 735.916,
+      "fim": 736.568
+    },
+    {
+      "texto": "qualquer",
+      "inicio": 736.568,
+      "fim": 736.968
+    },
+    {
+      "texto": "estrutura.",
+      "inicio": 736.968,
+      "fim": 737.621
+    },
+    {
+      "texto": "A",
+      "inicio": 737.621,
+      "fim": 738.211
+    },
+    {
+      "texto": "boa",
+      "inicio": 738.211,
+      "fim": 738.421
+    },
+    {
+      "texto": "notícia",
+      "inicio": 738.421,
+      "fim": 738.989
+    },
+    {
+      "texto": "é",
+      "inicio": 738.989,
+      "fim": 739.263
+    },
+    {
+      "texto": "que",
+      "inicio": 739.263,
+      "fim": 739.368
+    },
+    {
+      "texto": "os",
+      "inicio": 739.368,
+      "fim": 739.495
+    },
+    {
+      "texto": "astrónomos",
+      "inicio": 739.495,
+      "fim": 740.084
+    },
+    {
+      "texto": "confirmam",
+      "inicio": 740.084,
+      "fim": 740.674
+    },
+    {
+      "texto": "que",
+      "inicio": 740.674,
+      "fim": 740.842
+    },
+    {
+      "texto": "nenhum",
+      "inicio": 740.842,
+      "fim": 741.137
+    },
+    {
+      "texto": "evento",
+      "inicio": 741.137,
+      "fim": 741.558
+    },
+    {
+      "texto": "conhecido",
+      "inicio": 741.558,
+      "fim": 742.189
+    },
+    {
+      "texto": "pode",
+      "inicio": 742.189,
+      "fim": 742.484
+    },
+    {
+      "texto": "travar",
+      "inicio": 742.484,
+      "fim": 742.947
+    },
+    {
+      "texto": "a",
+      "inicio": 742.947,
+      "fim": 743.116
+    },
+    {
+      "texto": "Terra",
+      "inicio": 743.116,
+      "fim": 743.368
+    },
+    {
+      "texto": "nos",
+      "inicio": 743.368,
+      "fim": 743.621
+    },
+    {
+      "texto": "próximos",
+      "inicio": 743.621,
+      "fim": 744.168
+    },
+    {
+      "texto": "biliões",
+      "inicio": 744.168,
+      "fim": 744.547
+    },
+    {
+      "texto": "de",
+      "inicio": 744.547,
+      "fim": 744.8
+    },
+    {
+      "texto": "anos.",
+      "inicio": 744.8,
+      "fim": 745.032
+    },
+    {
+      "texto": "Além",
+      "inicio": 745.537,
+      "fim": 745.853
+    },
+    {
+      "texto": "disso,",
+      "inicio": 745.853,
+      "fim": 746.253
+    },
+    {
+      "texto": "a",
+      "inicio": 746.526,
+      "fim": 746.611
+    },
+    {
+      "texto": "força",
+      "inicio": 746.611,
+      "fim": 746.884
+    },
+    {
+      "texto": "centrífuga",
+      "inicio": 746.884,
+      "fim": 747.558
+    },
+    {
+      "texto": "que",
+      "inicio": 747.558,
+      "fim": 747.789
+    },
+    {
+      "texto": "empurra",
+      "inicio": 747.789,
+      "fim": 748.211
+    },
+    {
+      "texto": "a",
+      "inicio": 748.211,
+      "fim": 748.295
+    },
+    {
+      "texto": "água",
+      "inicio": 748.295,
+      "fim": 748.526
+    },
+    {
+      "texto": "para",
+      "inicio": 748.526,
+      "fim": 748.716
+    },
+    {
+      "texto": "o",
+      "inicio": 748.716,
+      "fim": 748.8
+    },
+    {
+      "texto": "equador",
+      "inicio": 748.8,
+      "fim": 749.158
+    },
+    {
+      "texto": "desapareceria.",
+      "inicio": 749.158,
+      "fim": 750.295
+    },
+    {
+      "texto": "Os",
+      "inicio": 750.716,
+      "fim": 750.884
+    },
+    {
+      "texto": "oceanos",
+      "inicio": 750.884,
+      "fim": 751.389
+    },
+    {
+      "texto": "acumulados",
+      "inicio": 751.389,
+      "fim": 751.958
+    },
+    {
+      "texto": "nos",
+      "inicio": 751.958,
+      "fim": 752.168
+    },
+    {
+      "texto": "polos",
+      "inicio": 752.168,
+      "fim": 752.653
+    },
+    {
+      "texto": "formariam",
+      "inicio": 752.653,
+      "fim": 753.221
+    },
+    {
+      "texto": "um",
+      "inicio": 753.221,
+      "fim": 753.474
+    },
+    {
+      "texto": "único",
+      "inicio": 753.474,
+      "fim": 753.832
+    },
+    {
+      "texto": "super-oceano,",
+      "inicio": 753.832,
+      "fim": 754.842
+    },
+    {
+      "texto": "deixando",
+      "inicio": 755.116,
+      "fim": 755.621
+    },
+    {
+      "texto": "um",
+      "inicio": 755.621,
+      "fim": 755.768
+    },
+    {
+      "texto": "enorme",
+      "inicio": 755.768,
+      "fim": 756.126
+    },
+    {
+      "texto": "continente",
+      "inicio": 756.126,
+      "fim": 756.884
+    },
+    {
+      "texto": "equatorial.",
+      "inicio": 756.884,
+      "fim": 757.453
+    },
+    {
+      "texto": "A",
+      "inicio": 757.937,
+      "fim": 758.105
+    },
+    {
+      "texto": "atmosfera",
+      "inicio": 758.105,
+      "fim": 758.674
+    },
+    {
+      "texto": "ficaria",
+      "inicio": 758.674,
+      "fim": 759.2
+    },
+    {
+      "texto": "sem",
+      "inicio": 759.2,
+      "fim": 759.474
+    },
+    {
+      "texto": "proteção",
+      "inicio": 759.474,
+      "fim": 759.916
+    },
+    {
+      "texto": "magnética",
+      "inicio": 759.916,
+      "fim": 760.463
+    },
+    {
+      "texto": "eficiente",
+      "inicio": 760.463,
+      "fim": 761.032
+    },
+    {
+      "texto": "se",
+      "inicio": 761.032,
+      "fim": 761.432
+    },
+    {
+      "texto": "o",
+      "inicio": 761.432,
+      "fim": 761.516
+    },
+    {
+      "texto": "núcleo",
+      "inicio": 761.516,
+      "fim": 761.832
+    },
+    {
+      "texto": "também",
+      "inicio": 761.832,
+      "fim": 762.126
+    },
+    {
+      "texto": "abrandasse.",
+      "inicio": 762.126,
+      "fim": 762.779
+    },
+    {
+      "texto": "A",
+      "inicio": 763.158,
+      "fim": 763.326
+    },
+    {
+      "texto": "radiação",
+      "inicio": 763.326,
+      "fim": 763.789
+    },
+    {
+      "texto": "solar",
+      "inicio": 763.789,
+      "fim": 764.105
+    },
+    {
+      "texto": "começaria",
+      "inicio": 764.105,
+      "fim": 764.695
+    },
+    {
+      "texto": "a",
+      "inicio": 764.695,
+      "fim": 764.8
+    },
+    {
+      "texto": "destruir",
+      "inicio": 764.8,
+      "fim": 765.284
+    },
+    {
+      "texto": "a",
+      "inicio": 765.284,
+      "fim": 765.389
+    },
+    {
+      "texto": "camada",
+      "inicio": 765.389,
+      "fim": 765.705
+    },
+    {
+      "texto": "de",
+      "inicio": 765.705,
+      "fim": 765.874
+    },
+    {
+      "texto": "ozónio",
+      "inicio": 765.874,
+      "fim": 766.253
+    },
+    {
+      "texto": "rapidamente.",
+      "inicio": 766.253,
+      "fim": 767.011
+    },
+    {
+      "texto": "Mas",
+      "inicio": 767.011,
+      "fim": 767.684
+    },
+    {
+      "texto": "calma,",
+      "inicio": 767.684,
+      "fim": 768.042
+    },
+    {
+      "texto": "o",
+      "inicio": 768.316,
+      "fim": 768.421
+    },
+    {
+      "texto": "risco",
+      "inicio": 768.421,
+      "fim": 768.737
+    },
+    {
+      "texto": "de",
+      "inicio": 768.737,
+      "fim": 768.884
+    },
+    {
+      "texto": "a",
+      "inicio": 768.884,
+      "fim": 768.947
+    },
+    {
+      "texto": "Terra",
+      "inicio": 768.947,
+      "fim": 769.137
+    },
+    {
+      "texto": "parar",
+      "inicio": 769.137,
+      "fim": 769.474
+    },
+    {
+      "texto": "assim",
+      "inicio": 769.474,
+      "fim": 769.789
+    },
+    {
+      "texto": "do",
+      "inicio": 769.789,
+      "fim": 769.916
+    },
+    {
+      "texto": "nada",
+      "inicio": 769.916,
+      "fim": 770.189
+    },
+    {
+      "texto": "é",
+      "inicio": 770.189,
+      "fim": 770.463
+    },
+    {
+      "texto": "praticamente",
+      "inicio": 770.463,
+      "fim": 770.842
+    },
+    {
+      "texto": "zero",
+      "inicio": 770.842,
+      "fim": 771.432
+    },
+    {
+      "texto": "nos",
+      "inicio": 771.432,
+      "fim": 771.621
+    },
+    {
+      "texto": "próximos",
+      "inicio": 771.621,
+      "fim": 772.126
+    },
+    {
+      "texto": "milhares",
+      "inicio": 772.126,
+      "fim": 772.526
+    },
+    {
+      "texto": "de",
+      "inicio": 772.526,
+      "fim": 772.695
+    },
+    {
+      "texto": "anos.",
+      "inicio": 772.695,
+      "fim": 772.926
+    },
+    {
+      "texto": "Ainda",
+      "inicio": 773.368,
+      "fim": 773.747
+    },
+    {
+      "texto": "bem",
+      "inicio": 773.747,
+      "fim": 773.979
+    },
+    {
+      "texto": "que",
+      "inicio": 773.979,
+      "fim": 774.126
+    },
+    {
+      "texto": "a",
+      "inicio": 774.126,
+      "fim": 774.211
+    },
+    {
+      "texto": "Terra",
+      "inicio": 774.211,
+      "fim": 774.379
+    },
+    {
+      "texto": "não",
+      "inicio": 774.379,
+      "fim": 774.547
+    },
+    {
+      "texto": "para,",
+      "inicio": 774.547,
+      "fim": 774.821
+    },
+    {
+      "texto": "não",
+      "inicio": 774.905,
+      "fim": 774.989
+    },
+    {
+      "texto": "é?",
+      "inicio": 774.989,
+      "fim": 775.095
+    },
+    {
+      "texto": "Mas",
+      "inicio": 775.474,
+      "fim": 775.6
+    },
+    {
+      "texto": "pensa",
+      "inicio": 775.6,
+      "fim": 775.895
+    },
+    {
+      "texto": "nisto",
+      "inicio": 775.895,
+      "fim": 776.168
+    },
+    {
+      "texto": "por",
+      "inicio": 776.168,
+      "fim": 776.337
+    },
+    {
+      "texto": "um",
+      "inicio": 776.337,
+      "fim": 776.442
+    },
+    {
+      "texto": "segundo.",
+      "inicio": 776.442,
+      "fim": 776.8
+    },
+    {
+      "texto": "Se",
+      "inicio": 777.2,
+      "fim": 777.347
+    },
+    {
+      "texto": "tivesses",
+      "inicio": 777.347,
+      "fim": 777.811
+    },
+    {
+      "texto": "de",
+      "inicio": 777.811,
+      "fim": 777.958
+    },
+    {
+      "texto": "abandonar",
+      "inicio": 777.958,
+      "fim": 778.505
+    },
+    {
+      "texto": "o",
+      "inicio": 778.505,
+      "fim": 778.568
+    },
+    {
+      "texto": "planeta",
+      "inicio": 778.568,
+      "fim": 778.863
+    },
+    {
+      "texto": "hoje",
+      "inicio": 778.863,
+      "fim": 779.263
+    },
+    {
+      "texto": "mesmo...",
+      "inicio": 779.263,
+      "fim": 779.6
+    },
+    {
+      "texto": "E",
+      "inicio": 780.126,
+      "fim": 780.253
+    },
+    {
+      "texto": "tu,",
+      "inicio": 780.253,
+      "fim": 780.421
+    },
+    {
+      "texto": "quem",
+      "inicio": 780.926,
+      "fim": 781.095
+    },
+    {
+      "texto": "levavas",
+      "inicio": 781.095,
+      "fim": 781.411
+    },
+    {
+      "texto": "contigo",
+      "inicio": 781.411,
+      "fim": 782.0
+    },
+    {
+      "texto": "para",
+      "inicio": 782.0,
+      "fim": 782.168
+    },
+    {
+      "texto": "o",
+      "inicio": 782.168,
+      "fim": 782.253
+    },
+    {
+      "texto": "espaço",
+      "inicio": 782.253,
+      "fim": 782.568
+    },
+    {
+      "texto": "se",
+      "inicio": 782.568,
+      "fim": 782.842
+    },
+    {
+      "texto": "pudesses",
+      "inicio": 782.842,
+      "fim": 783.253
+    },
+    {
+      "texto": "fugir?",
+      "inicio": 783.253,
+      "fim": 783.663
+    },
+    {
+      "texto": "Deixa",
+      "inicio": 784.105,
+      "fim": 784.442
+    },
+    {
+      "texto": "a",
+      "inicio": 784.442,
+      "fim": 784.495
+    },
+    {
+      "texto": "tua",
+      "inicio": 784.442,
+      "fim": 784.632
+    },
+    {
+      "texto": "resposta",
+      "inicio": 784.632,
+      "fim": 785.053
+    },
+    {
+      "texto": "nos",
+      "inicio": 785.053,
+      "fim": 785.284
+    },
+    {
+      "texto": "comentários.",
+      "inicio": 785.284,
+      "fim": 785.705
+    },
+    {
+      "texto": "Gostaste",
+      "inicio": 786.653,
+      "fim": 787.2
+    },
+    {
+      "texto": "de",
+      "inicio": 787.2,
+      "fim": 787.432
+    },
+    {
+      "texto": "ver",
+      "inicio": 787.432,
+      "fim": 787.579
+    },
+    {
+      "texto": "o",
+      "inicio": 787.579,
+      "fim": 787.663
+    },
+    {
+      "texto": "caos",
+      "inicio": 787.663,
+      "fim": 788.0
+    },
+    {
+      "texto": "em",
+      "inicio": 788.0,
+      "fim": 788.126
+    },
+    {
+      "texto": "formato",
+      "inicio": 788.126,
+      "fim": 788.547
+    },
+    {
+      "texto": "digital?",
+      "inicio": 788.547,
+      "fim": 788.968
+    },
+    {
+      "texto": "Então",
+      "inicio": 789.432,
+      "fim": 789.663
+    },
+    {
+      "texto": "clica",
+      "inicio": 789.663,
+      "fim": 790.084
+    },
+    {
+      "texto": "no",
+      "inicio": 790.084,
+      "fim": 790.232
+    },
+    {
+      "texto": "vídeo",
+      "inicio": 790.232,
+      "fim": 790.505
+    },
+    {
+      "texto": "que",
+      "inicio": 790.505,
+      "fim": 790.674
+    },
+    {
+      "texto": "aparece",
+      "inicio": 790.674,
+      "fim": 790.926
+    },
+    {
+      "texto": "agora",
+      "inicio": 790.926,
+      "fim": 791.326
+    },
+    {
+      "texto": "no",
+      "inicio": 791.326,
+      "fim": 791.516
+    },
+    {
+      "texto": "teu",
+      "inicio": 791.516,
+      "fim": 791.642
+    },
+    {
+      "texto": "ecrã.",
+      "inicio": 791.642,
+      "fim": 791.937
+    },
+    {
+      "texto": "Vamos",
+      "inicio": 792.316,
+      "fim": 792.589
+    },
+    {
+      "texto": "descobrir",
+      "inicio": 792.589,
+      "fim": 793.053
+    },
+    {
+      "texto": "juntos",
+      "inicio": 793.053,
+      "fim": 793.516
+    },
+    {
+      "texto": "o",
+      "inicio": 793.516,
+      "fim": 793.874
+    },
+    {
+      "texto": "que",
+      "inicio": 793.874,
+      "fim": 793.937
+    },
+    {
+      "texto": "acontece",
+      "inicio": 793.937,
+      "fim": 794.358
+    },
+    {
+      "texto": "se",
+      "inicio": 794.358,
+      "fim": 794.653
+    },
+    {
+      "texto": "o",
+      "inicio": 794.653,
+      "fim": 794.758
+    },
+    {
+      "texto": "Sol",
+      "inicio": 794.758,
+      "fim": 794.968
+    },
+    {
+      "texto": "decidir",
+      "inicio": 794.968,
+      "fim": 795.453
+    },
+    {
+      "texto": "apagar.",
+      "inicio": 795.453,
+      "fim": 795.811
+    }
+  ]
+}
