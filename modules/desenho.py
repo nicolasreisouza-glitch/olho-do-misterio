@@ -23,6 +23,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 from .animator import Renderizador, colar, ease, ease_out_back
+from .tatico import (EMBLEMAS, FORMAS, TERRENOS, TIPOS_UNIDADE, bandeira_emblema, choque, legenda_lados,
+                     seta_curva, terreno, unidade)
 from .textfx import render_texto
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -66,6 +68,13 @@ def _hex(c: str) -> tuple[int, int, int]:
 
 
 def cor_pais(iso: str) -> tuple[int, int, int]:
+    if iso.upper() in EMBLEMAS:  # fação antiga: a cor de fundo (ou a do emblema, se o fundo for claro)
+        fundo, _, cor = EMBLEMAS[iso.upper()]
+        f = _hex(fundo)
+        return f if sum(f) / 3 < 200 else _hex(cor)
+    if iso.upper().startswith("X:") and len(iso.split(":")) >= 2:
+        f = _hex(iso.split(":")[1])
+        return f if sum(f) / 3 < 200 else _hex(iso.split(":")[3] if len(iso.split(":")) > 3 else "#555555")
     tipo, cores = BANDEIRAS.get(iso.upper(), ("h", ["#8A8F98"]))
     for c in cores:  # a cor mais "forte" da bandeira (nem branco nem preto)
         r, g, b = _hex(c)
@@ -75,6 +84,9 @@ def cor_pais(iso: str) -> tuple[int, int, int]:
 
 
 def _bandeira(iso: str, w: int, h: int) -> Image.Image:
+    emblema = bandeira_emblema(iso, w, h)
+    if emblema is not None:
+        return emblema
     iso = iso.upper()
     tipo, cores = BANDEIRAS.get(iso, ("h", ["#8A8F98", "#B0B5BD"]))
     im = Image.new("RGB", (w, h), _hex(cores[0]))
@@ -215,6 +227,10 @@ def _chapeu(d: ImageDraw.ImageDraw, chapeu: str, cx: float, topo: float, R: floa
         d.chord([cx - R * 0.7, topo - R * 0.2, cx + R * 0.7, topo + R * 0.55], 180, 360, fill="#4B5320", outline=PRETO, width=w)
         d.rectangle([cx - R * 0.75, topo + R * 0.12, cx + R * 0.75, topo + R * 0.26], fill="#222222")
         d.polygon([(cx - R * 0.2, topo + R * 0.26), (cx + R * 0.8, topo + R * 0.26), (cx + R * 0.5, topo + R * 0.4)], fill="#222222")
+    elif chapeu == "elmo":  # elmo de crista (romano/grego)
+        d.chord([cx - R * 0.5, topo - R * 0.5, cx + R * 0.5, topo + R * 0.36], 180, 360, fill="#B3121B", outline=PRETO, width=w)
+        d.chord([cx - R * 0.8, topo - R * 0.2, cx + R * 0.8, topo + R * 0.95], 180, 360, fill="#B08D57", outline=PRETO, width=w)
+        d.rectangle([cx - R * 0.85, topo + R * 0.3, cx + R * 0.85, topo + R * 0.4], fill="#8C6D3F", outline=PRETO)
     elif chapeu == "ushanka":
         d.chord([cx - R * 0.85, topo - R * 0.25, cx + R * 0.85, topo + R * 0.9], 180, 360, fill="#6B4F3A", outline=PRETO, width=w)
         _estrela(d, cx, topo + R * 0.05, R * 0.12, "#D52B1E")
@@ -572,20 +588,35 @@ CATALOGO = {
     "documento": '{"tipo": "documento", "titulo": "título do papel", "linhas": ["2 a 4 linhas"], "carimbo": "PALAVRA" ou ""}',
     "capitulo": '{"tipo": "capitulo", "numero": "I", "titulo": "título do capítulo"}',
     "barras": '{"tipo": "barras", "titulo": "...", "itens": [["rótulo", valor], ...] (2 a 5)}',
+    "tatico": '{"tipo": "tatico", "titulo": "fase/lugar em 2–5 palavras", "terreno": um de TERRENOS, '
+              '"rio": [[x,y],[x,y],...] (opcional, curso do rio), "unidades": [{"lado": "A" ou "B", "tipo": um de '
+              'TIPOS_UNIDADE, "forma": uma de FORMAS, "rotulo": "nº de homens ou nome (ex.: 40.000, Aníbal)", '
+              '"de": [x,y], "para": [x,y] (igual a "de" se não se mexe), "perdas": false}] (2 a 8), '
+              '"setas": [{"lado": "A", "pontos": [[x,y],[x,y],[x,y]]}] (manobras, 0 a 3), '
+              '"choque": [x,y] ou null (onde os exércitos colidem)} — coordenadas numa grelha 0–10 (x da esquerda '
+              'para a direita, y de cima para baixo); o lado A começa à esquerda e o B à direita',
 }
 EXPRESSOES = ["normal", "feliz", "raiva", "medo", "triste", "apaixonado"]
-CHAPEUS = ["", "capacete", "pickelhaube", "quepe", "cartola", "coroa", "ushanka"]
+CHAPEUS = ["", "elmo", "capacete", "pickelhaube", "quepe", "cartola", "coroa", "ushanka"]
 
 
 def descricao_catalogo(estilo: str) -> str:
-    tipos = (["mapa", "bolas", "bonecos", "numero", "documento", "barras"] if estilo == "guerra"
-             else ["bonecos", "multidao", "numero", "barras", "mapa"])
-    return ("Tipos de cena visual (escolhe o que melhor ILUSTRA a fala; varia muito; o mapa é o preferido para "
-            "movimentos de tropas):\n" + "\n".join(f"- {CATALOGO[t]}" for t in tipos) +
+    if estilo == "guerra":
+        tipos = ["tatico", "mapa", "bolas", "numero", "documento", "barras"]
+        regra = ("Tipos de cena visual. O MAPA TÁTICO é o coração do vídeo: usa \"tatico\" em pelo menos 1 de cada 3 "
+                 "cenas e em TODAS as fases da batalha (posições iniciais, avanço, manobra, choque, cerco, fuga), com as "
+                 "posições de cada cena a continuar as da cena anterior (o \"para\" de uma é o \"de\" da seguinte). "
+                 "\"mapa\" para o contexto geográfico (países, rotas de invasão); \"bolas\" para diálogos/reações "
+                 "dos lados (pais = \"A\" ou \"B\" para as fações do vídeo). Nunca uses elementos de outra época.")
+    else:
+        tipos = ["bonecos", "multidao", "numero", "barras", "mapa"]
+        regra = "Tipos de cena visual (escolhe o que melhor ILUSTRA a fala; varia muito):"
+    return (regra + "\n" + "\n".join(f"- {CATALOGO[t]}" for t in tipos) +
             f"\nREGIOES: {', '.join(REGIOES)}\nFUNDOS: {', '.join(FUNDOS)}\nexpressao: {', '.join(EXPRESSOES)}"
-            f"\nchapeu: {', '.join(c or '\"\"' for c in CHAPEUS)}\nPaíses: código ISO de 2 letras "
-            "(DE, FR, GB, US, RU, IT, JP, CN…); para impérios antigos: DE_IMP, AH (Áustria-Hungria), OT (Otomano), "
-            "SU (URSS), DE_NAZI, ROMA, CARTAGO, MONGOL.")
+            f"\nchapeu: {', '.join(c or '\"\"' for c in CHAPEUS)} (Antiguidade e Idade Média: só elmo, coroa ou nada)"
+            f"\nTERRENOS: {', '.join(TERRENOS)}\nTIPOS_UNIDADE: {', '.join(TIPOS_UNIDADE)}\nFORMAS: {', '.join(FORMAS)}"
+            "\nPaíses: código ISO de 2 letras (DE, FR, GB, US, RU, IT, JP, CN…); impérios: DE_IMP, AH, OT, SU, DE_NAZI; "
+            f"fações antigas/medievais: {', '.join(EMBLEMAS)}.")
 
 
 # ------------------------------------------------------------- renderizador
@@ -619,6 +650,19 @@ class RenderizadorDesenho(Renderizador):
         vinheta[..., 3] = alfa
         self._overlays = [Image.fromarray(vinheta, "RGBA")]
         self.capitulos: dict[int, tuple[int, str]] = {}  # índice da cena → (número, título): título no canto
+        self.lados: dict = {}  # {"A": {"nome": "Cartago", "bandeira": "CARTAGO"}, "B": {...}} (vídeos de batalhas)
+
+    def cod(self, x: str) -> str:
+        """Código de bandeira de um país ("FR") ou de uma fação do vídeo ("A"/"B")."""
+        x = str(x or "").strip()
+        lado = self.lados.get(x.upper()) if len(x) <= 2 else None
+        return str(lado.get("bandeira") or x) if lado else x
+
+    def chapeu(self, c: str) -> str:
+        c = str(c or "")
+        if getattr(self, "antigo", False) and c not in ("", "elmo", "coroa"):
+            return "elmo"  # nada de capacetes modernos numa batalha antiga
+        return c
 
     # o fundo estático de cada cena (mapa, cenário, papel) é desenhado uma vez
     def _fundo(self, cena: CenaDesenho) -> Image.Image:
@@ -626,9 +670,21 @@ class RenderizadorDesenho(Renderizador):
             return self._fundos[cena.indice]
         v, W, H = cena.visual, self.W, self.H
         tipo = v.get("tipo")
+        if tipo == "tatico":
+            rio = tuple(tuple(float(c) for c in pt[:2]) for pt in (v.get("rio") or []) if isinstance(pt, (list, tuple)))
+            img = terreno(str(v.get("terreno") or "planicie"), W, H, cena.indice % 4, rio).copy()
+            self._fundos[cena.indice] = img
+            return img
         if tipo == "mapa":
             mapa = Mapa(str(v.get("regiao") or "europa"), W, H)
-            dest = {str(p).upper(): cor_pais(str(p)) for p in v.get("destaques") or []}
+            dest = {}
+            for p in v.get("destaques") or []:
+                lado = self.lados.get(str(p).upper())
+                if lado:  # fação do vídeo: pinta os países que ela ocupa (se o roteiro os indicar) com a sua cor
+                    for iso in lado.get("paises") or []:
+                        dest[str(iso).upper()] = cor_pais(self.cod(p))
+                else:
+                    dest[str(p).upper()] = cor_pais(str(p))
             img = mapa.desenhar(dest)
             cena.extras["mapa"] = mapa
         elif tipo == "documento":
@@ -763,6 +819,10 @@ class RenderizadorDesenho(Renderizador):
 
     def quadro(self, t: float) -> Image.Image:
         img = super().quadro(t)
+        tt = min(max(0.0, t), self.duracao - 1e-3)
+        atual = next((c for c in self.cenas if c.inicio <= tt < c.fim), self.cenas[-1])
+        if atual.visual.get("tipo") == "tatico":
+            self._sobreposicao_tatico(img, atual, tt - atual.inicio)
         # título do capítulo no canto superior esquerdo (entra a deslizar, fica 3,5 s), como nos documentários
         for i, (n, titulo) in self.capitulos.items():
             if i >= len(self.cenas):
@@ -805,20 +865,112 @@ class RenderizadorDesenho(Renderizador):
             return
         for k, par in enumerate(cena.visual.get("setas") or []):
             try:
-                a, b = mapa.centro(str(par[0])), mapa.centro(str(par[1]))
+                a, b = self._ponto_mapa(mapa, par[0]), self._ponto_mapa(mapa, par[1])
             except (IndexError, TypeError):
                 continue
             if a and b:
                 p = min(1.0, max(0.0, (tl - 0.4 - k * 0.8) / 1.6))
-                seta(img, a, b, ease(p), cor_pais(str(par[0])))
+                seta(img, a, b, ease(p), cor_pais(self.cod(par[0])))
         for k, bola in enumerate(cena.visual.get("bolas") or []):
-            pos = mapa.centro(str(bola.get("pais", "")))
+            pos = self._ponto_mapa(mapa, bola.get("pais", ""))
             if not pos:
                 continue
-            spr = countryball(str(bola.get("pais")).upper(), 70, str(bola.get("expressao") or "normal"),
-                              str(bola.get("chapeu") or ""))
+            spr = countryball(self.cod(bola.get("pais")).upper(), 70, str(bola.get("expressao") or "normal"),
+                              self.chapeu(bola.get("chapeu")))
             bob = 6 * math.sin(tl * 3 + k)
             self._colar_sprite(img, spr, pos[0], pos[1] + 40 + bob, self._entrada(tl, 0.2 + 0.25 * k))
+
+    def _ponto_mapa(self, mapa, ref):
+        """Centro de um país, de uma fação (o seu 1.º país) ou um ponto [lon, lat]."""
+        if isinstance(ref, (list, tuple)) and len(ref) >= 2:
+            return mapa.xy(float(ref[0]), float(ref[1]))
+        lado = self.lados.get(str(ref).upper())
+        if lado and lado.get("paises"):
+            return mapa.centro(str(lado["paises"][0]))
+        return mapa.centro(str(ref))
+
+    @staticmethod
+    def _xy(p, W, H, padrao=(5, 5)):
+        try:
+            x, y = float(p[0]), float(p[1])
+        except (TypeError, ValueError, IndexError):
+            x, y = padrao
+        return min(9.6, max(0.4, x)) * W / 10, min(9.6, max(0.4, y)) * H / 10
+
+    def _cena_tatico(self, img, cena, tl, dur):
+        v, W, H = cena.visual, self.W, self.H
+        unidades = [u for u in (v.get("unidades") or []) if isinstance(u, dict)][:10]
+        mover = ease(min(1.0, max(0.0, (tl - 0.35) / max(1.0, dur * 0.65))))
+        posicoes = []
+        for k, u in enumerate(unidades):
+            a = self._xy(u.get("de"), W, H, (3 if str(u.get("lado")).upper() == "A" else 7, 5))
+            b = self._xy(u.get("para") or u.get("de"), W, H, (a[0] * 10 / W, a[1] * 10 / H))
+            posicoes.append((u, a, b, (a[0] + (b[0] - a[0]) * mover, a[1] + (b[1] - a[1]) * mover)))
+        # rasto do caminho percorrido (tracejado da cor da fação)
+        d = ImageDraw.Draw(img, "RGBA")
+        for u, a, b, p in posicoes:
+            if math.dist(a, b) > 30:
+                cor = cor_pais(self.cod(u.get("lado") or "A"))
+                n = int(math.dist(a, p) / 26)
+                for i in range(n):
+                    t0, t1 = i / max(1, math.dist(a, b) / 26), (i + 0.5) / max(1, math.dist(a, b) / 26)
+                    d.line([(a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0),
+                            (a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1)], fill=cor + (170,), width=7)
+        # setas de manobra
+        for k, s_ in enumerate((v.get("setas") or [])[:3]):
+            if not isinstance(s_, dict):
+                continue
+            pts = [self._xy(pt, W, H) for pt in (s_.get("pontos") or [])[:3]]
+            prog = ease(min(1.0, max(0.0, (tl - 0.6 - k * 0.5) / 1.6)))
+            seta_curva(img, pts, prog, cor_pais(self.cod(s_.get("lado") or "A")))
+        # nuvem de combate
+        if v.get("choque"):
+            cx, cy = self._xy(v["choque"], W, H)
+            choque(img, cx, cy, min(1.0, max(0.0, (tl - dur * 0.3) / 1.2)), cena.indice, tl)
+        # unidades (a apontar para onde vão, ou para o inimigo se estão paradas)
+        inimigos = {}
+        for u, a, b, p in posicoes:
+            inimigos.setdefault(str(u.get("lado") or "A").upper(), []).append(p)
+        for k, (u, a, b, p) in enumerate(posicoes):
+            lado = str(u.get("lado") or "A").upper()
+            if math.dist(a, b) > 30:
+                ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+            else:
+                outros = [q for l, qs in inimigos.items() if l != lado for q in qs]
+                if outros:
+                    ox, oy = sum(q[0] for q in outros) / len(outros), sum(q[1] for q in outros) / len(outros)
+                    ang = math.degrees(math.atan2(oy - p[1], ox - p[0]))
+                else:
+                    ang = 0 if lado == "A" else 180
+            perdas = bool(u.get("perdas"))
+            alfa = 1 - 0.55 * ease(min(1.0, max(0.0, (tl - dur * 0.5) / 1.5))) if perdas else 1.0
+            spr = unidade(str(u.get("tipo") or "infantaria"), cor_pais(self.cod(lado)),
+                          str(u.get("forma") or "bloco"), 0.85 if len(posicoes) > 6 else 1.0, alfa)
+            spr = spr.rotate(-ang, expand=True, resample=Image.BICUBIC)
+            esc = self._entrada(tl, 0.1 + 0.08 * k)
+            if esc > 0.02:
+                self._colar_sprite(img, spr, p[0], p[1] + spr.height / 2, esc)
+                if u.get("rotulo"):
+                    rot = render_texto(str(u["rotulo"]).upper(), 38, "#FFFFFF", largura_max=360)
+                    colar(img, rot, p[0] - rot.width / 2, p[1] + spr.height * 0.32 + 4)
+    def _sobreposicao_tatico(self, img, cena, tl):
+        """Título da fase e legenda das fações: fora da câmara (não são cortados pelo zoom)."""
+        v, W = cena.visual, self.W
+        if tl < 0.1:
+            return
+        if v.get("titulo"):
+            chave = ("tat_tit", cena.indice)
+            et = self._cache_destaque.get(chave)
+            if et is None:
+                et = self._etiqueta(str(v["titulo"]).upper(), 52, "#FFFFFF")
+                self._cache_destaque[chave] = et
+            colar(img, et, 50, 46)
+        if self.lados:
+            leg = self._cache_destaque.get("legenda_lados")
+            if leg is None:
+                leg = legenda_lados(self.lados, _bandeira) or Image.new("RGBA", (1, 1))
+                self._cache_destaque["legenda_lados"] = leg
+            colar(img, leg, W - leg.width - 46, 46)
 
     def _cena_bolas(self, img, cena, tl, dur):
         bolas = (cena.visual.get("bolas") or [{"pais": "DE"}])[:4]
@@ -826,8 +978,8 @@ class RenderizadorDesenho(Renderizador):
         for k, bola in enumerate(bolas):
             cx = self.W * (k + 1) / (n + 1)
             olhar = 1 if k < n / 2 - 0.1 else (-1 if k > n / 2 - 0.9 else 0)
-            spr = countryball(str(bola.get("pais", "DE")).upper(), 150 if n <= 2 else 120,
-                              str(bola.get("expressao") or "normal"), str(bola.get("chapeu") or ""), olhar)
+            spr = countryball(self.cod(bola.get("pais", "DE")).upper(), 150 if n <= 2 else 120,
+                              str(bola.get("expressao") or "normal"), self.chapeu(bola.get("chapeu")), olhar)
             bob = 10 * math.sin(tl * 2.6 + k * 1.3)
             self._colar_sprite(img, spr, cx, self.H * 0.83 + bob, self._entrada(tl, 0.15 + 0.2 * k))
 

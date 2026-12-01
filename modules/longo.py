@@ -59,6 +59,8 @@ Explica a guerra/batalha como uma história: CONTEXTO (porque começou, quem sã
 soldados, armas, líderes) → FASES da batalha em ordem (movimentos de tropas, erros, golpes de génio) → VIRAGEM →
 DESFECHO (baixas, quem ganhou) → CONSEQUÊNCIAS (fronteiras, impérios, o que mudou até hoje).
 Usa números concretos (soldados, mortos, datas, distâncias) e detalhes humanos (fome, frio, medo, cartas, ordens).
+O espectador tem de VER a batalha: descreve as posições e os movimentos (quem estava à esquerda, quem flanqueou, por
+onde entrou a cavalaria) para que cada fase possa ser mostrada num mapa tático animado.
 Abre com o momento mais dramático + uma pergunta ("Como é que 300 homens…?"). A cada 60–90 s um re-hook.
 Nada inventado: incerteza histórica = "os historiadores estimam". Tom firme e envolvente, frases curtas (até 22 palavras),
 números escritos como se falam. Ponto final cria pausa.""",
@@ -198,6 +200,7 @@ class AgenteLongo(Agente):
                 from .render import gravar
                 r = RenderizadorDesenho(self.cfg, cenas_cine, narr.palavras, total, self.perfil_id,
                                         self.cfg.highlight_color)
+                r.lados = roteiro.get("lados") or {}
                 if self.perfil_id != "guerra":
                     intro = 1 if roteiro["capitulos"] and roteiro["capitulos"][0]["cena"] == 0 else 0
                     r.capitulos = {c["cena"]: (n + 1 - intro, c["titulo"]) for n, c in enumerate(roteiro["capitulos"])
@@ -210,6 +213,7 @@ class AgenteLongo(Agente):
                 forte = next((c for c in cenas_cine if c.visual.get("tipo") in ("mapa", "bolas", "bonecos")),
                              cenas_cine[0])
                 r.quadro(min(forte.fim - 0.1, forte.inicio + 2.5)).save(quadro, quality=92)
+                self._render_guerra = r  # a miniatura do canal de batalhas desenha-se com o mesmo motor
                 gravar(self.cfg, r, total, mix_wav, video)
                 cenas_cine = [SimpleNamespace(tipo="imagem", arquivo=quadro)]
             else:
@@ -259,8 +263,11 @@ class AgenteLongo(Agente):
             if not visual.get("tipo"):
                 visual = {"tipo": "bonecos", "fundo": "rua_noite"} if self.perfil_id == "ese" else \
                          {"tipo": "mapa", "regiao": "europa"}
+            if self.perfil_id == "guerra" and visual.get("tipo") in ("bonecos", "multidao"):
+                visual = {"tipo": "bolas", "fundo": visual.get("fundo") or "campo_batalha",
+                          "bolas": [{"pais": "A", "expressao": "raiva"}, {"pais": "B", "expressao": "medo"}]}
             # destaque no ecrã com moderação: só em bonecos/bolas/mapa e no máximo 1 a cada 3 cenas
-            destaque = cena.get("destaque", "") if visual["tipo"] in ("bolas", "bonecos", "mapa") else ""
+            destaque = cena.get("destaque", "") if visual["tipo"] in ("bolas", "bonecos", "mapa", "tatico") else ""
             if destaque and cenas and any(c.destaque for c in cenas[-2:]):
                 destaque = ""
             cenas.append(CenaDesenho(i, ini, fim, visual, destaque, cena.get("camera", "zoom_in")))
@@ -286,11 +293,19 @@ class AgenteLongo(Agente):
                 pass
         lista = "\n".join(f"{i}: [{(c.get('visual') or {}).get('tipo', '')}/{(c.get('visual') or {}).get('fundo', '')}] "
                           f"{c['texto'][:140]}" for i, c in enumerate(roteiro["cenas"]))
+        if self.perfil_id == "guerra":
+            regra_stock = ("Escolhe POUCAS cenas (no máximo 1 em cada 8) onde um PLANO DE VÍDEO REAL de PAISAGEM ajuda a "
+                           "imaginar o lugar ou o momento: planícies, rios, montanhas, mar, céu de tempestade, nevoeiro, "
+                           "fogo, fumo, neve. NUNCA pessoas, cidades, edifícios, estátuas, armas ou objetos de outra "
+                           f"época (contexto: {roteiro.get('contexto', '')}). Nunca escolhas cenas tatico ou mapa.")
+        else:
+            regra_stock = ("Escolhe as cenas (cerca de 1 em cada 3, nunca duas seguidas de pessoas animadas a falar) onde um "
+                           "PLANO DE VÍDEO REAL cinematográfico impressiona mais do que o desenho: espaço, Sol, planetas, "
+                           "Terra vista do espaço, natureza, gelo, oceanos, tempestades, cidades, multidões, laboratórios, "
+                           "máquinas, explosões, ruínas.")
         plano = self.llm.json(f"""Vídeo do YouTube: "{roteiro['titulo']}" ({roteiro.get('assunto_en', '')}).
-Cada cena abaixo é uma animação 2D. Escolhe as cenas (cerca de 1 em cada 3, nunca duas seguidas de pessoas animadas a
-falar) onde um PLANO DE VÍDEO REAL cinematográfico impressiona mais do que o desenho: espaço, Sol, planetas, Terra
-vista do espaço, natureza, gelo, oceanos, tempestades, cidades, multidões, laboratórios, máquinas, explosões, ruínas.
-A cena 0 (o gancho) deve ter sempre vídeo real. Para cada uma, escreve a pesquisa em INGLÊS (2 a 4 palavras, coisas
+Cada cena abaixo é uma animação 2D. {regra_stock}
+{"A cena 0 (o gancho) deve ter sempre vídeo real. " if self.perfil_id != "guerra" else ""}Para cada uma, escreve a pesquisa em INGLÊS (2 a 4 palavras, coisas
 filmáveis, ex.: "sun solar flare", "frozen ocean ice", "earth from space night") para um banco de vídeos.
 Cenas:
 {lista}
@@ -303,10 +318,11 @@ Responde: {{"cenas": [{{"cena": número, "busca": "..."}}]}}""", self.system) or
             pedidos = [(i, regras[f]) for i, c in enumerate(roteiro["cenas"])
                        if (f := (c.get("visual") or {}).get("fundo")) in regras and i % 2 == 0]
         sol = re.search(r"\bsol\b|\bsun\b", roteiro["titulo"], re.I)
-        if not any(i == 0 for i, _ in pedidos):
+        if not any(i == 0 for i, _ in pedidos) and self.perfil_id != "guerra":
             pedidos.insert(0, (0, "sun surface solar flare" if sol else roteiro.get("assunto_en") or "cinematic"))
         pedidos = [(i, b) for i, b in pedidos if 0 <= i < len(cenas)
-                   and cenas[i].visual.get("tipo") not in ("capitulo", "mapa", "barras", "documento")][:40]
+                   and cenas[i].visual.get("tipo") not in ("capitulo", "mapa", "barras", "documento", "tatico")]
+        pedidos = pedidos[:max(3, len(cenas) // 8)] if self.perfil_id == "guerra" else pedidos[:40]
         (pasta / "stock").mkdir(exist_ok=True)
         creditos, usados = [], set()
         for i, busca in pedidos:
@@ -415,6 +431,18 @@ Ponto final cria pausa. A cada 60–90 s um re-hook ("mas isto ainda não é o p
     def regras(self) -> str:
         return self.perfil["regras"] if self.perfil else self.REGRAS_HISTORIA
 
+    def _pedido_lados(self) -> str:
+        if self.perfil_id != "guerra":
+            return ""
+        from .tatico import EMBLEMAS
+        return f""",
+"lados": {{"A": {{"nome": "nome curto do lado A (quem ataca/vence ou o protagonista)", "bandeira": "código",
+"paises": ["ISO2 dos países atuais onde este lado estava"]}}, "B": {{"nome": "...", "bandeira": "...", "paises": []}}}}
+Para "bandeira" usa: um código ISO2 de país moderno (guerras dos séculos XIX-XXI, ex.: FR, DE, GB, RU, US, JP),
+um destes para a Antiguidade/Idade Média: {', '.join(EMBLEMAS)}, ou "X:#corfundo:emblema:#cor" (emblema = spqr, tanit,
+lambda, sol, aguia, triskel, cruz, crescente, estrela, torre) para fações sem bandeira na lista. Os dois lados têm de
+ter cores bem diferentes."""
+
     def _formato_cena(self) -> str:
         if self.perfil:
             from .desenho import descricao_catalogo
@@ -443,7 +471,7 @@ Responde só com JSON: {{"titulo": "título provisório", "assunto_en": "assunto
 "ganchos": ["5 primeiras frases alternativas do vídeo, cada uma com uma fórmula diferente destas:
 {json.dumps(FORMULAS_GANCHO, ensure_ascii=False)[:1500]}"],
 "partes": [{{"titulo": "título curto", "resumo": "o que acontece", "factos": ["factos reais a usar"],
-"gancho_final": "a pergunta/perigo com que termina"}}]}}""", self.system) or {}
+"gancho_final": "a pergunta/perigo com que termina"}}]{self._pedido_lados()}}}""", self.system) or {}
         if isinstance(plano, list):
             plano = {"partes": plano}
         partes = [p for p in plano.get("partes") or [] if isinstance(p, dict) and p.get("titulo")]
@@ -521,6 +549,10 @@ Responde só com JSON: {{"cenas": [{self._formato_cena()}]}}""", self.system) or
                                          "estilo_visual": ESTILO_PADRAO, "fontes": plano.get("fontes"),
                                          "cenas": cenas})
         roteiro["capitulos"] = capitulos
+        lados = plano.get("lados") if isinstance(plano.get("lados"), dict) else {}
+        roteiro["lados"] = {k: {"nome": str(v.get("nome") or k)[:28], "bandeira": str(v.get("bandeira") or "")[:40],
+                                "paises": [str(x).upper()[:8] for x in (v.get("paises") or [])][:8]}
+                            for k, v in lados.items() if k in ("A", "B", "C") and isinstance(v, dict)}
         for c, bruto in zip(roteiro["cenas"], cenas):  # o _validar_roteiro do Short não conhece o campo "visual"
             if isinstance(bruto.get("visual"), dict):
                 c["visual"] = bruto["visual"]
@@ -785,11 +817,64 @@ Responde: {{"escolha": número, "motivo": "..."}}""", self.system, imagens=[folh
             colar(base, img, xx, y)
             y += img.height - 30
 
+    def _miniatura_guerra(self, pasta: Path, texto: str) -> Path | None:
+        """Miniatura do canal de batalhas: o momento do choque no mapa tático como fundo, as duas fações em
+        countryball frente a frente (raiva vs. medo) e 2-3 palavras gigantes. Variante B: só o mapa e o texto."""
+        from .desenho import _bandeira, countryball
+        r = getattr(self, "_render_guerra", None)
+        if r is None:
+            return None
+        W, H = 1280, 720
+        taticas = [c for c in r.cenas if c.visual.get("tipo") == "tatico"]
+        alvo = next((c for c in reversed(taticas) if c.visual.get("choque")), taticas[-1] if taticas else None)
+        if alvo is not None:
+            fundo = r._quadro_cena(alvo, alvo.inicio + (alvo.fim - alvo.inicio) * 0.85, 0)
+        else:
+            mapa = next((c for c in r.cenas if c.visual.get("tipo") == "mapa"), r.cenas[0])
+            fundo = r._quadro_cena(mapa, mapa.fim - 0.2, 0)
+        fundo = ImageEnhance.Contrast(ImageEnhance.Color(fundo.convert("RGB").resize((W, H), Image.LANCZOS))
+                                      .enhance(1.35)).enhance(1.15)
+        lados = r.lados or {"A": {"bandeira": "FR"}, "B": {"bandeira": "GB"}}
+        cod_a = str((lados.get("A") or {}).get("bandeira") or "FR")
+        cod_b = str((lados.get("B") or {}).get("bandeira") or "GB")
+        chapeu = "elmo" if getattr(r, "antigo", False) else ""
+
+        A = fundo.copy()
+        sombra = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(sombra).polygon([(0, 0), (int(W * 0.6), 0), (int(W * 0.42), H), (0, H)], fill=185)
+        A.paste(Image.new("RGB", (W, H), (0, 0, 0)), mask=sombra.filter(ImageFilter.GaussianBlur(70)))
+        bola_a = self._sticker(countryball(cod_a, 150, "raiva", chapeu, 1), borda=9)
+        bola_b = self._sticker(countryball(cod_b, 150, "medo", chapeu, -1), borda=9)
+        colar(A, bola_b, W - bola_b.width + 30, H - bola_b.height + 40)
+        colar(A, bola_a, W - bola_b.width - bola_a.width * 0.62, H - bola_a.height + 60)
+        self._texto_mini(A, texto, 46, int(W * 0.56), H * 0.36)
+        saida = pasta / "miniatura.jpg"
+        A.save(saida, quality=95)
+
+        B = fundo.copy()
+        faixa = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(faixa).rectangle([0, 0, W, int(H * 0.3)], fill=170)
+        B.paste(Image.new("RGB", (W, H), (0, 0, 0)), mask=faixa.filter(ImageFilter.GaussianBlur(40)))
+        self._texto_mini(B, texto, 0, W, H * 0.14, tamanho=125, uma_linha=True)
+        for k, cod in enumerate((cod_a, cod_b)):  # bandeiras dos dois lados em baixo, como num cartaz de combate
+            flag = _bandeira(cod, 150, 100).convert("RGB")
+            x = int(W * 0.5 + (-1 if k == 0 else 1) * 170 - 75)
+            B.paste(flag, (x, H - 140))
+            ImageDraw.Draw(B).rectangle([x - 3, H - 143, x + 153, H - 37], outline=(0, 0, 0), width=6)
+        vs = render_texto("VS", 80, "#FFD21F", largura_max=200)
+        colar(B, vs, W / 2 - vs.width / 2, H - 150)
+        B.save(pasta / "miniatura_b.jpg", quality=95)
+        return saida
+
     def _miniatura(self, pasta: Path, cenas_cine, texto: str, titulo: str = "", foco: str = "") -> Path:
         """Miniaturas 1280x720 seguindo os padrões dos vídeos mais vistos do nicho "E se…":
         um foco gigante e luminoso sobre fundo escuro, 2–4 palavras em letra condensada com contorno,
         e uma personagem com emoção forte. Gera também a variante B "antes/depois" para o teste A/B do YouTube."""
         from .desenho import boneco
+        if self.perfil_id == "guerra":
+            feita = self._miniatura_guerra(pasta, texto)
+            if feita:
+                return feita
         W, H = 1280, 720
         quadro = self._frame_forte(pasta, cenas_cine, titulo, foco)
         if quadro is None:
