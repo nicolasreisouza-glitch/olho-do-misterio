@@ -225,6 +225,7 @@ class AgenteLongo(Agente):
         salvar_srt(narr.palavras, pasta / "legendas.srt")
         with etapa(log, "Criando miniatura, título, descrição e capítulos"):
             meta = self._metadados_longos(roteiro, creditos, tempos)
+            self._meta_atual = meta
             capa = self._miniatura(pasta, cenas_cine, meta.get("texto_miniatura") or roteiro["titulo"],
                                    meta.get("titulo") or roteiro["titulo"], meta.get("foco_miniatura", ""))
         (pasta / "publicacao.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -617,6 +618,46 @@ Responde: {{"aprovado": true/false, "nota": 0-10, "problemas": ["..."]}}""", sel
         seg = int(seg)
         return f"{seg // 3600}:{seg % 3600 // 60:02d}:{seg % 60:02d}" if seg >= 3600 else f"{seg // 60:02d}:{seg % 60:02d}"
 
+    @staticmethod
+    def _nota_titulo(t: str) -> float:
+        """Nota de um título de batalha, pelos padrões dos vídeos mais vistos do nicho (contraste de números,
+        pergunta, superlativo, nome+ano, tamanho que cabe no telemóvel)."""
+        nota = 0.0
+        numeros = re.findall(r"\d[\d.,]*\s*(?:mil|milhões|mil\b)?", t, re.I)
+        if len(numeros) >= 2:
+            nota += 3
+        elif numeros:
+            nota += 1.5
+        if "?" in t:
+            nota += 1.5
+        if re.search(r"\bmai(or|s)\b|pior|sangrent|genial|lend[aá]ri|imposs[ií]vel|perfeit|brutal|massacr|esmag|"
+                     r"aniquil|humilh|erro|armadilha|nunca|incr[ií]vel", t, re.I):
+            nota += 2
+        if re.search(r"\b(1[0-9]{3}|[2-9][0-9]{2}|[0-9]{3,4} a\.?\s?C)\b", t):
+            nota += 1
+        n = len(t)
+        nota += 1.5 if 40 <= n <= 72 else (-2 if n > 80 else -0.5)
+        if sum(1 for p in t.split() if len(p) > 2 and p.isupper()) > 2:
+            nota -= 1.5
+        return nota
+
+    def _pedido_meta_guerra(self) -> str:
+        if self.perfil_id != "guerra":
+            return ""
+        return """
+- "titulos": 6 títulos DIFERENTES (até 72 caracteres, o gancho nos primeiros 45), cada um com uma fórmula:
+  1) contraste de números + pergunta ("Como 6 mil portugueses esmagaram 30 mil castelhanos?"),
+  2) superlativo verdadeiro ("A armadilha mais perfeita da história militar"),
+  3) erro fatal ("O erro que custou 50 mil vidas a Roma"),
+  4) génio/vilão ("A jogada genial de Aníbal que Roma nunca esqueceu"),
+  5) consequência ("A batalha que criou um país em 1 hora"),
+  6) mistério/pergunta ("Porque é que o maior exército da Europa fugiu?");
+  junta o nome da batalha e o ano no fim quando couber (ex.: "… | Aljubarrota 1385");
+- "forcas": {"A": "tamanho do exército do lado A em 1-2 palavras, ex.: 6 MIL", "B": "ex.: 30 MIL"} (vazio se não se sabe);
+- "nome_batalha": nome curto da batalha/guerra + ano, em MAIÚSCULAS (ex.: "ALJUBARROTA 1385", "CANAS 216 A.C.");
+- "frase_miniatura": 2 a 3 palavras superlativas e dramáticas para a miniatura (ex.: "ARMADILHA PERFEITA",
+  "MASSACRE TOTAL", "O ERRO FATAL");"""
+
     def _metadados_longos(self, roteiro: dict, creditos: list[str], tempos) -> dict:
         texto = " ".join(c["texto"] for c in roteiro["cenas"])[:6000]
         dados = self.llm.json(f"""Cria a publicação deste vídeo LONGO de YouTube em {_idioma_texto(self.cfg)}.
@@ -631,11 +672,17 @@ Roteiro: {texto}
   objeto focal da miniatura — a 1ª é o próprio sujeito do título, a 2ª a consequência — com o contexto que dá fundo
   escuro e dramático (ex.: "sun space; frozen earth space", "solar flare; dark earth", "black hole; galaxy");
 - "descricao": 2–3 frases (a 1ª com a palavra-chave) + uma pergunta para os comentários;
-- "tags": 8 a 12 termos do mais específico ao mais amplo; "hashtags": 3.
+- "tags": 8 a 12 termos do mais específico ao mais amplo; "hashtags": 3.{self._pedido_meta_guerra()}
 Responde: {{"palavra_chave": "", "titulo": "", "texto_miniatura": "", "foco_miniatura": "", "descricao": "", "tags": [],
-"hashtags": []}}""",
+"hashtags": []{', "titulos": [], "forcas": {}, "nome_batalha": "", "frase_miniatura": ""' if self.perfil_id == "guerra" else ""}}}""",
                               self.system) or {}
-        titulo = ajustar_titulo(emoji_safe(str(dados.get("titulo") or roteiro["titulo"])), limite=60)
+        candidatos = [str(t) for t in (dados.get("titulos") or []) if str(t).strip()] if self.perfil_id == "guerra" else []
+        if candidatos:  # escolhe o título mais forte segundo os padrões do nicho
+            notas = sorted(((self._nota_titulo(emoji_safe(t)), t) for t in candidatos), key=lambda x: -x[0])
+            log.info("   títulos: " + " · ".join(f"{n:.1f} {t[:50]}" for n, t in notas[:3]))
+            dados["titulo"] = notas[0][1]
+        titulo = ajustar_titulo(emoji_safe(str(dados.get("titulo") or roteiro["titulo"]).replace(" | ", " – ")),
+                                limite=75 if self.perfil_id == "guerra" else 60)
         caps, vistos = [], set()
         for c in roteiro["capitulos"]:
             ini = 0.0 if c["cena"] == 0 else tempos[c["cena"]][0]
@@ -656,7 +703,11 @@ Responde: {{"palavra_chave": "", "titulo": "", "texto_miniatura": "", "foco_mini
         tags = ajustar_tags(([palavra] if palavra else []) + [str(t) for t in dados.get("tags", [])])
         return {"titulo": titulo, "descricao": descricao, "tags": tags, "palavra_chave": palavra,
                 "texto_miniatura": " ".join(emoji_safe(str(dados.get("texto_miniatura") or "")).upper().split()[:3]),
-                "foco_miniatura": re.sub(r"[^A-Za-z ;]", "", str(dados.get("foco_miniatura") or ""))[:80].strip()}
+                "foco_miniatura": re.sub(r"[^A-Za-z ;]", "", str(dados.get("foco_miniatura") or ""))[:80].strip(),
+                "forcas": {k: emoji_safe(str(v)).upper()[:12] for k, v in (dados.get("forcas") or {}).items()
+                           if k in ("A", "B") and str(v).strip()} if isinstance(dados.get("forcas"), dict) else {},
+                "nome_batalha": emoji_safe(str(dados.get("nome_batalha") or "")).upper()[:30],
+                "frase_miniatura": " ".join(emoji_safe(str(dados.get("frase_miniatura") or "")).upper().split()[:3])}
 
     # ---------------------------------------------------------- miniatura
     def _frame_forte(self, pasta: Path, cenas_cine, titulo: str = "", foco: str = "") -> Image.Image | None:
@@ -817,13 +868,40 @@ Responde: {{"escolha": número, "motivo": "..."}}""", self.system, imagens=[folh
             colar(base, img, xx, y)
             y += img.height - 30
 
+    def _pilula(self, texto: str, cor: tuple, tamanho: int) -> Image.Image:
+        """Texto branco gigante numa placa da cor da fação (lê-se bem com qualquer cor de bandeira)."""
+        t = render_texto(texto, tamanho, "#FFFFFF", largura_max=900)
+        caixa = t.getchannel("A").point(lambda v: 255 if v > 90 else 0).getbbox()
+        if caixa:
+            t = t.crop(caixa)
+        pad_x, pad_y = 34, 18
+        im = Image.new("RGBA", (t.width + 2 * pad_x + 12, t.height + 2 * pad_y + 12), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle([12, 12, im.width - 1, im.height - 1], radius=22, fill=(0, 0, 0, 150))  # sombra
+        d.rounded_rectangle([0, 0, im.width - 13, im.height - 13], radius=22, fill=tuple(cor[:3]),
+                            outline=(255, 255, 255), width=7)
+        im.alpha_composite(t, (pad_x, pad_y))
+        return im
+
+    def _faixa(self, texto: str, tamanho: int, fundo=(178, 18, 27)) -> Image.Image:
+        t = render_texto(texto, tamanho, "#FFFFFF", largura_max=1100)
+        caixa = t.getchannel("A").point(lambda v: 255 if v > 90 else 0).getbbox()
+        if caixa:
+            t = t.crop(caixa)
+        im = Image.new("RGBA", (t.width + 60, t.height + 28), tuple(fundo) + (255,))
+        im.alpha_composite(t, (30, 14))
+        return im
+
     def _miniatura_guerra(self, pasta: Path, texto: str) -> Path | None:
-        """Miniatura do canal de batalhas: o momento do choque no mapa tático como fundo, as duas fações em
-        countryball frente a frente (raiva vs. medo) e 2-3 palavras gigantes. Variante B: só o mapa e o texto."""
-        from .desenho import _bandeira, countryball
+        """Miniatura do canal de batalhas, pelos padrões dos vídeos mais vistos do nicho:
+        A) duelo de números "6 MIL VS 30 MIL" nas cores das fações + nome da batalha + countryballs frente a frente,
+           sobre o momento do cerco no mapa tático;
+        B) nome da batalha gigante (amarelo) + frase superlativa numa faixa vermelha + bandeiras VS."""
+        from .desenho import _bandeira, cor_pais, countryball
         r = getattr(self, "_render_guerra", None)
         if r is None:
             return None
+        meta = getattr(self, "_meta_atual", {}) or {}
         W, H = 1280, 720
         taticas = [c for c in r.cenas if c.visual.get("tipo") == "tatico"]
         alvo = next((c for c in reversed(taticas) if c.visual.get("choque")), taticas[-1] if taticas else None)
@@ -837,32 +915,54 @@ Responde: {{"escolha": número, "motivo": "..."}}""", self.system, imagens=[folh
         lados = r.lados or {"A": {"bandeira": "FR"}, "B": {"bandeira": "GB"}}
         cod_a = str((lados.get("A") or {}).get("bandeira") or "FR")
         cod_b = str((lados.get("B") or {}).get("bandeira") or "GB")
+        cor_a, cor_b = cor_pais(cod_a), cor_pais(cod_b)
         chapeu = "elmo" if getattr(r, "antigo", False) else ""
+        forcas = meta.get("forcas") or {}
+        nome = meta.get("nome_batalha") or ""
+        frase = meta.get("frase_miniatura") or texto
 
-        A = fundo.copy()
-        sombra = Image.new("L", (W, H), 0)
-        ImageDraw.Draw(sombra).polygon([(0, 0), (int(W * 0.6), 0), (int(W * 0.42), H), (0, H)], fill=185)
-        A.paste(Image.new("RGB", (W, H), (0, 0, 0)), mask=sombra.filter(ImageFilter.GaussianBlur(70)))
-        bola_a = self._sticker(countryball(cod_a, 150, "raiva", chapeu, 1), borda=9)
-        bola_b = self._sticker(countryball(cod_b, 150, "medo", chapeu, -1), borda=9)
-        colar(A, bola_b, W - bola_b.width + 30, H - bola_b.height + 40)
-        colar(A, bola_a, W - bola_b.width - bola_a.width * 0.62, H - bola_a.height + 60)
-        self._texto_mini(A, texto, 46, int(W * 0.56), H * 0.36)
+        # ---- A: duelo de números
+        A = Image.blend(fundo, Image.new("RGB", (W, H), (0, 0, 0)), 0.25)
+        topo = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(topo).rectangle([0, 0, W, int(H * 0.42)], fill=150)
+        A.paste(Image.new("RGB", (W, H), (0, 0, 0)), mask=topo.filter(ImageFilter.GaussianBlur(50)))
+        bola_a = self._sticker(countryball(cod_a, 135, "raiva", chapeu, 1), borda=9)
+        bola_b = self._sticker(countryball(cod_b, 135, "medo", chapeu, -1), borda=9)
+        colar(A, bola_a, -20, H - bola_a.height + 70)
+        colar(A, bola_b, W - bola_b.width + 20, H - bola_b.height + 70)
+        if forcas.get("A") and forcas.get("B"):
+            pa, pb = self._pilula(forcas["A"], cor_a, 128), self._pilula(forcas["B"], cor_b, 128)
+            vs = render_texto("VS", 120, "#FFD21F", largura_max=260)
+            total = pa.width + vs.width + pb.width + 40
+            x = (W - total) / 2
+            colar(A, pa, x, 40)
+            colar(A, vs, x + pa.width + 20, 40 + (pa.height - vs.height) / 2 - 6)
+            colar(A, pb, x + pa.width + vs.width + 40, 40)
+            if nome:
+                fx = self._faixa(nome, 64)
+                colar(A, fx, (W - fx.width) / 2, 40 + pa.height + 22)
+        else:
+            self._texto_mini(A, frase, 0, W, H * 0.2, tamanho=130, uma_linha=True)
         saida = pasta / "miniatura.jpg"
         A.save(saida, quality=95)
 
+        # ---- B: nome gigante + frase superlativa
         B = fundo.copy()
-        faixa = Image.new("L", (W, H), 0)
-        ImageDraw.Draw(faixa).rectangle([0, 0, W, int(H * 0.3)], fill=170)
-        B.paste(Image.new("RGB", (W, H), (0, 0, 0)), mask=faixa.filter(ImageFilter.GaussianBlur(40)))
-        self._texto_mini(B, texto, 0, W, H * 0.14, tamanho=125, uma_linha=True)
-        for k, cod in enumerate((cod_a, cod_b)):  # bandeiras dos dois lados em baixo, como num cartaz de combate
+        faixa_topo = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(faixa_topo).rectangle([0, 0, W, int(H * 0.34)], fill=165)
+        B.paste(Image.new("RGB", (W, H), (0, 0, 0)), mask=faixa_topo.filter(ImageFilter.GaussianBlur(40)))
+        self._texto_mini(B, nome or texto, 0, W, H * 0.15, tamanho=150, uma_linha=True)
+        if frase:
+            fx = self._faixa(frase, 70)
+            colar(B, fx, 40, H - fx.height - 150)
+        vs = render_texto("VS", 70, "#FFD21F", largura_max=160)
+        x_a = W - 40 - 150 - 30 - vs.width - 30 - 150
+        for k, cod in enumerate((cod_a, cod_b)):
             flag = _bandeira(cod, 150, 100).convert("RGB")
-            x = int(W * 0.5 + (-1 if k == 0 else 1) * 170 - 75)
+            x = int(x_a if k == 0 else W - 40 - 150)
             B.paste(flag, (x, H - 140))
             ImageDraw.Draw(B).rectangle([x - 3, H - 143, x + 153, H - 37], outline=(0, 0, 0), width=6)
-        vs = render_texto("VS", 80, "#FFD21F", largura_max=200)
-        colar(B, vs, W / 2 - vs.width / 2, H - 150)
+        colar(B, vs, x_a + 150 + 30, H - 140 + (100 - vs.height) / 2)
         B.save(pasta / "miniatura_b.jpg", quality=95)
         return saida
 
