@@ -24,7 +24,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 from .animator import Renderizador, colar, ease, ease_out_back
 from .tatico import (EMBLEMAS, FORMAS, TERRENOS, TIPOS_UNIDADE, bandeira_emblema, choque, legenda_lados,
-                     seta_curva, terreno, unidade)
+                     obstaculo, seta_curva, terreno, unidade)
 from .textfx import render_texto
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -231,6 +231,10 @@ def _chapeu(d: ImageDraw.ImageDraw, chapeu: str, cx: float, topo: float, R: floa
         d.chord([cx - R * 0.5, topo - R * 0.5, cx + R * 0.5, topo + R * 0.36], 180, 360, fill="#B3121B", outline=PRETO, width=w)
         d.chord([cx - R * 0.8, topo - R * 0.2, cx + R * 0.8, topo + R * 0.95], 180, 360, fill="#B08D57", outline=PRETO, width=w)
         d.rectangle([cx - R * 0.85, topo + R * 0.3, cx + R * 0.85, topo + R * 0.4], fill="#8C6D3F", outline=PRETO)
+    elif chapeu == "elmo_medieval":  # chapéu de ferro (kettle hat) dos homens de armas medievais
+        d.chord([cx - R * 0.72, topo - R * 0.25, cx + R * 0.72, topo + R * 0.85], 180, 360, fill="#8E949C", outline=PRETO, width=w)
+        d.ellipse([cx - R * 1.05, topo + R * 0.22, cx + R * 1.05, topo + R * 0.42], fill="#7A8088", outline=PRETO, width=w)
+        d.line([(cx, topo - R * 0.22), (cx, topo + R * 0.28)], fill="#5E636A", width=w)
     elif chapeu == "ushanka":
         d.chord([cx - R * 0.85, topo - R * 0.25, cx + R * 0.85, topo + R * 0.9], 180, 360, fill="#6B4F3A", outline=PRETO, width=w)
         _estrela(d, cx, topo + R * 0.05, R * 0.12, "#D52B1E")
@@ -593,11 +597,12 @@ CATALOGO = {
               'TIPOS_UNIDADE, "forma": uma de FORMAS, "rotulo": "nº de homens ou nome (ex.: 40.000, Aníbal)", '
               '"de": [x,y], "para": [x,y] (igual a "de" se não se mexe), "perdas": false}] (2 a 8), '
               '"setas": [{"lado": "A", "pontos": [[x,y],[x,y],[x,y]]}] (manobras, 0 a 3), '
-              '"choque": [x,y] ou null (onde os exércitos colidem)} — coordenadas numa grelha 0–10 (x da esquerda '
+              '"obstaculos": [{"tipo": "fosso" ou "estacas" ou "muralha", "de": [x,y], "para": [x,y], "rotulo": ""}] '
+              '(opcional), "choque": [x,y] ou null (onde os exércitos colidem)} — coordenadas numa grelha 0–10 (x da esquerda '
               'para a direita, y de cima para baixo); o lado A começa à esquerda e o B à direita',
 }
 EXPRESSOES = ["normal", "feliz", "raiva", "medo", "triste", "apaixonado"]
-CHAPEUS = ["", "elmo", "capacete", "pickelhaube", "quepe", "cartola", "coroa", "ushanka"]
+CHAPEUS = ["", "elmo", "elmo_medieval", "capacete", "pickelhaube", "quepe", "cartola", "coroa", "ushanka"]
 
 
 def descricao_catalogo(estilo: str) -> str:
@@ -606,6 +611,9 @@ def descricao_catalogo(estilo: str) -> str:
         regra = ("Tipos de cena visual. O MAPA TÁTICO é o coração do vídeo: usa \"tatico\" em pelo menos 1 de cada 3 "
                  "cenas e em TODAS as fases da batalha (posições iniciais, avanço, manobra, choque, cerco, fuga), com as "
                  "posições de cada cena a continuar as da cena anterior (o \"para\" de uma é o \"de\" da seguinte). "
+                 "As unidades são só TROPAS (com o nº de homens ou o nome do comandante no rótulo); fossos, estacas e muralhas "
+                 "vão em \"obstaculos\". Cada mapa tático tem 4 a 8 unidades e os DOIS lados quando ambos estão no terreno; é só para exércitos "
+                 "(política, crises, economia: usa mapa, bolas, documento ou numero). Nas bolas usa sempre \"A\"/\"B\". "
                  "\"mapa\" para o contexto geográfico (países, rotas de invasão); \"bolas\" para diálogos/reações "
                  "dos lados (pais = \"A\" ou \"B\" para as fações do vídeo). Nunca uses elementos de outra época.")
     else:
@@ -656,12 +664,16 @@ class RenderizadorDesenho(Renderizador):
         """Código de bandeira de um país ("FR") ou de uma fação do vídeo ("A"/"B")."""
         x = str(x or "").strip()
         lado = self.lados.get(x.upper()) if len(x) <= 2 else None
+        if lado is None:  # "PT" numa batalha de 1385 → a bandeira medieval da fação que ocupa Portugal
+            lado = next((l for l in self.lados.values() if x.upper() in [str(i).upper() for i in l.get("paises") or []]
+                         and str(l.get("bandeira") or "").upper() != x.upper()), None)
         return str(lado.get("bandeira") or x) if lado else x
 
     def chapeu(self, c: str) -> str:
         c = str(c or "")
-        if getattr(self, "antigo", False) and c not in ("", "elmo", "coroa"):
-            return "elmo"  # nada de capacetes modernos numa batalha antiga
+        if getattr(self, "antigo", False) and c not in ("", "coroa"):
+            # nada de capacetes modernos numa batalha antiga; elmo de crista na Antiguidade, de ferro na Idade Média
+            return "elmo" if getattr(self, "era", "antiga") == "antiga" else "elmo_medieval"
         return c
 
     # o fundo estático de cada cena (mapa, cenário, papel) é desenhado uma vez
@@ -878,7 +890,9 @@ class RenderizadorDesenho(Renderizador):
             spr = countryball(self.cod(bola.get("pais")).upper(), 70, str(bola.get("expressao") or "normal"),
                               self.chapeu(bola.get("chapeu")))
             bob = 6 * math.sin(tl * 3 + k)
-            self._colar_sprite(img, spr, pos[0], pos[1] + 40 + bob, self._entrada(tl, 0.2 + 0.25 * k))
+            px = min(self.W - spr.width * 0.6, max(spr.width * 0.6, pos[0]))
+            py = min(self.H * 0.8, max(spr.height * 1.1, pos[1] + 40))
+            self._colar_sprite(img, spr, px, py + bob, self._entrada(tl, 0.2 + 0.25 * k))
 
     def _ponto_mapa(self, mapa, ref):
         """Centro de um país, de uma fação (o seu 1.º país) ou um ponto [lon, lat]."""
@@ -899,13 +913,43 @@ class RenderizadorDesenho(Renderizador):
 
     def _cena_tatico(self, img, cena, tl, dur):
         v, W, H = cena.visual, self.W, self.H
-        unidades = [u for u in (v.get("unidades") or []) if isinstance(u, dict)][:10]
+        unidades = [u for u in (v.get("unidades") or []) if isinstance(u, dict)][:8]
+        # obstáculos (fossos, estacas, muralhas) por baixo das tropas
+        for k, ob in enumerate((v.get("obstaculos") or [])[:4]):
+            if isinstance(ob, dict):
+                pa, pb = self._xy(ob.get("de"), W, H), self._xy(ob.get("para") or ob.get("de"), W, H)
+                obstaculo(img, pa, pb, str(ob.get("tipo") or "fosso"), ease(min(1.0, max(0.0, (tl - 0.2) / 1.0))))
+                if ob.get("rotulo") and tl > 0.8:
+                    rot = render_texto(str(ob["rotulo"]).upper(), 34, "#F3E3B5", largura_max=320)
+                    colar(img, rot, (pa[0] + pb[0]) / 2 - rot.width / 2, (pa[1] + pb[1]) / 2 + 18)
         mover = ease(min(1.0, max(0.0, (tl - 0.35) / max(1.0, dur * 0.65))))
         posicoes = []
         for k, u in enumerate(unidades):
             a = self._xy(u.get("de"), W, H, (3 if str(u.get("lado")).upper() == "A" else 7, 5))
             b = self._xy(u.get("para") or u.get("de"), W, H, (a[0] * 10 / W, a[1] * 10 / H))
             posicoes.append((u, a, b, (a[0] + (b[0] - a[0]) * mover, a[1] + (b[1] - a[1]) * mover)))
+        # separa unidades sobrepostas (a IA às vezes põe duas no mesmo sítio) e mantém-nas fora das zonas de texto
+        pts = [list(p) for _, _, _, p in posicoes]
+        largas = [str(u.get("forma")) in ("linha", "crescente") for u, *_ in posicoes]
+        minimo_base = 200 if len(pts) <= 6 else 170
+        for _ in range(10):
+            for i in range(len(pts)):
+                for j in range(i + 1, len(pts)):
+                    dx, dy = pts[j][0] - pts[i][0], pts[j][1] - pts[i][1]
+                    dist = math.hypot(dx, dy)
+                    minimo = minimo_base + (70 if largas[i] or largas[j] else 0)
+                    if dist < minimo:
+                        if dist < 1:
+                            dx, dy, dist = 0.0, 1.0, 1.0
+                        empurra = (minimo - dist) / 2
+                        pts[i][0] -= dx / dist * empurra * 0.6
+                        pts[i][1] -= dy / dist * empurra
+                        pts[j][0] += dx / dist * empurra * 0.6
+                        pts[j][1] += dy / dist * empurra
+            for q in pts:
+                q[0] = min(W * 0.9, max(W * 0.1, q[0]))
+                q[1] = min(H * 0.71, max(H * 0.2, q[1]))
+        posicoes = [(u, a, b, tuple(q)) for (u, a, b, _), q in zip(posicoes, pts)]
         # rasto do caminho percorrido (tracejado da cor da fação)
         d = ImageDraw.Draw(img, "RGBA")
         for u, a, b, p in posicoes:
@@ -945,13 +989,13 @@ class RenderizadorDesenho(Renderizador):
             perdas = bool(u.get("perdas"))
             alfa = 1 - 0.55 * ease(min(1.0, max(0.0, (tl - dur * 0.5) / 1.5))) if perdas else 1.0
             spr = unidade(str(u.get("tipo") or "infantaria"), cor_pais(self.cod(lado)),
-                          str(u.get("forma") or "bloco"), 0.85 if len(posicoes) > 6 else 1.0, alfa)
+                          str(u.get("forma") or "bloco"), 1.0 if len(posicoes) > 6 else 1.22, alfa)
             spr = spr.rotate(-ang, expand=True, resample=Image.BICUBIC)
             esc = self._entrada(tl, 0.1 + 0.08 * k)
             if esc > 0.02:
                 self._colar_sprite(img, spr, p[0], p[1] + spr.height / 2, esc)
                 if u.get("rotulo"):
-                    rot = render_texto(str(u["rotulo"]).upper(), 38, "#FFFFFF", largura_max=360)
+                    rot = render_texto(str(u["rotulo"]).upper(), 46, "#FFFFFF", largura_max=420)
                     colar(img, rot, p[0] - rot.width / 2, p[1] + spr.height * 0.32 + 4)
     def _sobreposicao_tatico(self, img, cena, tl):
         """Título da fase e legenda das fações: fora da câmara (não são cortados pelo zoom)."""

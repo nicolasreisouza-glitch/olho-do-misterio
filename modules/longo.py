@@ -210,6 +210,9 @@ class AgenteLongo(Agente):
                 anos = [int(x) for x in re.findall(r"\b(\d{3,4})\b", ctx)]
                 r.antigo = bool(re.search(r"a\.\s?C|antig|medieval|roman|romano|império mongol|cruzada", ctx, re.I)) or \
                     bool(anos and min(anos) < 1700)
+                # Antiguidade (elmo de crista) vs. Idade Média/Moderna (elmo de ferro)
+                r.era = "antiga" if (re.search(r"a\.\s?C|antig|roman|romano|grég|persa|cartag", ctx, re.I)
+                                     or (anos and min(anos) < 500)) else "medieval"
                 forte = next((c for c in cenas_cine if c.visual.get("tipo") in ("mapa", "bolas", "bonecos")),
                              cenas_cine[0])
                 r.quadro(min(forte.fim - 0.1, forte.inicio + 2.5)).save(quadro, quality=92)
@@ -268,15 +271,54 @@ class AgenteLongo(Agente):
                 visual = {"tipo": "bolas", "fundo": visual.get("fundo") or "campo_batalha",
                           "bolas": [{"pais": "A", "expressao": "raiva"}, {"pais": "B", "expressao": "medo"}]}
             # destaque no ecrã com moderação: só em bonecos/bolas/mapa e no máximo 1 a cada 3 cenas
-            destaque = cena.get("destaque", "") if visual["tipo"] in ("bolas", "bonecos", "mapa", "tatico") else ""
+            destaque = cena.get("destaque", "") if visual["tipo"] in ("bolas", "bonecos", "mapa") else ""
             if destaque and cenas and any(c.destaque for c in cenas[-2:]):
                 destaque = ""
             cenas.append(CenaDesenho(i, ini, fim, visual, destaque, cena.get("camera", "zoom_in")))
+        if self.perfil_id == "guerra":
+            self._continuidade_tatica(cenas)
         tipos = {}
         for c in cenas:
             tipos[c.visual["tipo"]] = tipos.get(c.visual["tipo"], 0) + 1
         log.info(f"🎨 Cenas animadas: {', '.join(f'{k} {v}' for k, v in sorted(tipos.items(), key=lambda x: -x[1]))}")
         return cenas
+
+    @staticmethod
+    def _continuidade_tatica(cenas: list) -> None:
+        """Num mapa tático, as tropas que a cena não menciona continuam no terreno onde ficaram na cena anterior
+        (paradas): o mapa nunca fica vazio e a batalha lê-se como um todo. O campo limpa-se em cada capítulo."""
+        campo: dict = {}
+        for c in cenas:
+            v = c.visual
+            if v.get("tipo") == "capitulo":
+                campo = {}
+                continue
+            if v.get("tipo") != "tatico":
+                continue
+            atuais = [u for u in (v.get("unidades") or []) if isinstance(u, dict)]
+            # "unidades" que são obstáculos (fossos, covas, estacas, muralhas) passam a obstáculos desenhados no terreno
+            obst = re.compile(r"foss|cova|estaca|barreira|escava|trincheir|muralh|muro|paliçad|obra", re.I)
+            for u in [u for u in atuais if obst.search(str(u.get("rotulo") or ""))]:
+                atuais.remove(u)
+                de = u.get("de") or u.get("para") or [5, 5]
+                para = u.get("para") if u.get("para") and u.get("para") != de else [de[0], min(9.5, de[1] + 1.8)]
+                tipo = "muralha" if re.search(r"muralh|muro", str(u.get("rotulo")), re.I) else (
+                    "estacas" if re.search(r"estaca|paliçad", str(u.get("rotulo")), re.I) else "fosso")
+                v.setdefault("obstaculos", []).append({"tipo": tipo, "de": de, "para": para, "rotulo": u.get("rotulo")})
+            chaves = set()
+            for k, u in enumerate(atuais):
+                chave = (str(u.get("lado") or "A").upper(), str(u.get("rotulo") or u.get("tipo") or k).upper())
+                if chave in campo and not u.get("de"):
+                    u["de"] = campo[chave]["para"]
+                chaves.add(chave)
+            herdadas = [dict(u, de=u["para"], para=u["para"]) for ch, u in campo.items() if ch not in chaves]
+            v["unidades"] = (atuais + herdadas)[:max(len(atuais), 7)]
+            for k, u in enumerate(v.get("unidades") or []):
+                chave = (str(u.get("lado") or "A").upper(), str(u.get("rotulo") or u.get("tipo") or k).upper())
+                if u.get("perdas"):
+                    campo.pop(chave, None)
+                else:
+                    campo[chave] = {**u, "para": u.get("para") or u.get("de")}
 
     # ------------------------------------------------- planos reais (stock)
     def _cenas_stock(self, roteiro: dict, cenas: list, pasta: Path) -> list[str]:
@@ -904,7 +946,9 @@ Responde: {{"escolha": número, "motivo": "..."}}""", self.system, imagens=[folh
         meta = getattr(self, "_meta_atual", {}) or {}
         W, H = 1280, 720
         taticas = [c for c in r.cenas if c.visual.get("tipo") == "tatico"]
-        alvo = next((c for c in reversed(taticas) if c.visual.get("choque")), taticas[-1] if taticas else None)
+        # o mapa tático mais "cheio" (mais tropas, setas de manobra e choque) é o fundo mais dramático
+        alvo = max(taticas, key=lambda c: len(c.visual.get("unidades") or []) + 2 * len(c.visual.get("setas") or [])
+                   + 3 * bool(c.visual.get("choque"))) if taticas else None
         if alvo is not None:
             fundo = r._quadro_cena(alvo, alvo.inicio + (alvo.fim - alvo.inicio) * 0.85, 0)
         else:
@@ -916,7 +960,7 @@ Responde: {{"escolha": número, "motivo": "..."}}""", self.system, imagens=[folh
         cod_a = str((lados.get("A") or {}).get("bandeira") or "FR")
         cod_b = str((lados.get("B") or {}).get("bandeira") or "GB")
         cor_a, cor_b = cor_pais(cod_a), cor_pais(cod_b)
-        chapeu = "elmo" if getattr(r, "antigo", False) else ""
+        chapeu = r.chapeu("elmo") if getattr(r, "antigo", False) else ""
         forcas = meta.get("forcas") or {}
         nome = meta.get("nome_batalha") or ""
         frase = meta.get("frase_miniatura") or texto

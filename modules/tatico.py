@@ -224,7 +224,7 @@ def _escurecer(cor: tuple, f: float) -> tuple:
 def unidade(tipo: str, cor: tuple, forma: str = "bloco", escala: float = 1.0, alfa: float = 1.0) -> Image.Image:
     """Sprite da unidade apontada para a direita (rodado depois para a direção do movimento)."""
     if forma == "linha":
-        w, h = 300, 54
+        w, h = 240, 54
     elif forma == "coluna":
         w, h = 120, 60
     else:
@@ -332,3 +332,29 @@ def legenda_lados(lados: dict, bandeira_fn, largura_max: int = 520) -> Image.Ima
         im.alpha_composite(nome, (20 + 66 + 18, int(y + (hh - nome.height) / 2)))
         y += hh + 14
     return im
+
+
+def obstaculo(img: Image.Image, a: tuple, b: tuple, tipo: str, progresso: float = 1.0) -> None:
+    """Fossos, estacas e muralhas: linhas de terreno (não são tropas)."""
+    if progresso <= 0.01:
+        return
+    bx, by = a[0] + (b[0] - a[0]) * progresso, a[1] + (b[1] - a[1]) * progresso
+    d = ImageDraw.Draw(img, "RGBA")
+    comp = math.dist(a, (bx, by))
+    if comp < 4:
+        return
+    ux, uy = (bx - a[0]) / comp, (by - a[1]) / comp
+    if tipo == "muralha":
+        d.line([a, (bx, by)], fill=(70, 60, 45, 255), width=26)
+        d.line([a, (bx, by)], fill=(160, 140, 110, 255), width=16)
+        for k in range(int(comp // 34)):
+            x, y = a[0] + ux * k * 34, a[1] + uy * k * 34
+            d.rectangle([x - 7, y - 7, x + 7, y + 7], fill=(120, 100, 75, 255))
+    elif tipo == "estacas":
+        for k in range(int(comp // 22)):
+            x, y = a[0] + ux * k * 22, a[1] + uy * k * 22
+            d.line([(x - uy * 16 - ux * 6, y + ux * 16 - uy * 6), (x + uy * 16 + ux * 6, y - ux * 16 + uy * 6)],
+                   fill=(92, 62, 34, 255), width=6)
+    else:  # fosso / trincheira
+        d.line([a, (bx, by)], fill=(60, 48, 30, 230), width=22)
+        d.line([a, (bx, by)], fill=(110, 90, 60, 230), width=10)
