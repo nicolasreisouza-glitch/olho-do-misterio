@@ -1,0 +1,1 @@
+2026-12-01T14:21:53.501Z | mapa da guerra, tatico, agente-longos, thumbnails, gemini tts, titles ctr, youtube long videos, shorts | Goal: fully automated YouTube content factory (repo nicolasreisouza-glitch/olho-do-misterio, public, GitHub Actions, no | 2026-12-01/handoff-2026-12-01T14-21-53-501Z.md
