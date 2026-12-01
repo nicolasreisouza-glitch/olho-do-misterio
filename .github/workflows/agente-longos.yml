@@ -1,6 +1,7 @@
 name: Agente de Vídeos Longos
 
-# Vídeos longos 16:9 em 1080p60: "E se…?" (perfil ese) e batalhas animadas (perfil guerra).
+# Vídeos longos 16:9 em 1080p60 do canal "Mapa da Guerra" (perfil guerra). O "E se…?" (perfil ese) foi desligado
+# da agenda em 2026-12-01; continua disponível para correr à mão.
 # Todos os dias, de manhã, cada canal cria o vídeo e sobe-o em PRIVADO com hora marcada: o próprio YouTube
 # publica-o às 12:00 de Lisboa (o agendador do GitHub atrasa horas; assim o atraso não importa).
 # Se a 1.ª tentativa falhar ou o GitHub a saltar, a das 08:23 UTC tenta de novo (a guarda evita vídeos a dobrar).
@@ -41,7 +42,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        perfil: ${{ github.event_name == 'workflow_dispatch' && fromJSON(format('["{0}"]', inputs.perfil)) || fromJSON('["ese","guerra"]') }}
+        perfil: ${{ github.event_name == 'workflow_dispatch' && fromJSON(format('["{0}"]', inputs.perfil)) || fromJSON('["guerra"]') }}
     concurrency:
       group: agente-longos-${{ matrix.perfil }}
       cancel-in-progress: false
