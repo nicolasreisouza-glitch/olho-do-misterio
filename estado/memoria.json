@@ -41,7 +41,7 @@
       "views": 1144,
       "likes": 45,
       "comentarios": 1,
-      "atualizado": "2026-12-01T07:13"
+      "atualizado": "2026-12-02T06:04"
     }
   },
   {
@@ -119,7 +119,7 @@
       "views": 1187,
       "likes": 31,
       "comentarios": 2,
-      "atualizado": "2026-12-01T07:13"
+      "atualizado": "2026-12-02T06:04"
     }
   },
   {
@@ -145,7 +145,7 @@
       "views": 381,
       "likes": 6,
       "comentarios": 0,
-      "atualizado": "2026-12-01T07:13"
+      "atualizado": "2026-12-02T06:04"
     }
   },
   {
@@ -171,7 +171,7 @@
       "views": 1222,
       "likes": 45,
       "comentarios": 0,
-      "atualizado": "2026-12-01T07:13"
+      "atualizado": "2026-12-02T06:04"
     }
   },
   {
@@ -197,7 +197,7 @@
       "views": 1217,
       "likes": 33,
       "comentarios": 1,
-      "atualizado": "2026-12-01T07:13"
+      "atualizado": "2026-12-02T06:04"
     }
   },
   {
@@ -220,10 +220,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 270,
+      "views": 271,
       "likes": 12,
       "comentarios": 0,
-      "atualizado": "2026-12-01T07:13"
+      "atualizado": "2026-12-02T06:04"
     }
   },
   {
@@ -247,7 +247,7 @@
       "views": 10,
       "likes": 1,
       "comentarios": 0,
-      "atualizado": "2026-12-01T07:13"
+      "atualizado": "2026-12-02T06:04"
     }
   },
   {
@@ -271,7 +271,7 @@
       "views": 1196,
       "likes": 25,
       "comentarios": 0,
-      "atualizado": "2026-12-01T07:13"
+      "atualizado": "2026-12-02T06:04"
     }
   },
   {
@@ -297,7 +297,7 @@
       "views": 1015,
       "likes": 27,
       "comentarios": 1,
-      "atualizado": "2026-12-01T07:13"
+      "atualizado": "2026-12-02T06:04"
     }
   },
   {
@@ -323,7 +323,7 @@
       "views": 644,
       "likes": 13,
       "comentarios": 0,
-      "atualizado": "2026-12-01T07:13"
+      "atualizado": "2026-12-02T06:04"
     }
   },
   {
@@ -344,10 +344,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 798,
+      "views": 802,
       "likes": 25,
       "comentarios": 0,
-      "atualizado": "2026-12-01T07:13"
+      "atualizado": "2026-12-02T06:04"
     }
   },
   {
@@ -373,7 +373,7 @@
       "views": 909,
       "likes": 51,
       "comentarios": 0,
-      "atualizado": "2026-12-01T07:13"
+      "atualizado": "2026-12-02T06:04"
     }
   },
   {
@@ -398,10 +398,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 1004,
+      "views": 1003,
       "likes": 17,
       "comentarios": 0,
-      "atualizado": "2026-12-01T07:13"
+      "atualizado": "2026-12-02T06:04"
     }
   },
   {
@@ -425,10 +425,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 606,
+      "views": 638,
       "likes": 23,
       "comentarios": 1,
-      "atualizado": "2026-12-01T07:13"
+      "atualizado": "2026-12-02T06:04"
     }
   },
   {
@@ -451,10 +451,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 922,
-      "likes": 19,
+      "views": 992,
+      "likes": 20,
       "comentarios": 0,
-      "atualizado": "2026-12-01T07:13"
+      "atualizado": "2026-12-02T06:04"
     }
   },
   {
@@ -478,9 +478,9 @@
     },
     "stats": {
       "views": 1004,
-      "likes": 36,
+      "likes": 38,
       "comentarios": 0,
-      "atualizado": "2026-12-01T07:13"
+      "atualizado": "2026-12-02T06:04"
     }
   },
   {
@@ -501,10 +501,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 194,
+      "views": 426,
       "likes": 4,
       "comentarios": 0,
-      "atualizado": "2026-12-01T07:13"
+      "atualizado": "2026-12-02T06:04"
     }
   },
   {
@@ -527,10 +527,10 @@
       "privacidade": "private"
     },
     "stats": {
-      "views": 0,
-      "likes": 0,
-      "comentarios": 0,
-      "atualizado": "2026-12-01T07:13"
+      "views": 955,
+      "likes": 24,
+      "comentarios": 1,
+      "atualizado": "2026-12-02T06:04"
     }
   },
   {
@@ -553,5 +553,23 @@
     },
     "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_a-argola-da-lata_20261201-071343.mp4",
     "youtube": null
+  },
+  {
+    "data": "2026-12-02T06:06",
+    "tema": "A invenção do extintor de incêndio automático por granada",
+    "titulo": "A GRANADA de apagar incêndio 🧯",
+    "nota_roteiro": 9.0,
+    "revisao": {
+      "aprovado": true,
+      "nota": 9.0,
+      "problemas": [],
+      "cenas_ruins": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/agente_granada-contra-incendio_20261202-060418.mp4",
+    "youtube": {
+      "id": "VDujH2rEiuU",
+      "url": "https://youtube.com/shorts/VDujH2rEiuU",
+      "privacidade": "private"
+    }
   }
 ]
