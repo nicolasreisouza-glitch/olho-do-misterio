@@ -42,5 +42,21 @@
       "url": "https://youtube.com/shorts/D6hmqUAYpe4",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-03T06:42",
+    "tema": "A Batalha de Austerlitz (1805)",
+    "titulo": "Como 72 mil franceses destruíram 85 mil inimigos? Austerlitz 1805",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_a-armadilha-perfeita-de-napoleao-em-aust_20261203-052943.mp4",
+    "youtube": {
+      "id": "uUEDKI0pvbw",
+      "url": "https://youtube.com/shorts/uUEDKI0pvbw",
+      "privacidade": "private"
+    }
   }
 ]
