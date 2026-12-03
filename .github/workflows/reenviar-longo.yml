@@ -1,0 +1,92 @@
+name: Reenviar vídeo longo já feito
+
+# Volta a enviar para o YouTube um vídeo longo que já foi renderizado (fica nos Artifacts da execução durante 7 dias),
+# por exemplo um que o YouTube recusou por ser longo demais antes de o canal estar verificado. Apaga primeiro o envio
+# falhado (se indicado) e agenda o novo para a hora pedida.
+on:
+  workflow_dispatch:
+    inputs:
+      perfil:
+        description: "Canal"
+        type: choice
+        options: [guerra, ese]
+        default: guerra
+      run_id:
+        description: "Id da execução do 'Agente de Vídeos Longos' que fez o vídeo"
+        required: true
+      apagar_video:
+        description: "Opcional: id do vídeo falhado no YouTube a apagar antes"
+        required: false
+      publicar_em:
+        description: "Opcional: hora de publicação, ex. 2026-12-04T18:00Z (vazio = público já)"
+        required: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  reenviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PERFIL: ${{ inputs.perfil }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Credenciais do YouTube
+        env:
+          TOKEN_BASE: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          mkdir -p credenciais
+          export CHAVE_TOKENS="$(python3 -c 'import json,os; print(json.loads(os.environ["TOKEN_BASE"])["client_secret"] + ":tokens-canais")')"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in "credenciais-nuvem/youtube_token_${PERFIL}.enc" \
+            -out "credenciais/youtube_token_${PERFIL}.json" -pass env:CHAVE_TOKENS
+
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: baixado
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Enviar
+        env:
+          VIDEO_ANTIGO: ${{ inputs.apagar_video }}
+          EM: ${{ inputs.publicar_em }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime
+          from pathlib import Path
+          from modules.config import aplicar_canal, load_config
+          from modules.youtube import YouTube
+          aplicar_canal(os.environ["PERFIL"])
+          yt = YouTube(load_config())
+          if os.environ.get("VIDEO_ANTIGO"):
+              try:
+                  yt.servico().videos().delete(id=os.environ["VIDEO_ANTIGO"]).execute()
+                  print("Envio falhado apagado:", os.environ["VIDEO_ANTIGO"])
+              except Exception as exc:  # já apagado à mão, por exemplo
+                  print("Não apaguei o envio antigo:", str(exc)[:120])
+          base = Path("baixado")
+          video = max(base.rglob("*.mp4"), key=lambda p: p.stat().st_size)
+          pasta = next(p.parent for p in base.rglob("publicacao.json"))
+          meta = json.loads((pasta / "publicacao.json").read_text(encoding="utf-8"))
+          em = os.environ.get("EM", "").strip()
+          quando = datetime.fromisoformat(em.replace("Z", "+00:00")) if em else None
+          capa = pasta / "miniatura.jpg"
+          legendas = pasta / "legendas.srt"
+          r = yt.enviar(video, meta["titulo"], meta["descricao"], meta["tags"], None, publicar_em=quando,
+                        capa=capa if capa.exists() else None, sintetico=True,
+                        legendas=legendas if legendas.exists() else None)
+          print("Enviado:", r)
+          PY

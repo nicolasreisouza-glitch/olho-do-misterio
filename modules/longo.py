@@ -39,6 +39,9 @@ from .voice import Voz, salvar_srt
 log = get_logger("longo")
 PALAVRAS_POR_MIN = 150  # yt-script: estimativa de duração a 150 palavras por minuto
 MIN_MINUTOS = int(os.getenv("LONGO_MIN_MINUTOS", "13"))  # nenhum vídeo longo sai com menos do que isto
+# canal do YouTube NÃO verificado só aceita vídeos até 15 min ("o vídeo é demasiado longo"): fica abaixo disso.
+# Depois de verificar o canal (youtube.com/verify), sobe-se com a variável LONGO_MAX_MINUTOS (ex.: 25).
+MAX_MINUTOS = float(os.getenv("LONGO_MAX_MINUTOS", "14.8"))
 # o estilo do vídeo de referência (ilustração de BD, consistente em todas as cenas); muda com LONGO_ESTILO no .env
 ESTILO_PADRAO = os.getenv("LONGO_ESTILO") or ("hand-drawn comic book illustration, bold ink outlines, textured "
                                               "paper, muted earthy colors with cold blue night tones, expressive "
@@ -50,7 +53,7 @@ PERFIS = {
         "nome": "Guerras e batalhas explicadas",
         "nicho": "história militar: guerras, batalhas, impérios e generais explicados com animação",
         "busca": "battle explained animated history",
-        "minutos": 18,
+        "minutos": 14,
         "ideias": "uma guerra, batalha, campanha ou invasão REAL e famosa (ou pouco conhecida mas épica), com forças, "
                   "líderes, mapas e uma viragem clara. Prefere: batalhas decisivas, cercos, invasões, erros de "
                   "generais, guerras que mudaram fronteiras",
@@ -153,6 +156,8 @@ class AgenteLongo(Agente):
             if narr.provedor.startswith(("silêncio", "espeak")):
                 raise ShortsError(f"Narração indisponível ({narr.provedor}); vídeo cancelado.")
             narr.salvar_json(pasta / "narracao_tempos.json")  # numa retomada não gasta TTS outra vez
+        if narr.duracao + 1.5 > MAX_MINUTOS * 60:
+            narr = self._caber_no_maximo(narr, pasta)
         if narr.duracao < MIN_MINUTOS * 60 - 20:
             raise ShortsError(f"Narração com {narr.duracao / 60:.1f} min (mínimo {MIN_MINUTOS} min); vídeo cancelado "
                               "para não publicar um longo curto demais (a tentativa seguinte escreve outro roteiro).")
@@ -282,6 +287,29 @@ class AgenteLongo(Agente):
             tipos[c.visual["tipo"]] = tipos.get(c.visual["tipo"], 0) + 1
         log.info(f"🎨 Cenas animadas: {', '.join(f'{k} {v}' for k, v in sorted(tipos.items(), key=lambda x: -x[1]))}")
         return cenas
+
+    def _caber_no_maximo(self, narr, pasta: Path):
+        """Narração acima do máximo do YouTube: acelera-a um pouco (sem mudar o timbre) e reescala as legendas.
+        Acima de 12% de aceleração soaria apressado: aí cancela, e a tentativa seguinte escreve outro roteiro."""
+        from .voice import Narracao, Palavra
+        fator = (narr.duracao + 1.5) / (MAX_MINUTOS * 60 - 4)
+        if fator > 1.12:
+            raise ShortsError(f"Narração com {narr.duracao / 60:.1f} min, acima do máximo de {MAX_MINUTOS} min do canal; "
+                              "vídeo cancelado (a tentativa seguinte escreve outro roteiro).")
+        saida = pasta / "narracao_ajustada.m4a"
+        filtro = f"rubberband=tempo={fator:.4f}:formant=preserved:pitchq=quality:transients=smooth"
+        r = subprocess.run([self.cfg.ffmpeg, "-y", "-loglevel", "error", "-i", str(narr.audio), "-af", filtro,
+                            "-c:a", "aac", "-b:a", "192k", "-ar", "44100", str(saida)], capture_output=True)
+        if r.returncode != 0:
+            subprocess.run([self.cfg.ffmpeg, "-y", "-loglevel", "error", "-i", str(narr.audio), "-af",
+                            f"atempo={fator:.4f}", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", str(saida)], check=True)
+        from .voice import duracao_midia
+        palavras = [Palavra(p.texto, round(p.inicio / fator, 3), round(p.fim / fator, 3)) for p in narr.palavras]
+        nova = Narracao(saida, palavras, duracao_midia(self.cfg, saida), narr.provedor)
+        nova.salvar_json(pasta / "narracao_tempos.json")
+        log.info(f"   ⏱️  narração de {narr.duracao / 60:.1f} min ajustada para {nova.duracao / 60:.1f} min "
+                 f"(máximo do canal {MAX_MINUTOS} min)")
+        return nova
 
     @staticmethod
     def _continuidade_tatica(cenas: list) -> None:
@@ -498,7 +526,8 @@ ter cores bem diferentes."""
 
     def _roteiro_longo(self, ideia: dict, minutos: int) -> dict:
         minutos = max(minutos, MIN_MINUTOS + 1)
-        alvo = int(minutos * PALAVRAS_POR_MIN * 1.1)
+        minutos = min(minutos, MAX_MINUTOS - 0.6)
+        alvo = int(minutos * PALAVRAS_POR_MIN)
         # 1) o plano da história (como um argumentista): partes, factos e a viragem de cada capítulo
         plano = self.llm.json(f"""Planeia um vídeo de YouTube de {minutos} minutos em {_idioma_texto(self.cfg)} para um canal
 faceless ({(self.perfil or {}).get('nome') or 'curiosidades dark'}), sobre: {ideia['tema']}
