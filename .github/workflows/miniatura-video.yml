@@ -1,0 +1,70 @@
+name: Trocar miniatura de um vídeo
+
+# Aplica uma imagem do repositório como miniatura de um vídeo já publicado (precisa de canal verificado).
+on:
+  workflow_dispatch:
+    inputs:
+      perfil:
+        description: "Canal"
+        type: choice
+        options: [guerra, ese, misterio, explica]
+        default: guerra
+      video_id:
+        description: "Id do vídeo no YouTube"
+        required: true
+      imagem:
+        description: "Caminho da imagem no repositório (JPG 1280x720), ex.: assets/miniaturas/canas.jpg"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  miniatura:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PERFIL: ${{ inputs.perfil }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Credenciais do YouTube
+        env:
+          TOKEN_BASE: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          TOKEN_EXPLICA: ${{ secrets.YOUTUBE_TOKEN_JSON_EXPLICA }}
+        run: |
+          mkdir -p credenciais
+          case "$PERFIL" in
+            misterio) printf '%s' "$TOKEN_BASE" > credenciais/youtube_token.json ;;
+            explica) printf '%s' "$TOKEN_EXPLICA" > credenciais/youtube_token_explica.json ;;
+            *)
+              export CHAVE_TOKENS="$(python3 -c 'import json,os; print(json.loads(os.environ["TOKEN_BASE"])["client_secret"] + ":tokens-canais")')"
+              openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in "credenciais-nuvem/youtube_token_${PERFIL}.enc" \
+                -out "credenciais/youtube_token_${PERFIL}.json" -pass env:CHAVE_TOKENS ;;
+          esac
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Aplicar a miniatura
+        env:
+          VIDEO: ${{ inputs.video_id }}
+          IMAGEM: ${{ inputs.imagem }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from googleapiclient.http import MediaFileUpload
+          from modules.config import aplicar_canal, load_config
+          from modules.youtube import YouTube
+          perfil = os.environ["PERFIL"]
+          if perfil != "misterio":
+              aplicar_canal(perfil)
+          yt = YouTube(load_config())
+          yt.servico().thumbnails().set(videoId=os.environ["VIDEO"],
+                                        media_body=MediaFileUpload(os.environ["IMAGEM"], mimetype="image/jpeg")).execute()
+          print("Miniatura aplicada a", os.environ["VIDEO"])
+          PY
