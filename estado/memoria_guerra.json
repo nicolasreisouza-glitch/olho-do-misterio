@@ -74,5 +74,21 @@
       "url": "https://youtube.com/shorts/9OpKOKZxZrY",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-04T18:24",
+    "tema": "A Batalha de Stalingrado (1942-1943)",
+    "titulo": "O erro fatal que destruiu a 6ª Exército alemã Stalingrado 1942",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_stalingrado-a-maquina-de-moer-carne-huma_20261204-172116.mp4",
+    "youtube": {
+      "id": "K-fD0vAmySg",
+      "url": "https://youtube.com/shorts/K-fD0vAmySg",
+      "privacidade": "private"
+    }
   }
 ]
