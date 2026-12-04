@@ -58,5 +58,21 @@
       "url": "https://youtube.com/shorts/uUEDKI0pvbw",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-04T07:17",
+    "tema": "O Cerco de Viena (1683): O Dia em que a Cavalaria Salvou a Europa",
+    "titulo": "O cerco subterrâneo mais tenso da história militar Cerco de Viena 1683",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_o-cerco-de-viena-1683-o-dia-em-que-a-cav_20261204-061549.mp4",
+    "youtube": {
+      "id": "9OpKOKZxZrY",
+      "url": "https://youtube.com/shorts/9OpKOKZxZrY",
+      "privacidade": "private"
+    }
   }
 ]
