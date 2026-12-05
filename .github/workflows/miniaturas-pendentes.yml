@@ -1,0 +1,80 @@
+name: Miniaturas pendentes
+
+# Enquanto um canal não está verificado, o YouTube recusa as miniaturas personalizadas e mostra um quadro qualquer
+# do vídeo. Este workflow guarda as miniaturas dos vídeos recentes e volta a tentar aplicá-las de 6 em 6 horas:
+# no dia em que o canal ficar verificado, todos os vídeos recentes passam a ter a miniatura certa, sozinhos.
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      pares:
+        description: "Opcional (Mapa da Guerra): videoId=runId,… para vídeos fora da memória (ex.: reenviados)"
+        required: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: miniaturas-pendentes
+  cancel-in-progress: false
+
+jobs:
+  miniaturas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        canal: [guerra, misterio, explica]
+    env:
+      CANAL: ${{ matrix.canal }}
+      GITHUB_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Credenciais do YouTube
+        id: cred
+        env:
+          TOKEN_BASE: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          TOKEN_EXPLICA: ${{ secrets.YOUTUBE_TOKEN_JSON_EXPLICA }}
+        run: |
+          mkdir -p credenciais
+          case "$CANAL" in
+            misterio) printf '%s' "$TOKEN_BASE" > credenciais/youtube_token.json ;;
+            explica)
+              if [ -z "$TOKEN_EXPLICA" ]; then echo "pular=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+              printf '%s' "$TOKEN_EXPLICA" > credenciais/youtube_token_explica.json ;;
+            *)
+              export CHAVE_TOKENS="$(python3 -c 'import json,os; print(json.loads(os.environ["TOKEN_BASE"])["client_secret"] + ":tokens-canais")')"
+              openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in "credenciais-nuvem/youtube_token_${CANAL}.enc" \
+                -out "credenciais/youtube_token_${CANAL}.json" -pass env:CHAVE_TOKENS ;;
+          esac
+
+      - uses: actions/setup-python@v5
+        if: steps.cred.outputs.pular != '1'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - if: steps.cred.outputs.pular != '1'
+        run: pip install -r requirements.txt
+
+      - name: Recolher e aplicar
+        if: steps.cred.outputs.pular != '1'
+        env:
+          PARES: ${{ matrix.canal == 'guerra' && inputs.pares || '' }}
+        run: python scripts/miniaturas_pendentes.py "$CANAL"
+
+      - name: Guardar o estado
+        if: always() && steps.cred.outputs.pular != '1'
+        run: |
+          git config user.name "agente-shorts"
+          git config user.email "agente-shorts@users.noreply.github.com"
+          git add estado/miniaturas 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "miniaturas pendentes ($CANAL) [skip ci]"
+          for t in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep $((t * 5)); done
