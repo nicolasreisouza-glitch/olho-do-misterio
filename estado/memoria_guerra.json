@@ -90,5 +90,21 @@
       "url": "https://youtube.com/shorts/K-fD0vAmySg",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-05T15:40",
+    "tema": "A Batalha de Agincourt (1415)",
+    "titulo": "Como 6 mil ingleses esmagaram 30 mil franceses? Agincourt 1415",
+    "revisao": {
+      "aprovado": true,
+      "nota": 9.5,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_arqueiros-maltrapilhos-contra-a-elite-bl_20261205-144230.mp4",
+    "youtube": {
+      "id": "ULlHUVsBQXU",
+      "url": "https://youtube.com/shorts/ULlHUVsBQXU",
+      "privacidade": "private"
+    }
   }
 ]
