@@ -30,6 +30,11 @@ from .textfx import render_texto
 RAIZ = Path(__file__).resolve().parent.parent
 PRETO = (22, 22, 28)
 
+# bandeira moderna usada numa batalha anterior a ~1700 → a da época (a tricolor francesa só existe desde 1790, etc.)
+ANACRONICAS = {"FR": "FRANCA_REAL", "GB": "INGLATERRA_MEDIEVAL", "PT": "PORTUGAL_MEDIEVAL", "ES": "CASTELA",
+               "DE": "SACRO_IMPERIO", "AT": "SACRO_IMPERIO", "TR": "OT",
+               "RU": "RUSSIA_IMPERIAL", "MN": "MONGOL", "IR": "PERSIA", "EG": "EGITO_ANTIGO"}
+
 # ------------------------------------------------------------------ bandeiras
 # (tipo, cores): h = faixas horizontais, v = verticais; casos especiais tratados em _bandeira
 BANDEIRAS = {
@@ -134,7 +139,13 @@ def _bandeira(iso: str, w: int, h: int) -> Image.Image:
         d.ellipse([w * 0.42 - r, h / 2 - r, w * 0.42 + r, h / 2 + r], fill="#FFFFFF")
         d.ellipse([w * 0.47 - r * 0.8, h / 2 - r * 0.8, w * 0.47 + r * 0.8, h / 2 + r * 0.8], fill=_hex("#E30A17"))
         _estrela(d, w * 0.62, h / 2, h * 0.1, "#FFFFFF")
-    elif iso in ("CN", "VN", "SU"):
+    elif iso == "SU":
+        cx, cy, r = w * 0.24, h * 0.36, h * 0.16
+        d.arc([cx - r, cy - r, cx + r, cy + r], 200, 470, fill="#FFDE00", width=max(2, int(h * 0.05)))  # foice
+        d.line([(cx - r * 0.7, cy - r * 0.7), (cx + r * 0.8, cy + r * 0.8)], fill="#FFDE00", width=max(2, int(h * 0.06)))
+        d.line([(cx - r * 0.95, cy - r * 0.35), (cx - r * 0.35, cy - r * 0.95)], fill="#FFDE00", width=max(2, int(h * 0.07)))
+        _estrela(d, cx, cy - r * 1.55, h * 0.06, "#FFDE00")
+    elif iso in ("CN", "VN"):
         _estrela(d, w * (0.5 if iso == "VN" else 0.22), h * (0.5 if iso == "VN" else 0.3), h * 0.17, "#FFDE00")
     elif iso == "CH":
         d.rectangle([w * 0.42, h * 0.2, w * 0.58, h * 0.8], fill="#FFFFFF")
@@ -664,10 +675,17 @@ class RenderizadorDesenho(Renderizador):
         """Código de bandeira de um país ("FR") ou de uma fação do vídeo ("A"/"B")."""
         x = str(x or "").strip()
         lado = self.lados.get(x.upper()) if len(x) <= 2 else None
+        if lado is not None and getattr(self, "antigo", False):
+            b = str(lado.get("bandeira") or "").upper()
+            if b in ANACRONICAS:
+                return ANACRONICAS[b]
         if lado is None:  # "PT" numa batalha de 1385 → a bandeira medieval da fação que ocupa Portugal
             lado = next((l for l in self.lados.values() if x.upper() in [str(i).upper() for i in l.get("paises") or []]
                          and str(l.get("bandeira") or "").upper() != x.upper()), None)
-        return str(lado.get("bandeira") or x) if lado else x
+        cod = str(lado.get("bandeira") or x) if lado else x
+        if getattr(self, "antigo", False) and cod.upper() in ANACRONICAS:
+            return ANACRONICAS[cod.upper()]
+        return cod
 
     def chapeu(self, c: str) -> str:
         c = str(c or "")

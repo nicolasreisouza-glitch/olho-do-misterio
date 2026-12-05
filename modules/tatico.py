@@ -30,7 +30,8 @@ EMBLEMAS = {
     "BIZANCIO": ("#5B1A6E", "aguia", "#E8C766"), "CRUZADOS": ("#F2EFE6", "cruz", "#B3121B"),
     "TEMPLARIOS": ("#F2EFE6", "cruz", "#B3121B"), "SARRACENOS": ("#1E6B3A", "crescente", "#F2EFE6"),
     "OMIADAS": ("#F2EFE6", "crescente", "#1E6B3A"), "VIKINGS": ("#8B1E1E", "aguia", "#1A1A1A"),
-    "FRANCOS": ("#1F3F8C", "estrela", "#E8C766"), "INGLATERRA_MEDIEVAL": ("#B3121B", "cruz", "#F2EFE6"),
+    "FRANCOS": ("#1F3F8C", "lis", "#E8C766"), "FRANCA_REAL": ("#1F3F8C", "lis", "#E8C766"),
+    "SACRO_IMPERIO": ("#E8C766", "aguia", "#1A1A1A"), "RUSSIA_IMPERIAL": ("#F2EFE6", "aguia", "#1A1A1A"), "INGLATERRA_MEDIEVAL": ("#F2EFE6", "cruz_jorge", "#C8102E"),
     "CASTELA": ("#9B1B1B", "torre", "#E8C766"), "PORTUGAL_MEDIEVAL": ("#F2EFE6", "cruz", "#1F3F8C"),
     "EGITO_ANTIGO": ("#C9A23A", "sol", "#1F3F8C"), "HUNOS": ("#5A3A1E", "triskel", "#E8C766"),
     "ASTECAS": ("#1E6B5A", "sol", "#E8C766"), "ESPANHA_IMPERIAL": ("#F2EFE6", "cruz", "#B3121B"),
@@ -102,6 +103,16 @@ def desenhar_emblema(im: Image.Image, emblema: str, cor: str) -> None:
         fundo = im.getpixel((2, 2))
         d.ellipse([cx - r * 0.55, cy - r * 0.85, cx + r * 1.15, cy + r * 0.85], fill=fundo)
         d.polygon(_poli_estrela(cx + r * 0.75, cy, r * 0.3), fill=cor)
+    elif emblema == "cruz_jorge":  # cruz de São Jorge: braços até às bordas
+        t = s * 0.2
+        d.rectangle([cx - t / 2, 0, cx + t / 2, h], fill=cor)
+        d.rectangle([0, cy - t / 2, w, cy + t / 2], fill=cor)
+    elif emblema == "lis":  # flor-de-lis simplificada
+        d.ellipse([cx - s * 0.08, cy - s * 0.34, cx + s * 0.08, cy + s * 0.05], fill=cor)
+        for lado in (-1, 1):
+            d.ellipse([cx + lado * s * 0.2 - s * 0.09, cy - s * 0.2, cx + lado * s * 0.2 + s * 0.09, cy + s * 0.06], fill=cor)
+        d.rectangle([cx - s * 0.26, cy + s * 0.04, cx + s * 0.26, cy + s * 0.1], fill=cor)
+        d.polygon([(cx - s * 0.06, cy + s * 0.1), (cx + s * 0.06, cy + s * 0.1), (cx, cy + s * 0.32)], fill=cor)
     elif emblema == "estrela":
         d.polygon(_poli_estrela(cx, cy, s * 0.32), fill=cor)
     elif emblema == "torre":

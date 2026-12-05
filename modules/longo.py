@@ -511,8 +511,10 @@ Ponto final cria pausa. A cada 60–90 s um re-hook ("mas isto ainda não é o p
 "paises": ["ISO2 dos países atuais onde este lado estava"]}}, "B": {{"nome": "...", "bandeira": "...", "paises": []}}}}
 Para "bandeira" usa: um código ISO2 de país moderno (guerras dos séculos XIX-XXI, ex.: FR, DE, GB, RU, US, JP),
 um destes para a Antiguidade/Idade Média: {', '.join(EMBLEMAS)}, ou "X:#corfundo:emblema:#cor" (emblema = spqr, tanit,
-lambda, sol, aguia, triskel, cruz, crescente, estrela, torre) para fações sem bandeira na lista. Os dois lados têm de
-ter cores bem diferentes."""
+lambda, sol, aguia, triskel, cruz, crescente, estrela, torre, lis) para fações sem bandeira na lista. A bandeira tem de
+ser a DA ÉPOCA: França antes de 1790 = FRANCA_REAL; Inglaterra antes de 1707 = INGLATERRA_MEDIEVAL; Alemanha nazi
+(1933-45) = DE_IMP; Império Alemão (1871-1918) = DE_IMP; URSS = SU; Rússia antes de 1917 = RUSSIA_IMPERIAL; Sacro
+Império = SACRO_IMPERIO. Os dois lados têm de ter cores bem diferentes."""
 
     def _formato_cena(self) -> str:
         if self.perfil:
@@ -712,9 +714,12 @@ Responde: {{"aprovado": true/false, "nota": 0-10, "problemas": ["..."]}}""", sel
             nota -= 1.5
         return nota
 
-    def _pedido_meta_guerra(self) -> str:
+    def _pedido_meta_guerra(self, roteiro: dict | None = None) -> str:
         if self.perfil_id != "guerra":
             return ""
+        lados = (roteiro or {}).get("lados") or {}
+        lado_a = (lados.get("A") or {}).get("nome") or "o primeiro lado"
+        lado_b = (lados.get("B") or {}).get("nome") or "o segundo lado"
         return """
 - "titulos": 6 títulos DIFERENTES (até 72 caracteres, o gancho nos primeiros 45), cada um com uma fórmula:
   1) contraste de números + pergunta ("Como 6 mil portugueses esmagaram 30 mil castelhanos?"),
@@ -724,10 +729,11 @@ Responde: {{"aprovado": true/false, "nota": 0-10, "problemas": ["..."]}}""", sel
   5) consequência ("A batalha que criou um país em 1 hora"),
   6) mistério/pergunta ("Porque é que o maior exército da Europa fugiu?");
   junta o nome da batalha e o ano no fim quando couber (ex.: "… | Aljubarrota 1385");
-- "forcas": {"A": "tamanho do exército do lado A em 1-2 palavras, ex.: 6 MIL", "B": "ex.: 30 MIL"} (vazio se não se sabe);
+- "forcas": {"A": "tamanho do exército do LADO A em 1-2 palavras, ex.: 6 MIL", "B": "do LADO B, ex.: 30 MIL"}
+  (vazio se não se sabe) — LADO A = {lado_a}, LADO B = {lado_b}: não troques a ordem;
 - "nome_batalha": nome curto da batalha/guerra + ano, em MAIÚSCULAS (ex.: "ALJUBARROTA 1385", "CANAS 216 A.C.");
 - "frase_miniatura": 2 a 3 palavras superlativas e dramáticas para a miniatura (ex.: "ARMADILHA PERFEITA",
-  "MASSACRE TOTAL", "O ERRO FATAL");"""
+  "MASSACRE TOTAL", "O ERRO FATAL");""".replace("{lado_a}", lado_a).replace("{lado_b}", lado_b)
 
     def _metadados_longos(self, roteiro: dict, creditos: list[str], tempos) -> dict:
         texto = " ".join(c["texto"] for c in roteiro["cenas"])[:6000]
@@ -743,7 +749,7 @@ Roteiro: {texto}
   objeto focal da miniatura — a 1ª é o próprio sujeito do título, a 2ª a consequência — com o contexto que dá fundo
   escuro e dramático (ex.: "sun space; frozen earth space", "solar flare; dark earth", "black hole; galaxy");
 - "descricao": 2–3 frases (a 1ª com a palavra-chave) + uma pergunta para os comentários;
-- "tags": 8 a 12 termos do mais específico ao mais amplo; "hashtags": 3.{self._pedido_meta_guerra()}
+- "tags": 8 a 12 termos do mais específico ao mais amplo; "hashtags": 3.{self._pedido_meta_guerra(roteiro)}
 Responde: {{"palavra_chave": "", "titulo": "", "texto_miniatura": "", "foco_miniatura": "", "descricao": "", "tags": [],
 "hashtags": []{', "titulos": [], "forcas": {}, "nome_batalha": "", "frase_miniatura": ""' if self.perfil_id == "guerra" else ""}}}""",
                               self.system) or {}
@@ -985,10 +991,12 @@ Responde: {{"escolha": número, "motivo": "..."}}""", self.system, imagens=[folh
             fundo = r._quadro_cena(mapa, mapa.fim - 0.2, 0)
         fundo = ImageEnhance.Contrast(ImageEnhance.Color(fundo.convert("RGB").resize((W, H), Image.LANCZOS))
                                       .enhance(1.35)).enhance(1.15)
-        lados = r.lados or {"A": {"bandeira": "FR"}, "B": {"bandeira": "GB"}}
-        cod_a = str((lados.get("A") or {}).get("bandeira") or "FR")
-        cod_b = str((lados.get("B") or {}).get("bandeira") or "GB")
+        if not r.lados:
+            r.lados = {"A": {"bandeira": "FR"}, "B": {"bandeira": "GB"}}
+        cod_a, cod_b = r.cod("A"), r.cod("B")  # já com a bandeira da época
         cor_a, cor_b = cor_pais(cod_a), cor_pais(cod_b)
+        if sum(abs(x - y) for x, y in zip(cor_a, cor_b)) < 140:  # dois lados da mesma cor: o B fica escuro
+            cor_b = (38, 40, 48)
         chapeu = r.chapeu("elmo") if getattr(r, "antigo", False) else ""
         forcas = meta.get("forcas") or {}
         nome = meta.get("nome_batalha") or ""
