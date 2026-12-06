@@ -106,5 +106,21 @@
       "url": "https://youtube.com/shorts/ULlHUVsBQXU",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-06T17:57",
+    "tema": "A Batalha de Midway (1942)",
+    "titulo": "Como 3 navios americanos esmagaram a frota do Japão? Midway 1942",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_5-minutos-que-destruiram-o-imperio-japon_20261206-172249.mp4",
+    "youtube": {
+      "id": "bLHFqslWgdo",
+      "url": "https://youtube.com/shorts/bLHFqslWgdo",
+      "privacidade": "private"
+    }
   }
 ]
