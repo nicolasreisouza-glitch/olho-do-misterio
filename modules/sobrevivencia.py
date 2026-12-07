@@ -282,6 +282,7 @@ class AgenteSobrevivencia(Agente):
 Cada ideia precisa de um ambiente forte e filmável (neve, mar, selva, deserto, montanha, gelo, gruta, tempestade),
 de um risco que escala e de uma virada (a escolha ou o detalhe que salvou, ou que matou).
 EVITA: gore, crimes, suicídio, animais a sofrer, e histórias sem fontes.
+PREFERE casos cujo cenário existe em bancos de vídeo grátis (gelo, neve, montanha, deserto, selva, rio, mar à superfície, tempestade, noite, estrada, floresta). EVITA os que se passam dentro de sítios que quase nunca se filmam (interior de naufrágio, caverna submersa, cabine de avião, mina).
 Responde: {"ideias": [{"tema": "...", "tipo": "historia_real | cenario", "angulo": "a escolha/virada que prende",
 "gancho": "frase de abertura (máx. 12 palavras)", "ambiente": "onde se passa", "visual": "o que se vê",
 "caso_en": "história real: o nome do caso EM INGLÊS como na Wikipédia (ex.: Juliane Koepcke; 1972 Andes flight
@@ -445,7 +446,8 @@ Responde só com JSON: {self._formato_roteiro()}""", self.system)
     def _escolher_visual(self, cena: dict, roteiro: dict, candidatos: list[Candidato], dica: str = "",
                          previas_prontas: dict | None = None) -> Candidato | None:
         # antes de gastar a visão: fora os "postais" (céu azul, cores de férias), salvo no deserto e nas fotos do caso
-        if len(candidatos) > 2 and cena.get("ambiente") != "deserto":
+        # (nunca no mar, no gelo, na neve nem no deserto: lá o azul/claro é o cenário verdadeiro)
+        if len(candidatos) > 2 and cena.get("ambiente") in ("selva", "floresta", "chuva", "tempestade", "caverna"):
             previas = previas_prontas or {}
             postal = {c.chave for c in candidatos if c.fonte != "wikimedia" and _cara_de_postal(previas.get(c.chave))}
             if postal and len(candidatos) - len(postal) >= 2:
@@ -618,8 +620,23 @@ Responde só com JSON: {self._formato_roteiro()}""", self.system)
                 preparado = self._preparar_midia(cand, fim - ini, trabalho / f"cena_{i:02d}", trabalho)
             except Exception as exc:  # noqa: BLE001
                 log.warning(f"   cena {i + 1}: falha ao preparar mídia ({exc}); reaproveitando a anterior")
-                if not planos:
-                    return [], [], False
+                if not planos:  # o gancho não pode ficar sem imagem: tenta as imagens das outras cenas
+                    preparado = None
+                    for alt in [e for e in escolhidos if e and e.chave != cand.chave]:
+                        try:
+                            preparado = self._preparar_midia(alt, fim - ini, trabalho / f"cena_{i:02d}", trabalho)
+                            cand = alt
+                            break
+                        except Exception as exc2:  # noqa: BLE001
+                            log.debug(f"   alternativa para o gancho falhou ({exc2})")
+                    if preparado is None:
+                        return [], [], False
+                    log.info("   gancho: usada outra imagem (a escolhida não descarregou)")
+                    usou_ia = usou_ia or cand.fonte == "ia"
+                    creditar(cand)
+                    planos.append(CenaCine(len(planos), ini, fim, cand.tipo, preparado, camera, cena["destaque"],
+                                           cand.credito, cena=i))
+                    continue
                 anterior = planos[-1]
                 planos.append(CenaCine(len(planos), ini, fim, anterior.tipo, anterior.arquivo,
                                        CAMERAS[(i + 3) % len(CAMERAS)], cena["destaque"], anterior.credito, cena=i))

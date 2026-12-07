@@ -21,6 +21,10 @@
 - Decision: 6 title candidates scored by AgenteLongo._nota_titulo (numbers contrast, '?', superlative, year, 40–72 chars) — Reason: CTR request
 - Decision: Gemini TTS blocks 2400 chars (~6 req/video), tempo clamp 0.9–1.35 toward 145 wpm, wait retryDelay on per-minute 429, Edge only on PerDay — Reason: tiny free quota and fast Algenib speech made video <13 min
 - Decision: MIN_MINUTOS=13 with roteiro expansion loop + narration duration check raising ShortsError — Reason: user requires ≥13 min
+- Decision: canal misterio = Shorts de SOBREVIVÊNCIA pt-PT (modules/sobrevivencia.py): dossiê de pesquisa (Wikipédia REST + LLM) antes do guião, gancho letal, 2 planos por cena (cortes ~2,5 s), grade fria por LUT, filtro anti-postal (só selva/floresta/chuva/tempestade/caverna), _ptpt corrige PT-BR (Saara, despenca, gerúndio) — Reason: Shorts/vídeos "de merda" (imagens irrelevantes, história morna, áudio fraco)
+- Decision: Gemini gratuito: gemini-flash-latest só dá 20 pedidos/dia; ordem fortes (3.6/3.5/3-flash-preview) para escrever e leves para visão; 3.7/3.8-flash e pro exigem faturação; TTS tenta todas as chaves antes de cair no Edge — Reason: cota diária esgotava e o guião saía fraco
+- Decision: música dos Shorts com camada média (150–1400 Hz) e ostinato porque 97% da energia estava <150 Hz e o telemóvel não reproduz; vídeos longos usam ritmo=0.5 — Reason: "áudio de merda"
+- Decision: sem suicídio/automutilação/gore/crueldade animal em guiões; AGENTE_NOTA_MINIMA=8.5 e RODADAS_QA=2 no canal misterio — Reason: monetização e qualidade
 - Decision: long-channel YouTube tokens AES-encrypted in credenciais-nuvem/ (pass = client_secret of YOUTUBE_TOKEN_JSON + ':tokens-canais') via ligar-canal.yml — Reason: proxy forbids writing GitHub secrets
 
 <!-- handoff:learnings:end -->
