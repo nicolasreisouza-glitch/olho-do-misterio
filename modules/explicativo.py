@@ -48,6 +48,9 @@ def criar_agente(cfg: Config) -> Agente:
     """O agente certo para o formato do canal (AGENTE_FORMATO)."""
     if cfg.agente_formato == "explicativo":
         return AgenteExplicativo(cfg)
+    if cfg.agente_formato == "sobrevivencia":
+        from .sobrevivencia import AgenteSobrevivencia
+        return AgenteSobrevivencia(cfg)
     return Agente(cfg)
 
 
@@ -58,6 +61,7 @@ class CenaExplica(CenaCine):
 
 # ================================================================== agente
 class AgenteExplicativo(Agente):
+    FORMATO = "explicativo"
     # vídeo explicativo curto demais não explica: o tamanho também força a reescrita
     PROBLEMAS_GRAVES = Agente.PROBLEMAS_GRAVES + ("roteiro curto demais",)
     CONSULTAS = ["curiosidades mapa #shorts", "dá pra #shorts curiosidade", "como funciona #shorts curiosidades",

@@ -64,7 +64,13 @@ DESFECHO (baixas, quem ganhou) → CONSEQUÊNCIAS (fronteiras, impérios, o que 
 Usa números concretos (soldados, mortos, datas, distâncias) e detalhes humanos (fome, frio, medo, cartas, ordens).
 O espectador tem de VER a batalha: descreve as posições e os movimentos (quem estava à esquerda, quem flanqueou, por
 onde entrou a cavalaria) para que cada fase possa ser mostrada num mapa tático animado.
-Abre com o momento mais dramático + uma pergunta ("Como é que 300 homens…?"). A cada 60–90 s um re-hook.
+GANCHO LETAL (0–5 s): a primeira frase põe o espectador DENTRO do perigo, no pior momento da batalha (ex.: "Dez mil
+homens. Uma ponte. E o rio a subir atrás deles."), sem apresentação; logo a seguir a pergunta que só o fim responde.
+LENTE DE SOBREVIVÊNCIA: conta a batalha como um thriller de sobrevivência. Segue 1 ou 2 pessoas reais (um soldado, um
+comandante) para o espectador sentir o frio, a fome, a lama, o medo e o peso de cada ordem; mostra as ESCOLHAS SOB
+PRESSÃO (o que o general arriscou, o que podia ter corrido mal) e as consequências, com causa → efeito.
+Cada capítulo é um ato com uma VIRAGEM e acaba num perigo em aberto; a tensão sobe até ao clímax. A cada 60–90 s um
+re-hook ("Mas havia um problema que ninguém viu…").
 Nada inventado: incerteza histórica = "os historiadores estimam". Tom firme e envolvente, frases curtas (até 22 palavras),
 números escritos como se falam. Ponto final cria pausa.""",
     },
@@ -87,6 +93,20 @@ escritos como se falam. Nada inventado: estimativa = "os cientistas estimam". A 
 
 
 class AgenteLongo(Agente):
+    @staticmethod
+    def _trilha_longa(total: float, tempos: list, inicio_cap: list[int], seed: int):
+        """Música de tensão que sobe capítulo a capítulo (o penúltimo é o clímax; o final acalma) + vento baixo."""
+        limites = [0.0] + [tempos[i][0] for i in inicio_cap] + [total]
+        n_caps = len(limites) - 1
+        tensao = []
+        for k in range(n_caps):
+            nivel = 2 if k == 0 else 2 if k == n_caps - 1 else min(5, 2 + round(3 * k / max(1, n_caps - 2)))
+            tensao.append((limites[k], limites[k + 1], nivel))
+        musica = sound.trilha_sobrevivencia(total, tensao, None, seed=seed % 1000, ritmo=0.5)
+        vento = sound.ambiencia("vento", total, seed=seed % 997)
+        mix = musica * 0.75 + vento * 0.35
+        return (mix / (float(abs(mix).max()) or 1.0) * 0.9).astype("float32")
+
     def __init__(self, cfg: Config, perfil: str | None = None):
         self.perfil = PERFIS.get(perfil or "") if perfil else None
         self.perfil_id = perfil if self.perfil else None
@@ -189,12 +209,14 @@ class AgenteLongo(Agente):
 
         with etapa(log, "Mixando áudio"):
             voz = sound.carregar(self.cfg, narr.audio)
-            inicio_cap = {c["cena"] for c in roteiro["capitulos"]}
-            # whoosh só na entrada de cada capítulo (num vídeo longo, um por cena cansa)
-            efeitos = [(0.0, sound.impacto(), 0.5)] + [(max(0.0, tempos[i][0] - 0.12), sound.whoosh(), 0.35)
-                                                       for i in sorted(inicio_cap) if 0 < i < len(tempos)]
-            mix = sound.mixar(total, voz, sound.trilha_dark(total, seed=len(texto)), efeitos,
-                              ganho_trilha=0.12, ducking=0.6)
+            inicio_cap = sorted(i for i in {c["cena"] for c in roteiro["capitulos"]} if 0 < i < len(tempos))
+            # entrada de cada capítulo: riser discreto que acaba seco + impacto grave (em vez de um whoosh)
+            efeitos = [(0.0, sound.impacto(), 0.5)]
+            for i in inicio_cap:
+                efeitos += [(max(0.0, tempos[i][0] - 1.6), sound.riser(1.5), 0.16),
+                            (tempos[i][0], sound.impacto(), 0.32)]
+            mix = sound.mixar(total, voz, self._trilha_longa(total, tempos, inicio_cap, len(texto)), efeitos,
+                              ganho_trilha=0.13, ducking=0.6)
             mix_wav = sound.normalizar_loudness(self.cfg, sound.salvar_wav(pasta / "audio_final.wav", mix))
 
         video = self.cfg.output_dir / f"{pasta.name}.mp4"

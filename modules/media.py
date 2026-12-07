@@ -97,8 +97,10 @@ class FontesMidia:
 
     @property
     def tem_pollinations(self) -> bool:
-        """Reserva grátis e sem chave (só nos vídeos longos): lenta, 1 imagem a cada ~45 s sem POLLINATIONS_KEY."""
-        return self.horizontal and os.getenv("POLLINATIONS", "true").lower() != "false"
+        """Reserva grátis e sem chave: lenta (1 imagem a cada ~45 s sem POLLINATIONS_KEY). Nos vídeos longos sempre;
+        nos Shorts só quando o perfil do canal pede (POLLINATIONS_SHORTS=true, ex.: formato sobrevivência)."""
+        vertical_ok = os.getenv("POLLINATIONS_SHORTS", "false").lower() == "true"
+        return (self.horizontal or vertical_ok) and os.getenv("POLLINATIONS", "true").lower() != "false"
 
     @property
     def tem_ia(self) -> bool:
@@ -118,17 +120,33 @@ class FontesMidia:
 
     def candidatos(self, busca_video: str, busca_imagem: str, assunto: str = "", limite: int = 8) -> list[Candidato]:
         tarefas: list[tuple] = []
-        if self.tem_pixabay and busca_video:
-            tarefas += [(self.pixabay_videos, busca_video, 4), (self.pixabay_fotos, busca_imagem or busca_video, 2)]
-        elif self.tem_pexels and busca_video:
-            tarefas += [(self.pexels_videos, busca_video, 4), (self.pexels_fotos, busca_imagem or busca_video, 2)]
+        # várias buscas curtas separadas por "|" ("airplane turbulence | lightning storm") encontram muito mais do que
+        # uma frase longa ("plane falling storm" devolve o mar); com uma só busca o comportamento é o de sempre
+        consultas = [q.strip() for q in (busca_video or "").split("|") if q.strip()][:3]
+        principal = consultas[0] if consultas else ""
+        varias = len(consultas) > 1
+        if varias:
+            limite = max(limite, 3 * len(consultas) + 5)
+        por_busca = 3 if varias else 4
+        if self.tem_pixabay and principal:
+            tarefas += [(self.pixabay_videos, q, por_busca) for q in consultas]
+            fotos = (self.pixabay_fotos, busca_imagem or principal, 2)
+        elif self.tem_pexels and principal:
+            tarefas += [(self.pexels_videos, q, por_busca) for q in consultas]
+            fotos = (self.pexels_fotos, busca_imagem or principal, 2)
+        else:
+            fotos = None
+        if fotos and not varias:
+            tarefas.append(fotos)
         # fotos reais: primeiro o assunto da cena, depois o assunto do vídeo (fotos do próprio caso), depois a cena filmável
         # palavras do próprio assunto não são filtradas (se o tema É um manuscrito, páginas do manuscrito servem)
         liberar = {w.lower() for w in re.findall(r"[A-Za-z]+", f"{assunto} {busca_imagem}")}
         liberar |= {w + "s" for w in liberar} | {w.rstrip("s") for w in liberar}
-        for q, n in ((busca_imagem, 3), (assunto, 2), (busca_video, 2)):
+        for i, (q, n) in enumerate(((busca_imagem, 3), (assunto, 2), (principal, 2))):
             if q:
                 tarefas.append((lambda c, k: self.wikimedia(c, k, liberar), q, n))
+            if i == 0 and varias and fotos:  # com várias buscas, as fotos reais do caso vêm antes das do banco
+                tarefas.append(fotos)
         texto = " ".join([busca_video, busca_imagem, assunto])
         if self._ESPACO.search(texto):  # NASA só faz sentido em temas de espaço/ciência espacial
             tarefas.append((self.nasa, busca_imagem or busca_video, 2))
@@ -403,7 +421,8 @@ class FontesMidia:
             token = os.getenv("POLLINATIONS_KEY", "").strip()
             espera = 3.0 if token else 46.0
             url = "https://image.pollinations.ai/prompt/" + requests.utils.quote(prompt[:900], safe="")
-            params = {"width": 1344, "height": 768, "nologo": "true", "seed": int(chave[3:11], 16) % 100000}
+            largura, altura = (1344, 768) if self.horizontal else (768, 1344)
+            params = {"width": largura, "height": altura, "nologo": "true", "seed": int(chave[3:11], 16) % 100000}
             cab = {"Authorization": f"Bearer {token}"} if token else {}
             with FontesMidia._trava_poll:  # limite grátis: 1 imagem por vez e por IP
                 for tentativa in range(4):

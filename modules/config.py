@@ -127,7 +127,7 @@ class Config:
     agente_nota_minima: float = 8.0
     agente_memoria: str = "output/agente/memoria.json"
     canal: str = ""                 # perfil do canal (canais/<canal>.env); vazio = Olho do Mistério
-    agente_formato: str = "misterio"  # misterio (fatos dark com mídia real) | explicativo (mapas + ilustrações)
+    agente_formato: str = "misterio"  # misterio (fatos dark) | explicativo (mapas + ilustrações) | sobrevivencia
     agente_duracao: int = 45
     visual_estilo: str = ""         # estilo fixo das ilustrações de IA do canal (em inglês)
 

@@ -32,9 +32,10 @@ _ENCHIMENTO = ("basicamente", "literalmente", "na verdade", "tipo assim", "meio 
 _CTA = ("inscreva", "se inscreve", "deixa o like", "deixe o like", "curta o vídeo", "ative o sininho", "compartilhe")
 _VAGO = {"incrível", "incrivel", "insano", "absurdo", "chocante", "surreal", "louco", "impressionante",
          "inacreditável", "inacreditavel", "épico", "epico", "bizarro", "assustador", "perturbador"}
-_ENDERECO = re.compile(r"\b(você|voce|vocês|seu|sua|seus|suas|te|contigo)\b", re.I)
+_ENDERECO = re.compile(r"\b(você|voce|vocês|seu|sua|seus|suas|te|contigo|tu|teu|tua|teus|tuas|ti)\b", re.I)
 _RISCO = re.compile(r"\b(morr\w*|mort\w*|perig\w*|perd\w*|nunca|ningu[eé]m|sum\w*|desapare\w*|mat\w*|fatal|"
-                    r"risco|proibid\w*|pare|antes|jamais|sozinh\w*|preso|presa|caiu|queda)\b", re.I)
+                    r"risco|proibid\w*|pare|antes|jamais|sozinh\w*|preso|presa|caiu|queda|gelo|congel\w*|afog\w*|"
+                    r"sede|fome|hipotermia|tempestade|naufr\w*|deriva|sobreviv\w*|soterrad\w*|ferid\w*)\b", re.I)
 _CURIOSIDADE = re.compile(r"\b(por ?que|como|o que|qual|quais|at[eé]|mas|ningu[eé]m|quase|exceto|motivo|verdade|"
                           r"segredo|escondid\w*|ainda)\b", re.I)
 _FECHADO = re.compile(r"\b(porque|por isso|o que significa|ou seja)\b", re.I)

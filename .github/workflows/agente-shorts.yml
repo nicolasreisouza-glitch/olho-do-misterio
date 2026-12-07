@@ -35,6 +35,10 @@ on:
         description: "Publicar no YouTube"
         type: boolean
         default: true
+      apagar_video:
+        description: "Opcional: id(s) de Shorts a substituir, separados por vírgula (são apagados antes)"
+        required: false
+        default: ""
 
 permissions:
   contents: write   # para salvar a memória dos agentes (estado/*.json) no repositório
@@ -180,6 +184,25 @@ jobs:
       - name: Instalar dependências
         if: steps.cred.outputs.pular != '1'
         run: pip install -r requirements.txt
+
+      - name: Apagar os Shorts antigos que vão ser substituídos
+        if: steps.cred.outputs.pular != '1' && inputs.apagar_video != ''
+        env:
+          VIDEO: ${{ inputs.apagar_video }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from modules.config import aplicar_canal, load_config
+          from modules.youtube import YouTube
+          aplicar_canal(os.environ["CANAL"])
+          yt = YouTube(load_config()).servico()
+          for vid in filter(None, (v.strip() for v in os.environ["VIDEO"].split(","))):
+              try:
+                  yt.videos().delete(id=vid).execute()
+                  print("Short antigo apagado:", vid)
+              except Exception as exc:  # já apagado à mão, por exemplo
+                  print("Não apaguei", vid, str(exc)[:150])
+          PY
 
       - name: Rodar o agente (com 1 nova tentativa se a IA estiver sobrecarregada)
         id: rodar

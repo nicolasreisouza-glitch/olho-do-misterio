@@ -70,6 +70,7 @@ def _jpeg_b64(imagem: Path | Image.Image, lado_max: int = 768) -> str:
 class LLM:
     _gemini_ativa = 0  # índice da chave do Gemini que respondeu por último
     _esgotados: dict = {}  # (modelo, chave) → até quando a cota diária está gasta
+    _lentos: dict = {}  # modelo → até quando está a pendurar (sem resposta): salta para o modelo seguinte
 
     def __init__(self, cfg: Config, rodadas: int = 1, espera_rodada: float = 60.0):
         self.cfg = cfg
@@ -78,6 +79,8 @@ class LLM:
         # (útil no agente autônomo, quando o plano grátis do Gemini está sobrecarregado)
         self.rodadas = max(1, rodadas)
         self.espera_rodada = espera_rodada
+        # escolha de imagens com os modelos fortes (formatos curtos, poucas chamadas); por omissão os leves
+        self.visao_forte = False
 
     def _provedores(self) -> list[str]:
         cfg = self.cfg
@@ -218,10 +221,15 @@ class LLM:
 
     def _gemini(self, prompt: str, system: str | None, json_mode: bool, imagens: list[str] | None) -> str:
         modelos: list[str] = []
-        # cada modelo tem cota grátis própria: se um estiver sobrecarregado/esgotado, tenta o próximo
-        for m in (self.cfg.gemini_model, "gemini-flash-latest", "gemini-flash-lite-latest", "gemini-3.5-flash-lite",
-                  "gemini-3.1-flash-lite", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash-preview",
-                  "gemini-3.8-flash"):
+        # cada modelo tem cota grátis própria (o flash-latest só dá 20 pedidos/dia por projeto): se um estiver
+        # sobrecarregado/esgotado, tenta o próximo. Escrever (guião, crítica, ideias) usa primeiro os modelos FORTES;
+        # olhar para imagens (escolha de mídia, revisão) usa primeiro os "lite", que têm mais cota — assim a cota dos
+        # fortes chega para os guiões do dia inteiro
+        # (3.7/3.8-flash e os "pro" não têm cota grátis: só entram via GEMINI_MODEL, com faturação ativa)
+        fortes = ("gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash-preview", "gemini-flash-latest")
+        leves = ("gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.1-flash-lite")
+        escolhido = self.cfg.gemini_model if self.cfg.gemini_model != "gemini-flash-latest" else ""
+        for m in (escolhido, *(leves + fortes if imagens and not self.visao_forte else fortes + leves)):
             if m and m not in modelos:
                 modelos.append(m)
         partes: list[dict] = [{"inline_data": {"mime_type": "image/jpeg", "data": b}} for b in (imagens or [])]
@@ -245,6 +253,8 @@ class LLM:
         for modelo, chave in tentativas_pares:
             if LLM._esgotados.get((modelo, chave), 0) > agora:  # cota do dia gasta: nem tenta (poupa minutos)
                 continue
+            if LLM._lentos.get(modelo, 0) > time.time():  # modelo sobrecarregado: as outras chaves também penduram
+                continue
             try:
                 dados = self._post_com_retry(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
@@ -252,7 +262,7 @@ class LLM:
                     payload=payload,
                     nome=f"Gemini ({modelo}{'' if len(chaves) == 1 else ', chave ' + str(chaves.index(chave) + 1)})",
                     tentativas=2,
-                    timeout=90,
+                    timeout=120,  # os modelos fortes "pensam" antes de escrever um guião inteiro
                 )
                 LLM._gemini_ativa = (inicio + chaves.index(chave)) % len(chaves)
                 cand = (dados.get("candidates") or [{}])[0]
@@ -265,6 +275,11 @@ class LLM:
                 ultimo_erro = exc
                 if "cota diária" in str(exc):
                     LLM._esgotados[(modelo, chave)] = time.time() + 3600
+                elif "HTTP 404" in str(exc):  # modelo retirado/inexistente para esta conta: não insistir hoje
+                    LLM._lentos[modelo] = time.time() + 86400
+                elif "sem resposta (tempo esgotado)" in str(exc) or re.search(r"HTTP 50[034]", str(exc)):
+                    LLM._lentos[modelo] = time.time() + (900 if "tempo esgotado" in str(exc) else 300)
+                    log.info(f"Gemini {modelo} não responde; uso outro modelo nos próximos 15 min.")
                 log.debug(f"Gemini {modelo} falhou: {exc}")
         raise LLMError(str(ultimo_erro or "todas as cotas do Gemini esgotadas por agora"))
 
@@ -275,6 +290,8 @@ class LLM:
             try:
                 r = requests.post(url, headers={"Content-Type": "application/json", **headers},
                                   json=payload, timeout=timeout)
+            except requests.Timeout as exc:  # pendurado: insistir só gasta minutos
+                raise LLMError(f"{nome}: sem resposta (tempo esgotado)") from exc
             except requests.RequestException as exc:
                 if i == tentativas - 1:
                     raise LLMError(f"sem conexão com {nome}: {exc}") from exc

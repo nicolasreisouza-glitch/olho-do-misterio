@@ -34,6 +34,7 @@ class CenaCine:
     camera: str
     destaque: str
     credito: str = ""
+    cena: int = -1       # cena do roteiro a que o plano pertence (-1 = a mesma do índice; >1 plano por cena)
 
 
 def preparar_video(cfg: Config, entrada: Path, duracao: float, saida: Path, inicio: float = 0.0) -> Path:

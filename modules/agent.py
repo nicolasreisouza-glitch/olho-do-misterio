@@ -112,6 +112,11 @@ class ResultadoAgente:
 class Agente:
     # problemas da checagem automática que sempre forçam reescrever o roteiro
     PROBLEMAS_GRAVES: tuple[str, ...] = ("abertura fraca", "pedido de inscrição")
+    RODADAS_QA = 1  # quantas vezes o revisor pode mandar trocar imagens (e rever) antes de desistir
+    DUAS_TOMADAS = False  # True: a escolha visual também indica um 2.º plano por cena (self._segundas)
+    FORMATO = "misterio"
+    GANHO_TRILHA, DUCKING = 0.18, 0.55  # volume da trilha (e ambiências) e quanto ela baixa quando a voz fala
+    ESTILO_VOZ: str | None = None  # instrução de leitura da voz Gemini (None = a padrão)
 
     def __init__(self, cfg: Config):
         self.cfg = cfg
@@ -178,7 +183,7 @@ class Agente:
 
         texto = " ".join(c["texto"] for c in roteiro["cenas"])
         with etapa(log, "Narrando"):
-            narr = self._narracao_salva(pasta, texto) or Voz(self.cfg).sintetizar(texto, pasta / "narracao")
+            narr = self._narracao_salva(pasta, texto) or Voz(self.cfg, self.ESTILO_VOZ).sintetizar(texto, pasta / "narracao")
             narr.salvar_json(pasta / "narracao_tempos.json")
             # um Short narrado sem voz (ou com voz robótica) nunca deve ir ao ar: falha agora e o agendador tenta depois
             if narr.provedor.startswith(("silêncio", "espeak")):
@@ -198,7 +203,7 @@ class Agente:
             voz = sound.carregar(self.cfg, narr.audio)
             efeitos = self._efeitos(roteiro, tempos)
             mix = sound.mixar(total, voz, self._trilha(total, len(texto)), efeitos,
-                              ganho_trilha=0.18, ducking=0.55)
+                              ganho_trilha=self.GANHO_TRILHA, ducking=self.DUCKING)
             mix_wav = sound.normalizar_loudness(self.cfg, sound.salvar_wav(pasta / "audio_final.wav", mix))
 
         video = self.cfg.output_dir / f"{pasta.name}.mp4"
@@ -208,7 +213,10 @@ class Agente:
             qa = self._qa_video(video, total, roteiro, tempos)
 
         # autocorreção: troca a mídia das cenas com problema, renderiza e revisa de novo (1 rodada)
-        if cenas_cine and qa.get("cenas_ruins") and (not qa["aprovado"] or (qa.get("nota") or 10) < 8.5):
+        rodadas_qa = 0
+        while (cenas_cine and qa.get("cenas_ruins") and (not qa["aprovado"] or (qa.get("nota") or 10) < 8.5)
+               and rodadas_qa < self.RODADAS_QA):
+            rodadas_qa += 1
             ruins = qa["cenas_ruins"]
             with etapa(log, f"Corrigindo as cenas {', '.join(str(i + 1) for i in ruins)}"):
                 usados = {c.chave for c in escolhidos if c}
@@ -220,7 +228,7 @@ class Agente:
             self._renderizar(cenas_cine, roteiro, narr, mix_wav, total, video, capa)
             with etapa(log, "Revisando de novo"):
                 qa = self._qa_video(video, total, roteiro, tempos)
-        elif not cenas_cine and not qa["aprovado"]:
+        if not cenas_cine and not qa["aprovado"]:
             # animação em papel reprovada: refaz o mapeamento das cenas com a crítica do revisor
             dica = "; ".join(map(str, qa.get("problemas", [])))[:700] or "cenários incoerentes com o tema"
             with etapa(log, "Corrigindo os cenários da animação"):
@@ -250,7 +258,7 @@ class Agente:
         self._marcar(pasta, "concluido" if (publicado or not publicar or not self.yt.conectado or qa.get("aprovado"))
                      else "reprovado")
         self.memoria.adicionar({
-            "data": datetime.now().isoformat(timespec="minutes"), "tema": ideia["tema"],
+            "data": datetime.now().isoformat(timespec="minutes"), "tema": ideia["tema"], "formato": self.FORMATO,
             "titulo": meta["titulo"], "nota_roteiro": nota, "revisao": qa, "arquivo": str(video),
             "youtube": publicado,
         })
@@ -451,13 +459,17 @@ Responda só com JSON: {self._formato_roteiro()}""", self.system)
                 "fontes": [emoji_safe(str(f))[:80] for f in dados.get("fontes") or [] if str(f).strip()][:5],
                 "cenas": cenas}
 
+    def _checagens_extra(self, roteiro: dict) -> list[str]:
+        """Problemas objetivos próprios do formato (lista vazia = passou)."""
+        return []
+
     def _criticar_e_revisar(self, roteiro: dict, duracao: int) -> tuple[dict, float]:
         minimo = self.cfg.agente_nota_minima
         nota = 0.0
         for rodada in range(3):
             palavras = sum(len(c["texto"].split()) for c in roteiro["cenas"])
             alvo = int(duracao * 2.2)
-            automaticos = checar_roteiro([c["texto"] for c in roteiro["cenas"]], alvo)
+            automaticos = checar_roteiro([c["texto"] for c in roteiro["cenas"]], alvo) + self._checagens_extra(roteiro)
             if automaticos:
                 log.info(f"🔍 Checagem automática: {'; '.join(automaticos)[:220]}")
             critica = self.llm.json(f"""Você é um editor de retenção implacável. Avalie este roteiro de Short ({palavras} palavras;
@@ -560,18 +572,25 @@ Responda só com JSON: {self._formato_roteiro()}""", self.system)
             return validos[0][0]
         cands, prevs = zip(*validos)
         folha = self._folha_contato(list(cands), list(prevs))
+        # formatos com cortes rápidos pedem um 2.º plano por cena (outro candidato bom, de enquadramento diferente)
+        pede_segunda = self.DUAS_TOMADAS and len(cands) > 2
+        formato = ('{"escolha": número (0 = nenhum), "segunda": número de OUTRO candidato também bom, com '
+                   'enquadramento diferente, para um 2.º plano da mesma cena (0 = nenhum), "motivo": "..."}'
+                   if pede_segunda else '{"escolha": número (0 = nenhum), "motivo": "..."}')
         extra = f"\nATENÇÃO, o revisor reprovou a versão anterior por: {dica}\n" if dica else ""
+        intencao = (f"\nO que esta cena deveria mostrar (ideal; vale o equivalente mais próximo): {cena['prompt_ia'][:300]}"
+                    if cena.get("prompt_ia") else "")
         resposta = self.llm.json(f"""Vídeo: "{roteiro['titulo']}" — assunto: {roteiro.get('assunto_en') or roteiro['titulo']}
 Contexto (época/lugar/clima): {roteiro.get('contexto') or 'não informado'}
-Fala desta cena: "{cena['texto']}"{extra}
+Fala desta cena: "{cena['texto']}"{intencao}{extra}
 A imagem mostra {len(cands)} candidatos numerados. Escolha o que melhor ILUSTRA A FALA num Short vertical, com clima
 cinematográfico. REJEITE: texto/legendas/marcas d'água/logos; documentos, páginas escritas, recortes de jornal;
 colagens/montagens/grades com várias fotos; mapas, imagens de satélite, gráficos, diagramas, telas;
 qualquer coisa anacrônica (equipamento, roupas ou carros modernos numa história antiga); pessoas sorrindo para a câmera
-em tema sombrio; imagens escuras demais ou de baixa qualidade; o que não tem relação com a fala.
+em tema sombrio; imagens escuras demais ou de baixa qualidade; o que não tem relação com a fala.{self._regras_visuais()}
 Foto real do próprio caso/lugar vale mais que imagem genérica. Em empate, prefira VIDEO. Se nenhum serve, responda 0 —
 é melhor repetir a imagem de outra cena do que usar uma ruim.
-Responda: {{"escolha": número (0 = nenhum), "motivo": "..."}}""", self.system, imagens=[folha]) or {}
+Responda: {formato}""", self.system, imagens=[folha]) or {}
         try:
             n = int(resposta.get("escolha", 1))
         except (TypeError, ValueError):
@@ -579,7 +598,18 @@ Responda: {{"escolha": número (0 = nenhum), "motivo": "..."}}""", self.system, 
         if n <= 0 or n > len(cands):
             log.info(f"   nenhum candidato serviu ({str(resposta.get('motivo', ''))[:90]})")
             return None
+        if pede_segunda:
+            try:
+                n2 = int(resposta.get("segunda") or 0)
+            except (TypeError, ValueError):
+                n2 = 0
+            if 1 <= n2 <= len(cands) and n2 != n and cands[n2 - 1].chave != cands[n - 1].chave:
+                self.__dict__.setdefault("_segundas", {})[cena["texto"]] = cands[n2 - 1]
         return cands[n - 1]
+
+    def _regras_visuais(self) -> str:
+        """Regras extra do formato para a escolha das imagens (texto que começa com quebra de linha, ou vazio)."""
+        return ""
 
     def _selecionar(self, roteiro: dict, indices: list[int], usados: set[str], dica: str = "") -> list | dict:
         """Escolhe a mídia das cenas em `indices`. Lista completa na 1ª vez; dicionário {cena: mídia} no reparo."""
@@ -603,6 +633,7 @@ Responda: {{"escolha": número (0 = nenhum), "motivo": "..."}}""", self.system, 
                      f"em {time.time() - inicio:.0f}s")
         for i in indices:
             cena = roteiro["cenas"][i]
+            self.__dict__.setdefault("_segundas", {}).pop(cena["texto"], None)
             escolha = None
             if i in buscas:
                 cands, previas = buscas[i]
@@ -753,10 +784,16 @@ Responda: {{"cenas": [{{"cenario": "...", "objeto": "...", "emocao": "..."}}]}} 
             tira.paste(q, (i * 300, 0))
             d.rectangle([i * 300, 0, i * 300 + 40, 44], fill=(0, 0, 0))
             d.text((i * 300 + 8, 2), str(i + 1), font=fonte(36), fill=(255, 225, 77))
+        falas = "\n".join(f'{i + 1}: "{roteiro["cenas"][c]["texto"][:140]}"' for i, c in enumerate(cena_do_quadro)
+                          if c < len(roteiro["cenas"]))
         r = self.llm.json(f"""Estes são {len(quadros)} quadros numerados, em ordem, de um YouTube Short sobre "{roteiro['titulo']}"
 (contexto: {roteiro.get('contexto') or 'não informado'}). Revise como um editor antes de publicar:
 legendas legíveis? quadros pretos, escuros demais, distorcidos, com marca d'água, texto estranho, conteúdo impróprio,
 anacronismos ou imagens que não combinam com o tema? O quadro 1 prende a atenção?
+O que a narração diz em cada quadro:
+{falas}
+Um quadro cuja IMAGEM contradiz a fala (ex.: mar quando a fala é sobre um avião a cair na selva; cascata de postal
+quando a fala é sobre feridas) é um quadro ruim. Uma imagem que evoca o ambiente da fala sem a mostrar à letra é normal.
 Seja exigente: um Short profissional não mostra documentos de texto ocupando a tela, colagens, gráficos, imagens
 irrelevantes ou de baixa resolução. Se 2 ou mais quadros tiverem esses problemas, reprove.
 ATENÇÃO: a legenda do meio da tela é dinâmica, palavra a palavra, em blocos de 2 a 4 palavras; ver só um pedaço da

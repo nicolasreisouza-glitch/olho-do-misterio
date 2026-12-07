@@ -152,8 +152,11 @@ def transcrever_palavras(cfg: Config, audio: Path) -> list[Palavra]:
 
 
 class Voz:
-    def __init__(self, cfg: Config):
+    _tts_esgotadas: dict[str, float] = {}  # chave → até quando a cota diária de voz está gasta
+
+    def __init__(self, cfg: Config, estilo: str | None = None):
         self.cfg = cfg
+        self.estilo = estilo or self.ESTILO_GEMINI  # instrução de leitura do Gemini (cada formato tem a sua)
 
     def ordem(self) -> list[str]:
         p = self.cfg.tts_provider
@@ -235,13 +238,21 @@ class Voz:
         """Um pedaço de texto → WAV 24 kHz já sem silêncios longos e com o ritmo ajustado."""
         import wave
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.cfg.gemini_tts_model}:generateContent"
-        corpo = {"contents": [{"parts": [{"text": f"{self.ESTILO_GEMINI}\n\n{texto}"}]}],
+        corpo = {"contents": [{"parts": [{"text": f"{self.estilo}\n\n{texto}"}]}],
                  "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {
                      "prebuiltVoiceConfig": {"voiceName": self.cfg.gemini_tts_voice}}}}}
         n = len(_tokens(texto))
         ultimo = ""
-        for tentativa in range(max(len(chaves) * 2, 14)):
-            chave = chaves[tentativa % len(chaves)]
+        agora = time.time()
+        # cada chave é de um projeto Google com a sua cota diária de voz: uma esgotada não condena as outras
+        vivas = [k for k in chaves if Voz._tts_esgotadas.get(k, 0) <= agora] or []
+        if not vivas:
+            raise RuntimeError("Gemini TTS: cota diária esgotada em todas as chaves")
+        for tentativa in range(max(len(vivas) * 2, 14)):
+            vivas = [k for k in vivas if Voz._tts_esgotadas.get(k, 0) <= time.time()]
+            if not vivas:
+                break
+            chave = vivas[tentativa % len(vivas)]
             try:
                 r = requests.post(url, headers={"x-goog-api-key": chave}, json=corpo, timeout=300)
             except requests.RequestException as exc:
@@ -252,7 +263,8 @@ class Voz:
                 ultimo = f"HTTP {r.status_code}: {r.text[:120]}"
                 if r.status_code == 429:
                     if re.search(r"PerDay", r.text) and not re.search(r"PerMinute", r.text):  # cota do dia gasta
-                        break
+                        Voz._tts_esgotadas[chave] = time.time() + 3600  # nesta chave; tenta as outras
+                        continue
                     # limite por minuto (ex.: dois vídeos a narrar ao mesmo tempo): espera o que o Google pede
                     espera = re.search(r'"retryDelay":\s*"(\d+)', r.text)
                     time.sleep(min(65, int(espera.group(1)) + 2) if espera else 25)
