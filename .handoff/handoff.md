@@ -1,87 +1,51 @@
 ---
-date: 2026-12-01T14:21:53.501Z
+date: 2026-12-03T17:06:51.377Z
 project: olho-do-misterio
-session: 7648a207
+session: eb64c27a
 schema_version: 1
-next_steps_count: 5
+next_steps_count: 3
 has_blockers: false
-keywords: mapa da guerra, tatico, agente-longos, thumbnails, gemini tts, titles ctr, youtube long videos, shorts
-headline: Goal: fully automated YouTube content factory (repo nicolasreisouza-glitch/olho-do-misterio, public, GitHub Actions, no 
+keywords: casa 3d, cura stl, arduino house, hinged roof, manifold3d
+headline: Side task, unrelated to olho-do-misterio: 3D-printable single-storey L-shaped house (user reference image: dollhouse-sty
 ---
 
 # Session Handoff Snapshot
-> **Generated:** 12/1/2026, 2:21:53 PM
+> **Generated:** 12/3/2026, 5:06:51 PM
 
 ## 🎯 High-Level Objective
-* **Goal:** Goal: fully automated YouTube content factory (repo nicolasreisouza-glitch/olho-do-misterio, public, GitHub Actions, no PC needed). Shorts channels misterio+explica via agente-shorts.yml (publish-ahead slots). Long-video channel "Mapa da Guerra" (perfil guerra) daily via agente-longos.yml, publishAt 12:00 Europe/Lisbon. Intent: user wants hands-off daily publishing with pro quality, high CTR, ≥13 min long videos.
+* **Goal:** Side task, unrelated to olho-do-misterio: 3D-printable single-storey L-shaped house (user reference image: dollhouse-style room) for Ultimaker Cura. Goal: house to host Arduino system — UNO in attic, wires routed down into room, roof opens/closes, every part ≤19x19 cm to fit printer, support-free prints.
 
 ## 📌 Current State & Next Steps
-* **Status:** Done: all code pushed to main (last commit 3594908). Schedule: only guerra matrix on cron 05:23/08:23 UTC. Remaining: verify first v2 scheduled run 2026-12-02 (tatico maps density, title choice, thumbnail, Algenib voice; TTS quota fresh daily ~10-15 req/project). Gemini TTS free quota is the main fragility → recommend billing. Shorts untouched (Edge voice).
-* **Next Action:** Check 2026-12-02 scheduled agente-longos run (guerra): logs for TTS Algenib, tatico count, chosen title, thumbnail; download artifact and review frames
+* **Status:** Done: all 4 STLs delivered to user, valid manifolds, single body each. Remaining: user feedback after real print (tolerances untested on hardware).
+* **Next Action:** Await user print feedback: hinge pin/door pin hole tolerances (holes 2.3mm hinge, 3.0mm door), deck fit clearance 0.4mm
 
 ### Remaining Queue
-- [ ] If tatico maps still sparse/odd, tune prompt in desenho.descricao_catalogo and _continuidade_tatica
-- [ ] Recommend user enable Gemini API billing (removes TTS daily quota, enables more videos/day)
-- [ ] Optional: user may delete/keep the ese Sol video scheduled 2026-12-01
-- [ ] Shorts pipeline unchanged — only touch if user asks
+- [ ] Offer variants: Arduino Nano/ESP32 standoffs, servo mount to open door or roof, interior walls/rooms, sensor holes
+- [ ] If editing: run python3 casa_arduino.py in scratchpad casa/ — prints collision checks; render with render4.py / render_porta.py
 
 ## 🛠️ Modified Files Delta
-* modules/tatico.py: new — terrain, units, arrows, clash, obstacles, legend, EMBLEMAS flags
-* modules/desenho.py: tatico scene, lados/cod/chapeu, era helmets, overlap repulsion, overlay title/legend, numero blur bg, colored bars, captions box, vignette, chapter titles
-* modules/longo.py: lados in plan, continuity/obstacles, guerra stock rules, CTR titles (_nota_titulo), guerra thumbnails, min 13 min, retomar reuse (narracao_tempos.json, stock.json), Gemini TTS default for longs, 1080p60 12M
-* modules/voice.py: Gemini TTS provider (blocks, silence trim, rubberband tempo, whisper alignment, 429 handling)
-* modules/render.py: RENDER_BITRATE/RENDER_PRESET
-* modules/llm.py: multi-key Gemini + skip models with daily quota exhausted
-* modules/agent.py: _narracao_salva finds audio next to json
-* .github/workflows/agente-longos.yml: guerra-only schedule, guard slots, encrypted tokens, refazer/apagar_video inputs
-* .github/workflows/ligar-canal.yml + scripts/ligar_canal_nuvem.py: link channel OAuth without PC, banner/description
-* canais/ese.env, canais/guerra.env, assets/canais/*: channel profiles and branding
+* /tmp/claude-0/s/424965368191/scratchpad/casa/casa_arduino.py: main generator (walls, deck, hinged roof, door, collision checks)
+* /tmp/claude-0/s/424965368191/scratchpad/casa/render4.py, render_porta.py: z-buffer preview renderers
+* /tmp/claude-0/s/424965368191/scratchpad/casa/casa.py, casa_l.py: superseded earlier versions
 
 ## 🚫 Failed Approaches (DO NOT RETRY)
-* Approach: ElevenLabs for narration → Result: free tier 9k chars/month, one 14-min video needs ~13k → Lesson: use Gemini TTS or paid plan
-* Approach: control user's Windows PC from cloud (Desktop Commander, Remote Control folders, Claude in Chrome) → Result: DC runs in cloud VM, folders not served to cloud, Chrome extension only for local sessions → Lesson: user ran 'claude --teleport session_01Bcg5E2bTj8hoSmHAQDnjJ1' in C:\Users\Fabio\olho-do-misterio for browser/account tasks
-* Approach: gh api to change repo visibility/list secrets → Result: 403 from proxy → Lesson: settings/secrets need the user or local session
-* Approach: 2 long videos/day on Gemini TTS free tier → Result: daily 429 mid-video, fallback to Edge voice → Lesson: keep 1/day or enable Gemini billing
-* Approach: thumbnail frame chosen by heuristic score only → Result: picked low-quality irrelevant clip → Lesson: add HD Pixabay photos of focal subject + vision pick (ese), tatico frame for guerra
-
-## 🔑 Crucial Context & Implicit Rules
-* Stack: Python 3.12, PIL/numpy frame rendering, ffmpeg (rubberband), faster-whisper, Gemini API (text gemini-flash/lite, TTS gemini-2.5-flash-preview-tts voice Algenib), Pixabay API, YouTube Data API (100 uploads/day bucket)
-* User language: European Portuguese; communicate in PT, terse
-* Local working copy /home/user/shorts-factory mirrors modules; production repo /home/user/olho-do-misterio (push to main, commit trailer Co-Authored-By Claude + Claude-Session)
-* Memory commits 'memória do agente longo (perfil) ✓ slot=YYYY-MM-DDTHH:MMZ' drive guard dedupe
-* Env/secrets: GEMINI_API_KEY (comma list or _2.._9), PIXABAY_API_KEY, YOUTUBE_TOKEN_JSON (base OAuth client), LONGO_FPS/LONGO_CRF/LONGO_BITRATE/LONGO_MIN_MINUTOS, TTS_PROVIDER, GEMINI_TTS_VOICE/WPM
-* Never commit .env/credenciais/; keys user pasted should be rotated
-
-## Key Decisions
-- Decision: new modules/tatico.py (terrain, NATO unit blocks moving de→para, curved arrows, clash dust, obstacles, faction legend, emblem flags) — Reason: battle videos lacked the actual maneuver; top channels use tactical maps
-- Decision: roteiro.lados A/B {nome,bandeira,paises}; RenderizadorDesenho.cod maps A/B and modern ISO inside a faction's paises to faction flag — Reason: LLM wrote PT/ES for 1385 giving anachronistic flags
-- Decision: _continuidade_tatica keeps unmentioned units at last position, resets per chapter; obstacle-named units auto-converted to obstaculos — Reason: LLM produced near-empty maps and fake 'COVAS/FOSSOS' troop units
-- Decision: unit repulsion + clamp y 0.2–0.71H; tatico title/legend drawn after camera in quadro override — Reason: overlaps and zoom cropping
-- Decision: era via r.antigo + r.era (antiga→elmo, medieval→elmo_medieval); guerra converts bonecos/multidao to bolas; stock only landscapes, max len/8, never on tatico/mapa — Reason: anachronisms and irrelevant stock (Neptune statue)
-- Decision: guerra thumbnail A = fullest tatico frame + 'X MIL VS Y MIL' pills in faction colors + battle-name ribbon + countryballs; B = giant battle name + superlative ribbon + flags VS — Reason: patterns from top battle videos (BazBattles, Brasão de Armas)
-- Decision: 6 title candidates scored by AgenteLongo._nota_titulo (numbers contrast, '?', superlative, year, 40–72 chars) — Reason: CTR request
-- Decision: Gemini TTS blocks 2400 chars (~6 req/video), tempo clamp 0.9–1.35 toward 145 wpm, wait retryDelay on per-minute 429, Edge only on PerDay — Reason: tiny free quota and fast Algenib speech made video <13 min
-- Decision: MIN_MINUTOS=13 with roteiro expansion loop + narration duration check raising ShortsError — Reason: user requires ≥13 min
-- Decision: long-channel YouTube tokens AES-encrypted in credenciais-nuvem/ (pass = client_secret of YOUTUBE_TOKEN_JSON + ':tokens-canais') via ligar-canal.yml — Reason: proxy forbids writing GitHub secrets
+* Approach: first single-piece cottage casa.py with chimney → Result: user wanted reference-image L layout, roof separate, one storey → Lesson: ask/match reference before detailing
+* Approach: painter's-algorithm PIL preview → Result: sorting artifacts (Arduino showing through roof) → Lesson: use z-buffer rasterizer render4.py
+* Approach: manifold3d CrossSection with clockwise polygons → Result: empty/InvalidConstruction → Lesson: always orient CCW via ccw helper
+* Approach: 100x85 house with 45° roof → Result: Arduino UNO + dupont wires would not fit attic → Lesson: scaled to 150x130, deck lowered inside walls
 
 ## 🙋 User Contribution (human-authored)
-Created YouTube channels, made repo public and linked tokens using local Claude (teleported session); approved v3 polish; requested catchy titles/thumbs and war-video improvements; asked about Wan2GP (no GPU available in cloud).
+Supplied reference image of L-shaped room; specified roof as separate part, single storey; required Arduino inside roof with wire passage, roof that opens/closes, max 19x19 cm parts; asked for a door.
 
 ## 🙋 User Decisions (made by the human)
-- **Cancel channel 'E Se Acontecesse?' and focus on Shorts + Mapa da Guerra**
-  - Reason: war videos still weak; wants focus
-- **Long videos at least 13 minutes**
-  - Reason: explicit requirement
-- **1 long video per channel per day (not 3)**
-  - Reason: accepted recommendation after asking about 3/day
-- **Make repo public**
-  - Reason: Actions minutes limit on private repo
-  - Rejected: private with 1 channel; paid plan
-- **Redo first long videos with Algenib voice**
-  - Reason: Edge voice worse
+- **Roof separate from walls, single storey**
+  - Reason: match reference image layout
+  - Rejected: one-piece cottage, staircase/second floor
+- **Arduino housed in roof space, roof must open and close, parts max 19x19 cm**
+  - Reason: Arduino project and printer bed size
 
 ## Summary
-Session: long-video pipeline upgraded (Gemini TTS Algenib, 1080p60 12Mbps, Pixabay stock, dissolves, captions, A/B thumbnails); long channels created/linked by user via local Claude teleport; ligar-canal workflow + encrypted tokens; repo made public; min 13 min enforced; first 2 long videos published 2026-12-01 12:00 (redone with Algenib). User then cancelled "E Se Acontecesse?" (removed from schedule) and asked to fix weak war videos + catchy titles/thumbs → built Mapa da Guerra v2 (tactical animated maps, era flags, continuity, obstacles, CTR titles/thumbs). Test video Aljubarrota rendered in CI (pre-fix, Edge voice, not published).
+Built parametric CSG generator in Python (manifold3d, pip-installed with trimesh). Outputs in scratchpad /tmp/claude-0/s/424965368191/scratchpad/casa/: 1_paredes.stl (162x132x88), 2_forro.stl (143x123x7.5), 3_telhado.stl (166x138x51), 4_porta.stl (23x53x4.3). Design: L plan main 150x90 + left wing 60x130, walls 80 tall/3.2 thick/2.5 floor with plank grooves; windows with mullions, glazed side door right wall, front door separate leaf on top/bottom pivot pins (lift 2mm to install; inward >100°, outward ~85° stop). Attic deck rests on 45° stepped corbel at z=60 — reason: ceiling cannot be printed bridged on walls; holds UNO via 4 M3 standoffs (USB facing -x), wire slots beside headers, 14mm cable hole, 5x 5mm LED holes, USB cable notch in left wall top. Roof: 45° L cross-gable with tile sawtooth, hollow, locating pocket over wall-top lip; hinged on right side, axis outside eave (x=158,z=84) so all roof material rotates upward — reason: axis inside eave made eave swing into wall; pin = 1.75mm filament through alternating knuckles; lip removed on hinge wall. Collisions verified 0 via boolean intersection (roof 0–100°, door -85..+100°, UNO ghost volume vs closed roof). Previews via render4.py z-buffer (preview_arduino.png, porta.png). Nothing committed to repo (scratch files only).
 
 ---
 *A short hint surfaces on session start; full context loads only if your next prompt matches a keyword above, or via manual `/handoff-resume`. The same record is available as a sibling `.json` file for external tools.*
