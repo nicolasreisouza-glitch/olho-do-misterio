@@ -122,5 +122,21 @@
       "url": "https://youtube.com/shorts/bLHFqslWgdo",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-07T23:02",
+    "tema": "A Batalha de Kursk (1943)",
+    "titulo": "Como 2 milhões de soldados enfrentaram a elite alemã? Kursk 1943",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_a-maquina-de-moer-panzers-a-batalha-de-k_20261207-220911.mp4",
+    "youtube": {
+      "id": "rgJgZ8oUWMo",
+      "url": "https://youtube.com/shorts/rgJgZ8oUWMo",
+      "privacidade": "private"
+    }
   }
 ]
