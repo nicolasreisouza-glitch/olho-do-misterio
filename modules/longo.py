@@ -23,6 +23,7 @@ from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 from . import sound
@@ -1013,6 +1014,13 @@ Responde: {{"escolha": número, "motivo": "..."}}""", self.system, imagens=[folh
             fundo = r._quadro_cena(mapa, mapa.fim - 0.2, 0)
         fundo = ImageEnhance.Contrast(ImageEnhance.Color(fundo.convert("RGB").resize((W, H), Image.LANCZOS))
                                       .enhance(1.35)).enhance(1.15)
+        # o mapa é só o palco: desfocado, escuro nos cantos e com um foco de luz no centro, para o duelo (números,
+        # nome, bolas) saltar à vista e as etiquetas do mapa não competirem com o texto
+        fundo = fundo.filter(ImageFilter.GaussianBlur(2.6))
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        dist = np.sqrt(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H * 0.52) / (H * 0.7)) ** 2)
+        luz = np.clip(1.08 - 0.62 * dist ** 1.6, 0.28, 1.08)[..., None]
+        fundo = Image.fromarray(np.clip(np.asarray(fundo, dtype=np.float32) * luz, 0, 255).astype(np.uint8))
         if not r.lados:
             r.lados = {"A": {"bandeira": "FR"}, "B": {"bandeira": "GB"}}
         cod_a, cod_b = r.cod("A"), r.cod("B")  # já com a bandeira da época
@@ -1029,8 +1037,8 @@ Responde: {{"escolha": número, "motivo": "..."}}""", self.system, imagens=[folh
         topo = Image.new("L", (W, H), 0)
         ImageDraw.Draw(topo).rectangle([0, 0, W, int(H * 0.42)], fill=150)
         A.paste(Image.new("RGB", (W, H), (0, 0, 0)), mask=topo.filter(ImageFilter.GaussianBlur(50)))
-        bola_a = self._sticker(countryball(cod_a, 135, "raiva", chapeu, 1), borda=9)
-        bola_b = self._sticker(countryball(cod_b, 135, "medo", chapeu, -1), borda=9)
+        bola_a = self._sticker(countryball(cod_a, 175, "raiva", chapeu, 1), borda=10)
+        bola_b = self._sticker(countryball(cod_b, 175, "medo", chapeu, -1), borda=10)
         colar(A, bola_a, -20, H - bola_a.height + 70)
         colar(A, bola_b, W - bola_b.width + 20, H - bola_b.height + 70)
         if forcas.get("A") and forcas.get("B"):
