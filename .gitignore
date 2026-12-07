@@ -12,3 +12,4 @@ input/*
 !input/.gitkeep
 cookies.txt
 credenciais/
+.handoff/.injected
