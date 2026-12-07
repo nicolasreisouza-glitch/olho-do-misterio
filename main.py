@@ -104,6 +104,16 @@ def cmd_agente(args, cfg) -> None:
             rodada()
 
 
+def cmd_semanal(args, cfg) -> None:
+    from modules.semanal import analisar
+    atual = analisar(cfg)
+    print(f"\n{atual['resumo']}\n")
+    for k in ("o_que_funciona", "temas_prioritarios", "experimentos"):
+        print(k.replace("_", " ").upper())
+        for i in atual[k]:
+            print(f"  - {i}")
+
+
 def cmd_longo(args, cfg) -> None:
     from modules.config import load_config
     from modules.longo import AgenteLongo
@@ -397,6 +407,7 @@ def construir_parser() -> argparse.ArgumentParser:
     ag.add_argument("--agendar", nargs="?", const="", metavar="HH:MM,HH:MM",
                     help="fica rodando e executa todo dia nesses horários (padrão: AGENTE_HORARIOS)")
 
+    sub.add_parser("semanal", help="analisa o mercado de Shorts e o canal e grava as lições da semana")
     lg = sub.add_parser("longo", help="agente de VÍDEOS LONGOS (16:9, 1080p60): pesquisa, cria e publica")
     lg.add_argument("--nicho", help="nicho do canal (padrão: AGENTE_NICHO do .env)")
     lg.add_argument("--tema", help="força um tema")
@@ -449,7 +460,7 @@ def main(argv: list[str] | None = None) -> int:
         cfg = load_config()
         comandos = {"ranking": cmd_ranking, "animado": cmd_animado, "ideias": cmd_ideias, "demo": cmd_demo,
                     "formatar": cmd_formatar, "agente": cmd_agente, "longo": cmd_longo, "youtube-login": cmd_youtube_login,
-                    "nuvem": cmd_nuvem}
+                    "nuvem": cmd_nuvem, "semanal": cmd_semanal}
         if args.comando in comandos:
             comandos[args.comando](args, cfg)
         elif args.comando == "verificar":

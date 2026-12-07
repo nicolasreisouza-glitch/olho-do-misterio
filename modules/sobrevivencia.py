@@ -35,6 +35,7 @@ from .cinematic import CenaCine, RenderizadorCine, preparar_imagem, preparar_vid
 from .config import Config
 from .logger import ShortsError, etapa, get_logger
 from .media import UA, Candidato
+from .semanal import texto_para_agente
 from .qualidade import FORMULAS_GANCHO, ajustar_titulo, limpar_fala
 
 log = get_logger("sobrevivência")
@@ -286,7 +287,7 @@ PREFERE casos cujo cenário existe em bancos de vídeo grátis (gelo, neve, mont
 Responde: {"ideias": [{"tema": "...", "tipo": "historia_real | cenario", "angulo": "a escolha/virada que prende",
 "gancho": "frase de abertura (máx. 12 palavras)", "ambiente": "onde se passa", "visual": "o que se vê",
 "caso_en": "história real: o nome do caso EM INGLÊS como na Wikipédia (ex.: Juliane Koepcke; 1972 Andes flight
-disaster); cenário: o fenómeno em inglês (ex.: rip current; cold shock response)"}]}"""
+disaster); cenário: o fenómeno em inglês (ex.: rip current; cold shock response)"}]}""" + texto_para_agente(self.cfg)
 
     def _criterio_visual(self) -> str:
         return ("visual (ambiente filmável com vídeos reais — neve, mar, selva, deserto, montanha — e momentos-chave "
@@ -383,7 +384,7 @@ Seria a morte."), nunca como aviso genérico solto. Nada de "duvidas".
 Tipo: {ideia.get('tipo') or 'historia_real'}. Virada: {ideia.get('angulo') or 'a escolha que mudou tudo'}.
 Gancho sugerido: {ideia.get('gancho') or '(cria um)'}. Ambiente: {ideia.get('ambiente') or '(define)'}.
 Duração narrada: {duracao}s (≈ {palavras} palavras no total, nunca mais que {palavras + 12}). 6 a 8 cenas.
-{bloco_dossie}
+{bloco_dossie}{texto_para_agente(self.cfg)}
 ESTRUTURA (thriller de sobrevivência):
 1. GANCHO LETAL (cena 1, 0–5 s): até 12 palavras. Começa NO momento de maior perigo ou numa consequência brutal
    (ex.: "Três mil metros de altura. Ainda presa ao assento."). Sem apresentação nem contexto. Proibido: "Olá",

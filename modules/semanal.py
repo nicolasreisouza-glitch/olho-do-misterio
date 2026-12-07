@@ -1,0 +1,177 @@
+"""Análise semanal: estuda o mercado de Shorts do nicho + o desempenho do próprio canal e grava lições que o agente
+usa a seguir nas ideias e nos guiões. Corre sozinha uma vez por semana (workflow semanal-shorts.yml).
+
+Ficheiros (no repositório, para a nuvem os guardar):
+  estado/aprendizado_<canal>.json   → {"atual": {...}, "historico": [...]}  (lido pelo agente)
+  estado/relatorio_<canal>.md       → resumo legível da semana
+"""
+from __future__ import annotations
+
+import json
+import re
+import statistics
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .config import Config
+from .logger import ShortsError, get_logger
+
+log = get_logger("semanal")
+VALIDADE_DIAS = 35  # lições mais velhas que isto deixam de ser aplicadas (análise parada = melhor ignorar)
+
+
+def arquivo(cfg: Config, extensao: str = "json") -> Path:
+    nome = "aprendizado" if extensao == "json" else "relatorio"
+    return cfg.caminho(f"estado/{nome}_{cfg.canal or 'misterio'}.{extensao}")
+
+
+def carregar_licoes(cfg: Config) -> dict:
+    """Lições da última análise (ou {} se não houver ou estiverem velhas)."""
+    try:
+        atual = json.loads(arquivo(cfg).read_text(encoding="utf-8")).get("atual") or {}
+        dias = (datetime.now(timezone.utc) - datetime.fromisoformat(atual["data"])).days
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+    return atual if dias <= VALIDADE_DIAS else {}
+
+
+def _lista(valor, maximo: int = 6) -> list[str]:
+    itens = valor if isinstance(valor, list) else []
+    return [re.sub(r"\s+", " ", str(i)).strip() for i in itens if str(i).strip()][:maximo]
+
+
+def texto_para_agente(cfg: Config) -> str:
+    """Bloco curto para os prompts de ideias e de guião ('' sem lições)."""
+    licoes = carregar_licoes(cfg)
+    if not licoes:
+        return ""
+    partes = []
+    for chave, titulo in (("o_que_funciona", "O QUE ESTÁ A FUNCIONAR (mercado e canal)"),
+                          ("formulas_gancho", "FÓRMULAS DE GANCHO EM ALTA"),
+                          ("temas_prioritarios", "TEMAS A PRIORIZAR ESTA SEMANA"),
+                          ("evitar", "EVITAR"),
+                          ("experimentos", "EXPERIÊNCIAS DESTA SEMANA (aplica uma por vídeo)")):
+        itens = _lista(licoes.get(chave))
+        if itens:
+            partes.append(f"{titulo}:\n" + "\n".join(f"- {i}" for i in itens))
+    return ("\n\nLIÇÕES DA ANÁLISE SEMANAL (dados reais do mercado e do canal; segue-as sem copiar vídeos; a duração do Short é fixa, ignora o que sugira mudá-la):\n" +
+            "\n".join(partes)) if partes else ""
+
+
+def _padroes(itens: list[dict]) -> dict:
+    """Estatísticas simples dos títulos do mercado (o LLM interpreta; aqui só se conta)."""
+    if not itens:
+        return {}
+    titulos = [i["titulo"] for i in itens]
+    n = len(titulos)
+    topo = itens[: max(5, n // 4)]
+    pct = lambda xs, f: round(100 * sum(1 for x in xs if f(x)) / max(1, len(xs)))  # noqa: E731
+    return {
+        "amostra": n,
+        "titulos_com_numero_%": pct(titulos, lambda t: bool(re.search(r"\d", t))),
+        "titulos_com_pergunta_%": pct(titulos, lambda t: "?" in t),
+        "tamanho_mediano_titulo": int(statistics.median(len(t) for t in titulos)),
+        "duracao_mediana_s": int(statistics.median(i["duracao"] for i in itens if i["duracao"]) or 0)
+        if any(i["duracao"] for i in itens) else 0,
+        "topo_com_numero_%": pct([i["titulo"] for i in topo], lambda t: bool(re.search(r"\d", t))),
+        "topo_duracao_mediana_s": int(statistics.median(i["duracao"] for i in topo if i["duracao"]) or 0)
+        if any(i["duracao"] for i in topo) else 0,
+    }
+
+
+def analisar(cfg: Config) -> dict:
+    from .explicativo import criar_agente
+    agente = criar_agente(cfg)
+    if not agente.llm.disponivel:
+        raise ShortsError("A análise semanal precisa de uma IA (GEMINI_API_KEY).")
+    agente.llm.visao_forte = True  # nada aqui usa imagens; garante os modelos fortes primeiro
+
+    # ---- mercado: o que está a bombar agora no nicho (todas as pesquisas do formato, sem sorteio)
+    vistos, itens = set(), []
+    for consulta in getattr(agente, "CONSULTAS", [f"{cfg.agente_nicho[:40]} #shorts"]):
+        for i in agente.baixador.pesquisar_titulos(consulta, 25):
+            if i["titulo"] not in vistos and 0 < (i["duracao"] or 0) <= 180:
+                vistos.add(i["titulo"])
+                itens.append(i)
+    itens.sort(key=lambda i: i["views"] or 0, reverse=True)
+    log.info(f"Mercado: {len(itens)} Shorts analisados.")
+    padroes = _padroes(itens)
+    mercado = "\n".join(f"- {i['titulo']} · {i['views']:,} views · {i['duracao']}s · {i['canal']}".replace(",", ".")
+                        for i in itens[:30]) or "(sem dados: a pesquisa falhou)"
+
+    # ---- canal: o que publicámos e como correu
+    if agente.yt.conectado:
+        try:
+            agente.memoria.atualizar_estatisticas(agente.yt)
+        except Exception as exc:  # noqa: BLE001 - sem estatísticas a análise continua só com o mercado
+            log.warning(f"Não consegui ler o desempenho do canal: {exc}")
+    proprios = [r for r in agente.memoria.registros if r.get("formato") == agente.FORMATO and r.get("stats")]
+    proprios.sort(key=lambda r: r["stats"].get("views", 0), reverse=True)
+    canal_txt = "\n".join(
+        f"- {r.get('titulo') or r.get('tema')} · {r['stats'].get('views', 0)} views · {r['stats'].get('likes', 0)} gostos"
+        f" · {r['stats'].get('comentarios', 0)} comentários · tema: {r.get('tema', '')[:70]}" for r in proprios[:20]
+    ) or "(ainda sem Shorts deste formato com estatísticas)"
+
+    antes = {}
+    try:
+        antes = json.loads(arquivo(cfg).read_text(encoding="utf-8")).get("atual") or {}
+    except (OSError, ValueError):
+        pass
+    anterior = (f"Experiências que propus na semana passada: {json.dumps(_lista(antes.get('experimentos')), ensure_ascii=False)}"
+                f"\nLições da semana passada: {json.dumps(_lista(antes.get('o_que_funciona')), ensure_ascii=False)}"
+                if antes else "(primeira análise)")
+
+    dados = agente.llm.json(f"""És o analista de crescimento de um canal faceless de YouTube Shorts. Nicho: {cfg.agente_nicho}.
+Faz a análise SEMANAL e decide como melhorar os Shorts da próxima semana. Só conclusões que os dados sustentam.
+
+MERCADO AGORA (Shorts do nicho, por visualizações):
+{mercado}
+Padrões contados nos títulos: {json.dumps(padroes, ensure_ascii=False)}
+
+O NOSSO CANAL (formato atual):
+{canal_txt}
+
+{anterior}
+
+A duração dos nossos Shorts é fixa (≈ 45 s): NÃO sugiras mudá-la; trabalha ganchos, temas, estrutura, números e títulos.
+Compara: que temas, ganchos, números, durações e ângulos aparecem nos que mais vendem? Que erros evitar? Se houver dados
+do canal, que experiências da semana passada resultaram? Escreve em português de Portugal, direto e concreto.
+Responde só com JSON: {{"resumo": "5 a 8 linhas: o que mudou no mercado, o que funcionou e o que não",
+"o_que_funciona": ["3 a 6 padrões concretos (ex.: 'gancho com número + local nos 3 primeiros segundos')"],
+"formulas_gancho": ["2 a 4 modelos de abertura em alta, com exemplo curto"],
+"temas_prioritarios": ["4 a 6 tipos de caso/cenário a fazer esta semana (concretos, filmáveis em bancos de vídeo)"],
+"evitar": ["2 a 5 coisas que não rendem ou arriscam o canal"],
+"experimentos": ["2 a 3 experiências pequenas e mensuráveis para esta semana (ex.: 'duração 35 s em vez de 45 s')"]}}""",
+                          agente.system) or {}
+    if not isinstance(dados, dict) or not dados.get("o_que_funciona"):
+        raise ShortsError("A IA não devolveu a análise; nada foi alterado.")
+
+    atual = {"data": datetime.now(timezone.utc).isoformat(timespec="minutes"),
+             "resumo": re.sub(r"[ \t]+", " ", str(dados.get("resumo", ""))).strip()[:1500],
+             **{k: _lista(dados.get(k)) for k in ("o_que_funciona", "formulas_gancho", "temas_prioritarios",
+                                                  "evitar", "experimentos")},
+             "mercado": {"amostra": len(itens), "padroes": padroes, "topo": [
+                 {"titulo": i["titulo"], "views": i["views"], "duracao": i["duracao"]} for i in itens[:10]]},
+             "canal": {"videos_com_stats": len(proprios), "melhor": (proprios[0].get("titulo") if proprios else None),
+                       "views_medianas": int(statistics.median(r["stats"].get("views", 0) for r in proprios))
+                       if proprios else None}}
+    historico: list = []
+    try:
+        historico = json.loads(arquivo(cfg).read_text(encoding="utf-8")).get("historico") or []
+    except (OSError, ValueError):
+        pass
+    if antes:
+        historico.append({k: antes.get(k) for k in ("data", "resumo", "experimentos", "canal")})
+    destino = arquivo(cfg)
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(json.dumps({"atual": atual, "historico": historico[-12:]}, ensure_ascii=False, indent=2),
+                       encoding="utf-8")
+    md = [f"# Análise semanal · {cfg.canal or 'misterio'} · {atual['data'][:10]}", "", atual["resumo"], ""]
+    for chave, titulo in (("o_que_funciona", "O que funciona"), ("formulas_gancho", "Fórmulas de gancho"),
+                          ("temas_prioritarios", "Temas prioritários"), ("evitar", "Evitar"),
+                          ("experimentos", "Experiências desta semana")):
+        md += [f"## {titulo}", *[f"- {i}" for i in atual[chave]], ""]
+    arquivo(cfg, "md").write_text("\n".join(md), encoding="utf-8")
+    log.info(f"Análise semanal gravada em {destino.name} ({len(atual['o_que_funciona'])} lições, "
+             f"{len(atual['experimentos'])} experiências).")
+    return atual

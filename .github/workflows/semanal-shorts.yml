@@ -1,0 +1,70 @@
+# Análise semanal do mercado de Shorts: estuda o nicho e o desempenho do canal, grava as lições em
+# estado/aprendizado_misterio.json (+ relatório em estado/relatorio_misterio.md) e o agente usa-as nos Shorts seguintes.
+name: Análise semanal dos Shorts
+
+on:
+  schedule:
+    - cron: "23 5 * * 1"   # segundas-feiras, 05:23 UTC (nunca ao minuto 0: o GitHub salta execuções aí)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# partilha o grupo do agente do canal: nunca corre ao mesmo tempo que ele (ambos gravam em estado/)
+concurrency:
+  group: agente-misterio
+  cancel-in-progress: false
+
+jobs:
+  analisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CANAL: misterio
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      CONTATO_UA: ${{ secrets.CONTATO_UA }}
+      AGENTE_MEMORIA: estado/memoria.json
+      PYTHONUNBUFFERED: "1"
+      NO_COLOR: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Credenciais do YouTube (só leitura das estatísticas)
+        env:
+          TOKEN_MISTERIO: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          mkdir -p credenciais
+          if [ -n "$TOKEN_MISTERIO" ]; then printf '%s' "$TOKEN_MISTERIO" > credenciais/youtube_token.json; fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Analisar o mercado e o canal
+        run: |
+          for tentativa in 1 2; do
+            if python main.py semanal; then exit 0; fi
+            if [ "$tentativa" = 1 ]; then echo "Falhou; nova tentativa em 10 minutos…"; sleep 600; fi
+          done
+          exit 1
+
+      - name: Guardar as lições no repositório
+        if: success()
+        run: |
+          git config user.name "agente-shorts"
+          git config user.email "agente-shorts@users.noreply.github.com"
+          git add estado/aprendizado_*.json estado/relatorio_*.md estado/memoria.json
+          if ! git diff --cached --quiet; then
+            git commit -m "análise semanal (misterio) ✓ $(date -u +%Y-%m-%d) [skip ci]"
+            for tentativa in 1 2 3; do
+              git pull --rebase -q && git push && break
+              sleep 5
+            done
+          fi
