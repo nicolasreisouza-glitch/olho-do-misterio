@@ -138,5 +138,21 @@
       "url": "https://youtube.com/shorts/rgJgZ8oUWMo",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-08T17:52",
+    "tema": "O Cerco de Constantinopla (1453)",
+    "titulo": "Como 80 mil otomanos esmagaram 7 mil bizantinos? Constantinopla 1453",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_o-garoto-de-21-anos-que-destruiu-o-maior_20261208-170522.mp4",
+    "youtube": {
+      "id": "GAcoKJ0HrWE",
+      "url": "https://youtube.com/shorts/GAcoKJ0HrWE",
+      "privacidade": "private"
+    }
   }
 ]
