@@ -40,11 +40,21 @@ def _lista(valor, maximo: int = 6) -> list[str]:
     return [re.sub(r"\s+", " ", str(i)).strip() for i in itens if str(i).strip()][:maximo]
 
 
+# Playbook fixo, extraído de 139 canais / 78 Shorts outlier (yt-dlp, dez/2026).
+PLAYBOOK_VIRAL = """PLAYBOOK VIRAL (medido em 1063 Shorts de canais dark/survival; os outliers >4x a mediana do canal):
+- Os Shorts de sobrevivência que explodem (25M-100M) mostram UMA ação concreta e visível já no 1.º segundo (apanhar, atar, construir, escapar), não uma história narrada por cima de imagens de stock.
+- Títulos vencedores são CURTOS (mediana 39 caracteres contra 50 nos fracos), sem hashtags (27% contra 38%) e quase sem números: verbo forte + objeto concreto + superlativo ('GIANT', 'Barehanded', 'Worlds BEST', 'Strange but GENIUS').
+- Ganchos que repetem nos outliers: ação extrema à mão ('apanhar com as mãos'), 'isto salvou vidas / usa com CUIDADO', curiosidade incompleta ('Road Block', 'They did WHAT...?'), pergunta 'Porque/Como/O que acontece quando...'.
+- Narração por cima de stock genérico tem mediana baixa em quase todos os canais (1-8k views); só vence com mistério/desaparecimento específico e um facto chocante nos primeiros 3 s.
+- Estrutura: gancho (0-3 s) com o resultado ou a pergunta; 1 mudança visual a cada 2-3 s; 1 ideia por vídeo; final que fecha o loop ou volta ao início (para ver outra vez).
+- Retenção > tudo: o primeiro frame tem de mostrar perigo/ação, a primeira frase tem de ser uma promessa ou um choque, nunca 'Olá' nem contexto."""
+
+
 def texto_para_agente(cfg: Config) -> str:
     """Bloco curto para os prompts de ideias e de guião ('' sem lições)."""
     licoes = carregar_licoes(cfg)
     if not licoes:
-        return ""
+        return "\n\n" + PLAYBOOK_VIRAL
     partes = []
     for chave, titulo in (("o_que_funciona", "O QUE ESTÁ A FUNCIONAR (mercado e canal)"),
                           ("formulas_gancho", "FÓRMULAS DE GANCHO EM ALTA"),
@@ -54,8 +64,9 @@ def texto_para_agente(cfg: Config) -> str:
         itens = _lista(licoes.get(chave))
         if itens:
             partes.append(f"{titulo}:\n" + "\n".join(f"- {i}" for i in itens))
-    return ("\n\nLIÇÕES DA ANÁLISE SEMANAL (dados reais do mercado e do canal; segue-as sem copiar vídeos; a duração do Short é fixa, ignora o que sugira mudá-la):\n" +
-            "\n".join(partes)) if partes else ""
+    base = "\n\n" + PLAYBOOK_VIRAL
+    return base + ("\n\nLIÇÕES DA ANÁLISE SEMANAL (dados reais do mercado e do canal; segue-as sem copiar vídeos; a duração do Short é fixa, ignora o que sugira mudá-la):\n" +
+            "\n".join(partes)) if partes else base
 
 
 def _padroes(itens: list[dict]) -> dict:

@@ -304,7 +304,7 @@ disaster); cenário: o fenómeno em inglês (ex.: rip current; cold shock respon
                 '1.º segundo, EM INGLÊS", "busca_video": "3 buscas curtas EM INGLÊS separadas por | "}] '
                 '(exatamente 2), '
                 '"fontes": ["2 a 4 fontes reais (livros, jornais, instituições; sem links)"], '
-                '"titulos": ["3 títulos de alta curiosidade, sem clickbait vazio, até 55 caracteres, sem asteriscos"], '
+                '"titulos": ["3 títulos de alta curiosidade, sem clickbait vazio, até 40 caracteres (os virais têm mediana 39), verbo forte + objeto concreto, sem hashtags, sem asteriscos"], '
                 '"miniatura": {"texto": "2 a 4 palavras", "ideia": "1 ideia central com no máximo 3 elementos"}, '
                 '"cenas": [{"texto": "fala da cena", '
                 '"destaque": "carimbo do estado da situação, até 20 caracteres (ex.: DIA 3 · -40 °C, HORA 14, '
@@ -763,7 +763,7 @@ Responde só com JSON: {self._formato_roteiro()}""", self.system)
             nota += 1.5
         if "?" in t:
             nota += 0.6
-        nota += 2.0 if 26 <= n <= 58 else 0.8 if n <= 70 else -1.0
+        nota += 2.5 if 22 <= n <= 42 else 1.2 if n <= 58 else 0.3 if n <= 70 else -1.0
         if sum(1 for w in t.split() if len(w) > 2 and w.isupper()) > 2:
             nota -= 1.0
         if re.search(r"incr[ií]vel|chocante|inacredit|n[ãa]o vai(s)? acreditar|insano", t, re.I):
