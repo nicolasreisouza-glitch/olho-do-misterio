@@ -47,7 +47,10 @@ PLAYBOOK_VIRAL = """PLAYBOOK VIRAL (medido em 1063 Shorts de canais dark/surviva
 - Ganchos que repetem nos outliers: ação extrema à mão ('apanhar com as mãos'), 'isto salvou vidas / usa com CUIDADO', curiosidade incompleta ('Road Block', 'They did WHAT...?'), pergunta 'Porque/Como/O que acontece quando...'.
 - Narração por cima de stock genérico tem mediana baixa em quase todos os canais (1-8k views); só vence com mistério/desaparecimento específico e um facto chocante nos primeiros 3 s.
 - Estrutura: gancho (0-3 s) com o resultado ou a pergunta; 1 mudança visual a cada 2-3 s; 1 ideia por vídeo; final que fecha o loop ou volta ao início (para ver outra vez).
-- Retenção > tudo: o primeiro frame tem de mostrar perigo/ação, a primeira frase tem de ser uma promessa ou um choque, nunca 'Olá' nem contexto."""
+- Retenção > tudo: o primeiro frame tem de mostrar perigo/ação, a primeira frase tem de ser uma promessa ou um choque, nunca 'Olá' nem contexto.
+- NexLev (Shorts faceless de sobrevivência, canais pequenos de 1k-20k subs, 600k-7M views, nov/2026): títulos como 'NEVER Sleep On The Forest Floor' (6,1M), 'How to Survive Falling Out of a Plane' (2,2M), 'You Would Not Survive Being A Salmon' (0,8M), '41 Days Alone After a Hurricane Flipped Her Yacht' (0,85M), 'Never Ration Water in the Desert' (1,9M), 'she kept them alive for 40 days' (0,64M, minúsculas, emocional).
+- Três fórmulas que repetem: (1) regra de sobrevivência absoluta 'NEVER/Never + ação' ; (2) 'How to Survive + perigo extremo concreto' ; (3) história humana/animal de lealdade ou salvamento com número de dias ('X dias sozinha', 'ela salvou 100 vidas').
+- Quase todos são animação 2D/ilustração ou imagens muito consistentes, não stock aleatório; duração real dos vencedores: 25-35 s ou 80-140 s, nunca >3 min."""
 
 
 def texto_para_agente(cfg: Config) -> str:
