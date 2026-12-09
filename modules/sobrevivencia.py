@@ -14,6 +14,7 @@ Ative com AGENTE_FORMATO=sobrevivencia (perfil canais/misterio.env).
 from __future__ import annotations
 
 import html
+import os
 import io
 import json
 import math
@@ -44,6 +45,16 @@ SFX = sound.SFX
 PLANOS = ("plano_geral", "plano_medio", "grande_plano", "pormenor", "pov")
 ESTILO = ("cinematic survival film still, harsh natural light, cold desaturated color grade, visible texture of skin, "
           "frost, water and fabric, shallow depth of field, 35mm film grain, photorealistic, gritty, dramatic")
+ESTILO_ILUSTRADO = ("flat 2D vector illustration, bold simple shapes, clean thick outlines, limited cold palette of deep navy, "
+                    "teal and ice white with one warm orange accent, soft grain, minimalist faceless human figures, "
+                    "dramatic cinematic composition, consistent animated-documentary style")
+ILUSTRADO = os.getenv("SOBREV_ILUSTRADO", "false").lower() == "true"
+_PROMPT_IA = ('"prompt_ia": "ILUSTRAÇÃO plana EM INGLÊS da cena (o protagonista como figura simples SEM rosto, o '
+              'ambiente, o perigo, um objeto-chave) — cada cena mostra UMA ação ou perigo claro; sem idades, sem '
+              'descrever corpos; composição vertical; sem texto"}]}') if ILUSTRADO else (
+              '"prompt_ia": "fotograma de filme EM INGLÊS do AMBIENTE ou de um pormenor (destroços, mãos, pés, '
+              'equipamento, silhueta de costas) — sem rostos, sem idades, sem descrever corpos; luz, clima, '
+              'textura, composição vertical; sem texto"}]}')
 VOZ = ("Narra em português de Portugal, como um documentário de sobrevivência tenso: voz grave, contida e próxima, "
        "ritmo firme e natural. Frases curtas, com micro-pausas nos pontos finais; baixa ligeiramente o tom nos momentos "
        "de perigo e nas revelações, sem teatro. Não leias estas instruções.")
@@ -235,6 +246,12 @@ class AgenteSobrevivencia(Agente):
             "neve/chuva/brasas desenhadas por cima, um carimbo de estado no canto de cima (ex.: 'DIA 3 · -40 °C') e "
             "cortes secos entre cenas. Reprova imagens sem relação com a história, com texto/marca d'água, "
             "anacrónicas ou ridículas (desenho animado, pessoas sorridentes num momento de perigo).")
+        if ILUSTRADO:
+            self.qa_contexto = (
+                "ESTILO DO CANAL (não é erro): TODAS as cenas são ilustrações planas 2D num estilo único (paleta fria "
+                "azul-marinho/turquesa com um acento laranja, figuras simples sem rosto), como um documentário animado; "
+                "neve/chuva desenhadas por cima e um carimbo de estado no canto de cima. Não reprovas por ser desenho. "
+                "Reprova só: texto/marca d'água, cenas sem relação com a fala, anacronismos ou figuras com rostos deformados.")
         self.contexto_critica = (
             "Formato sobrevivência — sê exigente (média ≥ 8,5 só para um guião que agarraria TU até ao fim): penaliza "
             "um gancho que não começa no perigo (ou que perde tempo a apresentar), escalada sem causa → efeito, cenas "
@@ -320,9 +337,7 @@ disaster); cenário: o fenómeno em inglês (ex.: rip current; cold shock respon
                 '| dark clouds); nada de ações complexas", '
                 '"busca_imagem": "história real: o NOME do caso, da pessoa ou do lugar EM INGLÊS para fotos de '
                 'arquivo (ex.: Uruguayan Air Force Flight 571); cenário: vazio", '
-                '"prompt_ia": "fotograma de filme EM INGLÊS do AMBIENTE ou de um pormenor (destroços, mãos, pés, '
-                'equipamento, silhueta de costas) — sem rostos, sem idades, sem descrever corpos; luz, clima, '
-                'textura, composição vertical; sem texto"}]}')
+                + _PROMPT_IA)
 
     def _regras_roteiro(self) -> str:
         return ("REGRAS DO FORMATO (obrigatórias também ao reescrever): português de PORTUGAL (tu, 'está a cair', "
@@ -512,7 +527,7 @@ Responde só com JSON: {self._formato_roteiro()}""", self.system)
                               if str(t).strip()][:3]
         mini = (dados or {}).get("miniatura")
         roteiro["miniatura"] = mini if isinstance(mini, dict) else {}
-        roteiro["estilo_visual"] = self.cfg.visual_estilo or ESTILO
+        roteiro["estilo_visual"] = self.cfg.visual_estilo or (ESTILO_ILUSTRADO if ILUSTRADO else ESTILO)
         roteiro["titulo"] = roteiro["titulo"].replace("*", "")
         return roteiro
 
@@ -536,7 +551,7 @@ Responde só com JSON: {self._formato_roteiro()}""", self.system)
         if _CRIANCA.search(pedido):
             return None
         humano = bool(_HUMANO.search(pedido))
-        if humano and not (self.fontes.tem_cloudflare or self.fontes.tem_higgsfield):
+        if humano and not ILUSTRADO and not (self.fontes.tem_cloudflare or self.fontes.tem_higgsfield):
             log.info("   sem IA forte para pessoas: a cena fica com a imagem da vizinha")
             return None
         prot = roteiro.get("protagonista_en") or ""
@@ -547,7 +562,8 @@ Responde só com JSON: {self._formato_roteiro()}""", self.system)
             cand = self.fontes.gerar_ia(base if tentativa == 0 else base + ", different angle, clearer subject")
             if cand is None:
                 return None
-            if not self.llm.tem_visao or self._escolher_visual(cena, roteiro, [cand], dica):
+            # ilustração: o estilo fixo já garante a coerência; a revisão de "foto real" reprovava-as todas
+            if ILUSTRADO or not self.llm.tem_visao or self._escolher_visual(cena, roteiro, [cand], dica):
                 return cand
             log.info("   imagem de IA reprovada pela revisão visual; a gerar outra")
         return None
