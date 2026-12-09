@@ -154,5 +154,21 @@
       "url": "https://youtube.com/shorts/GAcoKJ0HrWE",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-09T19:55",
+    "tema": "A Batalha de Carrhae (53 a.C.)",
+    "titulo": "O erro que custou 7 legiões inteiras a Roma Carras 53 a.C.",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_a-batalha-de-carrhae-o-massacre-de-40-mi_20261209-191700.mp4",
+    "youtube": {
+      "id": "h3Df95TGoGY",
+      "url": "https://youtube.com/shorts/h3Df95TGoGY",
+      "privacidade": "private"
+    }
   }
 ]
