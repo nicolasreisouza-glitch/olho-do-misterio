@@ -49,9 +49,11 @@ ESTILO_ILUSTRADO = ("flat 2D vector illustration, bold simple shapes, clean thic
                     "teal and ice white with one warm orange accent, soft grain, minimalist faceless human figures, "
                     "dramatic cinematic composition, consistent animated-documentary style")
 ILUSTRADO = os.getenv("SOBREV_ILUSTRADO", "false").lower() == "true"
-_PROMPT_IA = ('"prompt_ia": "ILUSTRAÇÃO plana EM INGLÊS da cena (o protagonista como figura simples SEM rosto, o '
-              'ambiente, o perigo, um objeto-chave) — cada cena mostra UMA ação ou perigo claro; sem idades, sem '
-              'descrever corpos; composição vertical; sem texto"}]}') if ILUSTRADO else (
+_PROMPT_IA = ('"prompt_ia": "plano ILUSTRADO EM INGLÊS que mostra o ACONTECIMENTO da fala (não um objeto solto): '
+              'tipo de plano (wide / medium / close-up / low angle / top-down / over-the-shoulder) + o protagonista como '
+              '\'the survivor\' (figura simples SEM rosto, sempre o mesmo) a fazer UMA ação concreta + o cenário + a '
+              'luz. Planos DIFERENTES em cenas seguidas e nunca a mesma composição duas vezes; a última cena não repete '
+              'a anterior (mostra o desfecho ou a lição); sem texto, sem idades, sem descrever corpos"}]}') if ILUSTRADO else (
               '"prompt_ia": "fotograma de filme EM INGLÊS do AMBIENTE ou de um pormenor (destroços, mãos, pés, '
               'equipamento, silhueta de costas) — sem rostos, sem idades, sem descrever corpos; luz, clima, '
               'textura, composição vertical; sem texto"}]}')
@@ -555,7 +557,8 @@ Responde só com JSON: {self._formato_roteiro()}""", self.system)
             log.info("   sem IA forte para pessoas: a cena fica com a imagem da vizinha")
             return None
         prot = roteiro.get("protagonista_en") or ""
-        pessoa = f". The survivor wears: {prot}" if prot and humano else ""
+        pessoa = (f". The survivor wears: {prot}" if prot and (humano or ILUSTRADO and "survivor" in pedido.lower())
+                  else "")
         base = (f"{pedido}{pessoa}. {roteiro.get('estilo_visual') or ESTILO}. Fully clothed, no nudity. Vertical 9:16 "
                 f"frame, subject in the center third, no text, no letters, no watermark, no logo")
         for tentativa in range(2):
