@@ -170,5 +170,21 @@
       "url": "https://youtube.com/shorts/h3Df95TGoGY",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-10T21:52",
+    "tema": "A Guerra de Inverno (1939-1940): Finlândia vs. União Soviética",
+    "titulo": "O erro fatal de Stalin a 40 graus negativos Finlândia 1939",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_o-inferno-branco-como-a-finlandia-humilh_20261210-210909.mp4",
+    "youtube": {
+      "id": "Nact2ZMrecY",
+      "url": "https://youtube.com/shorts/Nact2ZMrecY",
+      "privacidade": "private"
+    }
   }
 ]
