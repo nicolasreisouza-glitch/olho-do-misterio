@@ -425,7 +425,7 @@ gerúndio ("está caindo") nem "despencar".
 Nomes em português de Portugal: Saara (nunca "Sára"), Amazónia, Himalaia, Antártida, Atlântico.
 VERDADE: nada inventado. Em histórias reais, só factos documentados; em cenários, só técnicas corretas e seguras.
 SEGURO PARA O YOUTUBE: nunca menciones suicídio, tentativas de suicídio ou automutilação (nem de passagem);
-nada de gore explícito nem de crueldade com animais descrita em pormenor.
+nada de gore, sangue, ossos partidos, amputações ou ferimentos descritos em pormenor (se o caso real os tem, escolhe OUTRO caso), nem de crueldade com animais.
 VISUAL: alterna os planos (geral → médio → grande plano → pormenor), câmara lenta e calma; "tremor" só no pânico ou
 impacto. O ambiente e o sfx de cada cena combinam com a fala (ex.: gelo a estalar quando o gelo cede).
 As imagens vêm de bancos de vídeos reais: "busca_video" são 3 buscas simples do que se VÊ (céu de tempestade,
