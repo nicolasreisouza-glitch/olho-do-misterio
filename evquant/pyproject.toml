@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evquant"
+version = "0.1.0"
+description = "Sistema quantitativo +EV/CLV para apostas desportivas (zero-cost data stack)"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "mypy>=1.10",
+    "ruff>=0.5",
+    "scipy-stubs",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+evquant = ["py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+xfail_strict = true
+filterwarnings = ["error"]
+
+[tool.mypy]
+# Sem python_version: os stubs do numpy >= 2.3 usam sintaxe 3.12 (`type X = ...`).
+# A compatibilidade de sintaxe 3.11 do nosso código é imposta pelo ruff (target-version).
+strict = true
+mypy_path = "src"
+files = ["src", "tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF", "NPY", "PT", "C4", "PERF"]
+# Docstrings e comentários em PT com notação matemática (π, Σ, ρ, −).
+ignore = ["RUF001", "RUF002", "RUF003"]
