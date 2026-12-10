@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesa de valor +EV</title>
+<meta name="claude:search" content="Calculadora de apostas de valor para futebol: retira a margem das odds de referência pelos métodos Shin e Power, calcula o valor esperado e a stake por Kelly fracionado com tetos por aposta, evento e jornada. Tem um registo de apostas com closing line value (CLV) e uma revisão semanal com ROI, Brier, log-loss e calibração. Parece um painel de trader, com uma régua de odds num painel verde-relvado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a money tool, exact and calm, like a sharp trader's desk
+   IDEA the odds board: a ruler of prices with the fair price chalked on it and your price as the pointer
+   PICTURE the live log-scale odds ruler in a pitch-green panel: fair odd, minimum value odd, your odd, value zone
+   COLOUR white ground, pitch green panels and header, black ink, signal yellow pointer, red for no value; night #0b100d
+   TYPE Barlow Condensed 700 for figures and title + Barlow for text
+   LAYOUT laptop: inputs 5/12 left, sticky result 7/12 right; phone: title, slim result bar, result panel, inputs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b100d);--ink:light-dark(#0d1210,#e9efeb);--mut:light-dark(#53605a,#9fafa6);--line:light-dark(#d5ddd8,#27342d);--soft:light-dark(#f1f5f2,#111a15);--pitch:light-dark(#0b6b3a,#0f4029);--deep:light-dark(#08522c,#0b301f);--sun:#ffd23f;--red:light-dark(#c62828,#ff7a70);--pos:light-dark(#0b6b3a,#63d69a);--focus:light-dark(#0b6b3a,#ffd23f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);text-wrap:balance}
+h3{font-size:22px;margin-bottom:10px}
+.hd{background:var(--pitch);color:#fff;padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.hd h1{font-size:clamp(28px,3.6vw,40px)}
+.tabs{display:flex;flex-wrap:wrap;gap:2px}
+.tabs a{color:#fff;text-decoration:none;font-weight:600;padding:8px 14px;min-height:44px;border-radius:8px;display:inline-flex;align-items:center;gap:6px}
+.tabs a:hover{background:rgba(255,255,255,.1)}
+.tabs a[aria-current=page]{background:rgba(255,255,255,.2)}
+.badge{background:var(--sun);color:#151515;border-radius:999px;padding:0 7px;font-size:13px;line-height:20px}
+.hr{margin-inline-start:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bank{line-height:1.15;text-align:right}
+.bank b{font:700 22px 'Barlow Condensed',sans-serif;white-space:nowrap}
+.bank small{display:block;font-size:13px;opacity:.85}
+.status{background:var(--soft);color:var(--mut);font-size:14px;padding:8px max(4vw,16px);border-bottom:1px solid var(--line)}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;width:100%}
+input[type=radio]{width:22px;height:22px;min-height:0;accent-color:var(--pitch);margin:0 auto;display:block}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:600;color:var(--mut)}
+label input,label select{margin-top:4px;font-weight:400}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--pitch)}
+button.primary{background:var(--pitch);border-color:var(--pitch);color:#fff}
+button.primary:disabled{opacity:.45;cursor:not-allowed}
+button.danger{color:var(--red)}
+.hd button{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;min-height:40px;padding:6px 12px}
+.seg button[aria-pressed=true]{background:var(--pitch);color:#fff}
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:18px}
+.inputs{display:grid;gap:14px}
+.outs{display:grid;grid-template-columns:44px minmax(0,1.3fr) minmax(0,1fr) minmax(0,.9fr);gap:8px;align-items:center}
+.outs .h{font-size:13px;color:var(--mut);font-weight:600}
+.outs output{font-size:14px;line-height:1.2;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.outs output b{display:block;font-size:16px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.note{font-size:14px;color:var(--mut);margin:0}
+.note.err{color:var(--red);font-weight:600}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.rcol{display:grid;gap:16px;align-content:start}
+.result{background:var(--pitch);color:#fff;border-radius:14px;padding:20px;display:grid;gap:14px}
+#openl{list-style:none;margin:0 0 8px;padding:0}
+#openl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--line)}
+#openl small{color:var(--mut);grid-column:1}
+#openl b{white-space:nowrap}
+.rtop{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.pill{background:var(--sun);color:#151515;font-weight:700;border-radius:999px;padding:4px 12px}
+.pill.no{background:rgba(255,255,255,.18);color:#fff}
+.pill.bad{background:#ff7a70;color:#1a0505}
+.rmeta{font-size:14px;opacity:.9}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lbl{font-size:14px;opacity:.85}
+.big{font:700 clamp(44px,6.4vw,76px)/1 'Barlow Condensed',sans-serif;white-space:nowrap;letter-spacing:-.02em}
+.sub{font-size:14px;opacity:.9}
+.chain{margin:0;font-size:14px;background:var(--deep);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere}
+.fig{position:relative;min-height:190px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.meters{display:grid;gap:10px}
+.meter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px}
+.meter span:last-of-type{white-space:nowrap}
+.trk{grid-column:1/-1;height:8px;background:rgba(255,255,255,.16);border-radius:4px;display:flex;overflow:hidden}
+.trk i{display:block;height:100%;transition:width .35s ease}
+.trk i:first-child{background:rgba(255,255,255,.7)}
+.trk i:last-child{background:var(--sun)}
+.slim{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:14px}
+.bar h2{margin-inline-end:auto}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pos{color:var(--pos);font-weight:600}
+.neg{color:var(--red);font-weight:600}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 6px;color:var(--mut);white-space:nowrap}
+.ract{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ract button{min-height:40px;padding:6px 10px}
+.closer td{background:var(--soft)}
+.cform{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;align-items:end}
+.empty{color:var(--mut);padding:24px 0}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.kpi{background:var(--soft);border-radius:10px;padding:12px}
+.kpi b{display:block;font:700 30px/1.1 'Barlow Condensed',sans-serif;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mut)}
+.kpi small{display:block;font-size:13px;color:var(--mut)}
+.rv{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;margin-bottom:18px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-bottom:6px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-inline-end:6px}
+.chart{min-height:260px}
+.chart svg text{fill:var(--mut);font-size:13px}
+#recs{margin:0;padding-inline-start:20px;display:grid;gap:8px}
+.settings{max-width:1240px;margin:16px auto 0;display:grid;gap:14px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px}
+.foot{font-size:13px;color:var(--mut);padding:0 max(4vw,16px) 28px}
+textarea{min-height:140px;font-size:13px;margin-top:10px}
+@media(max-width:900px){.rv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}.rcol{display:contents}.result{order:-1}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.slim{display:flex;position:sticky;top:0;z-index:5;justify-content:space-between;gap:10px;background:var(--deep);color:#fff;padding:8px 16px;font-weight:600}.hr{margin-inline-start:0}.bank{text-align:left}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.stack td:empty{display:none}.stack td.wide{display:block;text-align:left}.ract{justify-content:flex-start}.outs{grid-template-columns:36px minmax(0,1.2fr) minmax(0,1fr) minmax(0,.9fr)}.outs .h0{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.trk i{transition:none}}
+</style>
+</head>
+<body>
+<header class="hd">
+  <h1>Mesa de valor +EV</h1>
+  <nav class="tabs" aria-label="Secções">
+    <a href="#analisar" data-v="analisar">Analisar</a>
+    <a href="#registo" data-v="registo">Registo <span class="badge" id="npend" hidden></span></a>
+    <a href="#revisao" data-v="revisao">Revisão</a>
+  </nav>
+  <div class="hr">
+    <div class="bank"><b id="banknow">—</b><small>banca atual</small></div>
+    <button type="button" id="sbtn" aria-expanded="false" aria-controls="settings">Definições</button>
+    <claude-share></claude-share>
+  </div>
+</header>
+<div class="status" id="status">A ligar ao armazenamento…</div>
+<div class="slim" id="slim"><span id="slim-ev">EV —</span><span id="slim-st">Stake —</span></div>
+
+<div class="band" id="settings-band" hidden>
+  <form class="panel settings" id="settings" autocomplete="off">
+    <h3>Definições de risco</h3>
+    <div class="sgrid">
+      <label>Banca inicial (€)<input id="s-bankroll" inputmode="decimal"></label>
+      <label>Fração de Kelly α<input id="s-alpha" inputmode="decimal"></label>
+      <label>EV mínimo (%)<input id="s-min_ev" inputmode="decimal"></label>
+      <label>Teto por aposta (%)<input id="s-max_stake_pct" inputmode="decimal"></label>
+      <label>Teto por evento (%)<input id="s-max_event_pct" inputmode="decimal"></label>
+      <label>Teto por jornada (%)<input id="s-max_round_pct" inputmode="decimal"></label>
+      <label>ρ mesmo evento<input id="s-rho_event" inputmode="decimal"></label>
+      <label>ρ mesma jornada<input id="s-rho_round" inputmode="decimal"></label>
+      <label>ρ mesma direção<input id="s-rho_direction" inputmode="decimal"></label>
+    </div>
+    <p class="note">Por omissão: Quarter-Kelly (α 0,25), 2 % por aposta, 3 % por evento, 10 % por jornada, EV mínimo 2 %. A banca atual é a inicial mais o P&L das apostas fechadas.</p>
+    <p class="note err" id="s-err" hidden></p>
+    <div class="actions"><button type="submit" class="primary" id="s-save">Guardar</button><button type="button" id="s-cancel">Cancelar</button></div>
+  </form>
+</div>
+
+<main>
+<section class="band" id="v-analisar">
+  <div class="wrap calc">
+    <form class="panel inputs" id="calc" autocomplete="off">
+      <div class="seg" id="kind" role="group" aria-label="Tipo de mercado">
+        <button type="button" data-k="3" aria-pressed="true">1X2 · 3 vias</button>
+        <button type="button" data-k="2" aria-pressed="false">2 vias · O/U, AH, DNB</button>
+      </div>
+      <div class="outs" id="outs">
+        <span class="h h0">Apostar</span><span class="h">Resultado</span><span class="h">Odd sharp</span><span class="h" style="text-align:right">Justa</span>
+        <input type="radio" name="sel" id="sel0" value="0" aria-label="Apostar no resultado 1"><input id="lab0" aria-label="Nome do resultado 1"><input id="odd0" inputmode="decimal" aria-label="Odd sharp do resultado 1"><output id="fair0"></output>
+        <input type="radio" name="sel" id="sel1" value="1" aria-label="Apostar no resultado 2"><input id="lab1" aria-label="Nome do resultado 2"><input id="odd1" inputmode="decimal" aria-label="Odd sharp do resultado 2"><output id="fair1"></output>
+        <input type="radio" name="sel" id="sel2" value="2" aria-label="Apostar no resultado 3"><input id="lab2" aria-label="Nome do resultado 3"><input id="odd2" inputmode="decimal" aria-label="Odd sharp do resultado 3"><output id="fair2"></output>
+      </div>
+      <p class="note" id="dv-note"></p>
+      <div class="row2">
+        <label>Odd na tua casa<input id="oexec" inputmode="decimal"></label>
+        <label>Casa<input id="book" list="books"></label>
+      </div>
+      <label>A minha probabilidade (%, opcional)<input id="pown" inputmode="decimal" placeholder="vazio = probabilidade justa do mercado"></label>
+      <div class="row2">
+        <label>Evento<input id="event"></label>
+        <label>Data<input id="date" type="date"></label>
+      </div>
+      <div class="row2">
+        <label>Jornada<input id="round"></label>
+        <label>Exposição direcional<input id="direction" list="dirs" placeholder="nenhuma"></label>
+      </div>
+      <div class="actions"><button type="submit" class="primary" id="reg">Registar aposta</button><button type="button" id="reset">Limpar</button></div>
+      <p class="note" id="reg-note"></p>
+      <p class="note" id="sample-note">Valores de exemplo na primeira visita: substitui pelas odds de referência (ex.: Pinnacle) e pela odd da tua casa.</p>
+    </form>
+    <div class="rcol">
+    <div class="result" id="res" aria-live="polite">
+      <div class="rtop"><span class="pill" id="verdict">—</span><span class="rmeta" id="rmeta"></span></div>
+      <div class="figs">
+        <div><div class="lbl">Valor esperado</div><div class="big" id="ev">—</div><div class="sub" id="evsub"></div></div>
+        <div><div class="lbl">Stake sugerida</div><div class="big" id="stake">—</div><div class="sub" id="stsub"></div></div>
+      </div>
+      <p class="chain" id="chain"></p>
+      <div class="fig" id="ruler"><svg id="rsvg" role="img" aria-label="Régua de odds: odd justa, odd mínima com valor e a tua odd"></svg></div>
+      <div class="meters">
+        <div class="meter"><span id="m-ev-l">Evento</span><span id="m-ev-v">—</span><div class="trk"><i id="m-ev-a"></i><i id="m-ev-b"></i></div></div>
+        <div class="meter"><span id="m-rd-l">Jornada</span><span id="m-rd-v">—</span><div class="trk"><i id="m-rd-a"></i><i id="m-rd-b"></i></div></div>
+      </div>
+    </div>
+    <div class="panel"><h3>Em aberto</h3><ul id="openl"></ul><p class="note" id="opent"></p></div>
+    </div>
+  </div>
+  <datalist id="books"></datalist>
+  <datalist id="dirs"><option value="Over golos"><option value="Under golos"><option value="Favoritos em casa"><option value="Visitantes"><option value="Empates"></datalist>
+</section>
+
+<section class="band" id="v-registo" hidden>
+  <div class="wrap">
+    <div class="bar">
+      <h2>Registo de apostas</h2>
+      <div class="seg" id="filt" role="group" aria-label="Filtro">
+        <button type="button" data-f="pending" aria-pressed="true">Pendentes</button>
+        <button type="button" data-f="settled" aria-pressed="false">Fechadas</button>
+        <button type="button" data-f="all" aria-pressed="false">Todas</button>
+      </div>
+      <button type="button" id="csv">Copiar CSV</button>
+    </div>
+    <p class="note" id="ex-note" hidden><span id="ex-txt"></span> <button type="button" id="del-ex" class="danger">Apagar exemplos</button></p>
+    <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>Data</th><th>Evento e seleção</th><th class="n">Odd</th><th class="n">Stake</th><th class="n">EV</th><th class="n">CLV no-vig</th><th class="n">Resultado</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div>
+    <p class="empty" id="empty" hidden></p>
+    <p class="note">Fecho: odds sharp do mercado no apito inicial. O CLV no-vig é o EV da tua odd medido com a probabilidade justa de fecho; o CLV em odd compara com a odd sharp de fecho da seleção.</p>
+    <textarea id="csvbox" hidden readonly aria-label="CSV para copiar"></textarea>
+  </div>
+</section>
+
+<section class="band" id="v-revisao" hidden>
+  <div class="wrap">
+    <div class="bar">
+      <h2 id="rv-title">Revisão de CLV e calibração</h2>
+      <div class="seg" id="win" role="group" aria-label="Janela">
+        <button type="button" data-w="7" aria-pressed="false">7 dias</button>
+        <button type="button" data-w="30" aria-pressed="true">30 dias</button>
+        <button type="button" data-w="all" aria-pressed="false">Tudo</button>
+      </div>
+    </div>
+    <p class="note" id="rv-next"></p>
+    <div class="kpis" id="kpis"></div>
+    <div class="rv">
+      <div class="panel"><h3>P&amp;L real e P&amp;L esperado pelo CLV</h3><div class="legend" id="legend"></div><div class="fig chart" id="chart"><svg id="csvg" role="img" aria-label="P&L acumulado real e esperado"></svg></div></div>
+      <div class="panel"><h3>O que fazer</h3><ul id="recs"></ul></div>
+    </div>
+    <div class="panel"><h3>Calibração por faixa de odds</h3><div class="scroll"><table class="stack" id="cal"><thead><tr><th>Faixa</th><th class="n">Apostas</th><th class="n">p média</th><th class="n">Acerto</th><th class="n">Diferença</th><th class="n">CLV no-vig</th><th class="n">ROI</th></tr></thead><tbody id="calb"></tbody></table></div></div>
+  </div>
+</section>
+</main>
+<p class="foot">Ferramenta de decisão, não garante lucro: o edge mede-se pelo CLV em centenas de apostas. Aposta só o que podes perder e respeita os tetos.</p>
+
+<script src="quant.js"></script>
+<script>
+{
+const Q = window.Quant;
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const fmt = (d) => new Intl.NumberFormat('pt-PT', { minimumFractionDigits: d, maximumFractionDigits: d });
+const ok = (x) => typeof x === 'number' && Number.isFinite(x);
+const pct = (x, d = 1, sign = false) => (ok(x) ? (sign && x > 0 ? '+' : '') + fmt(d).format(x * 100) + ' %' : '—');
+const odd = (x) => (ok(x) ? fmt(2).format(x) : '—');
+const eur = (x, sign = false) => (ok(x) ? (sign && x > 0 ? '+' : '') + new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR' }).format(x) : '—');
+const num = (s) => { const t = String(s ?? '').trim().replace(',', '.'); return t === '' ? NaN : Number(t); };
+const cls = (x) => (ok(x) ? (x > 0 ? 'pos' : x < 0 ? 'neg' : '') : '');
+const p2 = (n) => String(n).padStart(2, '0');
+const dayStr = (d) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+const parseDay = (s) => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); };
+const isoWeek = (s) => {
+  const t = parseDay(s); t.setDate(t.getDate() - ((t.getDay() + 6) % 7) + 3);
+  const j4 = new Date(t.getFullYear(), 0, 4); j4.setDate(j4.getDate() - ((j4.getDay() + 6) % 7) + 3);
+  return `${t.getFullYear()}-S${p2(1 + Math.round((t - j4) / 604800000))}`;
+};
+const DEF_LABELS = { 3: ['Casa', 'Empate', 'Fora'], 2: ['Over 2,5', 'Under 2,5'] };
+const RES_TXT = { win: 'Ganha', loss: 'Perdida', void: 'Anulada', half_win: 'Meia ganha', half_loss: 'Meia perdida' };
+const ADJ_TXT = { correlation_reduced: 'reduzida por correlação', capped_bet: 'teto por aposta', capped_event: 'teto do evento', capped_round: 'teto da jornada', no_edge: 'sem edge' };
+const CFG_KEYS = ['bankroll', 'alpha', 'min_ev', 'max_stake_pct', 'max_event_pct', 'max_round_pct', 'rho_event', 'rho_round', 'rho_direction'];
+const PCT_KEYS = new Set(['min_ev', 'max_stake_pct', 'max_event_pct', 'max_round_pct']);
+const LS = 'mesa-valor:calc:v1';
+
+const S = {
+  cfg: { ...Q.DEFAULT_CONFIG, bankroll: 1000, min_ev: 0.02 },
+  bets: [], db: null, loaded: false, note: 'A ligar ao armazenamento…',
+  view: 'analisar', filter: 'pending', win: '30', editing: null, busy: false, last: null, series: [],
+  calc: { kind: 3, labels: [...DEF_LABELS[3]], odds: ['2,10', '3,40', '3,60'], sel: 0, oexec: '2,25', book: '', pown: '', event: 'Sporting – Braga', date: dayStr(new Date()), round: '', roundAuto: true, direction: '' },
+};
+
+/* ------------------------------------------------------------ derivados */
+const settledPnl = () => S.bets.reduce((s, b) => s + (b.status === 'settled' && ok(b.pnl_eur) ? b.pnl_eur : 0), 0);
+const bankNow = () => S.cfg.bankroll + settledPnl();
+const evKey = (event, date) => `${String(event).trim().toLowerCase().replace(/\s+/g, ' ')}|${date}`;
+const openBets = () => {
+  const bank = bankNow();
+  return S.bets.filter((b) => b.status !== 'settled').map((b) => ({ event_id: b.event_id, round: b.round, direction: b.direction || '', stake_pct: bank > 0 ? (b.stake_eur || 0) / bank : 0 }));
+};
+
+function compute() {
+  const c = S.calc, n = c.kind;
+  const odds = c.odds.slice(0, n).map(num);
+  const out = { n, odds, err: '', dv: null, p: NaN, fair: [], res: null };
+  const filled = odds.every(ok);
+  if (filled) {
+    try { out.dv = Q.devig(odds); } catch (e) { out.err = e.message; }
+  } else if (odds.some(ok)) out.err = 'Preenche a odd sharp de todos os resultados.';
+  const pown = num(c.pown);
+  if (ok(pown)) {
+    if (pown > 0 && pown < 100) out.p = pown / 100; else out.err = 'A tua probabilidade tem de estar entre 0 e 100 %.';
+  } else if (out.dv) out.p = out.dv.probabilities[c.sel];
+  out.src = ok(pown) ? 'manual' : 'sharp';
+  out.oexec = num(c.oexec);
+  if (ok(out.p) && ok(out.oexec)) {
+    if (out.oexec <= 1) out.err = 'A odd da tua casa tem de ser maior que 1,00.';
+    else {
+      try {
+        out.res = Q.sizeNewBet({ p: out.p, odds: out.oexec, event_id: evKey(c.event, c.date), round: c.round, direction: c.direction.trim() }, openBets(), S.cfg);
+      } catch (e) { out.err = e.message; }
+    }
+  }
+  if (out.res && out.res.ev < S.cfg.min_ev) out.final = 0; else out.final = out.res ? out.res.stakePct : 0;
+  return out;
+}
+
+/* ------------------------------------------------------------ análise */
+function readCalc() {
+  const c = S.calc;
+  for (let i = 0; i < 3; i++) { c.labels[i] = $('#lab' + i).value; c.odds[i] = $('#odd' + i).value; }
+  c.sel = Number(document.querySelector('input[name=sel]:checked')?.value ?? 0);
+  for (const k of ['oexec', 'book', 'pown', 'event', 'date', 'direction']) c[k] = $('#' + k).value;
+  const r = $('#round').value;
+  if (r !== c.round) c.roundAuto = false;
+  c.round = r;
+  if (c.roundAuto || !c.round) { c.round = c.date ? isoWeek(c.date) : ''; c.roundAuto = true; $('#round').value = c.round; }
+  try { localStorage.setItem(LS, JSON.stringify(c)); } catch (e) { /* sem armazenamento local */ }
+}
+
+function writeCalc() {
+  const c = S.calc;
+  for (let i = 0; i < 3; i++) { $('#lab' + i).value = c.labels[i] ?? ''; $('#odd' + i).value = c.odds[i] ?? ''; }
+  if (c.sel >= c.kind) c.sel = 0;
+  $('#sel' + c.sel).checked = true;
+  for (const k of ['oexec', 'book', 'pown', 'event', 'date', 'direction']) $('#' + k).value = c[k] ?? '';
+  if (!c.round && c.date) c.round = isoWeek(c.date);
+  $('#round').value = c.round;
+  for (const el of ['sel2', 'lab2', 'odd2', 'fair2']) $('#' + el).hidden = c.kind === 2;
+  for (const b of document.querySelectorAll('#kind button')) b.setAttribute('aria-pressed', String(Number(b.dataset.k) === c.kind));
+}
+
+function renderCalc() {
+  const o = compute(); S.last = o;
+  for (let i = 0; i < 3; i++) {
+    const f = $('#fair' + i);
+    f.innerHTML = o.dv && i < o.n ? `<b>${pct(o.dv.probabilities[i], 1)}</b>${odd(1 / o.dv.probabilities[i])}` : '';
+  }
+  const dv = o.dv;
+  const mName = dv ? { shin: 'Shin', power: 'Power', multiplicative: 'multiplicativo' }[dv.methodUsed] : '';
+  const par = dv && dv.parameter !== null ? (dv.methodUsed === 'shin' ? ` · z ${fmt(4).format(dv.parameter)}` : ` · k ${fmt(4).format(dv.parameter)}`) : '';
+  const fl = dv && dv.flags.length ? ' · ' + dv.flags.map((f) => ({ non_positive_margin: 'sem margem positiva', devig_solver_failed: 'solver falhou', devig_fallback_multiplicative: 'fallback multiplicativo' })[f]).join(', ') : '';
+  $('#dv-note').textContent = o.err || (dv ? `Margem ${pct(dv.overround, 2)} · método ${mName}${par}${fl}` : 'Introduz as odds sharp de referência para retirar a margem.');
+  $('#dv-note').className = 'note' + (o.err ? ' err' : '');
+  $('#rmeta').textContent = ok(o.p) ? `p ${o.src === 'manual' ? 'tua' : 'justa'} ${pct(o.p, 1)} · odd justa ${odd(1 / o.p)}` : '';
+
+  const r = o.res, v = $('#verdict');
+  let vt = 'À espera de dados', vc = 'pill no';
+  if (o.err) { vt = 'Dados inválidos'; vc = 'pill bad'; }
+  else if (r && r.ev <= 0) { vt = 'Sem valor'; vc = 'pill no'; }
+  else if (r && r.ev < S.cfg.min_ev) { vt = `Valor abaixo do mínimo (${pct(S.cfg.min_ev, 1)})`; vc = 'pill no'; }
+  else if (r && o.final <= 0) { vt = 'Sem espaço nos tetos'; vc = 'pill no'; }
+  else if (r) { vt = 'Aposta com valor'; vc = 'pill'; }
+  v.textContent = vt; v.className = vc;
+  const bank = bankNow();
+  $('#ev').textContent = r ? pct(r.ev, 1, true) : '—';
+  $('#evsub').textContent = r ? `por cada 1 € apostado · odd mínima com valor ${odd((1 + S.cfg.min_ev) / o.p)}` : '';
+  $('#stake').textContent = r ? eur(o.final * bank) : '—';
+  $('#stsub').textContent = r ? `${pct(o.final, 2)} da banca de ${eur(bank)}` : '';
+  $('#chain').textContent = r
+    ? `Kelly f* ${pct(r.kellyFull, 2)} × α ${fmt(2).format(S.cfg.alpha)} × correlação ${fmt(3).format(r.corr)} = ${pct(r.kellyFrac * r.corr, 2)}` +
+      (r.adjustments.filter((a) => a !== 'correlation_reduced').length ? ` → ${r.adjustments.filter((a) => a !== 'correlation_reduced').map((a) => ADJ_TXT[a]).join(', ')}` : '') +
+      (r.ev > 0 && r.ev < S.cfg.min_ev ? ' → abaixo do EV mínimo, stake 0' : '') + ` → ${pct(o.final, 2)}`
+    : 'A cadeia de Kelly aparece quando houver probabilidade e odd da tua casa.';
+  $('#slim-ev').textContent = 'EV ' + (r ? pct(r.ev, 1, true) : '—');
+  $('#slim-st').textContent = 'Stake ' + (r ? eur(o.final * bank) : '—');
+
+  const ue = r ? r.usedEvent : 0, ur = r ? r.usedRound : 0;
+  meter('ev', 'Evento', ue, o.final, S.cfg.max_event_pct);
+  meter('rd', `Jornada ${S.calc.round}`, ur, o.final, S.cfg.max_round_pct);
+  drawRuler();
+
+  const can = S.db && S.loaded && r && o.final > 0 && !o.err && S.calc.event.trim() && S.calc.date;
+  $('#reg').disabled = !can || S.busy;
+  if (!S.db) $('#reg-note').textContent = 'Sem armazenamento nesta vista: o registo está desligado.';
+  else if (r && !S.calc.event.trim()) $('#reg-note').textContent = 'Indica o evento para registar.';
+  else if ($('#reg-note').dataset.keep !== '1') $('#reg-note').textContent = '';
+}
+
+function meter(id, label, used, add, cap) {
+  $(`#m-${id}-l`).textContent = label;
+  $(`#m-${id}-v`).textContent = `${pct(used + add, 2)} de ${pct(cap, 0)}`;
+  $(`#m-${id}-a`).style.width = Math.min(100, (used / cap) * 100) + '%';
+  $(`#m-${id}-b`).style.width = Math.max(0, Math.min(100 - (used / cap) * 100, (add / cap) * 100)) + '%';
+}
+
+const TICKS = [1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.2, 2.4, 2.6, 2.8, 3, 3.25, 3.5, 3.75, 4, 4.5, 5, 5.5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30, 40, 50, 75, 100];
+function drawRuler() {
+  const s = $('#rsvg'), W = s.clientWidth, H = s.clientHeight, o = S.last;
+  if (!W || !H) return;
+  if (!o || !ok(o.p)) { s.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="#fff" opacity=".8" font-size="15">A régua aparece com a probabilidade do resultado.</text>`; return; }
+  const fair = 1 / o.p, minO = (1 + S.cfg.min_ev) / o.p, ex = ok(o.oexec) && o.oexec > 1 ? o.oexec : null;
+  const vals = [fair, minO, ...(ex ? [ex] : [])];
+  const lo = Math.max(1.01, Math.min(...vals) / 1.2), hi = Math.max(...vals) * 1.2;
+  const L = 16, R = W - 16, y = Math.round(H * 0.56);
+  const x = (v) => L + ((Math.log(v) - Math.log(lo)) / (Math.log(hi) - Math.log(lo))) * (R - L);
+  const gap = W < 520 ? 64 : 52, xf = x(fair), xm = x(minO);
+  let lastX = -1e9, ticks = '';
+  for (const t of TICKS) {
+    if (t < lo || t > hi) continue;
+    const tx = x(t); if (tx - lastX < gap || Math.abs(tx - xf) < 26 || Math.abs(tx - xm) < 26) continue; lastX = tx;
+    ticks += `<line x1="${tx}" x2="${tx}" y1="${y}" y2="${y + 7}" stroke="#fff" stroke-opacity=".6"/><text x="${tx}" y="${y + 22}" text-anchor="middle" fill="#fff" fill-opacity=".75" font-size="13">${odd(t)}</text>`;
+  }
+  let g = `<rect x="${xm}" y="${y - 30}" width="${Math.max(0, R - xm)}" height="30" fill="#fff" fill-opacity=".12"/>`;
+  g += `<text x="${R - 4}" y="${y - 36}" text-anchor="end" fill="#fff" fill-opacity=".8" font-size="13">zona de valor</text>`;
+  g += `<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="#fff" stroke-width="2"/>` + ticks;
+  g += `<line x1="${xf}" x2="${xf}" y1="${y - 30}" y2="${y + 34}" stroke="#fff" stroke-width="2"/><text x="${xf - 6}" y="${y + 50}" text-anchor="end" fill="#fff" font-size="14" font-weight="600">justa ${odd(fair)}</text>`;
+  g += `<line x1="${xm}" x2="${xm}" y1="${y - 30}" y2="${y + 34}" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/><text x="${xm + 6}" y="${y + 50}" fill="#fff" font-size="14" font-weight="600">mínima ${odd(minO)}</text>`;
+  if (ex) {
+    const xe = x(ex), col = ex >= minO ? '#ffd23f' : '#ff7a70', lx = Math.min(Math.max(xe, L + 70), R - 70);
+    g += `<line x1="${xe}" x2="${xe}" y1="${y - 46}" y2="${y}" stroke="${col}" stroke-width="4"/><path d="M${xe - 9},${y - 58} L${xe + 9},${y - 58} L${xe},${y - 44} Z" fill="${col}"/>`;
+    g += `<text x="${lx}" y="${y - 66}" text-anchor="middle" fill="${col}" font-size="18" font-weight="700" font-family="Barlow Condensed, sans-serif">a tua odd ${odd(ex)}</text>`;
+  }
+  s.innerHTML = g;
+}
+const rulerObs = new ResizeObserver(drawRuler);
+rulerObs.observe($('#rsvg'));
+
+async function register(ev) {
+  ev.preventDefault();
+  const o = S.last, c = S.calc;
+  if (!S.db || !o || !o.res || o.final <= 0 || S.busy) return;
+  const bank = bankNow();
+  const doc = {
+    v: 1, example: false, created_at: new Date().toISOString(), date: c.date, event: c.event.trim(), event_id: evKey(c.event, c.date),
+    round: c.round, direction: c.direction.trim(), kind: c.kind, labels: c.labels.slice(0, c.kind), sel: c.sel,
+    sharp_odds: o.dv ? o.odds : null, method: o.dv ? o.dv.methodUsed : null, param: o.dv ? o.dv.parameter : null,
+    p_fair: o.dv ? [...o.dv.probabilities] : null, p_model: o.p, p_source: o.src, odds_exec: o.oexec, book: c.book.trim(),
+    ev: o.res.ev, kelly_full: o.res.kellyFull, kelly_frac: o.res.kellyFrac, corr: o.res.corr, stake_pct: o.final,
+    stake_eur: Math.round(o.final * bank * 100) / 100, bankroll_at_bet: bank, adjustments: o.res.adjustments,
+    flags: o.dv ? [...o.dv.flags] : [], status: 'pending', result: null, close_odds: null, p_close: null,
+    clv_odds: null, clv_novig: null, pnl_eur: null, settled_at: null,
+  };
+  S.busy = true; renderCalc();
+  const note = $('#reg-note');
+  try {
+    await S.db.collection('bets').add(doc);
+    note.dataset.keep = '1'; note.textContent = `Registada: ${doc.labels[doc.sel]} @ ${odd(doc.odds_exec)}, ${eur(doc.stake_eur)}.`;
+    setTimeout(() => { note.dataset.keep = ''; }, 6000);
+  } catch (e) {
+    note.dataset.keep = '1'; note.textContent = e && e.code === 'quota_exceeded' ? 'Armazenamento cheio: apaga apostas antigas ou exemplos.' : 'Não foi possível guardar. Tenta de novo.';
+  }
+  S.busy = false; renderCalc();
+}
+
+function renderOpen() {
+  const open = S.bets.filter((b) => b.status !== 'settled').sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  const shown = open.slice(0, 6), total = open.reduce((s, b) => s + (b.stake_eur || 0), 0), bank = bankNow();
+  $('#openl').innerHTML = shown.map((b) => `<li><span>${esc(b.event)}</span><b>${eur(b.stake_eur)}</b><small>${esc(parseDay(b.date).toLocaleDateString('pt-PT', { day: 'numeric', month: 'short' }))} · ${esc((b.labels || [])[b.sel] ?? '')} @ ${odd(b.odds_exec)}</small></li>`).join('');
+  $('#opent').textContent = !S.loaded ? 'A carregar…' : open.length
+    ? `Exposição aberta ${eur(total)} (${pct(bank > 0 ? total / bank : NaN, 1)} da banca)` + (open.length > shown.length ? ` · mais ${open.length - shown.length} no Registo` : '')
+    : 'Sem apostas em aberto.';
+}
+
+/* ------------------------------------------------------------ registo */
+function rowsFor(filter) {
+  const rows = S.bets.filter((b) => filter === 'all' || (filter === 'settled' ? b.status === 'settled' : b.status !== 'settled'));
+  return rows.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.created_at || '').localeCompare(a.created_at || ''));
+}
+
+function renderTable() {
+  if (S.editing) return;
+  const rows = rowsFor(S.filter);
+  const H = ['Data', 'Evento e seleção', 'Odd', 'Stake', 'EV', 'CLV no-vig', 'Resultado', ''];
+  $('#tbody').innerHTML = rows.map((b) => {
+    const sel = (b.labels || [])[b.sel] ?? '';
+    const resTxt = b.status === 'settled' ? `<span class="${cls(b.pnl_eur)}">${eur(b.pnl_eur, true)}</span><br><small>${esc(RES_TXT[b.result] || '')}</small>` : '<span class="tag">pendente</span>';
+    const acts = b.status === 'settled'
+      ? `<button type="button" data-a="reopen" data-id="${esc(b.id)}">Reabrir</button><button type="button" class="danger" data-a="del" data-id="${esc(b.id)}">Apagar</button>`
+      : `<button type="button" data-a="close" data-id="${esc(b.id)}">Fechar</button><button type="button" class="danger" data-a="del" data-id="${esc(b.id)}">Apagar</button>`;
+    return `<tr><td data-l="${H[0]}" class="n">${esc(b.date || '')}</td><td data-l="${H[1]}"><b>${esc(b.event)}</b>${b.example ? ' <span class="tag">exemplo</span>' : ''}<br>${esc(sel)}${b.book ? ' · ' + esc(b.book) : ''}</td>` +
+      `<td data-l="${H[2]}" class="n">${odd(b.odds_exec)}</td><td data-l="${H[3]}" class="n">${eur(b.stake_eur)}</td><td data-l="${H[4]}" class="n">${pct(b.ev, 1, true)}</td>` +
+      `<td data-l="${H[5]}" class="n ${cls(b.clv_novig)}">${pct(b.clv_novig, 1, true)}</td><td data-l="${H[6]}" class="n">${resTxt}</td><td data-l="" class="wide"><div class="ract">${acts}</div></td></tr>`;
+  }).join('');
+  const empty = $('#empty');
+  empty.hidden = rows.length > 0;
+  empty.textContent = !S.loaded ? 'A carregar apostas…' : S.filter === 'pending' ? 'Sem apostas pendentes. Regista uma no separador Analisar.' : 'Ainda não há apostas fechadas.';
+  const nEx = S.bets.filter((b) => b.example).length;
+  $('#ex-note').hidden = nEx === 0;
+  $('#ex-txt').textContent = `O registo inclui ${nEx} apostas de exemplo, que entram na revisão até as apagares.`;
+  const np = S.bets.filter((b) => b.status !== 'settled').length;
+  $('#npend').hidden = np === 0; $('#npend').textContent = String(np);
+}
+
+function openCloser(id, btn) {
+  const b = S.bets.find((x) => x.id === id); if (!b) return;
+  closeCloser();
+  S.editing = id;
+  const tr = btn.closest('tr'), row = document.createElement('tr');
+  row.className = 'closer';
+  const labels = b.labels || [];
+  const pre = b.close_odds || b.sharp_odds || [];
+  row.innerHTML = `<td colspan="8" data-l="" class="wide"><form class="cform" id="cf">` +
+    labels.map((l, i) => `<label>Fecho ${esc(l)}<input id="cf-o${i}" inputmode="decimal" value="${esc(ok(pre[i]) ? fmt(2).format(pre[i]) : '')}"></label>`).join('') +
+    `<label>Resultado<select id="cf-r"><option value="">Por decidir</option>${Object.entries(RES_TXT).map(([k, t]) => `<option value="${k}"${b.result === k ? ' selected' : ''}>${t}</option>`).join('')}</select></label>` +
+    `<div class="actions"><button type="submit" class="primary">Guardar</button><button type="button" id="cf-x">Cancelar</button></div><p class="note" id="cf-n" style="grid-column:1/-1"></p></form></td>`;
+  tr.after(row);
+  $('#cf').addEventListener('submit', (e) => saveClose(e, b));
+  $('#cf-x').addEventListener('click', () => { closeCloser(); renderTable(); });
+  $('#cf-o0')?.focus();
+}
+
+function closeCloser() { document.querySelector('tr.closer')?.remove(); S.editing = null; }
+
+async function saveClose(e, b) {
+  e.preventDefault();
+  const n = (b.labels || []).length, noteEl = $('#cf-n');
+  const raw = Array.from({ length: n }, (_, i) => num($('#cf-o' + i).value));
+  const res = $('#cf-r').value;
+  const patch = {};
+  if (raw.some(ok)) {
+    try {
+      const c = Q.clv(b.odds_exec, raw, b.sel);
+      Object.assign(patch, { close_odds: raw, p_close: c.pClose, clv_odds: c.clvOdds, clv_novig: c.clvNoVig });
+    } catch (err) { noteEl.textContent = err.message; noteEl.className = 'note err'; return; }
+  }
+  if (res) Object.assign(patch, { result: res, status: 'settled', pnl_eur: Math.round(Q.settle(b.stake_eur, b.odds_exec, res) * 100) / 100, settled_at: new Date().toISOString() });
+  if (!Object.keys(patch).length) { noteEl.textContent = 'Indica as odds de fecho, o resultado, ou ambos.'; return; }
+  noteEl.textContent = 'A guardar…';
+  try { await S.db.doc('bets/' + b.id).update(patch); closeCloser(); renderAll(); }
+  catch (err) { noteEl.textContent = 'Não foi possível guardar. Tenta de novo.'; noteEl.className = 'note err'; }
+}
+
+const armed = new Map();
+async function tableAction(e) {
+  const btn = e.target.closest('button[data-a]'); if (!btn || !S.db) return;
+  const id = btn.dataset.id, a = btn.dataset.a;
+  if (a === 'close') return openCloser(id, btn);
+  if (a === 'reopen') { btn.disabled = true; try { await S.db.doc('bets/' + id).update({ status: 'pending', result: null, pnl_eur: null, settled_at: null }); } catch (err) { btn.disabled = false; } return; }
+  if (a === 'del') {
+    if (!armed.has(id)) { armed.set(id, setTimeout(() => { armed.delete(id); btn.textContent = 'Apagar'; }, 4000)); btn.textContent = 'Confirmar'; return; }
+    clearTimeout(armed.get(id)); armed.delete(id); btn.disabled = true;
+    try { await S.db.doc('bets/' + id).delete(); } catch (err) { btn.disabled = false; }
+  }
+}
+
+async function deleteExamples(e) {
+  const btn = e.currentTarget;
+  if (btn.dataset.armed !== '1') { btn.dataset.armed = '1'; btn.textContent = 'Confirmar: apagar exemplos'; setTimeout(() => { btn.dataset.armed = ''; btn.textContent = 'Apagar exemplos'; }, 4000); return; }
+  btn.disabled = true;
+  for (const b of S.bets.filter((x) => x.example)) { try { await S.db.doc('bets/' + b.id).delete(); } catch (err) { break; } }
+  btn.disabled = false; btn.dataset.armed = ''; btn.textContent = 'Apagar exemplos';
+}
+
+async function copyCsv() {
+  const cols = ['date', 'event', 'round', 'selection', 'book', 'odds_exec', 'p_model', 'ev', 'stake_eur', 'close_odds_sel', 'p_close', 'clv_odds', 'clv_novig', 'result', 'pnl_eur', 'example'];
+  const q = (v) => { const s = v == null ? '' : String(v); return /[",;\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const lines = [cols.join(',')].concat(rowsFor('all').map((b) => [b.date, b.event, b.round, (b.labels || [])[b.sel], b.book, b.odds_exec, b.p_model, b.ev, b.stake_eur, (b.close_odds || [])[b.sel], b.p_close, b.clv_odds, b.clv_novig, b.result, b.pnl_eur, b.example].map(q).join(',')));
+  const text = lines.join('\n'), btn = $('#csv');
+  try { await navigator.clipboard.writeText(text); btn.textContent = 'CSV copiado'; }
+  catch (err) { const box = $('#csvbox'); box.hidden = false; box.value = text; box.select(); btn.textContent = 'Copia o texto abaixo'; }
+  setTimeout(() => { btn.textContent = 'Copiar CSV'; }, 3000);
+}
+
+/* ------------------------------------------------------------ revisão */
+function nextReview(now) {
+  const d = new Date(now); d.setHours(18, 0, 0, 0);
+  d.setDate(d.getDate() + ((7 - d.getDay()) % 7));
+  if (d <= now) d.setDate(d.getDate() + 7);
+  return d;
+}
+
+function inWindow(b) {
+  if (S.win === 'all') return true;
+  const cut = new Date(); cut.setDate(cut.getDate() - (Number(S.win) - 1));
+  return (b.date || '') >= dayStr(cut);
+}
+
+function renderReview() {
+  const now = new Date(), nr = nextReview(now), hrs = Math.round((nr - now) / 3600000);
+  $('#rv-next').textContent = `Próxima revisão: ${nr.toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long' })}, 18:00 (faltam ${Math.floor(hrs / 24)} d ${hrs % 24} h).`;
+  const bets = S.bets.filter(inWindow);
+  const settled = bets.filter((b) => b.status === 'settled').sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.created_at || '').localeCompare(b.created_at || ''));
+  const withClv = bets.filter((b) => ok(b.clv_novig));
+  const staked = settled.reduce((s, b) => s + (b.stake_eur || 0), 0);
+  const pnl = settled.reduce((s, b) => s + (b.pnl_eur || 0), 0);
+  const roi = staked > 0 ? pnl / staked : NaN;
+  const byWeek = new Map();
+  for (const b of withClv) { const k = isoWeek(b.date); if (!byWeek.has(k)) byWeek.set(k, []); byWeek.get(k).push(b.clv_novig); }
+  const bb = Q.blockBootstrapMean([...byWeek.values()]);
+  const clvOddsMean = withClv.length ? withClv.reduce((s, b) => s + (ok(b.clv_odds) ? b.clv_odds : 0), 0) / withClv.length : NaN;
+  const beat = withClv.length ? withClv.filter((b) => b.clv_novig > 0).length / withClv.length : NaN;
+  const bin = settled.filter((b) => b.result === 'win' || b.result === 'loss');
+  const ps = bin.map((b) => b.p_model), ys = bin.map((b) => (b.result === 'win' ? 1 : 0));
+  const br = Q.brier(ps, ys), ll = Q.logLoss(ps, ys), ec = Q.ece(ps, ys);
+  const expPnl = settled.reduce((s, b) => s + (b.stake_eur || 0) * (ok(b.clv_novig) ? b.clv_novig : b.ev || 0), 0);
+
+  $('#rv-title').textContent = !withClv.length
+    ? (S.loaded ? 'Ainda sem odds de fecho registadas nesta janela' : 'A carregar a revisão…')
+    : `CLV no-vig médio ${pct(bb.mean, 1, true)} em ${withClv.length} apostas: ${bb.mean > 0 ? 'estás a bater o fecho' : 'não estás a bater o fecho'}`;
+  const ci = bb && bb.lo !== null ? `IC 95 % ${pct(bb.lo, 1, true)} a ${pct(bb.hi, 1, true)}` : bb ? 'IC precisa de 2+ semanas' : '';
+  const K = [
+    ['Apostas fechadas', String(settled.length), `${bets.length - settled.length} pendentes`],
+    ['Volume', eur(staked), ''],
+    ['P&L', eur(pnl, true), `esperado pelo CLV ${eur(expPnl, true)}`, cls(pnl)],
+    ['ROI', pct(roi, 1, true), '', cls(roi)],
+    ['CLV no-vig', bb ? pct(bb.mean, 2, true) : '—', ci, bb ? cls(bb.mean) : ''],
+    ['CLV em odd', pct(clvOddsMean, 2, true), 'vs odd sharp de fecho', cls(clvOddsMean)],
+    ['Bate o fecho', pct(beat, 0), `${withClv.length} com fecho`],
+    ['Brier', ok(br) ? fmt(3).format(br) : '—', `${bin.length} ganhas/perdidas`],
+    ['Log-loss', ok(ll) ? fmt(3).format(ll) : '—', ''],
+    ['ECE', ok(ec) ? pct(ec, 1) : '—', 'erro de calibração'],
+  ];
+  $('#kpis').innerHTML = K.map(([l, v, s, c]) => `<div class="kpi"><span>${l}</span><b class="${c || ''}">${v}</b><small>${esc(s)}</small></div>`).join('');
+
+  const bands = [[1, 1.8, '< 1,80'], [1.8, 2.5, '1,80–2,49'], [2.5, 4, '2,50–3,99'], [4, Infinity, '≥ 4,00']];
+  $('#calb').innerHTML = bands.map(([a, z, name]) => {
+    const g = settled.filter((b) => b.odds_exec >= a && b.odds_exec < z), gb = g.filter((b) => b.result === 'win' || b.result === 'loss');
+    const pm = gb.length ? gb.reduce((s, b) => s + b.p_model, 0) / gb.length : NaN;
+    const hit = gb.length ? gb.filter((b) => b.result === 'win').length / gb.length : NaN;
+    const gc = g.filter((b) => ok(b.clv_novig)), st = g.reduce((s, b) => s + b.stake_eur, 0);
+    const cm = gc.length ? gc.reduce((s, b) => s + b.clv_novig, 0) / gc.length : NaN;
+    const r = st > 0 ? g.reduce((s, b) => s + b.pnl_eur, 0) / st : NaN;
+    return `<tr><td data-l="Faixa">${name}</td><td data-l="Apostas" class="n">${g.length}</td><td data-l="p média" class="n">${pct(pm, 1)}</td><td data-l="Acerto" class="n">${pct(hit, 1)}</td><td data-l="Diferença" class="n">${ok(pm) && ok(hit) ? (hit > pm ? '+' : '') + fmt(1).format((hit - pm) * 100) + ' p.p.' : '—'}</td><td data-l="CLV no-vig" class="n ${cls(cm)}">${pct(cm, 1, true)}</td><td data-l="ROI" class="n ${cls(r)}">${pct(r, 1, true)}</td></tr>`;
+  }).join('');
+
+  const recs = [];
+  const n = withClv.length;
+  if (!n) recs.push('Regista as odds sharp de fecho de cada aposta (no Registo, botão Fechar): sem fecho não há CLV, e o CLV é o único sinal fiável de edge com poucas apostas.');
+  if (n && n < 50) recs.push(`Amostra curta (${n} apostas com fecho): o ROI é sobretudo variância. Julga o processo pelo CLV e não mexas em α por causa do P&L.`);
+  if (bb && bb.lo !== null && bb.lo > 0) recs.push('O IC 95 % do CLV está acima de zero: o processo bate o fecho de forma consistente. Mantém α e os tetos.');
+  if (bb && n >= 30 && bb.mean < 0) recs.push(`CLV médio negativo (${pct(bb.mean, 1, true)}): estás a apostar em linhas que o mercado corrige contra ti. Sobe o EV mínimo para ${pct(S.cfg.min_ev + 0.02, 0)} ou reduz α para 0,15 até o CLV voltar a ser positivo.`);
+  if (ok(ec) && bin.length >= 50 && ec > 0.05) recs.push(`Calibração fraca (ECE ${pct(ec, 1)}): as tuas probabilidades afastam-se do acerto real. Revê as probabilidades manuais e usa mais a justa do mercado.`);
+  const recent = withClv.filter((b) => (b.date || '') >= dayStr(new Date(Date.now() - 13 * 86400000))), older = withClv.filter((b) => !recent.includes(b));
+  if (recent.length >= 10 && older.length >= 10) {
+    const mr = recent.reduce((s, b) => s + b.clv_novig, 0) / recent.length, mo = older.reduce((s, b) => s + b.clv_novig, 0) / older.length;
+    if (mr < mo - 0.02) recs.push(`Degradação: o CLV caiu de ${pct(mo, 1, true)} para ${pct(mr, 1, true)} nas últimas 2 semanas. Verifica se as casas limitaram as tuas odds ou se as referências mudaram.`);
+  }
+  if (settled.length >= 20 && pnl < expPnl - 0.05 * staked) recs.push(`P&L ${eur(expPnl - pnl)} abaixo do esperado pelo CLV: com CLV positivo isto é variância normal; não aumentes stakes para recuperar.`);
+  const manual = withClv.filter((b) => b.p_source === 'manual');
+  if (manual.length >= 15) { const mm = manual.reduce((s, b) => s + b.clv_novig, 0) / manual.length; if (mm < 0) recs.push(`As apostas com probabilidade manual têm CLV ${pct(mm, 1, true)}: o teu ajuste está a piorar a do mercado.`); }
+  if (!recs.length) recs.push('Sem alertas nesta janela. Continua a registar o fecho de todas as apostas.');
+  $('#recs').innerHTML = recs.map((r) => `<li>${esc(r)}</li>`).join('');
+
+  const pts = []; let cp = 0, ce = 0;
+  for (const b of settled) { cp += b.pnl_eur || 0; ce += (b.stake_eur || 0) * (ok(b.clv_novig) ? b.clv_novig : b.ev || 0); pts.push([cp, ce]); }
+  S.series = pts;
+  $('#legend').innerHTML = pts.length ? `<span><i style="background:var(--pos)"></i>Real ${eur(cp, true)}</span><span><i style="background:#d4a300"></i>Esperado pelo CLV ${eur(ce, true)}</span>` : '';
+  drawChart();
+}
+
+function drawChart() {
+  const s = $('#csvg'), W = s.clientWidth, H = s.clientHeight, pts = S.series || [];
+  if (!W || !H) return;
+  if (pts.length < 2) { s.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">O gráfico aparece com 2 ou mais apostas fechadas.</text>`; return; }
+  const all = pts.flat().concat(0), mn = Math.min(...all), mx = Math.max(...all), span = mx - mn || 1;
+  const step = Math.pow(10, Math.floor(Math.log10(span / 3))), mult = [1, 2, 5, 10].find((m) => span / (step * m) <= 5) || 10, t = step * mult;
+  const y0 = Math.floor(mn / t) * t, y1 = Math.ceil(mx / t) * t;
+  const L = 56, R = W - 12, T = 12, B = H - 28;
+  const X = (i) => L + (i / (pts.length - 1)) * (R - L), Y = (v) => B - ((v - y0) / (y1 - y0 || 1)) * (B - T);
+  let g = '';
+  for (let v = y0; v <= y1 + t / 2; v += t) g += `<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" stroke-opacity="${Math.abs(v) < t / 2 ? '.5' : '.12'}"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${esc(new Intl.NumberFormat('pt-PT', { maximumFractionDigits: t < 1 ? 2 : 0 }).format(v))}</text>`;
+  g += `<text x="${L}" y="${H - 6}">1.ª</text><text x="${R}" y="${H - 6}" text-anchor="end">${pts.length}.ª aposta</text>`;
+  const path = (k) => pts.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(p[k]).toFixed(1)}`).join('');
+  g += `<path d="${path(1)}" fill="none" stroke="#d4a300" stroke-width="2.5" stroke-dasharray="6 4"/><path d="${path(0)}" fill="none" stroke="var(--pos)" stroke-width="3"/>`;
+  s.innerHTML = g;
+}
+const chartObs = new ResizeObserver(drawChart);
+chartObs.observe($('#csvg'));
+
+/* ------------------------------------------------------------ definições */
+function fillSettings() {
+  for (const k of CFG_KEYS) $('#s-' + k).value = fmt(2).format(PCT_KEYS.has(k) ? S.cfg[k] * 100 : S.cfg[k]).replace(/\s/g, '');
+}
+async function saveSettings(e) {
+  e.preventDefault();
+  const next = {};
+  for (const k of CFG_KEYS) { const v = num($('#s-' + k).value); next[k] = PCT_KEYS.has(k) ? v / 100 : v; }
+  const err = $('#s-err');
+  try {
+    Q.validateConfig(next);
+    if (!(ok(next.bankroll) && next.bankroll > 0)) throw new Error('A banca inicial tem de ser positiva.');
+    if (!(ok(next.min_ev) && next.min_ev >= 0 && next.min_ev < 1)) throw new Error('O EV mínimo tem de estar entre 0 e 100 %.');
+  } catch (x) { err.hidden = false; err.textContent = x.message; return; }
+  err.hidden = true;
+  Object.assign(S.cfg, next);
+  if (S.db) { try { await S.db.doc('config/settings').set({ ...next, updated_at: new Date().toISOString() }); } catch (x) { err.hidden = false; err.textContent = 'Guardado só nesta sessão: o armazenamento não respondeu.'; } }
+  toggleSettings(false); renderAll();
+}
+function toggleSettings(open) {
+  $('#settings-band').hidden = !open; $('#sbtn').setAttribute('aria-expanded', String(open));
+  if (open) { fillSettings(); $('#s-bankroll').focus(); }
+}
+
+/* ------------------------------------------------------------ vistas e arranque */
+function route() {
+  const h = location.hash.slice(1);
+  S.view = ['analisar', 'registo', 'revisao'].includes(h) ? h : 'analisar';
+  for (const v of ['analisar', 'registo', 'revisao']) $('#v-' + v).hidden = v !== S.view;
+  for (const a of document.querySelectorAll('.tabs a')) { if (a.dataset.v === S.view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+  $('#slim').style.visibility = S.view === 'analisar' ? 'visible' : 'hidden';
+  renderAll();
+}
+
+function renderAll() {
+  $('#banknow').textContent = eur(bankNow());
+  const st = $('#status'); st.hidden = !S.note; st.textContent = S.note;
+  const books = [...new Set(S.bets.map((b) => b.book).filter(Boolean))].slice(0, 20);
+  $('#books').innerHTML = books.map((b) => `<option value="${esc(b)}">`).join('');
+  renderCalc();
+  renderOpen();
+  renderTable();
+  if (S.view === 'revisao') renderReview();
+}
+
+async function connect() {
+  const timer = setTimeout(() => { if (!S.loaded) { S.note = 'O armazenamento ainda não respondeu: as apostas mostradas podem estar desatualizadas.'; renderAll(); } }, 10000);
+  let db = null;
+  try { db = await window.claude?.use?.('db'); } catch (e) { db = null; }
+  if (!db) { clearTimeout(timer); S.note = 'Armazenamento indisponível nesta vista: podes calcular, mas não registar apostas.'; renderAll(); return; }
+  S.db = db;
+  db.collection('bets').onSnapshot((snap) => {
+    S.bets = snap.docs.map((d) => ({ ...d.data(), id: d.id }));
+    if (!snap.metadata.fromCache) { S.loaded = true; S.note = ''; clearTimeout(timer); }
+    renderAll();
+  }, (e) => { clearTimeout(timer); S.loaded = true; S.note = 'A ligação ao armazenamento terminou. Recarrega a página para voltar a ligar.'; renderAll(); });
+  db.doc('config/settings').onSnapshot((snap) => {
+    if (snap.exists) { const d = snap.data(); for (const k of CFG_KEYS) if (ok(d[k])) S.cfg[k] = d[k]; renderAll(); }
+  }, () => {});
+}
+
+try {
+  const saved = JSON.parse(localStorage.getItem(LS) || 'null');
+  if (saved && Array.isArray(saved.odds) && Array.isArray(saved.labels)) {
+    Object.assign(S.calc, saved); $('#sample-note').hidden = true;
+    const today = dayStr(new Date());
+    if (!S.calc.date || S.calc.date < today) { S.calc.date = today; S.calc.round = ''; S.calc.roundAuto = true; }
+  }
+} catch (e) { /* sem armazenamento local */ }
+writeCalc();
+
+$('#calc').addEventListener('input', () => { readCalc(); renderCalc(); });
+$('#calc').addEventListener('change', () => { readCalc(); renderCalc(); });
+$('#calc').addEventListener('submit', register);
+$('#kind').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-k]'); if (!b) return;
+  const k = Number(b.dataset.k), c = S.calc; if (k === c.kind) return;
+  const wasDef = c.labels.slice(0, c.kind).every((l, i) => l === DEF_LABELS[c.kind][i]);
+  c.kind = k; if (wasDef) c.labels = [...DEF_LABELS[k], ''];
+  writeCalc(); readCalc(); renderCalc();
+});
+$('#reset').addEventListener('click', () => {
+  Object.assign(S.calc, { labels: [...DEF_LABELS[S.calc.kind], ''], odds: ['', '', ''], sel: 0, oexec: '', pown: '', event: '', direction: '', roundAuto: true, round: '' });
+  writeCalc(); readCalc(); renderCalc(); $('#odd0').focus();
+});
+$('#tbody').addEventListener('click', tableAction);
+$('#filt').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-f]'); if (!b) return;
+  S.filter = b.dataset.f; for (const x of document.querySelectorAll('#filt button')) x.setAttribute('aria-pressed', String(x === b));
+  closeCloser(); renderTable();
+});
+$('#win').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-w]'); if (!b) return;
+  S.win = b.dataset.w; for (const x of document.querySelectorAll('#win button')) x.setAttribute('aria-pressed', String(x === b));
+  renderReview();
+});
+$('#csv').addEventListener('click', copyCsv);
+$('#del-ex').addEventListener('click', deleteExamples);
+$('#sbtn').addEventListener('click', () => toggleSettings($('#settings-band').hidden));
+$('#s-cancel').addEventListener('click', () => toggleSettings(false));
+$('#settings').addEventListener('submit', saveSettings);
+window.addEventListener('hashchange', route);
+route();
+connect();
+}
+</script>
+</body>
+</html>
