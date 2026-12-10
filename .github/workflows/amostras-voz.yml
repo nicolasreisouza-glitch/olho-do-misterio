@@ -1,0 +1,22 @@
+name: Amostras de voz (Edge-TTS)
+on:
+  workflow_dispatch:
+jobs:
+  amostras:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install edge-tts
+      - name: Gerar amostras
+        run: |
+          mkdir amostras
+          T="Há trinta anos, uma mulher caiu de um avião a três mil metros de altura. Sobreviveu onze dias sozinha na selva. Isto é o que ela fez para não morrer."
+          for V in pt-PT-DuarteNeural pt-PT-RaquelNeural pt-BR-AntonioNeural pt-BR-FranciscaNeural; do
+            edge-tts --voice $V --rate=+8% --text "$T" --write-media amostras/$V.mp3 --write-subtitles amostras/$V.srt
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amostras-voz
+          path: amostras

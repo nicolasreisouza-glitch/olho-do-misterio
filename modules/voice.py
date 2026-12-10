@@ -6,6 +6,7 @@ espeak-ng (offline) → áudio silencioso com tempos estimados.
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import base64
 import difflib
 import json
@@ -355,16 +356,21 @@ class Voz:
             raise RuntimeError("pacote edge-tts não instalado (pip install edge-tts)") from exc
         audio = base.with_suffix(".mp3")
         cfg = self.cfg
+        # EDGE_VOICE pode ter várias vozes separadas por vírgula (ex.: masculina e feminina): cada vídeo escolhe
+        # uma, de forma estável pelo texto (o mesmo guião repete a mesma voz se for refeito)
+        vozes = [v.strip() for v in str(cfg.edge_voice).split(",") if v.strip()] or ["pt-PT-DuarteNeural"]
+        voz = vozes[int(hashlib.sha1(texto.encode("utf-8")).hexdigest(), 16) % len(vozes)]
+        self.edge_voz_usada = voz
 
         async def _run() -> list[Palavra]:
             kwargs = dict(rate=cfg.edge_rate, pitch=cfg.edge_pitch, boundary="WordBoundary")
             if cfg.proxy:
                 kwargs["proxy"] = cfg.proxy
             try:
-                comm = edge_tts.Communicate(texto, cfg.edge_voice, **kwargs)
+                comm = edge_tts.Communicate(texto, voz, **kwargs)
             except TypeError:  # versões antigas do edge-tts
                 kwargs.pop("boundary", None)
-                comm = edge_tts.Communicate(texto, cfg.edge_voice, **kwargs)
+                comm = edge_tts.Communicate(texto, voz, **kwargs)
             palavras: list[Palavra] = []
             with open(audio, "wb") as fh:
                 async for chunk in comm.stream():
@@ -388,7 +394,7 @@ class Voz:
             raise RuntimeError("Edge-TTS não devolveu áudio depois de 3 tentativas (sem internet?)")
         dur = duracao_midia(cfg, audio)
         palavras = alinhar_com_texto(texto, palavras) if palavras else estimar_tempos(texto, dur)
-        return Narracao(audio, palavras, dur, f"edge ({cfg.edge_voice})")
+        return Narracao(audio, palavras, dur, f"edge ({voz})")
 
     def _espeak(self, texto: str, base: Path) -> Narracao | None:
         exe = shutil.which("espeak-ng") or shutil.which("espeak")
