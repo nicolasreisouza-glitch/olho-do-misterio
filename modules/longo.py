@@ -1058,21 +1058,60 @@ Responde: {{"escolha": número, "motivo": "..."}}""", self.system, imagens=[folh
             luz = np.clip(1.12 - 0.5 * d ** 1.5, 0.55, 1.12)[..., None]
             return Image.fromarray(np.clip(np.asarray(im, dtype=np.float32) * luz, 0, 255).astype(np.uint8))
 
-        def duelo(base: Image.Image, raio: int = 205) -> None:
-            """Duas bolas inteiras (bandeira à vista), viradas uma para a outra, com um VS no meio."""
+        def num(txt: str) -> int:
+            m = re.search(r"\d[\d.\s]*", txt or "")
+            v = int(re.sub(r"\D", "", m.group()) or 0) if m else 0
+            return v * 1000 if v and v < 1000 and "MIL" in (txt or "").upper() else v
+
+        def exercito(base: Image.Image, cod: str, n: int, lado: int, expr: str) -> None:
+            """Fileiras de bolinhas atrás da bola grande: mostra de relance quem é mais numeroso."""
+            pos = [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (2, 1), (3, 0), (3, 1), (0, 2), (1, 2), (2, 2), (4, 0), (4, 1), (3, 2)]
+            for k, (cx, cy) in enumerate(pos[:n]):
+                mini = self._sticker(countryball(cod, 46, expr, chapeu, lado), borda=5)
+                x = (40 + cx * 105) if lado > 0 else (W - 40 - mini.width - cx * 105)
+                colar(base, mini, x, 262 + cy * 62 - 60 * (cx % 2) * 0)
+
+        def linhas_acao(base: Image.Image) -> None:
+            """Raios de velocidade convergindo no centro, em branco translúcido."""
+            ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            d = ImageDraw.Draw(ov)
+            cx, cy = W / 2, H * 0.62
+            for g in range(0, 360, 12):
+                a1, a2 = np.radians(g), np.radians(g + 3)
+                d.polygon([(cx + 120 * np.cos(a1), cy + 120 * np.sin(a1)), (cx + 1600 * np.cos(a1), cy + 1600 * np.sin(a1)),
+                           (cx + 1600 * np.cos(a2), cy + 1600 * np.sin(a2)), (cx + 120 * np.cos(a2), cy + 120 * np.sin(a2))],
+                          fill=(255, 255, 255, 38))
+            base.paste(ov, (0, 0), ov)
+
+        def duelo(base: Image.Image, raio: int = 235, na: int = 0, nb: int = 0) -> None:
+            """Duas bolas grandes viradas uma para a outra, exércitos atrás, brilho e VS no meio."""
+            linhas_acao(base)
+            if na and nb:
+                exercito(base, cod_a, na, 1, "raiva")
+                exercito(base, cod_b, nb, -1, "medo")
             ba, bb = bola(cod_a, "raiva", 1, raio), bola(cod_b, "medo", -1, raio)
-            y = H - ba.height + 120
-            colar(base, ba, 70 - (ba.width - 2 * raio) // 2 - 20, y)
-            colar(base, bb, W - 70 - ba.width + (ba.width - 2 * raio) // 2 + 20, y)
-            vs = render_texto("VS", 150, "#FFD21F", largura_max=300)
+            y = H - ba.height + 150
+            dx = (ba.width - 2 * raio) // 2
+            colar(base, ba, 20 - dx, y)
+            colar(base, bb, W - 20 - ba.width + dx, y)
+            vs = render_texto("VS", 170, "#FFD21F", largura_max=320)
+            brilho = Image.new("RGBA", (460, 460), (0, 0, 0, 0))
+            ImageDraw.Draw(brilho).ellipse([80, 80, 380, 380], fill=(255, 255, 255, 190))
+            colar(base, brilho.filter(ImageFilter.GaussianBlur(40)), (W - 460) / 2, H * 0.60 - 130)
             sombra = Image.new("RGBA", vs.size, (0, 0, 0, 0))
-            sombra.putalpha(vs.getchannel("A").filter(ImageFilter.MaxFilter(13)).point(lambda v: min(255, v * 2)))
-            colar(base, sombra, (W - vs.width) / 2 + 5, H * 0.56 + 6)
-            colar(base, vs, (W - vs.width) / 2, H * 0.56)
+            sombra.putalpha(vs.getchannel("A").filter(ImageFilter.MaxFilter(15)).point(lambda v: min(255, v * 2)))
+            colar(base, sombra, (W - vs.width) / 2 + 5, H * 0.58 + 7)
+            colar(base, vs, (W - vs.width) / 2, H * 0.58)
 
         # ---- A: números em destaque ("6 MIL VS 30 MIL") + nome da batalha
         A = palco(cor_a, cor_b)
-        duelo(A)
+        na_, nb_ = num(forcas.get("A", "")), num(forcas.get("B", ""))
+        if na_ and nb_:  # bolinhas proporcionais (1–5 para cada lado)
+            m = max(na_, nb_)
+            ca, cb = max(1, round(5 * na_ / m)), max(1, round(5 * nb_ / m))
+        else:
+            ca = cb = 0
+        duelo(A, 235)  # (exércitos de bolinhas desligados: ficavam escondidos atrás das bolas grandes)
         if forcas.get("A") and forcas.get("B"):
             pa, pb = self._pilula(forcas["A"], cor_a, 112), self._pilula(forcas["B"], cor_b, 112)
             colar(A, pa, 40, 30)
@@ -1086,7 +1125,7 @@ Responde: {{"escolha": número, "motivo": "..."}}""", self.system, imagens=[folh
         # ---- B: título gigante + frase superlativa (lados trocados para variar o teste A/B)
         B = palco(cor_b, cor_a).transpose(Image.FLIP_LEFT_RIGHT)
         B = palco(cor_a, cor_b)
-        duelo(B)
+        duelo(B, 250)
         titulo(B, nome or texto, 34, 150, "#FFFFFF", 1180)
         B.save(pasta / "miniatura_b.jpg", quality=95)
         return saida
