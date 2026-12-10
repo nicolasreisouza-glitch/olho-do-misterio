@@ -1,10 +1,10 @@
 # Análise semanal do mercado de Shorts: estuda o nicho e o desempenho do canal, grava as lições em
 # estado/aprendizado_misterio.json (+ relatório em estado/relatorio_misterio.md) e o agente usa-as nos Shorts seguintes.
-name: Análise semanal dos Shorts
+name: Análise de tendências dos Shorts (de 3 em 3 dias)
 
 on:
   schedule:
-    - cron: "23 5 * * 1"   # segundas-feiras, 05:23 UTC (nunca ao minuto 0: o GitHub salta execuções aí)
+    - cron: "23 5 */3 * *"   # de 3 em 3 dias, 05:23 UTC (nunca ao minuto 0: o GitHub salta execuções aí)
   workflow_dispatch:
 
 permissions:

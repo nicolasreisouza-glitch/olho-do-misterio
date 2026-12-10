@@ -136,7 +136,7 @@ def analisar(cfg: Config) -> dict:
                 if antes else "(primeira análise)")
 
     dados = agente.llm.json(f"""És o analista de crescimento de um canal faceless de YouTube Shorts. Nicho: {cfg.agente_nicho}.
-Faz a análise SEMANAL e decide como melhorar os Shorts da próxima semana. Só conclusões que os dados sustentam.
+Faz a análise DE TENDÊNCIAS (de 3 em 3 dias) e decide como melhorar os Shorts dos próximos 3 dias. Só conclusões que os dados sustentam.
 
 MERCADO AGORA (Shorts do nicho, por visualizações):
 {mercado}
@@ -149,13 +149,13 @@ O NOSSO CANAL (formato atual):
 
 A duração dos nossos Shorts é fixa (≈ 45 s): NÃO sugiras mudá-la; trabalha ganchos, temas, estrutura, números e títulos.
 Compara: que temas, ganchos, números, durações e ângulos aparecem nos que mais vendem? Que erros evitar? Se houver dados
-do canal, que experiências da semana passada resultaram? Escreve em português de Portugal, direto e concreto.
+do canal, que experiências da análise anterior resultaram? Escreve em português de Portugal, direto e concreto.
 Responde só com JSON: {{"resumo": "5 a 8 linhas: o que mudou no mercado, o que funcionou e o que não",
 "o_que_funciona": ["3 a 6 padrões concretos (ex.: 'gancho com número + local nos 3 primeiros segundos')"],
 "formulas_gancho": ["2 a 4 modelos de abertura em alta, com exemplo curto"],
-"temas_prioritarios": ["4 a 6 tipos de caso/cenário a fazer esta semana (concretos, filmáveis em bancos de vídeo)"],
+"temas_prioritarios": ["4 a 6 tipos de caso/cenário a fazer nos próximos 3 dias (concretos, filmáveis em bancos de vídeo)"],
 "evitar": ["2 a 5 coisas que não rendem ou arriscam o canal"],
-"experimentos": ["2 a 3 experiências pequenas e mensuráveis para esta semana (ex.: 'duração 35 s em vez de 45 s')"]}}""",
+"experimentos": ["2 a 3 experiências pequenas e mensuráveis para os próximos 3 dias (ex.: 'duração 35 s em vez de 45 s')"]}}""",
                           agente.system) or {}
     if not isinstance(dados, dict) or not dados.get("o_que_funciona"):
         raise ShortsError("A IA não devolveu a análise; nada foi alterado.")
