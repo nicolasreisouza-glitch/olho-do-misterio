@@ -676,6 +676,26 @@ Responde só com JSON: {self._formato_roteiro()}""", self.system)
                 except Exception as exc:  # noqa: BLE001 - sem 2.º plano, a cena fica inteira no 1.º
                     log.debug(f"cena {i + 1}: 2.º plano falhou ({exc})")
                     corte = None
+            if corte is None and ILUSTRADO and cand.tipo != "video" and fim - ini >= 3.4:
+                # ilustração: 2.º plano = grande plano (recorte central ampliado) da mesma imagem, corte seco
+                corte2 = self._ponto_de_corte(palavras, ini, fim)
+                if corte2 is not None:
+                    try:
+                        with Image.open(preparado) as im:
+                            w, h = im.size
+                            cw, ch = int(w * 0.62), int(h * 0.62)
+                            x0, y0 = (w - cw) // 2, int(h * 0.12)
+                            zoom = im.convert("RGB").crop((x0, y0, x0 + cw, y0 + ch)).resize((w, h), Image.LANCZOS)
+                            prep2 = trabalho / f"cena_{i:02d}b.jpg"
+                            zoom.save(prep2, quality=95)
+                        cam2 = {"zoom_in": "zoom_out", "zoom_out": "zoom_in"}.get(camera, "zoom_in")
+                        planos.append(CenaCine(len(planos), ini, corte2, cand.tipo, preparado, camera,
+                                               cena["destaque"], cand.credito, cena=i))
+                        planos.append(CenaCine(len(planos), corte2, fim, cand.tipo, prep2, cam2,
+                                               cena["destaque"], cand.credito, cena=i))
+                        continue
+                    except Exception as exc:  # noqa: BLE001
+                        log.debug(f"cena {i + 1}: grande plano falhou ({exc})")
             if corte is None:
                 planos.append(CenaCine(len(planos), ini, fim, cand.tipo, preparado, camera, cena["destaque"],
                                        cand.credito, cena=i))
