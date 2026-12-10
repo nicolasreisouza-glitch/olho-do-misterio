@@ -1045,47 +1045,49 @@ Responde: {{"escolha": número, "motivo": "..."}}""", self.system, imagens=[folh
             return self._sticker(countryball(cod, raio, expr, chapeu, olhar), borda=12)
 
         # ---- A: duelo de números sobre o mapa, bolas gigantes a atacar / a gritar
-        # fundo plano com raios (sunburst) em vez do mapa: limpo, saturado, como as referências
-        A = Image.new("RGB", (W, H), (255, 150, 20))
-        raios = Image.new("RGB", (W, H), (255, 205, 40))
-        dr = ImageDraw.Draw(raios)
-        for k in range(0, 360, 20):
-            dr.polygon([(W / 2, H * 0.6)] + [(W / 2 + 2000 * np.cos(np.radians(g)), H * 0.6 + 2000 * np.sin(np.radians(g)))
-                                             for g in (k, k + 10)], fill=(255, 120, 10))
-        A = vinheta(raios, 0.4)
-        ba, bb = bola(cod_a, "raiva", 1, 250), bola(cod_b, "medo", -1, 250)
-        colar(A, ba, -150, H - ba.height + 95)
-        colar(A, bb, W - bb.width + 150, H - bb.height + 95)
+        def viva(c: tuple) -> tuple:
+            mx = max(c) or 1
+            return tuple(min(255, int(v * 225 / mx)) for v in c)
+
+        def palco(ca: tuple, cb: tuple) -> Image.Image:
+            """Fundo limpo: duas metades nas cores das fações com degradê suave e um brilho no centro."""
+            im = Image.new("RGB", (W, H), viva(ca))
+            ImageDraw.Draw(im).polygon([(W * 0.54, 0), (W, 0), (W, H), (W * 0.46, H)], fill=viva(cb))
+            yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+            d = np.sqrt(((xx - W / 2) / (W * 0.55)) ** 2 + ((yy - H * 0.55) / (H * 0.8)) ** 2)
+            luz = np.clip(1.12 - 0.5 * d ** 1.5, 0.55, 1.12)[..., None]
+            return Image.fromarray(np.clip(np.asarray(im, dtype=np.float32) * luz, 0, 255).astype(np.uint8))
+
+        def duelo(base: Image.Image, raio: int = 205) -> None:
+            """Duas bolas inteiras (bandeira à vista), viradas uma para a outra, com um VS no meio."""
+            ba, bb = bola(cod_a, "raiva", 1, raio), bola(cod_b, "medo", -1, raio)
+            y = H - ba.height + 120
+            colar(base, ba, 70 - (ba.width - 2 * raio) // 2 - 20, y)
+            colar(base, bb, W - 70 - ba.width + (ba.width - 2 * raio) // 2 + 20, y)
+            vs = render_texto("VS", 150, "#FFD21F", largura_max=300)
+            sombra = Image.new("RGBA", vs.size, (0, 0, 0, 0))
+            sombra.putalpha(vs.getchannel("A").filter(ImageFilter.MaxFilter(13)).point(lambda v: min(255, v * 2)))
+            colar(base, sombra, (W - vs.width) / 2 + 5, H * 0.56 + 6)
+            colar(base, vs, (W - vs.width) / 2, H * 0.56)
+
+        # ---- A: números em destaque ("6 MIL VS 30 MIL") + nome da batalha
+        A = palco(cor_a, cor_b)
+        duelo(A)
         if forcas.get("A") and forcas.get("B"):
-            pa, pb = self._pilula(forcas["A"], cor_a, 120), self._pilula(forcas["B"], cor_b, 120)
-            vs = render_texto("VS", 110, "#FFD21F", largura_max=260)
-            total = pa.width + vs.width + pb.width + 40
-            x = (W - total) / 2
-            colar(A, pa, x, 28)
-            colar(A, vs, x + pa.width + 20, 28 + (pa.height - vs.height) / 2 - 6)
-            colar(A, pb, x + pa.width + vs.width + 40, 28)
-            if nome:
-                titulo(A, nome, H - 215, 104, "#FFD21F", 780)
+            pa, pb = self._pilula(forcas["A"], cor_a, 112), self._pilula(forcas["B"], cor_b, 112)
+            colar(A, pa, 40, 30)
+            colar(A, pb, W - pb.width - 40, 30)
+            titulo(A, nome or frase, 200, 96, "#FFD21F", 1000)
         else:
-            titulo(A, frase, 40, 130, "#FFD21F", 900)
+            titulo(A, frase, 34, 140, "#FFD21F", 1180)
         saida = pasta / "miniatura.jpg"
         A.save(saida, quality=95)
 
-        # ---- B: fundo plano saturado dividido nas cores das fações, bolas enormes cara a cara, título curto
-        def viva(c: tuple) -> tuple:
-            mx = max(c) or 1
-            return tuple(min(255, int(v * 235 / mx)) for v in c)
-        B = Image.new("RGB", (W, H), viva(cor_a))
-        ImageDraw.Draw(B).polygon([(W * 0.56, 0), (W, 0), (W, H), (W * 0.44, H)], fill=viva(cor_b))
-        B = Image.blend(B, Image.new("RGB", (W, H), (0, 0, 0)), 0.18)
-        B = vinheta(B, 0.35)
-        ba, bb = bola(cod_a, "raiva", 1, 270), bola(cod_b, "medo", -1, 270)
-        colar(B, ba, -120, H - ba.height + 110)
-        colar(B, bb, W - bb.width + 120, H - bb.height + 110)
-        titulo(B, nome or texto, 22, 150, "#FFFFFF", 1180)
-        if frase and frase.upper() != (nome or texto).upper():
-            fx = self._faixa(frase, 64)
-            colar(B, fx, (W - fx.width) / 2, H - fx.height - 36)
+        # ---- B: título gigante + frase superlativa (lados trocados para variar o teste A/B)
+        B = palco(cor_b, cor_a).transpose(Image.FLIP_LEFT_RIGHT)
+        B = palco(cor_a, cor_b)
+        duelo(B)
+        titulo(B, nome or texto, 34, 150, "#FFFFFF", 1180)
         B.save(pasta / "miniatura_b.jpg", quality=95)
         return saida
 
