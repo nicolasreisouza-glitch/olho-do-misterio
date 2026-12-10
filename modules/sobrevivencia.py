@@ -561,8 +561,11 @@ Responde só com JSON: {self._formato_roteiro()}""", self.system)
                   else "")
         base = (f"{pedido}{pessoa}. {roteiro.get('estilo_visual') or ESTILO}. Fully clothed, no nudity. Vertical 9:16 "
                 f"frame, subject in the center third, no text, no letters, no watermark, no logo")
-        for tentativa in range(2):
-            cand = self.fontes.gerar_ia(base if tentativa == 0 else base + ", different angle, clearer subject")
+        generico = (f"The survivor ({prot or 'a lone figure'}) in a dramatic cold environment, wide shot. "
+                    f"{roteiro.get('estilo_visual') or ESTILO}. Vertical 9:16 frame, no text, no letters, no watermark")
+        for tentativa in range(3 if ILUSTRADO else 2):
+            cand = self.fontes.gerar_ia(generico if tentativa == 2 else
+                                        base if tentativa == 0 else base + ", different angle, clearer subject")
             if cand is None:
                 return None
             # ilustração: o estilo fixo já garante a coerência; a revisão de "foto real" reprovava-as todas

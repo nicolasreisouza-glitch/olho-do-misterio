@@ -641,7 +641,7 @@ Responda: {formato}""", self.system, imagens=[folha]) or {}
                 escolha = self._escolher_visual(cena, roteiro, cands, dica, previas)
             if escolha is None and usar_ia and cena.get("prompt_ia"):
                 escolha = self._imagem_ia(cena, roteiro, dica)
-            if escolha is None and i not in buscas and modo == "ia":
+            if escolha is None and i not in buscas and modo == "ia" and not getattr(self, "SO_IA", False):
                 # modo IA: se a imagem falhou, procura mídia real para essa cena em vez de a deixar vazia
                 cands = self.fontes.candidatos(cena["busca_video"], cena["busca_imagem"], roteiro.get("assunto_en", ""))
                 cands = [c for c in cands if c.chave not in usados]
