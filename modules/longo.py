@@ -1012,15 +1012,11 @@ Responde: {{"escolha": número, "motivo": "..."}}""", self.system, imagens=[folh
         else:
             mapa = next((c for c in r.cenas if c.visual.get("tipo") == "mapa"), r.cenas[0])
             fundo = r._quadro_cena(mapa, mapa.fim - 0.2, 0)
+        # estilo dos canais de countryballs que viralizam: cor saturada, duas bolas GIGANTES e expressivas a sair
+        # pelos cantos, texto curto com contorno grosso e o meio livre para o mapa/números
         fundo = ImageEnhance.Contrast(ImageEnhance.Color(fundo.convert("RGB").resize((W, H), Image.LANCZOS))
-                                      .enhance(1.35)).enhance(1.15)
-        # o mapa é só o palco: desfocado, escuro nos cantos e com um foco de luz no centro, para o duelo (números,
-        # nome, bolas) saltar à vista e as etiquetas do mapa não competirem com o texto
-        fundo = fundo.filter(ImageFilter.GaussianBlur(2.6))
-        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-        dist = np.sqrt(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H * 0.52) / (H * 0.7)) ** 2)
-        luz = np.clip(1.08 - 0.62 * dist ** 1.6, 0.28, 1.08)[..., None]
-        fundo = Image.fromarray(np.clip(np.asarray(fundo, dtype=np.float32) * luz, 0, 255).astype(np.uint8))
+                                      .enhance(1.9)).enhance(1.2)
+        fundo = fundo.filter(ImageFilter.GaussianBlur(1.2))
         if not r.lados:
             r.lados = {"A": {"bandeira": "FR"}, "B": {"bandeira": "GB"}}
         cod_a, cod_b = r.cod("A"), r.cod("B")  # já com a bandeira da época
@@ -1032,48 +1028,105 @@ Responde: {{"escolha": número, "motivo": "..."}}""", self.system, imagens=[folh
         nome = meta.get("nome_batalha") or ""
         frase = meta.get("frase_miniatura") or texto
 
-        # ---- A: duelo de números
-        A = Image.blend(fundo, Image.new("RGB", (W, H), (0, 0, 0)), 0.25)
-        topo = Image.new("L", (W, H), 0)
-        ImageDraw.Draw(topo).rectangle([0, 0, W, int(H * 0.42)], fill=150)
-        A.paste(Image.new("RGB", (W, H), (0, 0, 0)), mask=topo.filter(ImageFilter.GaussianBlur(50)))
-        bola_a = self._sticker(countryball(cod_a, 175, "raiva", chapeu, 1), borda=10)
-        bola_b = self._sticker(countryball(cod_b, 175, "medo", chapeu, -1), borda=10)
-        colar(A, bola_a, -20, H - bola_a.height + 70)
-        colar(A, bola_b, W - bola_b.width + 20, H - bola_b.height + 70)
-        if forcas.get("A") and forcas.get("B"):
-            pa, pb = self._pilula(forcas["A"], cor_a, 128), self._pilula(forcas["B"], cor_b, 128)
-            vs = render_texto("VS", 120, "#FFD21F", largura_max=260)
-            total = pa.width + vs.width + pb.width + 40
-            x = (W - total) / 2
-            colar(A, pa, x, 40)
-            colar(A, vs, x + pa.width + 20, 40 + (pa.height - vs.height) / 2 - 6)
-            colar(A, pb, x + pa.width + vs.width + 40, 40)
-            if nome:
-                fx = self._faixa(nome, 64)
-                colar(A, fx, (W - fx.width) / 2, 40 + pa.height + 22)
+        def vinheta(img: Image.Image, forca: float = 0.5) -> Image.Image:
+            yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+            d = np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H / 2) / (H * 0.85)) ** 2)
+            luz = np.clip(1.0 - forca * d ** 2.2, 0.45, 1.0)[..., None]
+            return Image.fromarray(np.clip(np.asarray(img, dtype=np.float32) * luz, 0, 255).astype(np.uint8))
+
+        def titulo(base: Image.Image, txt: str, y: float, tam: int, cor: str = "#FFFFFF", largura: int = 1180) -> None:
+            t = render_texto(txt.upper(), tam, cor, largura_max=largura)
+            sombra = Image.new("RGBA", t.size, (0, 0, 0, 0))
+            sombra.putalpha(t.getchannel("A").filter(ImageFilter.MaxFilter(15)).point(lambda v: min(255, v * 2)))
+            colar(base, sombra, (W - t.width) / 2 + 6, y + 9)
+            colar(base, t, (W - t.width) / 2, y)
+
+        def bola(cod: str, expr: str, olhar: int, raio: int) -> Image.Image:
+            return self._sticker(countryball(cod, raio, expr, chapeu, olhar), borda=12)
+
+        # ---- A: duelo de números sobre o mapa, bolas gigantes a atacar / a gritar
+        def viva(c: tuple) -> tuple:
+            mx = max(c) or 1
+            return tuple(min(255, int(v * 225 / mx)) for v in c)
+
+        def palco(ca: tuple, cb: tuple) -> Image.Image:
+            """Fundo limpo: duas metades nas cores das fações com degradê suave e um brilho no centro."""
+            im = Image.new("RGB", (W, H), viva(ca))
+            ImageDraw.Draw(im).polygon([(W * 0.54, 0), (W, 0), (W, H), (W * 0.46, H)], fill=viva(cb))
+            yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+            d = np.sqrt(((xx - W / 2) / (W * 0.55)) ** 2 + ((yy - H * 0.55) / (H * 0.8)) ** 2)
+            luz = np.clip(1.12 - 0.5 * d ** 1.5, 0.55, 1.12)[..., None]
+            return Image.fromarray(np.clip(np.asarray(im, dtype=np.float32) * luz, 0, 255).astype(np.uint8))
+
+        def num(txt: str) -> int:
+            m = re.search(r"\d[\d.\s]*", txt or "")
+            v = int(re.sub(r"\D", "", m.group()) or 0) if m else 0
+            return v * 1000 if v and v < 1000 and "MIL" in (txt or "").upper() else v
+
+        def exercito(base: Image.Image, cod: str, n: int, lado: int, expr: str) -> None:
+            """Fileiras de bolinhas atrás da bola grande: mostra de relance quem é mais numeroso."""
+            pos = [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (2, 1), (3, 0), (3, 1), (0, 2), (1, 2), (2, 2), (4, 0), (4, 1), (3, 2)]
+            for k, (cx, cy) in enumerate(pos[:n]):
+                mini = self._sticker(countryball(cod, 46, expr, chapeu, lado), borda=5)
+                x = (40 + cx * 105) if lado > 0 else (W - 40 - mini.width - cx * 105)
+                colar(base, mini, x, 262 + cy * 62 - 60 * (cx % 2) * 0)
+
+        def linhas_acao(base: Image.Image) -> None:
+            """Raios de velocidade convergindo no centro, em branco translúcido."""
+            ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            d = ImageDraw.Draw(ov)
+            cx, cy = W / 2, H * 0.62
+            for g in range(0, 360, 12):
+                a1, a2 = np.radians(g), np.radians(g + 3)
+                d.polygon([(cx + 120 * np.cos(a1), cy + 120 * np.sin(a1)), (cx + 1600 * np.cos(a1), cy + 1600 * np.sin(a1)),
+                           (cx + 1600 * np.cos(a2), cy + 1600 * np.sin(a2)), (cx + 120 * np.cos(a2), cy + 120 * np.sin(a2))],
+                          fill=(255, 255, 255, 38))
+            base.paste(ov, (0, 0), ov)
+
+        def duelo(base: Image.Image, raio: int = 235, na: int = 0, nb: int = 0) -> None:
+            """Duas bolas grandes viradas uma para a outra, exércitos atrás, brilho e VS no meio."""
+            linhas_acao(base)
+            if na and nb:
+                exercito(base, cod_a, na, 1, "raiva")
+                exercito(base, cod_b, nb, -1, "medo")
+            ba, bb = bola(cod_a, "raiva", 1, raio), bola(cod_b, "medo", -1, raio)
+            y = H - ba.height + 150
+            dx = (ba.width - 2 * raio) // 2
+            colar(base, ba, 20 - dx, y)
+            colar(base, bb, W - 20 - ba.width + dx, y)
+            vs = render_texto("VS", 170, "#FFD21F", largura_max=320)
+            brilho = Image.new("RGBA", (460, 460), (0, 0, 0, 0))
+            ImageDraw.Draw(brilho).ellipse([80, 80, 380, 380], fill=(255, 255, 255, 190))
+            colar(base, brilho.filter(ImageFilter.GaussianBlur(40)), (W - 460) / 2, H * 0.60 - 130)
+            sombra = Image.new("RGBA", vs.size, (0, 0, 0, 0))
+            sombra.putalpha(vs.getchannel("A").filter(ImageFilter.MaxFilter(15)).point(lambda v: min(255, v * 2)))
+            colar(base, sombra, (W - vs.width) / 2 + 5, H * 0.58 + 7)
+            colar(base, vs, (W - vs.width) / 2, H * 0.58)
+
+        # ---- A: números em destaque ("6 MIL VS 30 MIL") + nome da batalha
+        A = palco(cor_a, cor_b)
+        na_, nb_ = num(forcas.get("A", "")), num(forcas.get("B", ""))
+        if na_ and nb_:  # bolinhas proporcionais (1–5 para cada lado)
+            m = max(na_, nb_)
+            ca, cb = max(1, round(5 * na_ / m)), max(1, round(5 * nb_ / m))
         else:
-            self._texto_mini(A, frase, 0, W, H * 0.2, tamanho=130, uma_linha=True)
+            ca = cb = 0
+        duelo(A, 235)  # (exércitos de bolinhas desligados: ficavam escondidos atrás das bolas grandes)
+        if forcas.get("A") and forcas.get("B"):
+            pa, pb = self._pilula(forcas["A"], cor_a, 112), self._pilula(forcas["B"], cor_b, 112)
+            colar(A, pa, 40, 30)
+            colar(A, pb, W - pb.width - 40, 30)
+            titulo(A, nome or frase, 200, 96, "#FFD21F", 1000)
+        else:
+            titulo(A, frase, 34, 140, "#FFD21F", 1180)
         saida = pasta / "miniatura.jpg"
         A.save(saida, quality=95)
 
-        # ---- B: nome gigante + frase superlativa
-        B = fundo.copy()
-        faixa_topo = Image.new("L", (W, H), 0)
-        ImageDraw.Draw(faixa_topo).rectangle([0, 0, W, int(H * 0.34)], fill=165)
-        B.paste(Image.new("RGB", (W, H), (0, 0, 0)), mask=faixa_topo.filter(ImageFilter.GaussianBlur(40)))
-        self._texto_mini(B, nome or texto, 0, W, H * 0.15, tamanho=150, uma_linha=True)
-        if frase:
-            fx = self._faixa(frase, 70)
-            colar(B, fx, 40, H - fx.height - 150)
-        vs = render_texto("VS", 70, "#FFD21F", largura_max=160)
-        x_a = W - 40 - 150 - 30 - vs.width - 30 - 150
-        for k, cod in enumerate((cod_a, cod_b)):
-            flag = _bandeira(cod, 150, 100).convert("RGB")
-            x = int(x_a if k == 0 else W - 40 - 150)
-            B.paste(flag, (x, H - 140))
-            ImageDraw.Draw(B).rectangle([x - 3, H - 143, x + 153, H - 37], outline=(0, 0, 0), width=6)
-        colar(B, vs, x_a + 150 + 30, H - 140 + (100 - vs.height) / 2)
+        # ---- B: título gigante + frase superlativa (lados trocados para variar o teste A/B)
+        B = palco(cor_b, cor_a).transpose(Image.FLIP_LEFT_RIGHT)
+        B = palco(cor_a, cor_b)
+        duelo(B, 250)
+        titulo(B, nome or texto, 34, 150, "#FFFFFF", 1180)
         B.save(pasta / "miniatura_b.jpg", quality=95)
         return saida
 
