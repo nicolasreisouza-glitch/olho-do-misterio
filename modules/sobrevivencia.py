@@ -226,6 +226,7 @@ class AgenteSobrevivencia(Agente):
     RODADAS_QA = 2  # o gancho decide tudo: duas rondas de troca de imagens
     PROBLEMAS_GRAVES = Agente.PROBLEMAS_GRAVES + ("roteiro curto demais", "português do Brasil")
     DUAS_TOMADAS = True  # 2 planos por cena: corte a cada ~2,5 s, como os Shorts que retêm
+    SO_IA = ILUSTRADO  # no modo ilustrado nunca se mistura com fotos/vídeos reais (quebram o estilo)
     ESTILO_VOZ = VOZ
     PALAVRAS_POR_S = 2.6  # a voz Gemini a ~165 palavras/min
     CONSULTAS = ["sobreviveu #shorts", "survival story #shorts", "how he survived #shorts",
