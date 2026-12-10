@@ -559,7 +559,7 @@ faceless ({(self.perfil or {}).get('nome') or 'curiosidades dark'}), sobre: {ide
 Ângulo/promessa: {ideia.get('angulo') or 'o lado mais surpreendente'}. Gancho sugerido: {ideia.get('gancho') or '(cria um)'}
 {self.regras}
 ESTRUTURA: parte 1 = "Introdução" (cold open de 20–30 s no momento mais tenso, com comparação direta com o espectador,
-+ promessa do que ele descobre se ficar até ao fim; proibido "Olá", "Neste vídeo", "inscreve-te"); depois 6 a 8
++ promessa do que ele descobre se ficar até ao fim, com um mapa claro do que vem ("em N momentos vais perceber…") que abre um loop; proibido "Olá", "Neste vídeo", "inscreve-te"); depois 6 a 8
 CAPÍTULOS que avançam como atos (contexto → ameaça → tentativas → viragem → clímax), cada um a terminar numa pergunta
 ou perigo que só se resolve no seguinte; a última parte = "Final" (revelação mais forte + reflexão que liga ao
 espectador de hoje + convite a ver outro vídeo do canal, sem pedir like).
