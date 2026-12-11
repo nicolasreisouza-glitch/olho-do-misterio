@@ -1,0 +1,1 @@
+2026-12-11T19:19:43.401Z | evquant, entrega 2b, mesa-feed/3, quarter kelly, steam rlm, match context, mesa artifact | Goal: evquant Marco 2 Entrega 2B — match context (fatigue, absences), causal Steam/RLM, quarter-line Kelly over Dixon-Co | 2026-12-11/handoff-2026-12-11T19-19-43-401Z.md
