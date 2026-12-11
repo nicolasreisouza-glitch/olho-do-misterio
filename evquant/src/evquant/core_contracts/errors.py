@@ -25,3 +25,44 @@ class InvalidPortfolioError(QuantError, ValueError):
 
 class DevigNumericalError(QuantError, ArithmeticError):
     """De-vigging numericamente degenerado mesmo após o fallback determinístico."""
+
+
+class NaiveDatetimeError(QuantError, ValueError):
+    """``datetime`` sem ``tzinfo`` (naive) ou de tipo errado: proibido em todo o sistema."""
+
+
+class CausalityViolationError(QuantError):
+    """Violação de ``effective_ts <= t_decision < kickoff`` ou de ``closing_ts <= kickoff``.
+
+    Não herda de ``ValueError`` de propósito: o pydantic converte ``ValueError`` em
+    ``ValidationError`` (que os adaptadores tratam como "linha recusada"). Uma fuga de
+    informação futura nunca pode ser confundida com um dado mal formatado: propaga sempre.
+    """
+
+
+class ConfigurationError(QuantError, ValueError):
+    """Configuração de ingestão, normalização ou fonte inválida ou incoerente."""
+
+
+class CanonicalMappingError(QuantError, LookupError):
+    """Alias desconhecido, ambíguo ou em colisão no mapeamento canónico."""
+
+
+class SourcePayloadError(QuantError, ValueError):
+    """Resposta de uma fonte externa ilegível como um todo (formato ou cabeçalho em falta)."""
+
+
+class SourceUnavailableError(QuantError, ConnectionError):
+    """Falha de transporte sem resposta HTTP (DNS, ligação, timeout)."""
+
+
+class StorageIntegrityError(QuantError, RuntimeError):
+    """Violação de integridade do armazenamento (WAL indisponível, esquema, append-only)."""
+
+
+class CircuitOpenError(QuantError, RuntimeError):
+    """Pedido emitido com o circuit breaker a recusar pedidos (erro de protocolo do chamador)."""
+
+
+class AlignmentAmbiguityError(QuantError, ValueError):
+    """Dois registos empatados em (effective_ts, prioridade, seq) com valores diferentes."""

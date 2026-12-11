@@ -3,8 +3,24 @@
 Sistema quantitativo +EV/CLV para apostas desportivas (stack de dados 100 % gratuita).
 Projeto independente do pipeline de vídeo deste repositório.
 
-Estado: núcleo matemático do Marco 1 (de-vigging Shin/Power/multiplicativo, Kelly
-fracionado com tetos e correlação). Ingestão, modelos e backtesting seguem nos Marcos 1–3.
+Estado: Marco 1, Entrega 1A (fundação, persistência e alinhamento as-of) sobre o núcleo
+matemático (de-vigging Shin/Power/multiplicativo, Kelly fracionado com tetos e correlação).
+
+| Camada | Conteúdo |
+| - | - |
+| `core_contracts` | tempo UTC estrito (`timeutils`), contratos pydantic v2 congelados (`schemas`, incl. `mesa-feed/1`), `config_hash` |
+| `ingestion_cache` | portas, SQLite WAL append-only, token bucket, livro de quotas, circuit breaker, TTL/planeador, `Fetcher`; adaptadores Football-Data CSV, The Odds API v4, OddsPapi v4 |
+| `normalization_alignment` | aliases canónicos versionados (`config/aliases.example.yaml`) e join as-of causal |
+
+Regras: nenhum dado com `effective_ts > t_decision` entra numa decisão; odds de fecho só com
+`closing_ts <= kickoff`; violações levantam `CausalityViolationError` (nunca convertida em erro de
+validação). Só `ingestion_cache/clock.py` lê o relógio do sistema (verificado em
+`tests/test_architecture.py`). Detalhes externos não confirmados estão marcados `TODO [VERIFY]`.
+
+Chaves de API: nunca em código nem em YAML. A casca lê-as do ambiente
+(`THE_ODDS_API_KEY`, `ODDSPAPI_KEY`) e passa-as aos adaptadores, que as tratam como segredo
+(fora de `request_key`, logs e `repr`). A resposta de `GET /v4/account` da OddsPapi contém a
+chave: não a guardar em `raw_snapshots`.
 
 ```bash
 pip install -e ".[dev]"

@@ -1,0 +1,274 @@
+# Tabela de aliases canónicos (exemplo versionado). Carregar com AliasTable.from_yaml().
+#
+# Verificado: códigos de divisão e nomes de equipas do Football-Data (ficheiros 2025/26
+# mmz4281/2526/{E0,SP1,I1,D1,F1,P1}.csv) e chaves de liga da The Odds API v4.
+# TODO [VERIFY]: nomes de equipas da The Odds API e ids de torneio/participante da OddsPapi;
+#   impacto: sem eles esses registos ficam em 'unresolved' (nunca mal atribuídos). Fonte: uma
+#   resposta real de cada API (/v4/sports/{sport}/odds e /v4/tournaments, /v4/participants).
+# Mudanças de equipa entre épocas (promoções/descidas) exigem nova 'version'.
+version: "2026-12-10"
+competitions:
+  eng.premier_league:
+    football_data: [E0]
+    the_odds_api: [soccer_epl]
+  esp.la_liga:
+    football_data: [SP1]
+    the_odds_api: [soccer_spain_la_liga]
+  ita.serie_a:
+    football_data: [I1]
+    the_odds_api: [soccer_italy_serie_a]
+  ger.bundesliga:
+    football_data: [D1]
+    the_odds_api: [soccer_germany_bundesliga]
+  fra.ligue_1:
+    football_data: [F1]
+    the_odds_api: [soccer_france_ligue_one]
+  por.primeira_liga:
+    football_data: [P1]
+    the_odds_api: [soccer_portugal_primeira_liga]
+teams:
+  # E0
+  eng.arsenal:
+    football_data: ["Arsenal"]
+  eng.aston_villa:
+    football_data: ["Aston Villa"]
+  eng.bournemouth:
+    football_data: ["Bournemouth"]
+  eng.brentford:
+    football_data: ["Brentford"]
+  eng.brighton_hove_albion:
+    football_data: ["Brighton"]
+  eng.burnley:
+    football_data: ["Burnley"]
+  eng.chelsea:
+    football_data: ["Chelsea"]
+  eng.crystal_palace:
+    football_data: ["Crystal Palace"]
+  eng.everton:
+    football_data: ["Everton"]
+  eng.fulham:
+    football_data: ["Fulham"]
+  eng.leeds_united:
+    football_data: ["Leeds"]
+  eng.liverpool:
+    football_data: ["Liverpool"]
+  eng.manchester_city:
+    football_data: ["Man City"]
+  eng.manchester_united:
+    football_data: ["Man United"]
+  eng.newcastle_united:
+    football_data: ["Newcastle"]
+  eng.nottingham_forest:
+    football_data: ["Nott'm Forest"]
+  eng.sunderland:
+    football_data: ["Sunderland"]
+  eng.tottenham_hotspur:
+    football_data: ["Tottenham"]
+  eng.west_ham_united:
+    football_data: ["West Ham"]
+  eng.wolverhampton:
+    football_data: ["Wolves"]
+  # SP1
+  esp.alaves:
+    football_data: ["Alaves"]
+  esp.athletic_bilbao:
+    football_data: ["Ath Bilbao"]
+  esp.atletico_madrid:
+    football_data: ["Ath Madrid"]
+  esp.barcelona:
+    football_data: ["Barcelona"]
+  esp.real_betis:
+    football_data: ["Betis"]
+  esp.celta_vigo:
+    football_data: ["Celta"]
+  esp.elche:
+    football_data: ["Elche"]
+  esp.espanyol:
+    football_data: ["Espanol"]
+  esp.getafe:
+    football_data: ["Getafe"]
+  esp.girona:
+    football_data: ["Girona"]
+  esp.levante:
+    football_data: ["Levante"]
+  esp.mallorca:
+    football_data: ["Mallorca"]
+  esp.osasuna:
+    football_data: ["Osasuna"]
+  esp.oviedo:
+    football_data: ["Oviedo"]
+  esp.real_madrid:
+    football_data: ["Real Madrid"]
+  esp.sevilla:
+    football_data: ["Sevilla"]
+  esp.real_sociedad:
+    football_data: ["Sociedad"]
+  esp.valencia:
+    football_data: ["Valencia"]
+  esp.rayo_vallecano:
+    football_data: ["Vallecano"]
+  esp.villarreal:
+    football_data: ["Villarreal"]
+  # I1
+  ita.atalanta:
+    football_data: ["Atalanta"]
+  ita.bologna:
+    football_data: ["Bologna"]
+  ita.cagliari:
+    football_data: ["Cagliari"]
+  ita.como:
+    football_data: ["Como"]
+  ita.cremonese:
+    football_data: ["Cremonese"]
+  ita.fiorentina:
+    football_data: ["Fiorentina"]
+  ita.genoa:
+    football_data: ["Genoa"]
+  ita.inter:
+    football_data: ["Inter"]
+  ita.juventus:
+    football_data: ["Juventus"]
+  ita.lazio:
+    football_data: ["Lazio"]
+  ita.lecce:
+    football_data: ["Lecce"]
+  ita.milan:
+    football_data: ["Milan"]
+  ita.napoli:
+    football_data: ["Napoli"]
+  ita.parma:
+    football_data: ["Parma"]
+  ita.pisa:
+    football_data: ["Pisa"]
+  ita.roma:
+    football_data: ["Roma"]
+  ita.sassuolo:
+    football_data: ["Sassuolo"]
+  ita.torino:
+    football_data: ["Torino"]
+  ita.udinese:
+    football_data: ["Udinese"]
+  ita.hellas_verona:
+    football_data: ["Verona"]
+  # D1
+  ger.augsburg:
+    football_data: ["Augsburg"]
+  ger.bayern_munich:
+    football_data: ["Bayern Munich"]
+  ger.dortmund:
+    football_data: ["Dortmund"]
+  ger.eintracht_frankfurt:
+    football_data: ["Ein Frankfurt"]
+  ger.fc_koln:
+    football_data: ["FC Koln"]
+  ger.freiburg:
+    football_data: ["Freiburg"]
+  ger.hamburg:
+    football_data: ["Hamburg"]
+  ger.heidenheim:
+    football_data: ["Heidenheim"]
+  ger.hoffenheim:
+    football_data: ["Hoffenheim"]
+  ger.leverkusen:
+    football_data: ["Leverkusen"]
+  ger.monchengladbach:
+    football_data: ["M'gladbach"]
+  ger.mainz:
+    football_data: ["Mainz"]
+  ger.rb_leipzig:
+    football_data: ["RB Leipzig"]
+  ger.st_pauli:
+    football_data: ["St Pauli"]
+  ger.stuttgart:
+    football_data: ["Stuttgart"]
+  ger.union_berlin:
+    football_data: ["Union Berlin"]
+  ger.werder_bremen:
+    football_data: ["Werder Bremen"]
+  ger.wolfsburg:
+    football_data: ["Wolfsburg"]
+  # F1
+  fra.angers:
+    football_data: ["Angers"]
+  fra.auxerre:
+    football_data: ["Auxerre"]
+  fra.brest:
+    football_data: ["Brest"]
+  fra.le_havre:
+    football_data: ["Le Havre"]
+  fra.lens:
+    football_data: ["Lens"]
+  fra.lille:
+    football_data: ["Lille"]
+  fra.lorient:
+    football_data: ["Lorient"]
+  fra.lyon:
+    football_data: ["Lyon"]
+  fra.marseille:
+    football_data: ["Marseille"]
+  fra.metz:
+    football_data: ["Metz"]
+  fra.monaco:
+    football_data: ["Monaco"]
+  fra.nantes:
+    football_data: ["Nantes"]
+  fra.nice:
+    football_data: ["Nice"]
+  fra.paris_fc:
+    football_data: ["Paris FC"]
+  fra.paris_saint_germain:
+    football_data: ["Paris SG"]
+  fra.rennes:
+    football_data: ["Rennes"]
+  fra.strasbourg:
+    football_data: ["Strasbourg"]
+  fra.toulouse:
+    football_data: ["Toulouse"]
+  # P1
+  por.avs:
+    football_data: ["AVS"]
+  por.alverca:
+    football_data: ["Alverca"]
+  por.arouca:
+    football_data: ["Arouca"]
+  por.benfica:
+    football_data: ["Benfica"]
+  por.casa_pia:
+    football_data: ["Casa Pia"]
+  por.estoril:
+    football_data: ["Estoril"]
+  por.estrela:
+    football_data: ["Estrela"]
+  por.famalicao:
+    football_data: ["Famalicao"]
+  por.gil_vicente:
+    football_data: ["Gil Vicente"]
+  por.vitoria_guimaraes:
+    football_data: ["Guimaraes"]
+  por.moreirense:
+    football_data: ["Moreirense"]
+  por.nacional:
+    football_data: ["Nacional"]
+  por.porto:
+    football_data: ["Porto"]
+  por.rio_ave:
+    football_data: ["Rio Ave"]
+  por.santa_clara:
+    football_data: ["Santa Clara"]
+  por.sc_braga:
+    football_data: ["Sp Braga"]
+  por.sporting_cp:
+    football_data: ["Sp Lisbon"]
+  por.tondela:
+    football_data: ["Tondela"]
+books:
+  pinnacle:
+    football_data: [pinnacle]
+    the_odds_api: [pinnacle]
+    oddspapi: ["pinnacle+30"]
+  bet365:
+    football_data: [bet365]
+  market_avg:
+    football_data: [market_avg]
+  market_max:
+    football_data: [market_max]

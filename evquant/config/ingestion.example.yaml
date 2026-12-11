@@ -1,0 +1,46 @@
+# Configuração de ingestão (exemplo). Carregar com load_ingestion_settings_yaml().
+#
+# IMPORTANTE: os valores de "quota.limit" abaixo são PLACEHOLDERS conservadores desta
+# configuração, NÃO são os limites dos planos gratuitos. O livro de quotas usa sempre
+# min(configurado, reportado pela fonte) e max(consumo local, consumo reportado), por isso um
+# placeholder baixo nunca gasta a mais; um alto é corrigido pela primeira resposta da fonte.
+# Chaves de API: NUNCA aqui. Vêm de variáveis de ambiente lidas pela casca (ver README).
+#
+# priority: desempate do join as-of no mesmo effective_ts (vence o número MAIOR).
+
+timeout_s: 20
+
+ttl:                      # política deste sistema (ISO 8601), não limites de fontes
+  long_ttl: PT6H          # kickoff > 24 h
+  mid_ttl: PT1H           # 6 h < kickoff <= 24 h
+  short_ttl: PT15M        # kickoff <= 6 h
+  lineup_ttl: PT5M        # janela de onzes
+  long_horizon: PT24H
+  short_horizon: PT6H
+  lineup_window: PT75M
+
+sources:
+  - source_id: oddspapi
+    priority: 2
+    # Documentado: >= 1 s entre chamadas a /v4/odds-by-tournaments por chave; a chamada
+    # recusada com 429 RATE_LIMITED CONTA na quota.
+    bucket: {capacity: 1, refill_per_second: 1.0}
+    # TODO [VERIFY]: substituir pelo request_limit de GET /v4/account (não gasta quota).
+    #   Documentado: quota gratuita mensal, reposta às 00:00 UTC do dia 1.
+    quota: {limit: 100, period: month, reserve_high_priority: 20}
+    breaker: {failure_threshold: 3, base_backoff_s: 30, max_backoff_s: 1800,
+              jitter_max_frac: 0.2, half_open_max_probes: 1}
+
+  - source_id: the_odds_api
+    priority: 1
+    # Documentado: "currently 30 API calls per second"; usamos muito menos (política).
+    bucket: {capacity: 2, refill_per_second: 0.5}
+    # TODO [VERIFY]: substituir pelos créditos mensais do plano (painel the-odds-api.com);
+    #   custo por pedido = mercados x regiões; o livro reconcilia com x-requests-remaining.
+    quota: {limit: 100, period: month, reserve_high_priority: 20}
+
+  - source_id: football_data
+    priority: 0
+    # Sem quota publicada: limite de cortesia desta configuração (ficheiros mudam ~2x/semana).
+    bucket: {capacity: 1, refill_per_second: 0.2}
+    quota: {limit: 200, period: day, reserve_high_priority: 0}
