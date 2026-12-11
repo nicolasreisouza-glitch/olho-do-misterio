@@ -1034,6 +1034,8 @@ class MesaFeed(_Frozen):
         ids = [m.match_id for m in self.matches]
         if len(set(ids)) != len(ids):
             raise ValueError("match_id repetido no feed")
+        if self.synthetic and self.schema_version != MESA_FEED_VERSION_3:
+            raise ValueError(f"'synthetic' só existe em {MESA_FEED_VERSION_3}")
         for match in self.matches:
             if match.kickoff_utc <= self.generated_at_utc:
                 raise CausalityViolationError(
@@ -1053,8 +1055,6 @@ class MesaFeed(_Frozen):
         version = self.schema_version
         v1, v3 = version == MESA_FEED_VERSION, version == MESA_FEED_VERSION_3
         where = match.match_id
-        if self.synthetic and not v3:
-            raise ValueError(f"'synthetic' só existe em {MESA_FEED_VERSION_3}")
         if match.model is not None:
             if v1:
                 raise ValueError(f"{where}: 'model' não existe em {MESA_FEED_VERSION}")

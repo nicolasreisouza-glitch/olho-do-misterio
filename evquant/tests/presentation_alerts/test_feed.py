@@ -1,10 +1,12 @@
-"""mesa-feed/1 e /2: JSON canónico, CSV com relatório de rejeições e gerador histórico causal."""
+"""mesa-feed/1, /2 e /3: JSON canónico, CSV com relatório de recusas e gerador histórico causal."""
 
 from __future__ import annotations
 
+import importlib.util
 import itertools
 import json
 import math
+import sys
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -16,10 +18,15 @@ from evquant.core_contracts.errors import CausalityViolationError, FeedFormatErr
 from evquant.core_contracts.numeric import logarithmic_pool
 from evquant.core_contracts.quality import QualityFlag
 from evquant.core_contracts.schemas import (
+    AvailabilityStatus,
+    ContextKind,
     FeedMarket,
     MarketKey,
     MarketKind,
+    MatchResult,
     MesaFeed,
+    MoveKind,
+    PlayerAvailability,
     ProbabilitySource,
     is_quarter_line,
 )
@@ -30,8 +37,12 @@ from evquant.modeling_calibration.market_blend import BlendConfig
 from evquant.normalization_alignment.canonical_ids import AliasTable
 from evquant.presentation_alerts.feed import (
     BLENDED_MODEL,
+    CONTEXT_MODEL,
     FEED_CSV_COLUMNS,
     FEED_CSV_COLUMNS_V2,
+    FEED_CSV_COLUMNS_V3,
+    ContextData,
+    ContextSettings,
     FeedBuild,
     GeneratorConfig,
     ModelSettings,
@@ -335,8 +346,10 @@ class TestCommittedExamples:
     @pytest.mark.parametrize(
         ("stem", "version", "model_version"),
         [
-            ("mesa-feed-exemplo", "mesa-feed/2", BLENDED_MODEL),
+            ("mesa-feed-exemplo", "mesa-feed/3", CONTEXT_MODEL),
+            ("mesa-feed-v2-exemplo", "mesa-feed/2", BLENDED_MODEL),
             ("mesa-feed-v1-exemplo", "mesa-feed/1", "market-fair/1"),
+            ("mesa-feed-demo-sintetico", "mesa-feed/3", CONTEXT_MODEL),
         ],
     )
     def test_json_and_csv_examples_agree(self, stem: str, version: str, model_version: str) -> None:
@@ -347,7 +360,25 @@ class TestCommittedExamples:
         assert report.feed == feed
         assert len(feed.matches) == 6
         assert (feed.schema_version, feed.model_version) == (version, model_version)
+        assert feed.synthetic == stem.endswith("sintetico")
         assert feed_to_json(feed) + "\n" == (folder / f"{stem}.json").read_text("utf-8")
+        assert feed_to_csv(feed) == (folder / f"{stem}.csv").read_text("utf-8")
+
+    def test_real_v3_example(self) -> None:
+        feed = read_feed_json((ROOT / "app" / "examples" / "mesa-feed-exemplo.json").read_bytes())
+        for match in feed.matches:
+            assert match.model is not None
+            assert match.context is not None
+            assert model_inconsistency(match) is None
+            for team in (match.context.home, match.context.away):
+                # Football-Data: só a liga, sem estádios nem jogadores (nada é inventado)
+                assert QualityFlag.CONTEXT_WINDOW_INCOMPLETE in team.flags
+                assert QualityFlag.PLAYER_DATA_MISSING in team.flags
+                assert team.lineup_confirmed is False
+            assert QualityFlag.TRAVEL_UNKNOWN in match.context.away.flags
+            for market in match.markets:
+                assert market.moves is not None
+                assert QualityFlag.KELLY_BINARY_APPROX not in market.flags
 
 
 # --------------------------------------------------------------------------- mesa-feed/2
@@ -609,3 +640,301 @@ class TestCsvVersions:
         ]
         with pytest.raises(FeedFormatError, match="sem colunas"):
             read_feed_csv("\n".join(lines))
+
+
+# --------------------------------------------------------------------------- mesa-feed/3
+
+
+def context_config(*, model: bool = True, **context: Any) -> GeneratorConfig:
+    return GeneratorConfig(
+        model=ModelSettings() if model else None, context=ContextSettings(**context)
+    )
+
+
+@pytest.fixture(scope="module")
+def context_build() -> FeedBuild:
+    return generate_feed_from_history(
+        model_history(), ALIASES, generated_at_utc=GENERATED, config=context_config()
+    )
+
+
+def _rebuild(context_data: ContextData) -> MesaFeed:
+    return generate_feed_from_history(
+        model_history(),
+        ALIASES,
+        generated_at_utc=GENERATED,
+        config=context_config(),
+        context_data=context_data,
+    ).feed
+
+
+class TestContextFeed:
+    def test_v3_structure_and_invariants(self, context_build: FeedBuild) -> None:
+        feed = context_build.feed
+        assert (feed.schema_version, feed.model_version, feed.synthetic) == (
+            "mesa-feed/3",
+            CONTEXT_MODEL,
+            False,
+        )
+        assert len(feed.matches) == 3
+        for match in feed.matches:
+            assert match.model is not None
+            ctx = match.context
+            assert ctx is not None
+            assert ctx.t_decision_utc == GENERATED
+            assert model_inconsistency(match) is None
+            adjusted = ctx.adjusted_lambdas()
+            assert adjusted is not None
+            assert adjusted[0] == pytest.approx(match.model.lambda_home, rel=1e-12)
+            assert adjusted[1] == pytest.approx(match.model.lambda_away, rel=1e-12)
+            assert QualityFlag.CONTEXT_WINDOW_INCOMPLETE in ctx.flags
+            assert QualityFlag.TRAVEL_UNKNOWN in ctx.away.flags
+            for market in match.markets:
+                assert market.moves is not None
+                assert market.moves.t_decision_utc == GENERATED
+                assert market.moves.last_ts_utc is not None
+                assert market.moves.last_ts_utc <= GENERATED
+                # Football-Data: 1 instantâneo por casa → sem série para Steam/RLM
+                assert QualityFlag.MOVES_INSUFFICIENT_DATA in market.moves.flags
+                assert QualityFlag.KELLY_BINARY_APPROX not in market.flags
+        quarter = [m for x in feed.matches for m in x.markets if is_quarter_line(m.line)]
+        assert quarter  # -0.25 e +0.25 no histórico de teste
+
+    def test_without_model_the_quarter_lines_keep_the_binary_flag(self) -> None:
+        feed = generate_feed_from_history(
+            model_history(), ALIASES, generated_at_utc=GENERATED, config=context_config(model=False)
+        ).feed
+        assert feed.schema_version == "mesa-feed/3"
+        for match in feed.matches:
+            assert match.model is None
+            assert match.context is not None
+            assert match.context.adjusted_lambdas() is None
+            for market in match.markets:
+                assert (QualityFlag.KELLY_BINARY_APPROX in market.flags) == is_quarter_line(
+                    market.line
+                )
+
+    def test_json_and_csv_roundtrip(self, context_build: FeedBuild) -> None:
+        feed = context_build.feed
+        assert read_feed_json(feed_to_json(feed)) == feed
+        text = feed_to_csv(feed)
+        assert text.splitlines()[0].split(",") == list(FEED_CSV_COLUMNS_V3)
+        report = read_feed_csv(text)
+        assert report.rejected == ()
+        assert report.feed == feed
+
+    def test_deterministic(self, context_build: FeedBuild) -> None:
+        again = generate_feed_from_history(
+            model_history(), ALIASES, generated_at_utc=GENERATED, config=context_config()
+        )
+        assert feed_to_json(again.feed) == feed_to_json(context_build.feed)
+
+    def test_venues_give_travel(self, context_build: FeedBuild) -> None:
+        match = context_build.feed.matches[0]
+        assert match.context is not None
+        home, away = match.context.home.team_id, match.context.away.team_id
+        feed = _rebuild(ContextData(venues={home: (50.72, -1.84), away: (51.60, -0.07)}))
+        ctx = feed.matches[0].context
+        assert ctx is not None
+        assert ctx.away.travel_km is not None
+        assert 150.0 < ctx.away.travel_km < 200.0
+        assert QualityFlag.TRAVEL_UNKNOWN not in ctx.away.flags
+        assert ctx.away.fatigue > 0.0
+
+    def test_future_context_cannot_leak(self, context_build: FeedBuild) -> None:
+        match = context_build.feed.matches[0]
+        assert match.context is not None
+        home = match.context.home.team_id
+        cup = MatchResult(
+            match_id="taça:1",
+            competition_id="eng.fa_cup",
+            home_team_id=home,
+            away_team_id="eng.outra",
+            kickoff_utc=GENERATED - timedelta(hours=20),
+            effective_ts_utc=GENERATED + timedelta(minutes=1),
+            home_goals=1,
+            away_goals=0,
+        )
+        injury = PlayerAvailability(
+            match_id=match.match_id,
+            team_id=home,
+            player_id="api_football:9",
+            kind=ContextKind.INJURY,
+            status=AvailabilityStatus.OUT,
+            kickoff_utc=match.kickoff_utc,
+            effective_ts_utc=GENERATED + timedelta(seconds=1),
+            source="api_football",
+        )
+        hidden = _rebuild(ContextData(schedule=(cup,), availability=(injury,)))
+        assert feed_to_json(hidden) == feed_to_json(context_build.feed)
+        # o mesmo jogo da taça conhecido antes da decisão muda o descanso (o teste não é vazio)
+        known = cup.model_copy(update={"effective_ts_utc": GENERATED - timedelta(hours=18)})
+        visible = _rebuild(ContextData(schedule=(known,)))
+        ctx = visible.matches[0].context
+        assert ctx is not None
+        assert ctx.home.rest_hours == pytest.approx(20.5, abs=1e-9)
+        assert ctx.home.fatigue > 0.0
+
+    def test_tampered_context_is_rejected(self, context_build: FeedBuild) -> None:
+        data = json.loads(feed_to_json(context_build.feed))
+        data["matches"][0]["context"]["lambda_home_base"] *= 1.01
+        with pytest.raises(FeedFormatError, match="multiplicadores"):
+            read_feed_json(json.dumps(data))
+        late = json.loads(feed_to_json(context_build.feed))
+        late["matches"][0]["context"]["t_decision_utc"] = "2026-01-07T19:00:01.000000Z"
+        with pytest.raises(CausalityViolationError):
+            read_feed_json(json.dumps(late))
+        moves = json.loads(feed_to_json(context_build.feed))
+        moves["matches"][0]["markets"][0]["moves"]["t_decision_utc"] = "2026-01-07T19:00:01Z"
+        with pytest.raises(CausalityViolationError):
+            read_feed_json(json.dumps(moves))
+
+    def test_synthetic_requires_context(self) -> None:
+        with pytest.raises(ValueError, match="synthetic"):
+            GeneratorConfig(model=ModelSettings(), synthetic=True)
+
+    def test_cli_context_and_venues(
+        self, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        src = tmp_path / "E0.csv"
+        src.write_text("\n".join([HEADER, *synthetic_rows(), *ROWS]) + "\n", encoding="utf-8")
+        venues = tmp_path / "venues.json"
+        venues.write_text(
+            json.dumps(
+                {"eng.bournemouth": [50.7352, -1.8384], "eng.tottenham_hotspur": [51.6043, -0.0664]}
+            ),
+            encoding="utf-8",
+        )
+        out_json, out_csv = tmp_path / "f.json", tmp_path / "f.csv"
+        argv = [
+            "--csv",
+            str(src),
+            "--aliases",
+            str(ROOT / "config" / "aliases.example.yaml"),
+            "--generated-at",
+            "2026-01-07T19:00:00Z",
+            "--model",
+            "--context",
+            "--venues",
+            str(venues),
+            "--json",
+            str(out_json),
+            "--out-csv",
+            str(out_csv),
+        ]
+        assert main(argv) == 0
+        feed = read_feed_json(out_json.read_text("utf-8"))
+        assert feed.schema_version == "mesa-feed/3"
+        assert read_feed_csv(out_csv.read_text("utf-8")).feed == feed
+        first = feed.matches[0].context
+        assert first is not None
+        assert first.away.travel_km is not None
+        assert '"schema_version": "mesa-feed/3"' in capsys.readouterr().out
+
+    def test_cli_venues_need_context_and_a_valid_file(self, tmp_path: Path) -> None:
+        src = tmp_path / "E0.csv"
+        src.write_text("\n".join([HEADER, *ROWS]) + "\n", encoding="utf-8")
+        venues = tmp_path / "venues.json"
+        base = [
+            "--csv",
+            str(src),
+            "--aliases",
+            str(ROOT / "config" / "aliases.example.yaml"),
+            "--generated-at",
+            "2026-01-07T19:00:00Z",
+            "--venues",
+            str(venues),
+        ]
+        venues.write_text("{}", encoding="utf-8")
+        with pytest.raises(SystemExit):
+            main(base)
+        for bad in ("[1, 2]", '{"eng.leeds_united": [53.7]}', '{"eng.leeds_united": [true, 1]}'):
+            venues.write_text(bad, encoding="utf-8")
+            with pytest.raises(FeedFormatError, match="venues"):
+                main([*base, "--context"])
+
+
+class TestCsvV3:
+    def test_v3_columns_in_v2_file_are_format_errors(self, context_build: FeedBuild) -> None:
+        lines = feed_to_csv(context_build.feed).splitlines()
+        for i in range(1, len(lines)):
+            lines = edit(lines, i, "schema_version", "mesa-feed/2")
+        with pytest.raises(FeedFormatError):
+            read_feed_csv("\n".join(lines))
+
+    def test_synthetic_must_be_uniform_boolean(self, context_build: FeedBuild) -> None:
+        lines = feed_to_csv(context_build.feed).splitlines()
+        with pytest.raises(FeedFormatError, match="synthetic"):
+            read_feed_csv("\n".join(edit(lines, 1, "synthetic", "true")))
+        bad = list(lines)
+        for i in range(1, len(bad)):
+            bad = edit(bad, i, "synthetic", "sim")
+        with pytest.raises(FeedFormatError, match="synthetic"):
+            read_feed_csv("\n".join(bad))
+        marked = list(lines)
+        for i in range(1, len(marked)):
+            marked = edit(marked, i, "synthetic", "true")
+        report = read_feed_csv("\n".join(marked))
+        assert report.feed is not None
+        assert report.feed.synthetic
+
+    def test_bad_context_json_rejects_the_match(self, context_build: FeedBuild) -> None:
+        lines = feed_to_csv(context_build.feed).splitlines()
+        header = lines[0].split(",")
+        column = header.index("context_json")
+        first_match = lines[1].split(",")[header.index("match_id")]
+        rows = [
+            edit(lines, i, "context_json", "{}")[i]
+            if lines[i].split(",")[header.index("match_id")] == first_match
+            else lines[i]
+            for i in range(1, len(lines))
+        ]
+        assert column >= 0
+        report = read_feed_csv("\n".join([lines[0], *rows]))
+        assert report.feed is not None
+        assert len(report.feed.matches) == len(context_build.feed.matches) - 1
+        assert report.rejected
+
+
+# --------------------------------------------------------------------------- demo sintético
+
+
+def _demo_module() -> Any:
+    path = ROOT / "app" / "make_demo_feed.py"
+    spec = importlib.util.spec_from_file_location("evquant_demo_feed", path)
+    assert spec is not None
+    assert spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+class TestSyntheticDemo:
+    def test_build_reproduces_the_committed_files(self) -> None:
+        text, table = _demo_module().build()
+        folder = ROOT / "app" / "examples"
+        assert text == (folder / "mesa-feed-demo-sintetico.json").read_text("utf-8")
+        assert table == (folder / "mesa-feed-demo-sintetico.csv").read_text("utf-8")
+
+    def test_demo_carries_signals_and_full_context(self) -> None:
+        feed = read_feed_json(
+            (ROOT / "app" / "examples" / "mesa-feed-demo-sintetico.json").read_bytes()
+        )
+        assert feed.synthetic
+        kinds = {
+            (s.kind, market.market)
+            for match in feed.matches
+            for market in match.markets
+            if market.moves is not None
+            for s in market.moves.signals
+        }
+        assert (MoveKind.STEAM, MarketKind.ONE_X_TWO) in kinds
+        assert (MoveKind.RLM, MarketKind.OVER_UNDER) in kinds
+        assert (MoveKind.STEAM, MarketKind.ASIAN_HANDICAP) in kinds
+        contexts = [m.context for m in feed.matches if m.context is not None]
+        assert len(contexts) == len(feed.matches)
+        assert any(c.home.lineup_confirmed or c.away.lineup_confirmed for c in contexts)
+        assert all(c.away.travel_km is not None for c in contexts)
+        assert all(QualityFlag.CONTEXT_WINDOW_INCOMPLETE not in c.flags for c in contexts)
+        assert any((c.home.absent_attack_share or 0.0) > 0.0 for c in contexts)

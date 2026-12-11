@@ -151,3 +151,30 @@ def test_model_is_competitive_with_a_noisy_market() -> None:
     assert perf.model_log_loss < 1.15
     assert walk.last_fit is not None
     assert walk.last_fit.converged
+
+
+def test_context_adjustment_is_applied_causally() -> None:
+    results, markets = league()
+    end = results[-1].effective_ts_utc
+    plain = walk_forward_oos(results, markets, t_decision_utc=end, config=CONFIG)
+    seen: list[tuple[str, datetime]] = []
+
+    def adjust(result: MatchResult, at: datetime) -> tuple[float, float]:
+        assert at < result.kickoff_utc  # o contexto é pedido antes do jogo
+        seen.append((result.match_id, at))
+        return (1.0, 1.0)
+
+    neutral = walk_forward_oos(results, markets, t_decision_utc=end, config=CONFIG, adjust=adjust)
+    assert neutral.observations == plain.observations
+    assert len(seen) >= len(plain.observations)
+
+    def tired_home(result: MatchResult, at: datetime) -> tuple[float, float]:
+        return (0.8, 1.1)
+
+    tilted = walk_forward_oos(
+        results, markets, t_decision_utc=end, config=CONFIG, adjust=tired_home
+    )
+    assert len(tilted.observations) == len(plain.observations)
+    for a, b in zip(plain.observations, tilted.observations, strict=True):
+        assert b.p_model[0] < a.p_model[0]  # casa com menos golos esperados ganha menos
+        assert b.p_model[2] > a.p_model[2]

@@ -14,7 +14,7 @@ import json
 import sys
 from collections.abc import Callable
 from pathlib import Path
-from typing import Any
+from typing import Any, Final
 
 import numpy as np
 from pydantic import TypeAdapter, ValidationError
@@ -23,6 +23,7 @@ from evquant.core_contracts.errors import (
     CausalityViolationError,
     DevigNumericalError,
     FeedFormatError,
+    InvalidRiskConfigError,
     ModelFitError,
 )
 from evquant.core_contracts.numeric import logarithmic_pool
@@ -46,12 +47,21 @@ from evquant.modeling_calibration.dixon_coles import (
 from evquant.presentation_alerts.feed import (
     FEED_CSV_COLUMNS,
     FEED_CSV_COLUMNS_V2,
+    FEED_CSV_COLUMNS_V3,
     model_inconsistency,
     read_feed_csv,
     read_feed_json,
 )
 from evquant.risk_bankroll.clv import closing_line_value
 from evquant.risk_bankroll.kelly import BetCandidate, KellyConfig, size_stakes
+from evquant.risk_bankroll.quarter_kelly import (
+    SettlementDistribution,
+    kelly_distribution,
+    log_growth_slope,
+    selection_distribution,
+    size_new_bet_distribution,
+    tilt_distribution,
+)
 from evquant.risk_bankroll.sequential import (
     OpenPosition,
     final_stake,
@@ -780,7 +790,7 @@ def _strip_v2(obj: Json) -> None:
 
 
 def feed_v2_json_cases() -> tuple[list[Json], list[Json], list[Json]]:
-    feed = json.loads((EXAMPLES / "mesa-feed-exemplo.json").read_text("utf-8"))
+    feed = json.loads((EXAMPLES / "mesa-feed-v2-exemplo.json").read_text("utf-8"))
     markets = []
     for base in feed["matches"][0]["markets"]:
         for name, mutate in _v2_market_mutations(base["market"]).items():
@@ -854,7 +864,7 @@ def feed_v2_json_cases() -> tuple[list[Json], list[Json], list[Json]]:
 
 
 def csv_v2_cases() -> list[Json]:
-    base = (EXAMPLES / "mesa-feed-exemplo.csv").read_text("utf-8")
+    base = (EXAMPLES / "mesa-feed-v2-exemplo.csv").read_text("utf-8")
     match1 = list(range(1, 7))
 
     def drop_column(text: str, column: str) -> str:
@@ -922,6 +932,449 @@ def csv_v2_cases() -> list[Json]:
     return cases
 
 
+# --------------------------------------------------------------------------- mesa-feed/3
+
+DEMO: Final = "mesa-feed-demo-sintetico"
+
+
+def _py_verdict(model: type[FeedMarket] | type[FeedMatch], obj: Json) -> Json:
+    """Como :func:`_verdict`, mas a causalidade (fatal no leitor) também é um veredicto."""
+    try:
+        return _verdict(model, obj)
+    except CausalityViolationError as exc:
+        return {"ok": False, "causality": True, "why": str(exc)}
+
+
+def _signal_market(feed: Json, kind: str) -> tuple[int, int]:
+    for i, match in enumerate(feed["matches"]):
+        for j, market in enumerate(match["markets"]):
+            if any(sg["kind"] == kind for sg in market["moves"]["signals"]):
+                return i, j
+    raise AssertionError(f"o feed de demonstração tem de ter um sinal {kind}")
+
+
+def _v3_market_mutations() -> dict[str, Mutation]:
+    def sig(field: str, value: Any) -> Mutation:
+        return _set(f"moves.signals.0.{field}", value)
+
+    def flag(name: str) -> Mutation:
+        return lambda o: o["moves"].__setitem__("flags", sorted({*o["moves"]["flags"], name}))
+
+    def rlm_from_steam(soft: float | None) -> Mutation:
+        return _both(sig("kind", "rlm"), sig("soft_shift", soft))
+
+    return {
+        "v3 base": lambda o: None,
+        "v3 moves null": _set("moves", None),
+        "v3 moves ausente": _drop("moves"),
+        "v3 moves campo extra": _set("moves.nota", 1),
+        "v3 moves_version ausente (default)": _drop("moves.moves_version"),
+        "v3 moves_version errada": _set("moves.moves_version", "moves/2"),
+        "v3 snapshots -1": _set("moves.snapshots", -1),
+        "v3 snapshots 2.5": _set("moves.snapshots", 2.5),
+        "v3 snapshots booleano": _set("moves.snapshots", True),
+        "v3 snapshots 0 com datas": _set("moves.snapshots", 0),
+        "v3 lookback 0": _set("moves.lookback_hours", 0.0),
+        "v3 lookback booleano": _set("moves.lookback_hours", True),
+        "v3 lookback curto (cotação fora da janela)": _set("moves.lookback_hours", 1.0),
+        "v3 sem first_ts": _drop("moves.first_ts_utc"),
+        "v3 first depois de last": lambda o: o["moves"].__setitem__(
+            "first_ts_utc", o["moves"]["last_ts_utc"].replace("18:50", "18:55")),
+        "v3 last depois de t_decision (causalidade)": _set(
+            "moves.last_ts_utc", "2026-01-07T19:00:01.000000Z"),
+        "v3 t_decision naive": _set("moves.t_decision_utc", "2026-01-07T19:00:00"),
+        "v3 sharp_books desordenadas": _set("moves.sharp_books", ["sharp_b", "sharp_a"]),
+        "v3 soft_books repetidas": _set("moves.soft_books", ["soft_a", "soft_a"]),
+        "v3 casa sharp e soft": _set("moves.soft_books", ["sharp_b", "soft_a"]),
+        "v3 sharp_books com espaços (trim)": _set("moves.sharp_books", [" sharp_a", "sharp_b "]),
+        "v3 insuficiente com sharp": flag("moves_insufficient_data"),
+        "v3 sem sharp e sem flag": _both(_set("moves.sharp_books", []), _set("moves.signals", [])),
+        "v3 sem sharp com flag": _both(_set("moves.sharp_books", []), _set("moves.signals", []),
+                                       flag("moves_insufficient_data")),
+        "v3 flag desconhecida": flag("inventada"),
+        "v3 sinal kind desconhecido": sig("kind", "drift"),
+        "v3 sinal outcome fora do mercado": sig("outcome", "over"),
+        "v3 sinal outcome com espaços (trim)": lambda o: o["moves"]["signals"][0].__setitem__(
+            "outcome", f" {o['moves']['signals'][0]['outcome']} "),
+        "v3 sinal fim = início": lambda o: o["moves"]["signals"][0].__setitem__(
+            "end_utc", o["moves"]["signals"][0]["start_utc"]),
+        "v3 sinal antes do primeiro instante": sig("start_utc", "2026-01-05T00:00:00Z"),
+        "v3 sinal books desordenados": sig("books", ["sharp_b", "sharp_a"]),
+        "v3 sinal books vazio": sig("books", []),
+        "v3 sinal book que não é sharp": sig("books", ["sharp_a", "soft_a"]),
+        "v3 sinal sharp_shift 0": sig("sharp_shift", 0.0),
+        "v3 sinal sharp_shift 1.5": sig("sharp_shift", 1.5),
+        "v3 sinal soft_shift -1.5": sig("soft_shift", -1.5),
+        "v3 sinal intensity 1.2": sig("intensity", 1.2),
+        "v3 sinal consistency -0.1": sig("consistency", -0.1),
+        "v3 sinal campo extra": sig("nota", 1),
+        "v3 sinal sem intensity": _drop("moves.signals.0.intensity"),
+        "v3 steam sem soft_shift": _drop("moves.signals.0.soft_shift"),
+        "v3 rlm com soft_shift positivo": rlm_from_steam(0.01),
+        "v3 rlm sem soft_shift": rlm_from_steam(None),
+        "v3 rlm com soft_shift negativo": rlm_from_steam(-0.02),
+    }  # fmt: skip
+
+
+def _strip_model(match: Json) -> None:
+    """Jogo v3 sem modelo: sem blend, sem bases λ no contexto e p_used = p justa."""
+    match["model"] = None
+    match["context"]["lambda_home_base"] = None
+    match["context"]["lambda_away_base"] = None
+    for market in match["markets"]:
+        market.pop("blend", None)
+        market["p_model"] = None
+        market["model_version"] = None
+        market["p_used"] = list(market["p_market_fair"])
+        market["p_source"] = "market_fair"
+        flags = {*market["flags"], "model_missing"}
+        if is_quarter_line(market.get("line")):
+            flags.add("kelly_binary_approx")
+        market["flags"] = sorted(flags)
+
+
+def _v3_match_mutations() -> dict[str, Mutation]:
+    def team(side: str, field: str, value: Any) -> Mutation:
+        return _set(f"context.{side}.{field}", value)
+
+    def team_flags(side: str, *flags: str) -> Mutation:
+        return lambda o: o["context"][side].__setitem__(
+            "flags", sorted({*o["context"][side]["flags"], *flags})
+        )
+
+    def scale_base(field: str, factor: float) -> Mutation:
+        return lambda o: o["context"].__setitem__(field, o["context"][field] * factor)
+
+    def moves_at_kickoff(o: Json) -> None:
+        mv = o["markets"][0]["moves"]
+        mv["t_decision_utc"] = o["kickoff_utc"]
+        mv["lookback_hours"] = 100.0
+
+    def bases_without_model(o: Json) -> None:
+        bases = (o["context"]["lambda_home_base"], o["context"]["lambda_away_base"])
+        _strip_model(o)
+        o["context"]["lambda_home_base"], o["context"]["lambda_away_base"] = bases
+
+    return {
+        "v3 base": lambda o: None,
+        "v3 context null (com modelo)": _set("context", None),
+        "v3 context campo extra": _set("context.nota", 1),
+        "v3 context_version errada": _set("context.context_version", "context/2"),
+        "v3 context_version ausente (default)": _drop("context.context_version"),
+        "v3 window_days 0": _set("context.window_days", 0),
+        "v3 window_days 61": _set("context.window_days", 61),
+        "v3 window_days 2.5": _set("context.window_days", 2.5),
+        "v3 t_decision = kickoff (causalidade)": lambda o: o["context"].__setitem__(
+            "t_decision_utc", o["kickoff_utc"]),
+        "v3 t_decision depois do kickoff (causalidade)": _set(
+            "context.t_decision_utc", "2026-01-11T00:00:00Z"),
+        "v3 t_decision naive": _set("context.t_decision_utc", "2026-01-07T19:00:00"),
+        "v3 λ base adulterado 1e-9": scale_base("lambda_home_base", 1.0 + 1e-9),
+        "v3 λ base perturbado 1e-15": scale_base("lambda_away_base", 1.0 + 1e-15),
+        "v3 só lambda_home_base": _set("context.lambda_away_base", None),
+        "v3 bases ausentes com modelo": _both(_drop("context.lambda_home_base"),
+                                              _drop("context.lambda_away_base")),
+        "v3 sem modelo nem bases": _strip_model,
+        "v3 bases sem modelo": bases_without_model,
+        "v3 lambda_home_base 0": _set("context.lambda_home_base", 0.0),
+        "v3 casa viaja": team("home", "travel_km", 10.0),
+        "v3 casa sem viagem conhecida": _both(team("home", "travel_km", None),
+                                              team_flags("home", "travel_unknown")),
+        "v3 fora sem viagem e sem flag": team("away", "travel_km", None),
+        "v3 fora sem viagem com flag": _both(team("away", "travel_km", None),
+                                             team_flags("away", "travel_unknown")),
+        "v3 travel_unknown com distância": team_flags("away", "travel_unknown"),
+        "v3 onze confirmado com flag": team_flags("home", "lineup_unconfirmed"),
+        "v3 lineup_confirmed texto": team("home", "lineup_confirmed", "true"),
+        "v3 lineup_confirmed 1": team("home", "lineup_confirmed", 1),
+        "v3 ausências vazias sem flag": team("home", "absent_minutes_share", None),
+        "v3 ausências vazias com flag": _both(team("home", "absent_attack_share", None),
+                                              team_flags("home", "player_data_missing")),
+        "v3 player_data_missing com dados": team_flags("home", "player_data_missing"),
+        "v3 fatigue 1.5": team("away", "fatigue", 1.5),
+        "v3 attack_multiplier 0": team("home", "attack_multiplier", 0.0),
+        "v3 defence_multiplier -1": team("away", "defence_multiplier", -1.0),
+        "v3 matches_window -1": team("home", "matches_window", -1),
+        "v3 matches_window 2.5": team("home", "matches_window", 2.5),
+        "v3 rest_hours -1": team("home", "rest_hours", -1.0),
+        "v3 rest_hours null": team("home", "rest_hours", None),
+        "v3 sem chave rest_hours": _drop("context.home.rest_hours"),
+        "v3 team_id igual": lambda o: o["context"]["away"].__setitem__(
+            "team_id", o["context"]["home"]["team_id"]),
+        "v3 team_id com espaços iguais": lambda o: o["context"]["away"].__setitem__(
+            "team_id", f" {o['context']['home']['team_id']} "),
+        "v3 flag de contexto desconhecida": team_flags("away", "inventada"),
+        "v3 flag de contexto de outra camada (aceite)": team_flags("away", "stale"),
+        "v3 team campo extra": team("home", "nota", 1),
+        "v3 movimentos com t_decision no kickoff (causalidade)": moves_at_kickoff,
+    }  # fmt: skip
+
+
+def _feed_verdict(text: str) -> Json:
+    try:
+        parsed = read_feed_json(text)
+        return {"fatal": False, "matches": len(parsed.matches), "synthetic": parsed.synthetic}
+    except (FeedFormatError, CausalityViolationError) as exc:
+        return {"fatal": True, "kind": type(exc).__name__}
+
+
+def feed_v3_json_cases() -> tuple[list[Json], list[Json], list[Json]]:
+    demo = json.loads((EXAMPLES / f"{DEMO}.json").read_text("utf-8"))
+    markets = []
+    for kind in ("steam", "rlm"):
+        i, j = _signal_market(demo, kind)
+        base = demo["matches"][i]["markets"][j]
+        for name, mutate in _v3_market_mutations().items():
+            if kind == "rlm" and "rlm" in name:
+                continue
+            obj = copy.deepcopy(base)
+            mutate(obj)
+            markets.append({"name": f"{kind} {base['market']} {base.get('line')}: {name}",
+                            "obj": obj, "py": _py_verdict(FeedMarket, obj)})  # fmt: skip
+    matches = []
+    confirmed = next(m for m in demo["matches"] if m["context"]["home"]["lineup_confirmed"])
+    for name, mutate in _v3_match_mutations().items():
+        obj = copy.deepcopy(confirmed)
+        mutate(obj)
+        matches.append({"name": name, "obj": obj, "py": _py_verdict(FeedMatch, obj)})
+
+    late = "2026-01-07T19:00:01Z"
+
+    def quarter(obj: Json, i: int = 0) -> Json:
+        return next(m for m in obj["matches"][i]["markets"] if is_quarter_line(m.get("line")))
+
+    def strip_first(obj: Json) -> None:
+        _strip_model(obj["matches"][0])
+
+    def strip_first_no_kelly(obj: Json) -> None:
+        _strip_model(obj["matches"][0])
+        q = quarter(obj)
+        q["flags"] = [f for f in q["flags"] if f != "kelly_binary_approx"]
+
+    def tamper_base(obj: Json) -> None:
+        obj["matches"][1]["context"]["lambda_home_base"] *= 1.01
+
+    def kelly_with_model(obj: Json) -> None:
+        q = quarter(obj)
+        q["flags"] = sorted({*q["flags"], "kelly_binary_approx"})
+
+    def v3_context_in(obj: Json) -> None:
+        obj["matches"][0]["context"] = demo["matches"][0]["context"]
+
+    def v3_moves_in(obj: Json) -> None:
+        obj["matches"][0]["markets"][0]["moves"] = demo["matches"][0]["markets"][0]["moves"]
+
+    late_context = _set("matches.0.context.t_decision_utc", late)
+
+    v2 = json.loads((EXAMPLES / "mesa-feed-v2-exemplo.json").read_text("utf-8"))
+    v1 = json.loads((EXAMPLES / "mesa-feed-v1-exemplo.json").read_text("utf-8"))
+    real = (EXAMPLES / "mesa-feed-exemplo.json").read_text("utf-8")
+    variants: list[tuple[str, Json | str, Mutation, bool]] = [
+        ("v3 demo base", demo, lambda o: None, False),
+        ("v3 real (exemplo)", real, lambda o: None, False),
+        ("v3 synthetic ausente (default false)", demo, _drop("synthetic"), False),
+        ("v3 synthetic texto", demo, _set("synthetic", "true"), False),
+        ("v3 synthetic 1", demo, _set("synthetic", 1), False),
+        ("v3 rotulado mesa-feed/2", demo, _set("schema_version", "mesa-feed/2"), False),
+        ("v3 rotulado mesa-feed/1", demo, _set("schema_version", "mesa-feed/1"), False),
+        ("v3 contexto posterior ao feed", demo, late_context, False),
+        ("v3 movimentos posteriores ao feed", demo,
+         _set("matches.0.markets.0.moves.t_decision_utc", late), False),
+        ("v3 quarto com kelly e modelo", demo, kelly_with_model, False),
+        ("v3 jogo sem modelo (quarto com kelly)", demo, strip_first, False),
+        ("v3 jogo sem modelo e quarto sem kelly", demo, strip_first_no_kelly, False),
+        ("v3 λ base adulterado num jogo", demo, tamper_base, True),
+        ("v2 com synthetic true", v2, _set("synthetic", True), False),
+        ("v2 com synthetic false", v2, _set("synthetic", False), False),
+        ("v2 com context num jogo", v2, v3_context_in, False),
+        ("v2 com moves num mercado", v2, v3_moves_in, False),
+        ("v1 com synthetic false", v1, _set("synthetic", False), False),
+        ("v1 com context null", v1, _set("matches.0.context", None), False),
+    ]  # fmt: skip
+    files = []
+    for name, base_obj, mutate, item in variants:
+        if isinstance(base_obj, str):
+            text = base_obj
+        else:
+            obj = copy.deepcopy(base_obj)
+            mutate(obj)
+            text = json.dumps(obj)
+        files.append({"name": name, "text": text, "py": _feed_verdict(text), "item": item})
+    return markets, matches, files
+
+
+def csv_v3_cases() -> list[Json]:
+    base = (EXAMPLES / f"{DEMO}.csv").read_text("utf-8")
+    real = (EXAMPLES / "mesa-feed-exemplo.csv").read_text("utf-8")
+    rows = _rows(base)
+    col = {name: i for i, name in enumerate(rows[0])}
+    first_match = [
+        i for i in range(1, len(rows)) if rows[i][col["match_id"]] == rows[1][col["match_id"]]
+    ]
+    first_market = [i for i in first_match if rows[i][col["market"]] == rows[1][col["market"]]
+                    and rows[i][col["line"]] == rows[1][col["line"]]]  # fmt: skip
+
+    def drop_column(text: str, column: str) -> str:
+        table = _rows(text)
+        i = table[0].index(column)
+        return _write([r[:i] + r[i + 1 :] for r in table])
+
+    def edit_json(text: str, rows_idx: list[int], column: str, edit: Callable[[Json], None]) -> str:
+        table = _rows(text)
+        i = table[0].index(column)
+        for r in rows_idx:
+            obj = json.loads(table[r][i])
+            edit(obj)
+            table[r][i] = json.dumps(obj, separators=(",", ":"), sort_keys=True)
+        return _write(table)
+
+    def scale_base(obj: Json) -> None:
+        obj["lambda_home_base"] *= 1.01
+
+    def late_last(obj: Json) -> None:
+        obj["last_ts_utc"] = "2026-01-07T19:00:01.000000Z"
+
+    v2 = (EXAMPLES / "mesa-feed-v2-exemplo.csv").read_text("utf-8")
+    v2_rows = _rows(v2)
+    ctx, mv = "context_json", "moves_json"
+    v2_false = _write([[*r, "synthetic" if i == 0 else "false"] for i, r in enumerate(v2_rows)])
+    variants: dict[str, str] = {
+        "v3 demo base": base,
+        "v3 real (exemplo)": real,
+        "v3 synthetic misto": _cell(base, 2, "synthetic", "false"),
+        "v3 synthetic TRUE": _all(base, "synthetic", "TRUE"),
+        "v3 synthetic vazio": _all(base, "synthetic", ""),
+        "v3 sem coluna moves_json": drop_column(base, "moves_json"),
+        "v3 sem coluna synthetic": drop_column(base, "synthetic"),
+        "v3 context_json inválido no 1.º jogo": _cells(base, first_match, ctx, "{nope"),
+        "v3 context_json vazio no 1.º jogo (sem contexto)": _cells(base, first_match, ctx, ""),
+        "v3 context_json diferente numa linha": edit_json(base, [first_match[1]], ctx, scale_base),
+        "v3 λ base adulterado no 1.º jogo": edit_json(base, first_match, ctx, scale_base),
+        "v3 moves_json inválido num mercado": _cells(base, first_market, mv, "[1,"),
+        "v3 moves_json vazio num mercado": _cells(base, first_market, mv, ""),
+        "v3 moves_json diferente numa linha": _cell(base, first_market[1], mv, "{}"),
+        "v3 moves causalidade": edit_json(base, first_market, mv, late_last),
+        "v3 rotulado mesa-feed/2": _all(base, "schema_version", "mesa-feed/2"),
+        "v2 com synthetic false": v2_false,
+        "v2 com colunas v3 vazias": _write([
+            [*r, *(["synthetic", "context_json", "moves_json"] if i == 0 else ["", "", ""])]
+            for i, r in enumerate(v2_rows)
+        ]),
+    }  # fmt: skip
+    cases = []
+    for name, text in variants.items():
+        try:
+            report = read_feed_csv(text)
+        except (FeedFormatError, CausalityViolationError) as exc:
+            cases.append({"name": name, "text": text,
+                          "py": {"fatal": True, "kind": type(exc).__name__}})  # fmt: skip
+            continue
+        cases.append({
+            "name": name, "text": text,
+            "py": {
+                "fatal": False, "synthetic": report.feed.synthetic,
+                "rejected": [r.locator for r in report.rejected],
+                "matches": [
+                    [m.match_id, m.context is not None,
+                     [[k.market.value, k.line, k.moves is not None] for k in m.markets]]
+                    for m in report.feed.matches
+                ],
+            },
+        })  # fmt: skip
+    return cases
+
+
+def _distribution(rng: np.random.Generator) -> SettlementDistribution:
+    """Distribuição de liquidação aleatória (com zeros), normalizada como no Python."""
+    weights = rng.dirichlet(np.full(5, 0.8))
+    weights[rng.uniform(size=5) < 0.25] = 0.0
+    if weights.sum() == 0.0:
+        weights[4] = 1.0
+    total = float(weights.sum())
+    values = [float(w) / total for w in weights]
+    return SettlementDistribution(*values)
+
+
+def _dist_json(d: SettlementDistribution) -> Json:
+    return {"win": d.win, "halfWin": d.half_win, "void": d.void, "halfLoss": d.half_loss,
+            "loss": d.loss}  # fmt: skip
+
+
+def quarter_kelly_cases(rng: np.random.Generator) -> tuple[list[Json], list[Json], list[Json]]:
+    """Kelly E[log] sobre a distribuição: bit a bit com distribuições explícitas; com tolerância
+    a partir de (λ, μ, ρ), porque a grelha do Python e a do JS só coincidem a ~1e-15."""
+    raw: list[Json] = []
+    for _ in range(400):
+        dist = _distribution(rng)
+        odds = float(1.01 + rng.exponential(1.2))
+        try:
+            kelly: float | None = kelly_distribution(dist, odds)
+            error = None
+        except InvalidRiskConfigError as exc:
+            kelly, error = None, str(exc)
+        raw.append({"dist": _dist_json(dist), "odds": odds, "kelly": kelly, "error": error,
+                    "slope0": log_growth_slope(dist, odds, 0.0)})  # fmt: skip
+    sized: list[Json] = []
+    events, rounds, dirs = ["E1", "E2", "E3"], ["R1", "R2"], [None, "OVER", "UNDER"]
+    while len(sized) < 400:
+        dist = _distribution(rng)
+        if dist.winning_share <= 0.0 or dist.losing_share <= 0.0:
+            continue
+        cfg = _config(rng)
+        open_positions = [
+            OpenPosition(event_id=str(rng.choice(events)), round_id=str(rng.choice(rounds)),
+                         stake_pct=float(rng.uniform(0.0, 0.03)),
+                         direction_key=dirs[int(rng.integers(3))])
+            for _ in range(int(rng.integers(0, 6)))
+        ]  # fmt: skip
+        cand = BetCandidate("novo", str(rng.choice(events)), str(rng.choice(rounds)),
+                            float(rng.uniform(0.05, 0.95)), float(1.01 + rng.exponential(1.2)),
+                            dirs[int(rng.integers(3))])  # fmt: skip
+        tilted = tilt_distribution(dist, cand.p_model)
+        d = size_new_bet_distribution(cand, dist, open_positions, cfg)
+        sized.append({
+            "dist": _dist_json(dist), "tilted": _dist_json(tilted),
+            "cfg": {"alpha": cfg.alpha, "max_stake_pct": cfg.max_stake_pct,
+                    "max_event_pct": cfg.max_event_pct, "max_round_pct": cfg.max_round_pct,
+                    "rho_event": cfg.rho_event, "rho_round": cfg.rho_round,
+                    "rho_direction": cfg.rho_direction},
+            "cand": {"p": cand.p_model, "odds": cand.odds_exec, "event_id": cand.event_id,
+                     "round": cand.round_id, "direction": cand.direction_key or ""},
+            "open": [{"event_id": o.event_id, "round": o.round_id,
+                      "direction": o.direction_key or "", "stake_pct": o.stake_pct}
+                     for o in open_positions],
+            "out": {"ev": d.expected_value, "kellyFull": d.kelly_full,
+                    "kellyFrac": d.kelly_fractional, "corr": d.correlation_factor,
+                    "stakePct": d.stake_pct, "usedEvent": d.used_event_pct,
+                    "usedRound": d.used_round_pct,
+                    "adjustments": [a.value for a in d.adjustments]},
+        })  # fmt: skip
+    from_model: list[Json] = []
+    for _ in range(120):
+        lam, mu = float(rng.uniform(0.4, 3.2)), float(rng.uniform(0.3, 2.8))
+        rho, _ = feasible_rho(float(rng.uniform(-0.15, 0.1)), lam, mu)
+        goals = grid_size(lam, mu, DEFAULT_TAIL_TOLERANCE)
+        line = float(rng.choice([-2.25, -1.75, -1.25, -0.75, -0.25, 0.25, 0.75, 1.25, 1.75]))
+        kind = MarketKind.ASIAN_HANDICAP if rng.uniform() < 0.6 else MarketKind.OVER_UNDER
+        if kind is MarketKind.OVER_UNDER:
+            line = float(rng.choice([0.75, 1.25, 1.75, 2.25, 2.75, 3.25, 3.75]))
+        key = MarketKey(kind=kind, line=line)
+        matrix = score_matrix(lam, mu, rho, max_goals=goals)
+        idx = int(rng.integers(2))
+        dist = selection_distribution(matrix, key, idx)
+        p = float(np.clip(dist.no_push_probability + rng.normal(0.0, 0.03), 0.02, 0.98))
+        odds = float(1.05 + rng.exponential(1.0))
+        cand = BetCandidate("novo", "E", "R", p, odds, None)
+        d = size_new_bet_distribution(cand, dist, [], KellyConfig())
+        from_model.append({
+            "lam": lam, "mu": mu, "rho": rho, "goals": goals, "market": kind.value,
+            "line": line, "idx": idx, "p": p, "odds": odds, "dist": _dist_json(dist),
+            "kellyFull": d.kelly_full, "stakePct": d.stake_pct,
+            "binary": size_new_bet(cand, [], KellyConfig()).kelly_full,
+        })  # fmt: skip
+    return raw, sized, from_model
+
+
 def main(out: Path) -> None:
     rng = np.random.default_rng(20_261_210)
     devig_cases, kelly_cases = devig_and_kelly(rng)
@@ -934,10 +1387,16 @@ def main(out: Path) -> None:
     pool = pool_cases(rng)
     markets2, matches2, files2 = feed_v2_json_cases()
     csv2 = csv_v2_cases()
+    markets3, matches3, files3 = feed_v3_json_cases()
+    csv3 = csv_v3_cases()
+    raw_kelly, sized_kelly, model_kelly = quarter_kelly_cases(np.random.default_rng(20_261_211))
     out.write_text(json.dumps({
         "dc": dc, "pool": pool, "quarter": quarter_cases(), "feed_markets_v2": markets2,
         "feed_matches_v2": matches2, "feed_files_v2": files2, "feed_csv_v2": csv2,
-        "csv_columns_v2": list(FEED_CSV_COLUMNS_V2),
+        "csv_columns_v2": list(FEED_CSV_COLUMNS_V2), "csv_columns_v3": list(FEED_CSV_COLUMNS_V3),
+        "feed_markets_v3": markets3, "feed_matches_v3": matches3, "feed_files_v3": files3,
+        "feed_csv_v3": csv3, "kelly_dist": raw_kelly, "kelly_dist_sized": sized_kelly,
+        "kelly_dist_model": model_kelly,
         "devig": devig_cases, "kelly": kelly_cases, "sequential": seq, "settle": settle,
         "clv": clv, "counts": counts, "flags": [f.value for f in QualityFlag],
         "iso": iso, "strict": strict, "feed_markets": markets, "feed_matches": matches,
@@ -948,7 +1407,9 @@ def main(out: Path) -> None:
         f"{len(settle)} liquidação, {len(clv)} CLV, {len(iso) + len(strict)} datas, "
         f"{len(markets)} mercados, {len(matches)} jogos, {len(files)} ficheiros JSON, "
         f"{len(csv_feed)} CSV; v2: {len(dc)} Dixon-Coles, {len(pool)} pool, {len(markets2)} "
-        f"mercados, {len(matches2)} jogos, {len(files2)} ficheiros, {len(csv2)} CSV -> {out}"
+        f"mercados, {len(matches2)} jogos, {len(files2)} ficheiros, {len(csv2)} CSV; v3: "
+        f"{len(markets3)} mercados, {len(matches3)} jogos, {len(files3)} ficheiros, {len(csv3)} "
+        f"CSV, {len(raw_kelly) + len(sized_kelly) + len(model_kelly)} Kelly de quartos -> {out}"
     )
 
 

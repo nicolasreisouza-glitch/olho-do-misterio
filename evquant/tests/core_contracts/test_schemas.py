@@ -23,14 +23,19 @@ from evquant.core_contracts.schemas import (
     FeedQuote,
     MarketKey,
     MarketKind,
+    MarketMoves,
+    MatchContext,
     MatchResult,
     MesaFeed,
+    MoveKind,
+    MoveSignal,
     OddsQuote,
     ProbabilityQuote,
     ProbabilitySource,
     SourceFixtureRecord,
     SourceOddsRecord,
     SourceResultRecord,
+    TeamContext,
     TeamMatchXg,
     check_closing,
     check_execution,
@@ -680,3 +685,348 @@ class TestMesaFeedV2:
         assert feed_v2((plain,), None, version="mesa-feed/1").schema_version == "mesa-feed/1"
         with pytest.raises(ValidationError, match=r"x\.25/x\.75"):
             feed_market(T_DEC, flags=(QualityFlag.MODEL_MISSING, QualityFlag.KELLY_BINARY_APPROX))
+
+
+# --------------------------------------------------------------------------- mesa-feed/3
+
+UNKNOWN_CONTEXT = (
+    QualityFlag.LINEUP_UNCONFIRMED,
+    QualityFlag.PLAYER_DATA_MISSING,
+)
+
+
+def team_context(team: str, **over: Any) -> TeamContext:
+    data: dict[str, Any] = {
+        "team_id": team,
+        "rest_hours": 70.0,
+        "matches_window": 4,
+        "travel_km": 0.0,
+        "lineup_confirmed": False,
+        "absent_minutes_share": None,
+        "absent_attack_share": None,
+        "fatigue": 0.023,
+        "attack_multiplier": 0.977,
+        "defence_multiplier": 1.0115,
+        "flags": UNKNOWN_CONTEXT,
+    }
+    data.update(over)
+    return TeamContext(**data)
+
+
+def match_context(**over: Any) -> MatchContext:
+    data: dict[str, Any] = {
+        "t_decision_utc": T_DEC,
+        "window_days": 14,
+        "home": team_context("eng.arsenal"),
+        "away": team_context("eng.chelsea", travel_km=8.5, attack_multiplier=0.99),
+    }
+    data.update(over)
+    return MatchContext(**data)
+
+
+def signal(**over: Any) -> MoveSignal:
+    data: dict[str, Any] = {
+        "kind": MoveKind.STEAM,
+        "outcome": "away",
+        "start_utc": T_DEC - timedelta(hours=2),
+        "end_utc": T_DEC - timedelta(hours=1),
+        "sharp_shift": 0.03,
+        "soft_shift": 0.0,
+        "consistency": 1.0,
+        "intensity": 0.5,
+        "books": ("pinnacle",),
+    }
+    data.update(over)
+    return MoveSignal(**data)
+
+
+def market_moves(**over: Any) -> MarketMoves:
+    data: dict[str, Any] = {
+        "t_decision_utc": T_DEC,
+        "lookback_hours": 24.0,
+        "snapshots": 12,
+        "sharp_books": ("pinnacle",),
+        "soft_books": ("bet365",),
+        "first_ts_utc": T_DEC - timedelta(hours=6),
+        "last_ts_utc": T_DEC,
+        "signals": (signal(),),
+    }
+    data.update(over)
+    return MarketMoves(**data)
+
+
+def feed_v3(
+    markets: tuple[FeedMarket, ...],
+    model: FeedMatchModel | None,
+    context: MatchContext | None,
+    *,
+    version: str = "mesa-feed/3",
+    synthetic: bool = False,
+    generated: datetime = T_DEC,
+) -> MesaFeed:
+    return MesaFeed(
+        schema_version=version,  # type: ignore[arg-type]
+        synthetic=synthetic,
+        generated_at_utc=generated,
+        model_version="dixon-coles/1+logpool-blend/1+context/1",
+        config_hash=HASH,
+        matches=(
+            FeedMatch(
+                match_id="m1",
+                competition="eng.premier_league",
+                home="Arsenal",
+                away="Chelsea",
+                kickoff_utc=KICKOFF,
+                markets=markets,
+                model=model,
+                context=context,
+            ),
+        ),
+    )
+
+
+def based_context(model: FeedMatchModel) -> MatchContext:
+    ctx = match_context()
+    lam = model.lambda_home / (ctx.home.attack_multiplier * ctx.away.defence_multiplier)
+    mu = model.lambda_away / (ctx.away.attack_multiplier * ctx.home.defence_multiplier)
+    return ctx.model_copy(update={"lambda_home_base": lam, "lambda_away_base": mu})
+
+
+def quarter_market(*, model: bool, flags: tuple[QualityFlag, ...]) -> FeedMarket:
+    quote = FeedQuote(
+        book="pinnacle", odds=(1.9, 2.0), fetched_at_utc=T_DEC, effective_ts_utc=T_DEC
+    )
+    ah: dict[str, Any] = {
+        "market": MarketKind.ASIAN_HANDICAP,
+        "line": -0.25,
+        "outcomes": ("home", "away"),
+        "sharp": quote,
+        "targets": (),
+        "p_market_fair": (0.51, 0.49),
+        "p_used": (0.51, 0.49),
+    }
+    if not model:
+        return feed_market(T_DEC, **ah, flags=(QualityFlag.MODEL_MISSING, *flags))
+    pooled = logarithmic_pool((0.55, 0.45), (0.51, 0.49), 0.3)
+    blend = FeedBlend(
+        p_model_raw=(0.55, 0.45),
+        weight=0.3,
+        oos_skill=0.4,
+        oos_matches=300,
+        model_freshness=0.8,
+        market_freshness=0.95,
+        tau_factor=1.5,
+    )
+    return feed_market(
+        T_DEC,
+        **{**ah, "p_used": pooled},
+        p_model=pooled,
+        model_version="dixon-coles/1+logpool-blend/1",
+        p_source=ProbabilitySource.MODEL,
+        blend=blend,
+        flags=flags,
+    )
+
+
+class TestTeamAndMatchContext:
+    def test_flags_mirror_missing_values(self) -> None:
+        with pytest.raises(ValidationError, match="LINEUP_UNCONFIRMED"):
+            team_context("t", flags=(QualityFlag.PLAYER_DATA_MISSING,))
+        with pytest.raises(ValidationError, match="LINEUP_UNCONFIRMED"):
+            team_context("t", lineup_confirmed=True)
+        with pytest.raises(ValidationError, match="TRAVEL_UNKNOWN"):
+            team_context("t", travel_km=None)
+        with pytest.raises(ValidationError, match="TRAVEL_UNKNOWN"):
+            team_context("t", flags=(*UNKNOWN_CONTEXT, QualityFlag.TRAVEL_UNKNOWN))
+        with pytest.raises(ValidationError, match="PLAYER_DATA_MISSING"):
+            team_context("t", absent_minutes_share=0.1, flags=(QualityFlag.LINEUP_UNCONFIRMED,))
+        ok = team_context(
+            "t",
+            lineup_confirmed=True,
+            absent_minutes_share=0.1,
+            absent_attack_share=0.2,
+            flags=(),
+        )
+        assert ok.flags == ()
+
+    @pytest.mark.parametrize(
+        ("field", "value"),
+        [
+            ("fatigue", 1.2),
+            ("fatigue", -0.1),
+            ("attack_multiplier", 0.0),
+            ("defence_multiplier", float("nan")),
+            ("rest_hours", -1.0),
+            ("matches_window", -1),
+            ("absent_minutes_share", 1.5),
+        ],
+    )
+    def test_team_bounds(self, field: str, value: float) -> None:
+        with pytest.raises(ValidationError):
+            team_context("t", **{field: value})
+
+    def test_match_context_rules(self) -> None:
+        ctx = match_context()
+        assert ctx.context_version == "context/1"
+        assert ctx.adjusted_lambdas() is None
+        assert ctx.flags == tuple(sorted(UNKNOWN_CONTEXT, key=lambda f: f.value))
+        with pytest.raises(ValidationError, match="iguais"):
+            match_context(away=team_context("eng.arsenal", travel_km=5.0))
+        with pytest.raises(ValidationError, match="não viaja"):
+            match_context(home=team_context("eng.arsenal", travel_km=3.0))
+        with pytest.raises(ValidationError, match="juntos"):
+            match_context(lambda_home_base=1.2)
+        with pytest.raises(ValidationError):
+            match_context(window_days=0)
+        based = match_context(lambda_home_base=1.5, lambda_away_base=1.0)
+        lam, mu = based.adjusted_lambdas() or (0.0, 0.0)
+        assert lam == 1.5 * 0.977 * 1.0115
+        assert mu == 1.0 * 0.99 * 1.0115
+
+
+class TestMovesSchema:
+    def test_valid_and_roundtrip(self) -> None:
+        moves = market_moves()
+        assert MarketMoves.model_validate_json(moves.model_dump_json()) == moves
+
+    def test_signal_rules(self) -> None:
+        with pytest.raises(ValidationError, match="fim"):
+            signal(end_utc=T_DEC - timedelta(hours=2))
+        with pytest.raises(ValidationError, match="ordenados"):
+            signal(books=("sharp_b", "sharp_a"))
+        with pytest.raises(ValidationError, match="RLM"):
+            signal(kind=MoveKind.RLM, soft_shift=0.01)
+        with pytest.raises(ValidationError, match="RLM"):
+            signal(kind=MoveKind.RLM, soft_shift=None)
+        with pytest.raises(ValidationError):
+            signal(sharp_shift=0.0)
+        with pytest.raises(ValidationError):
+            signal(intensity=1.01)
+
+    def test_moves_rules(self) -> None:
+        with pytest.raises(CausalityViolationError, match="posterior"):
+            market_moves(last_ts_utc=T_DEC + timedelta(seconds=1))
+        with pytest.raises(ValidationError, match="lookback"):
+            market_moves(first_ts_utc=T_DEC - timedelta(hours=25))
+        with pytest.raises(ValidationError, match="snapshots = 0"):
+            market_moves(snapshots=0)
+        with pytest.raises(ValidationError, match="sharp e soft"):
+            market_moves(soft_books=("pinnacle",))
+        with pytest.raises(ValidationError, match="MOVES_INSUFFICIENT_DATA"):
+            market_moves(sharp_books=(), signals=())
+        with pytest.raises(ValidationError, match="não são sharp"):
+            market_moves(signals=(signal(books=("sbobet",)),))
+        with pytest.raises(ValidationError, match="fora do intervalo"):
+            market_moves(signals=(signal(start_utc=T_DEC - timedelta(hours=7)),))
+        empty = market_moves(
+            snapshots=0,
+            sharp_books=(),
+            soft_books=(),
+            first_ts_utc=None,
+            last_ts_utc=None,
+            signals=(),
+            flags=(QualityFlag.MOVES_INSUFFICIENT_DATA,),
+        )
+        assert empty.signals == ()
+
+    def test_signal_outcome_must_exist_in_market(self) -> None:
+        with pytest.raises(ValidationError, match="fora do mercado"):
+            feed_market(T_DEC, moves=market_moves(signals=(signal(outcome="over"),)))
+
+
+class TestMesaFeedV3:
+    def test_valid_v3_with_model_context_and_moves(self) -> None:
+        model = match_model()
+        markets = (
+            blended_market(T_DEC, moves=market_moves()),
+            quarter_market(model=True, flags=()),
+        )
+        original = feed_v3(markets, model, based_context(model), synthetic=True)
+        assert MesaFeed.model_validate_json(original.model_dump_json()) == original
+        assert original.synthetic
+
+    def test_lambdas_must_be_base_times_multipliers(self) -> None:
+        model = match_model()
+        ctx = based_context(model)
+        bad = ctx.model_copy(update={"lambda_home_base": (ctx.lambda_home_base or 1.0) * 1.001})
+        with pytest.raises(ValidationError, match="base × multiplicadores"):
+            feed_v3((blended_market(T_DEC),), model, bad)
+        with pytest.raises(ValidationError, match="tem de trazer"):
+            feed_v3((blended_market(T_DEC),), model, match_context())
+        with pytest.raises(ValidationError, match="sem modelo"):
+            feed_v3((feed_market(T_DEC),), None, ctx)
+        assert feed_v3((feed_market(T_DEC),), None, match_context()).matches[0].model is None
+
+    def test_kelly_flag_iff_no_model_in_v3(self) -> None:
+        model = match_model()
+        exact = quarter_market(model=True, flags=())
+        assert feed_v3((exact,), model, based_context(model)).matches[0].markets[0] == exact
+        flagged_with_model = quarter_market(model=True, flags=(QualityFlag.KELLY_BINARY_APPROX,))
+        with pytest.raises(ValidationError, match="jogo sem modelo"):
+            feed_v3((flagged_with_model,), model, based_context(model))
+        approx = quarter_market(model=False, flags=(QualityFlag.KELLY_BINARY_APPROX,))
+        assert feed_v3((approx,), None, None).matches[0].markets[0] == approx
+        with pytest.raises(ValidationError, match="jogo sem modelo"):
+            feed_v3((quarter_market(model=False, flags=()),), None, None)
+        # na v2 a linha de quarto leva sempre a flag, mesmo com modelo
+        with pytest.raises(ValidationError, match="sem KELLY_BINARY_APPROX"):
+            feed_v3((exact,), model, None, version="mesa-feed/2")
+
+    def test_v3_fields_only_in_v3(self) -> None:
+        for version in ("mesa-feed/1", "mesa-feed/2"):
+            with pytest.raises(ValidationError, match="só existe"):
+                feed_v3((feed_market(T_DEC),), None, match_context(), version=version)
+            with pytest.raises(ValidationError, match="só existe"):
+                feed_v3((feed_market(T_DEC, moves=market_moves()),), None, None, version=version)
+
+    @pytest.mark.parametrize("version", ["mesa-feed/1", "mesa-feed/2"])
+    def test_synthetic_only_in_v3_even_without_matches(self, version: str) -> None:
+        with pytest.raises(ValidationError, match="synthetic"):
+            MesaFeed(
+                schema_version=version,  # type: ignore[arg-type]
+                synthetic=True,
+                generated_at_utc=T_DEC,
+                model_version="market-only/1",
+                config_hash=HASH,
+                matches=(),
+            )
+        with pytest.raises(ValidationError):
+            MesaFeed.model_validate(
+                {
+                    "schema_version": "mesa-feed/3",
+                    "synthetic": 1,
+                    "generated_at_utc": T_DEC,
+                    "model_version": "x",
+                    "config_hash": HASH,
+                    "matches": [],
+                }
+            )
+
+    def test_context_or_moves_after_generated_at_is_look_ahead(self) -> None:
+        late = T_DEC - timedelta(minutes=30)
+        with pytest.raises(CausalityViolationError, match="contexto"):
+            feed_v3((feed_market(late),), None, match_context(), generated=late)
+        with pytest.raises(CausalityViolationError, match="movimentos"):
+            feed_v3((feed_market(late, moves=market_moves()),), None, None, generated=late)
+
+    def test_context_or_moves_at_kickoff_is_causality(self) -> None:
+        with pytest.raises(CausalityViolationError, match="kickoff"):
+            FeedMatch(
+                match_id="m1",
+                competition="eng.premier_league",
+                home="Arsenal",
+                away="Chelsea",
+                kickoff_utc=T_DEC,
+                markets=(feed_market(T_DEC - timedelta(hours=1)),),
+                context=match_context(),
+            )
+        moves = market_moves()
+        with pytest.raises(CausalityViolationError, match="kickoff"):
+            FeedMatch(
+                match_id="m1",
+                competition="eng.premier_league",
+                home="Arsenal",
+                away="Chelsea",
+                kickoff_utc=T_DEC,
+                markets=(feed_market(T_DEC - timedelta(hours=1), moves=moves),),
+            )

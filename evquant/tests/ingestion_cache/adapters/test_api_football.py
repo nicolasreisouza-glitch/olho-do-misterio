@@ -9,9 +9,15 @@ from datetime import UTC, date, datetime, timedelta
 import pytest
 
 from evquant.core_contracts.errors import ConfigurationError, SourcePayloadError
-from evquant.core_contracts.schemas import ContextKind, SourceFixtureRecord
+from evquant.core_contracts.schemas import (
+    AvailabilityStatus,
+    ContextKind,
+    SourceFixtureRecord,
+    SourceResultRecord,
+)
 from evquant.ingestion_cache.adapters.api_football import (
     API_KEY_HEADER,
+    INJURY_STATUS,
     ApiFootballAdapter,
     competition_alias,
 )
@@ -331,3 +337,176 @@ def test_injuries_need_a_known_fixture() -> None:
     assert "fora do jogo" in reasons
     assert "desconhecido" in reasons
     assert "inválido" in reasons
+
+
+# --------------------------------------------------------------------------- onzes e jogadores
+
+KICKOFF = datetime(2026, 3, 1, 15, 0, tzinfo=UTC)
+FIXTURE = SourceFixtureRecord(
+    source="api_football",
+    source_event_id="239625",
+    competition_alias="39",
+    home_alias="Arsenal",
+    away_alias="Chelsea",
+    kickoff_utc=KICKOFF,
+)
+
+
+def test_injury_types_map_to_documented_statuses() -> None:
+    assert INJURY_STATUS == {
+        "Missing Fixture": AvailabilityStatus.OUT,
+        "Questionable": AvailabilityStatus.DOUBTFUL,
+    }
+    base = {
+        "player": {"id": 7, "name": "B. Saka", "photo": "p", "type": "Questionable", "reason": ""},
+        "team": {"id": 42, "name": "Arsenal", "logo": "l"},
+        "fixture": {
+            "id": 239625,
+            "timezone": "UTC",
+            "date": "2026-03-01T15:00:00+00:00",
+            "timestamp": 1772377200,
+        },
+        "league": {"id": 39, "season": 2025, "name": "PL", "country": "E", "logo": "l"},
+    }
+    odd = {**base, "player": {**base["player"], "id": 8, "type": "Rumoured"}}
+    report = adapter().parse_context(
+        envelope("injuries", [base, odd]),
+        fetched_at_utc=KICKOFF - timedelta(hours=5),
+        fixtures={"239625": FIXTURE},
+    )
+    (record,) = report.records
+    assert (record.player_alias, record.player_name, record.status) == (
+        "7",
+        "B. Saka",
+        AvailabilityStatus.DOUBTFUL,
+    )
+    assert "não documentado" in report.rejected[0].reason
+
+
+def test_lineup_and_players_requests() -> None:
+    a = adapter()
+    lineups = a.build_lineups_request("239625")
+    assert lineups.url == "https://v3.football.api-sports.io/fixtures/lineups"
+    assert dict(lineups.params) == {"fixture": "239625"}
+    players = a.build_players_request("239625")
+    assert players.url == "https://v3.football.api-sports.io/fixtures/players"
+    assert dict(players.params) == {"fixture": "239625"}
+    assert a.request_cost(lineups) == a.request_cost(players) == 1
+    with pytest.raises(ConfigurationError, match="inteiros"):
+        a.build_lineups_request("x")
+
+
+def _entry(pid: int | None, name: str) -> dict[str, object]:
+    return {"player": {"id": pid, "name": name, "number": 9, "pos": "F", "grid": "4:1"}}
+
+
+LINEUPS = [
+    {
+        "team": {"id": 42, "name": "Arsenal", "logo": "l", "colors": None},
+        "formation": "4-3-3",
+        "startXI": [_entry(1, "D. Raya"), _entry(7, "B. Saka"), _entry(None, "Sem Ficha")],
+        "substitutes": [_entry(29, "K. Havertz")],
+        "coach": {"id": 1, "name": "M. Arteta", "photo": "p"},
+    },
+    {
+        "team": {"id": 1, "name": "Outra", "logo": "l", "colors": None},
+        "formation": "4-4-2",
+        "startXI": [_entry(2, "X")],
+        "substitutes": [],
+        "coach": {"id": 2, "name": "Y", "photo": "p"},
+    },
+    {"team": {"id": 49}},
+]
+
+
+def test_parse_lineups() -> None:
+    fetched = KICKOFF - timedelta(minutes=35)
+    report = adapter().parse_lineups(
+        envelope("fixtures/lineups", LINEUPS), fixture=FIXTURE, fetched_at_utc=fetched
+    )
+    got = [(r.player_alias, r.player_name, r.status) for r in report.records]
+    assert got == [
+        ("1", "D. Raya", AvailabilityStatus.STARTING),
+        ("7", "B. Saka", AvailabilityStatus.STARTING),
+        ("29", "K. Havertz", AvailabilityStatus.BENCH),
+    ]
+    assert all(r.kind is ContextKind.LINEUP for r in report.records)
+    assert all(r.effective_ts_utc == fetched for r in report.records)
+    reasons = {r.locator: r.reason for r in report.rejected}
+    assert reasons["onze Arsenal/Sem Ficha"] == "jogador sem id"
+    assert reasons["onze Outra"] == "equipa fora do jogo"
+    assert "bloco inválido" in reasons["onze #2"]
+
+
+@pytest.mark.parametrize("after", [timedelta(0), timedelta(minutes=5)])
+def test_lineup_read_at_or_after_kickoff_is_useless(after: timedelta) -> None:
+    report = adapter().parse_lineups(
+        envelope("fixtures/lineups", LINEUPS), fixture=FIXTURE, fetched_at_utc=KICKOFF + after
+    )
+    assert report.records == ()
+    assert "depois do kickoff" in report.rejected[0].reason
+
+
+def _player(pid: int, name: str, minutes: int | None, shots: int | None, key: int | None) -> object:
+    return {
+        "player": {"id": pid, "name": name, "photo": "p"},
+        "statistics": [
+            {
+                "games": {"minutes": minutes, "number": 7, "position": "F", "rating": "7.1"},
+                "shots": {"total": shots, "on": 1},
+                "goals": {"total": None, "conceded": 0},
+                "passes": {"total": 30, "key": key, "accuracy": "80"},
+            }
+        ],
+    }
+
+
+PLAYERS = [
+    {
+        "team": {"id": 42, "name": "Arsenal", "logo": "l", "update": "2026-03-01T17:00:00+00:00"},
+        "players": [
+            _player(7, "B. Saka", 90, 4, 3),
+            _player(29, "K. Havertz", 25, None, 1),
+            _player(30, "Não Jogou", None, None, None),
+            {"player": {"id": 31, "name": "Sem Estatística", "photo": "p"}, "statistics": []},
+            _player(32, "Minutos Absurdos", 400, 0, 0),
+        ],
+    },
+    {"team": {"id": 1, "name": "Outra", "logo": "l"}, "players": []},
+    {"team": {"id": 49, "name": "Chelsea", "logo": "l"}, "players": "x"},
+]
+
+
+def _ft_result(fetched: datetime) -> SourceResultRecord:
+    return SourceResultRecord(
+        fixture=FIXTURE,
+        home_goals=2,
+        away_goals=1,
+        fetched_at_utc=fetched,
+        effective_ts_utc=fetched,
+    )
+
+
+def test_parse_player_stats() -> None:
+    ft = KICKOFF + timedelta(hours=2)
+    report = adapter().parse_player_stats(
+        envelope("fixtures/players", PLAYERS), result=_ft_result(ft), fetched_at_utc=ft
+    )
+    got = [(r.player_alias, r.minutes, r.shots_total, r.key_passes) for r in report.records]
+    assert got == [("7", 90, 4, 3), ("29", 25, None, 1), ("30", None, None, None)]
+    assert report.skipped == 1
+    reasons = {r.locator: r.reason for r in report.rejected}
+    assert "estatística inválida" in reasons["Arsenal/Minutos Absurdos"]
+    assert reasons["jogadores Outra"] == "equipa fora do jogo"
+    assert "bloco inválido" in reasons["equipa #2"]
+
+
+def test_player_stats_read_before_full_time_are_partial() -> None:
+    ft = KICKOFF + timedelta(hours=2)
+    report = adapter().parse_player_stats(
+        envelope("fixtures/players", PLAYERS),
+        result=_ft_result(ft),
+        fetched_at_utc=ft - timedelta(minutes=1),
+    )
+    assert report.records == ()
+    assert "parciais" in report.rejected[0].reason

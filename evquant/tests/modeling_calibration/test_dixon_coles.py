@@ -486,3 +486,37 @@ def test_predicted_match_probabilities_are_open(league: League) -> None:
     for key in (ONE_X_TWO, MarketKey(kind=MarketKind.ASIAN_HANDICAP, line=-0.75)):
         probs = dc.market_probabilities(pred.matrix, key).probabilities
         assert all(0.0 < p < 1.0 for p in probs)
+
+
+def test_context_multipliers_scale_the_rates(league: League) -> None:
+    model = fit(league).fit
+    kickoff = league.end + timedelta(days=2)
+    plain = dc.predict_match(model, "t00", "t01", kickoff_utc=kickoff, t_decision_utc=league.end)
+    assert plain.base_lambdas == (plain.lambda_home, plain.lambda_away)
+    tired = dc.predict_match(
+        model,
+        "t00",
+        "t01",
+        kickoff_utc=kickoff,
+        t_decision_utc=league.end,
+        lambda_multipliers=(0.9, 1.05),
+    )
+    assert tired.base_lambdas == plain.base_lambdas
+    assert tired.lambda_home == plain.lambda_home * 0.9
+    assert tired.lambda_away == plain.lambda_away * 1.05
+    assert tired.matrix.rho == plain.matrix.rho or QualityFlag.RHO_CLAMPED in tired.flags
+
+
+@pytest.mark.parametrize("factor", [0.0, -1.0, math.nan, math.inf, True])
+def test_context_multipliers_must_be_positive(league: League, factor: float) -> None:
+    model = fit(league).fit
+    kickoff = league.end + timedelta(days=2)
+    with pytest.raises(ValueError, match="multiplicador"):
+        dc.predict_match(
+            model,
+            "t00",
+            "t01",
+            kickoff_utc=kickoff,
+            t_decision_utc=league.end,
+            lambda_multipliers=(1.0, factor),
+        )

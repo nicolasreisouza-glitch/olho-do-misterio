@@ -163,6 +163,95 @@ for (const c of fx.feed_csv_v2) {
   n++;
 }
 
+// mesa-feed/3: contexto, movimentos e synthetic. A causalidade (fatal no leitor do Python) tem de
+// ser também fatal no JS; o resto recusa só o mercado/jogo.
+assert.deepEqual([...Q.FEED_CSV_COLUMNS_V3], fx.csv_columns_v3, 'colunas do CSV mesa-feed/3');
+const verdict3 = (fn) => { try { return { ok: true, v: fn() }; } catch (e) { if (e instanceof Q.FeedError) return { ok: false, fatal: e.fatal, why: e.message }; throw e; } };
+for (const [cases, fn, what] of [[fx.feed_markets_v3, Q.validateFeedMarket, 'mercado v3'], [fx.feed_matches_v3, Q.validateFeedMatch, 'jogo v3']]) {
+  for (const c of cases) {
+    const r = verdict3(() => fn(c.obj));
+    assert.equal(r.ok, c.py.ok, `${what} «${c.name}»: JS ${r.ok ? 'aceita' : 'recusa (' + r.why + ')'}, Python ${c.py.ok ? 'aceita' : 'recusa (' + c.py.why + ')'}`);
+    if (!r.ok) assert.equal(r.fatal, Boolean(c.py.causality), `${what} «${c.name}»: causalidade fatal (${r.why})`);
+    n++;
+  }
+}
+for (const c of fx.feed_files_v3) {
+  const r = Q.parseFeedJson(c.text, NOW);
+  if (c.item) {
+    assert.ok(c.py.fatal, `«${c.name}» é fatal no Python`);
+    assert.equal(r.fatal, null, `«${c.name}»: JS recusa só o jogo (${r.fatal})`);
+    assert.equal(r.rejected.length, 1, `«${c.name}»: um jogo recusado`);
+  } else {
+    assert.equal(r.fatal !== null, c.py.fatal, `ficheiro v3 «${c.name}»: JS ${r.fatal ?? 'aceita'} / ${JSON.stringify(r.rejected)}`);
+    if (!c.py.fatal) {
+      assert.equal(r.counts.matches, c.py.matches, `jogos «${c.name}»`); assert.deepEqual(r.rejected, []);
+      assert.equal(r.meta.synthetic, c.py.synthetic, `synthetic «${c.name}»`);
+    } else if (c.py.kind === 'CausalityViolationError') assert.match(r.fatal, /^causalidade/, `causalidade «${c.name}»`);
+    else assert.doesNotMatch(r.fatal, /^causalidade/, `formato «${c.name}»`);
+  }
+  n++;
+}
+for (const c of fx.feed_csv_v3) {
+  const r = Q.parseFeedCsv(c.text, NOW);
+  assert.equal(r.fatal !== null, c.py.fatal, `CSV v3 «${c.name}»: JS ${r.fatal ?? 'aceita'} / recusas ${JSON.stringify(r.rejected)}`);
+  if (c.py.fatal) {
+    if (c.py.kind === 'CausalityViolationError') assert.match(r.fatal, /^causalidade/, `causalidade «${c.name}»`);
+    else assert.doesNotMatch(r.fatal, /^causalidade/, `formato «${c.name}»`);
+  } else {
+    assert.equal(r.meta.synthetic, c.py.synthetic, `synthetic «${c.name}»`);
+    assert.deepEqual(r.rejected.map((x) => x.where), c.py.rejected, `localizadores «${c.name}»: ${JSON.stringify(r.rejected)}`);
+    const got = r.matches.map((m) => [m.match_id, m.context !== null, m.markets.map((k) => [k.market, k.line, k.moves !== null])]);
+    assert.deepEqual(got, c.py.matches, `conteúdo «${c.name}»`);
+  }
+  n++;
+}
+
+// Kelly E[log] sobre a distribuição de liquidação (risk_bankroll/quarter_kelly.py): bit a bit
+// com distribuições explícitas; a partir de (λ, μ, ρ) com tolerância (grelhas iguais a ~1e-15).
+const DIST_KEYS = ['win', 'halfWin', 'void', 'halfLoss', 'loss'];
+for (const c of fx.kelly_dist) {
+  same(Q.logGrowthSlope(c.dist, c.odds, 0), c.slope0, `G'(0) ${JSON.stringify(c.dist)}`);
+  if (c.error) { assert.throws(() => Q.kellyDistribution(c.dist, c.odds), (e) => e.code === 'invalid_distribution', c.error); n++; continue; }
+  same(Q.kellyDistribution(c.dist, c.odds), c.kelly, `f* ${JSON.stringify(c.dist)} o=${c.odds}`);
+}
+for (const c of fx.kelly_dist_sized) {
+  const tilted = Q.tiltDistribution(c.dist, c.cand.p);
+  for (const k of DIST_KEYS) same(tilted[k], c.tilted[k], `inclinação ${k}`);
+  const d = Q.sizeNewBetDist(c.cand, c.dist, c.open, c.cfg);
+  const where = JSON.stringify(c.cand);
+  for (const k of ['ev', 'kellyFull', 'kellyFrac', 'corr', 'stakePct', 'usedEvent', 'usedRound']) same(d[k], c.out[k], `${k} (distribuição) ${where}`);
+  assert.deepEqual(d.adjustments, c.out.adjustments, `ajustes (distribuição) ${where}`);
+}
+for (const c of fx.kelly_dist_model) {
+  const where = `${c.market} ${c.line} #${c.idx} λ=${c.lam} μ=${c.mu}`;
+  const model = { lambda_home: c.lam, lambda_away: c.mu, rho: c.rho, max_goals: c.goals };
+  const dist = Q.selectionDistribution(model, { market: c.market, line: c.line }, c.idx);
+  for (const k of DIST_KEYS) close(dist[k], c.dist[k], 1e-14, `distribuição ${k} ${where}`);
+  const cand = { p: c.p, odds: c.odds, event_id: 'E', round: 'R', direction: '' };
+  const d = Q.sizeNewBetDist(cand, dist, [], Q.DEFAULT_CONFIG);
+  close(d.kellyFull, c.kellyFull, 1e-12, `f* ${where}`);
+  close(d.stakePct, c.stakePct, 1e-12, `stake ${where}`);
+  same(Q.sizeNewBet(cand, [], Q.DEFAULT_CONFIG).kellyFull, c.binary, `binário ${where}`);
+}
+// Sem meios resultados, o ótimo de E[log] é o Kelly binário com p sem push (só arredondamento).
+for (const [p, o] of [[0.55, 2.0], [0.4, 3.1], [0.7, 1.6]]) {
+  const kd = Q.kellyDistribution({ win: p * 0.9, halfWin: 0, void: 0.1, halfLoss: 0, loss: (1 - p) * 0.9 }, o);
+  close(kd, Q.fullKelly(p, o), 1e-12, `binário com push p=${p} o=${o}`);
+}
+assert.throws(() => Q.tiltDistribution({ win: 0, halfWin: 0, void: 0.5, halfLoss: 0, loss: 0.5 }, 0.5), (e) => e.code === 'invalid_distribution');
+assert.throws(() => Q.kellyDistribution({ win: 0.5, halfWin: 0.2, void: 0.2, halfLoss: 0, loss: 0.2 }, 2), (e) => e.code === 'invalid_distribution', 'soma ≠ 1');
+// Modo do Kelly nas oportunidades: distribuição só nos quartos de jogos com modelo (v3).
+const demo = Q.parseFeedJson(fx.feed_files_v3[0].text, NOW);
+const ops = Q.feedOpportunities(demo, 0.02);
+for (const o of ops) {
+  const quarter = Q.isQuarterLine(o.market.line);
+  assert.equal(o.kellyMode, quarter ? 'distribution' : 'binary', `modo ${o.market.market} ${o.market.line}`);
+  assert.equal(o.distribution !== null, quarter);
+  n++;
+}
+assert.ok(ops.some((o) => o.signalsFor.some((sg) => sg.kind === 'steam')) && ops.some((o) => o.signalsFor.some((sg) => sg.kind === 'rlm')), 'sinais steam e rlm na demo');
+assert.ok(demo.meta.synthetic, 'demo sintética');
+
 // Migração v1 → v2 do registo (só JS: o registo vive no browser).
 const v1 = { v: 1, sel: 1, p_model: 0.3, p_source: 'sharp', p_fair: [0.5, 0.29, 0.21], flags: ['clock_skew', 'inventada'], created_at: '2026-01-02T10:00:00.000Z' };
 assert.deepEqual(Q.migrateBet(v1), {

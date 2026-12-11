@@ -14,10 +14,14 @@ from evquant.core_contracts.errors import (
 )
 from evquant.core_contracts.quality import QualityFlag
 from evquant.core_contracts.schemas import (
+    AvailabilityStatus,
+    ContextKind,
     MarketKey,
     MarketKind,
+    SourceContextRecord,
     SourceFixtureRecord,
     SourceOddsRecord,
+    SourcePlayerStatsRecord,
     SourceResultRecord,
 )
 from evquant.normalization_alignment.canonical_ids import (
@@ -25,12 +29,15 @@ from evquant.normalization_alignment.canonical_ids import (
     EntityKind,
     match_id,
     normalize_alias,
+    normalize_availability,
     normalize_fixture,
     normalize_fixture_batch,
     normalize_odds,
     normalize_odds_batch,
+    normalize_player_stats,
     normalize_result,
     normalize_result_batch,
+    player_id,
 )
 
 EXAMPLE = Path(__file__).resolve().parents[2] / "config" / "aliases.example.yaml"
@@ -244,3 +251,99 @@ def test_result_batch_dedupes_keeps_earliest_and_rejects_contradictions() -> Non
     assert len(batch.unresolved) == 1
     with pytest.raises(CanonicalMappingError, match="contraditórios"):
         normalize_result_batch(table(), [early, result_record(1, 1)])
+
+
+# --------------------------------------------------------------------------- jogadores
+
+
+def context_record(**over: object) -> SourceContextRecord:
+    data: dict[str, object] = {
+        "fixture": source_fixture(),
+        "kind": ContextKind.INJURY,
+        "team_alias": "Arsenal",
+        "player_alias": " 865 ",
+        "player_name": "D. Costa",
+        "source_ts_utc": None,
+        "fetched_at_utc": FETCHED,
+        "effective_ts_utc": FETCHED,
+    }
+    data.update(over)
+    return SourceContextRecord.model_validate(data)
+
+
+def stats_record(**over: object) -> SourcePlayerStatsRecord:
+    after = KICKOFF + timedelta(hours=3)
+    data: dict[str, object] = {
+        "fixture": source_fixture(),
+        "team_alias": "Manchester United",
+        "player_alias": "17",
+        "minutes": 78,
+        "shots_total": 2,
+        "key_passes": 3,
+        "fetched_at_utc": after,
+        "effective_ts_utc": after,
+    }
+    data.update(over)
+    return SourcePlayerStatsRecord.model_validate(data)
+
+
+def test_player_id() -> None:
+    assert player_id("api_football", " 865 ") == "api_football:865"
+    for source, alias in (("", "1"), ("api_football", "  ")):
+        with pytest.raises(CanonicalMappingError, match="jogador"):
+            player_id(source, alias)
+
+
+def test_absence_without_status_is_out() -> None:
+    record = normalize_availability(table(), context_record())
+    assert record.status is AvailabilityStatus.OUT
+    assert (record.team_id, record.player_id) == ("eng.arsenal", "the_odds_api:865")
+    assert record.match_id == normalize_fixture(table(), source_fixture()).match_id
+    assert record.kickoff_utc == KICKOFF
+    assert record.effective_ts_utc == FETCHED
+    doubtful = normalize_availability(table(), context_record(status=AvailabilityStatus.DOUBTFUL))
+    assert doubtful.status is AvailabilityStatus.DOUBTFUL
+    lineup = normalize_availability(
+        table(),
+        context_record(kind=ContextKind.LINEUP, status=AvailabilityStatus.BENCH),
+    )
+    assert (lineup.kind, lineup.status) == (ContextKind.LINEUP, AvailabilityStatus.BENCH)
+
+
+def test_lineup_needs_lineup_status() -> None:
+    with pytest.raises(ValueError, match="onze exige"):
+        context_record(kind=ContextKind.LINEUP)
+    with pytest.raises(ValueError, match="não pode ter estado"):
+        context_record(status=AvailabilityStatus.STARTING)
+
+
+def test_player_team_must_play_the_match() -> None:
+    teams = TABLE_DATA["teams"]
+    assert isinstance(teams, dict)
+    data = {**TABLE_DATA, "teams": {**teams, "eng.chelsea": {"the_odds_api": ["Chelsea"]}}}
+    other = AliasTable.from_mapping(data)
+    with pytest.raises(CanonicalMappingError, match="não joga"):
+        normalize_availability(other, context_record(team_alias="Chelsea"))
+    with pytest.raises(CanonicalMappingError):
+        normalize_availability(table(), context_record(team_alias="Desconhecida"))
+
+
+def test_player_stats_attack_involvement_never_assumes_zero() -> None:
+    full = normalize_player_stats(table(), stats_record())
+    assert full is not None
+    assert full.attack_involvement == 5.0
+    assert (full.team_id, full.player_id, full.minutes) == (
+        "eng.manchester_united",
+        "the_odds_api:17",
+        78,
+    )
+    for missing in ({"shots_total": None}, {"key_passes": None}):
+        partial = normalize_player_stats(table(), stats_record(**missing))
+        assert partial is not None
+        assert partial.attack_involvement is None
+    assert normalize_player_stats(table(), stats_record(minutes=None)) is None
+
+
+def test_player_stats_before_kickoff_is_look_ahead() -> None:
+    with pytest.raises(CausalityViolationError):
+        stats_record(fetched_at_utc=KICKOFF, effective_ts_utc=KICKOFF)
