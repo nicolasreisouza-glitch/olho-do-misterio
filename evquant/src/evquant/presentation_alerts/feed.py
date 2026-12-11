@@ -1,4 +1,4 @@
-"""Contratos ``mesa-feed/1`` e ``mesa-feed/2``: exportação/validação em JSON e CSV e gerador.
+"""Contratos ``mesa-feed/1``, ``/2`` e ``/3``: exportação/validação em JSON e CSV e gerador.
 
 JSON
     :func:`feed_to_json` escreve JSON canónico (chaves ordenadas, timestamps UTC de largura fixa
@@ -6,12 +6,13 @@ JSON
     o produtor somos nós, qualquer erro recusa o feed).
 
 CSV (formato próprio do evquant, uma linha por cotação)
-    Cabeçalho :data:`FEED_CSV_COLUMNS` (v1) ou :data:`FEED_CSV_COLUMNS_V2` (v1 + modelo do jogo
-    + auditoria do blend). Os campos do feed, do jogo e do mercado repetem-se em
-    cada linha; listas (``outcomes``, ``odds``, probabilidades, flags) vão numa célula separadas
-    por ``|``; reais com ``repr`` (ida e volta sem perdas). :func:`read_feed_csv` recusa por
-    linha/mercado com relatório (:class:`FeedImport`) e só recusa o ficheiro inteiro se o
-    cabeçalho ou os campos do feed forem inválidos.
+    Cabeçalho :data:`FEED_CSV_COLUMNS` (v1), :data:`FEED_CSV_COLUMNS_V2` (v1 + modelo do jogo
+    + auditoria do blend) ou :data:`FEED_CSV_COLUMNS_V3` (v2 + ``synthetic`` + ``context_json``
+    do jogo + ``moves_json`` do mercado, em JSON canónico). Os campos do feed, do jogo e do
+    mercado repetem-se em cada linha; listas (``outcomes``, ``odds``, probabilidades, flags)
+    vão numa célula separadas por ``|``; reais com ``repr`` (ida e volta sem perdas).
+    :func:`read_feed_csv` recusa por linha/mercado com relatório (:class:`FeedImport`) e só
+    recusa o ficheiro inteiro se o cabeçalho ou os campos do feed forem inválidos.
 
 Causalidade (as duas leituras): ``kickoff > generated_at`` e ``effective_ts <= generated_at``
 para todas as cotações; uma violação levanta :class:`CausalityViolationError` e nunca é tratada
@@ -30,7 +31,10 @@ Gerador histórico (:func:`generate_feed_from_history`)
     ajustado só com resultados conhecidos em ``generated_at``, desempenho OOS walk-forward contra
     o 1X2 sharp, peso do blend e ``p_used = p_model`` (``p_source = model``). Os timestamps das
     odds são os proxies documentados do adaptador (``BACKFILL_PROXY_TS``), por isso só entram
-    jogos com ``kickoff − prematch_lead <= generated_at < kickoff``.
+    jogos com ``kickoff − prematch_lead <= generated_at < kickoff``. Com ``context`` (v3): contexto
+    causal de cada jogo (fadiga, viagem, ausências) aplicado a (λ, μ) — também no walk-forward —,
+    movimentos de linha por mercado (Steam/RLM) e Kelly sobre a distribuição Dixon-Coles nas
+    linhas de quarto (``KELLY_BINARY_APPROX`` só nos jogos sem modelo).
 """
 
 from __future__ import annotations
@@ -42,7 +46,7 @@ import json
 import math
 import re
 import sys
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -54,8 +58,10 @@ from evquant.core_contracts.errors import FeedFormatError, ModelFitError
 from evquant.core_contracts.hashing import canonical_json, config_hash
 from evquant.core_contracts.quality import QualityFlag
 from evquant.core_contracts.schemas import (
+    CONTEXT_VERSION,
     MESA_FEED_VERSION,
     MESA_FEED_VERSION_2,
+    MESA_FEED_VERSION_3,
     MESA_FEED_VERSIONS,
     DevigMethodName,
     FeedBlend,
@@ -65,10 +71,15 @@ from evquant.core_contracts.schemas import (
     FeedQuote,
     MarketKey,
     MarketKind,
+    MarketMoves,
+    MatchContext,
     MatchFixture,
     MatchResult,
     MesaFeed,
+    MesaFeedVersion,
     OddsQuote,
+    PlayerAvailability,
+    PlayerMatchStats,
     ProbabilitySource,
     SourceFixtureRecord,
     is_quarter_line,
@@ -76,6 +87,13 @@ from evquant.core_contracts.schemas import (
 from evquant.core_contracts.timeutils import ensure_utc, from_db_text, to_db_text
 from evquant.ingestion_cache.adapters.football_data_csv import FootballDataCsvAdapter
 from evquant.ingestion_cache.ports import HistoryBatch, RejectedRow
+from evquant.modeling_calibration.context import (
+    ContextConfig,
+    ScheduleCoverage,
+    compute_match_context,
+    lambda_multipliers,
+    with_lambda_base,
+)
 from evquant.modeling_calibration.devig import devig
 from evquant.modeling_calibration.dixon_coles import (
     MODEL_VERSION,
@@ -95,6 +113,7 @@ from evquant.modeling_calibration.market_blend import (
     blend_weight,
     oos_performance,
 )
+from evquant.modeling_calibration.market_moves import MovesConfig, analyse_moves
 from evquant.modeling_calibration.walk_forward import PastMarket, WalkForward, walk_forward_oos
 from evquant.normalization_alignment.asof import AsOfKey, AsOfStatus, asof_select
 from evquant.normalization_alignment.canonical_ids import (
@@ -150,12 +169,15 @@ FEED_CSV_COLUMNS_V2: Final = (
     "market_freshness",
     "tau_factor",
 )
+FEED_CSV_COLUMNS_V3: Final = (*FEED_CSV_COLUMNS_V2, "synthetic", "context_json", "moves_json")
 _FEED_FIELDS: Final = FEED_CSV_COLUMNS[:4]
 _MATCH_FIELDS: Final = FEED_CSV_COLUMNS[4:9]
 _MARKET_FIELDS: Final = FEED_CSV_COLUMNS[9:19]
 _V2_ONLY: Final = FEED_CSV_COLUMNS_V2[len(FEED_CSV_COLUMNS) :]
 _MATCH_MODEL_FIELDS: Final = _V2_ONLY[:7]
 _BLEND_FIELDS: Final = _V2_ONLY[7:]
+_V3_ONLY: Final = FEED_CSV_COLUMNS_V3[len(FEED_CSV_COLUMNS_V2) :]
+_BOOLEAN: Final = {"true": True, "false": False}
 MODEL_REPRODUCTION_TOLERANCE: Final = 1e-9
 LIST_SEPARATOR: Final = "|"
 _DEVIG_METHODS: Final[dict[str, DevigMethodName]] = {
@@ -166,6 +188,7 @@ _DEVIG_METHODS: Final[dict[str, DevigMethodName]] = {
 GENERATOR_ID: Final = "football_data_history/1"
 MARKET_FAIR_MODEL: Final = "market-fair/1"
 BLENDED_MODEL: Final = f"{MODEL_VERSION}+{BLEND_VERSION}"
+CONTEXT_MODEL: Final = f"{BLENDED_MODEL}+{CONTEXT_VERSION}"
 
 
 # --------------------------------------------------------------------------- JSON
@@ -174,21 +197,26 @@ BLENDED_MODEL: Final = f"{MODEL_VERSION}+{BLEND_VERSION}"
 def feed_to_json(feed: MesaFeed) -> str:
     """JSON canónico do feed (determinístico byte a byte).
 
-    Os campos da v2 (``model`` do jogo, ``blend`` do mercado) só são escritos quando existem:
-    um ``mesa-feed/1`` sai byte a byte igual ao de antes da v2 (leitores v1 recusam chaves
-    desconhecidas) e na v2 a ausência equivale a ``null``."""
+    Os campos opcionais (``model``/``context`` do jogo, ``blend``/``moves`` do mercado) só são
+    escritos quando existem e ``synthetic`` só na v3: um ``mesa-feed/1`` ou ``/2`` sai byte a
+    byte igual ao das versões anteriores (leitores antigos recusam chaves desconhecidas)."""
     data = feed.model_dump(mode="python")
+    v3 = feed.schema_version == MESA_FEED_VERSION_3
+    if not v3:
+        del data["synthetic"]
     for match in data["matches"]:
-        if match["model"] is None:
-            del match["model"]
+        for key in ("model", "context"):
+            if match[key] is None:
+                del match[key]
         for market in match["markets"]:
-            if market["blend"] is None:
-                del market["blend"]
+            for key in ("blend", "moves"):
+                if market[key] is None:
+                    del market[key]
     return canonical_json(data)
 
 
 def read_feed_json(text: str | bytes) -> MesaFeed:
-    """Valida um feed JSON inteiro (v1 ou v2, incluindo a reprodutibilidade do modelo);
+    """Valida um feed JSON inteiro (v1, v2 ou v3, incluindo a reprodutibilidade do modelo);
     :class:`FeedFormatError` se não for válido."""
     try:
         feed = MesaFeed.model_validate_json(text)
@@ -271,12 +299,18 @@ def _blend_cells(blend: FeedBlend | None) -> list[str]:
     ]
 
 
+def _json_cell(value: MatchContext | MarketMoves | None) -> str:
+    return "" if value is None else canonical_json(value.model_dump(mode="python"))
+
+
 def feed_to_csv(feed: MesaFeed) -> str:
-    """CSV ``mesa-feed/1`` ou ``/2``: uma linha por cotação (sharp primeiro, depois as alvo)."""
-    v2 = feed.schema_version == MESA_FEED_VERSION_2
+    """CSV ``mesa-feed/1``, ``/2`` ou ``/3``: uma linha por cotação (sharp primeiro, depois as
+    alvo)."""
+    v3 = feed.schema_version == MESA_FEED_VERSION_3
+    v2 = v3 or feed.schema_version == MESA_FEED_VERSION_2
     out = io.StringIO()
     writer = csv.writer(out, lineterminator="\n")
-    writer.writerow(FEED_CSV_COLUMNS_V2 if v2 else FEED_CSV_COLUMNS)
+    writer.writerow(FEED_CSV_COLUMNS_V3 if v3 else FEED_CSV_COLUMNS_V2 if v2 else FEED_CSV_COLUMNS)
     head = [
         feed.schema_version,
         _fmt_ts(feed.generated_at_utc),
@@ -301,6 +335,12 @@ def feed_to_csv(feed: MesaFeed) -> str:
                 LIST_SEPARATOR.join(f.value for f in market.flags),
             ]
             extra = [*model_cells, *_blend_cells(market.blend)] if v2 else []
+            if v3:
+                extra += [
+                    "true" if feed.synthetic else "false",
+                    _json_cell(match.context),
+                    _json_cell(market.moves),
+                ]
             for role, quote in (("sharp", market.sharp), *(("target", t) for t in market.targets)):
                 writer.writerow(
                     [
@@ -400,7 +440,7 @@ def _short(exc: ValidationError | ValueError) -> str:
 
 
 def read_feed_csv(text: str) -> FeedImport:
-    """Lê um CSV ``mesa-feed/1``/``2`` recusando por linha/mercado/jogo (``rejected``)."""
+    """Lê um CSV ``mesa-feed/1``/``2``/``3`` recusando por linha/mercado/jogo (``rejected``)."""
     reader = csv.DictReader(io.StringIO(text.removeprefix("﻿"), newline=""))
     try:
         header = tuple(reader.fieldnames or ())
@@ -422,13 +462,25 @@ def read_feed_csv(text: str) -> FeedImport:
     ((version, generated_text, model_version, feed_hash),) = head
     if version not in MESA_FEED_VERSIONS:
         raise FeedFormatError(f"schema_version {version!r} ∉ {list(MESA_FEED_VERSIONS)}")
-    v2 = version == MESA_FEED_VERSION_2
+    v3 = version == MESA_FEED_VERSION_3
+    v2 = v3 or version == MESA_FEED_VERSION_2
     if v2:
         missing_v2 = [c for c in _V2_ONLY if c not in header]
         if missing_v2:
-            raise FeedFormatError(f"CSV {MESA_FEED_VERSION_2} sem colunas: {missing_v2}")
+            raise FeedFormatError(f"CSV {version} sem colunas: {missing_v2}")
     elif any(r.get(c, "") for _, r in raw for c in _V2_ONLY):
         raise FeedFormatError(f"campos de {MESA_FEED_VERSION_2} num ficheiro {MESA_FEED_VERSION}")
+    synthetic = False
+    if v3:
+        missing_v3 = [c for c in _V3_ONLY if c not in header]
+        if missing_v3:
+            raise FeedFormatError(f"CSV {MESA_FEED_VERSION_3} sem colunas: {missing_v3}")
+        marks = {r["synthetic"] for _, r in raw}
+        if len(marks) != 1 or next(iter(marks)) not in _BOOLEAN:
+            raise FeedFormatError(f"synthetic tem de ser true ou false em todas as linhas: {marks}")
+        synthetic = _BOOLEAN[next(iter(marks))]
+    elif any(r.get(c, "") for _, r in raw for c in _V3_ONLY):
+        raise FeedFormatError(f"campos de {MESA_FEED_VERSION_3} num ficheiro {version}")
     try:
         generated = _ts(generated_text, "generated_at_utc")
     except ValueError as exc:
@@ -462,7 +514,7 @@ def read_feed_csv(text: str) -> FeedImport:
     markets: dict[str, list[tuple[FeedMarket, list[_Row]]]] = {}
     for group in groups.values():
         try:
-            market = _market(group, v2=v2)
+            market = _market(group, v2=v2, v3=v3)
         except (ValidationError, ValueError) as exc:
             rejected.append((group[0].line_no, RejectedRow(_lines(group), _short(exc))))
             continue
@@ -472,12 +524,17 @@ def read_feed_csv(text: str) -> FeedImport:
     for entries in markets.values():
         all_rows = [r for _, group in entries for r in group]
         try:
-            matches.append(_match(entries, v2=v2))
+            matches.append(_match(entries, v2=v2, v3=v3))
         except (ValidationError, ValueError) as exc:
             rejected.append((all_rows[0].line_no, RejectedRow(_lines(all_rows), _short(exc))))
     try:
         feed = MesaFeed(
-            schema_version=MESA_FEED_VERSION_2 if v2 else MESA_FEED_VERSION,
+            schema_version=MESA_FEED_VERSION_3
+            if v3
+            else MESA_FEED_VERSION_2
+            if v2
+            else MESA_FEED_VERSION,
+            synthetic=synthetic,
             generated_at_utc=generated,
             model_version=model_version,
             config_hash=feed_hash,
@@ -543,8 +600,9 @@ def _match_model(cells: Mapping[str, str]) -> FeedMatchModel | None:
     )
 
 
-def _market(group: Sequence[_Row], *, v2: bool) -> FeedMarket:
-    cells = _same(group, (*_MARKET_FIELDS, *(_BLEND_FIELDS if v2 else ())), "mercado")
+def _market(group: Sequence[_Row], *, v2: bool, v3: bool) -> FeedMarket:
+    fields = (*_MARKET_FIELDS, *(_BLEND_FIELDS if v2 else ()), *(("moves_json",) if v3 else ()))
+    cells = _same(group, fields, "mercado")
     sharp = [r for r in group if r.cells["role"] == "sharp"]
     if len(sharp) != 1:
         raise ValueError(f"esperada 1 linha sharp por mercado, encontradas {len(sharp)}")
@@ -566,13 +624,23 @@ def _market(group: Sequence[_Row], *, v2: bool) -> FeedMarket:
         p_used=_floats(cells["p_used"], "p_used"),
         p_source=ProbabilitySource(cells["p_source"]),
         blend=_blend(cells) if v2 else None,
+        moves=MarketMoves.model_validate_json(cells["moves_json"])
+        if v3 and cells["moves_json"]
+        else None,
         flags=tuple(QualityFlag(f) for f in _split(cells["market_flags"])),
     )
 
 
-def _match(entries: Sequence[tuple[FeedMarket, Sequence[_Row]]], *, v2: bool) -> FeedMatch:
+def _match(
+    entries: Sequence[tuple[FeedMarket, Sequence[_Row]]], *, v2: bool, v3: bool
+) -> FeedMatch:
     rows = [r for _, group in entries for r in group]
-    cells = _same(rows, (*_MATCH_FIELDS, *(_MATCH_MODEL_FIELDS if v2 else ())), "jogo")
+    fields = (
+        *_MATCH_FIELDS,
+        *(_MATCH_MODEL_FIELDS if v2 else ()),
+        *(("context_json",) if v3 else ()),
+    )
+    cells = _same(rows, fields, "jogo")
     kickoff = _required_ts(cells["kickoff_utc"], "kickoff_utc")
     match = FeedMatch(
         match_id=cells["match_id"],
@@ -582,6 +650,9 @@ def _match(entries: Sequence[tuple[FeedMarket, Sequence[_Row]]], *, v2: bool) ->
         kickoff_utc=kickoff,
         markets=tuple(market for market, _ in entries),
         model=_match_model(cells) if v2 else None,
+        context=MatchContext.model_validate_json(cells["context_json"])
+        if v3 and cells["context_json"]
+        else None,
     )
     problem = model_inconsistency(match)
     if problem is not None:
@@ -606,14 +677,42 @@ class ModelSettings:
 
 
 @dataclass(frozen=True, slots=True)
+class ContextSettings:
+    """Contexto e movimentos de linha (``mesa-feed/3``).
+
+    ``moves`` ``None`` = :class:`MovesConfig` com a casa sharp do gerador. ``all_competitions``
+    diz se o calendário (resultados do histórico + ``ContextData.schedule``) cobre todas as
+    provas das equipas; o Football-Data só traz a liga (``False``)."""
+
+    context: ContextConfig = field(default_factory=ContextConfig)
+    moves: MovesConfig | None = None
+    all_competitions: bool = False
+    apply_in_oos: bool = True
+
+
+@dataclass(frozen=True, slots=True)
+class ContextData:
+    """Dados de contexto que não vêm do histórico de odds/resultados (todos opcionais)."""
+
+    venues: Mapping[str, tuple[float, float]] | None = None
+    availability: tuple[PlayerAvailability, ...] = ()
+    player_stats: tuple[PlayerMatchStats, ...] = ()
+    schedule: tuple[MatchResult, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
 class GeneratorConfig:
     sharp_book: str = "pinnacle"
     target_books: tuple[str, ...] = ("bet365",)
     max_staleness: timedelta = timedelta(hours=6)
     model_version: str = MARKET_FAIR_MODEL
     model: ModelSettings | None = None
+    context: ContextSettings | None = None
+    synthetic: bool = False
 
     def __post_init__(self) -> None:
+        if self.synthetic and self.context is None:
+            raise ValueError("synthetic só existe em mesa-feed/3 (exige context)")
         if self.sharp_book in self.target_books:
             raise ValueError("a casa sharp não pode ser também casa alvo")
         if len(set(self.target_books)) != len(self.target_books):
@@ -648,13 +747,17 @@ def generate_feed_from_history(
     *,
     generated_at_utc: datetime,
     config: GeneratorConfig | None = None,
+    context_data: ContextData | None = None,
 ) -> FeedBuild:
     """Feed que existiria em ``generated_at_utc`` (só dados com ``effective_ts <= generated_at``).
 
     Linhas recusadas, aliases desconhecidos e mercados sem referência vão para ``skipped``. Com
-    ``config.model`` o feed é ``mesa-feed/2`` (modelo + blend); sem ele, ``mesa-feed/1``.
+    ``config.context`` o feed é ``mesa-feed/3`` (contexto + movimentos; modelo se também houver
+    ``config.model``); só com ``config.model``, ``mesa-feed/2``; sem nenhum, ``mesa-feed/1``. O
+    feed gerado é revalidado por inteiro (ida e volta em JSON) antes de ser devolvido.
     """
     cfg = config or GeneratorConfig()
+    data = context_data or ContextData()
     generated = ensure_utc(generated_at_utc, field="generated_at_utc")
     skipped: list[RejectedRow] = [RejectedRow(r.locator, r.reason) for r in batch.rejected]
 
@@ -678,18 +781,38 @@ def generate_feed_from_history(
         for r in asof_select(quotes, t_decision_utc=generated, max_staleness=cfg.max_staleness)
     }
     models: dict[str, _ModelContext] = {}
-    if cfg.model is not None:
+    known: tuple[MatchResult, ...] = ()
+    if cfg.model is not None or cfg.context is not None:
         results = normalize_result_batch(aliases, batch.results)
         skipped.extend(RejectedRow(u.locator, u.reason) for u in results.unresolved)
+        known = results.results
+    schedule = _schedule(known, data.schedule)
+    coverage = ScheduleCoverage(
+        start_utc=min((r.kickoff_utc for r in schedule), default=generated),
+        all_competitions=cfg.context is not None and cfg.context.all_competitions,
+    )
+    adjust = (
+        _context_adjust(cfg.context.context, schedule, coverage, data)
+        if cfg.context is not None and cfg.context.apply_in_oos
+        else None
+    )
+    if cfg.model is not None:
         competitions = sorted({f.competition_id for f in upcoming.values()})
         for competition in competitions:
             models[competition] = _competition_model(
                 competition,
-                [r for r in results.results if r.competition_id == competition],
+                [r for r in known if r.competition_id == competition],
                 [q for q in odds.quotes if q.book_id == cfg.sharp_book],
                 generated,
                 cfg.model,
+                adjust,
             )
+    moves_config = None
+    if cfg.context is not None:
+        moves_config = cfg.context.moves or MovesConfig(sharp_books=(cfg.sharp_book,))
+    by_match: dict[str, list[OddsQuote]] = {}
+    for quote in odds.quotes:
+        by_match.setdefault(quote.match_id, []).append(quote)
 
     matches: list[FeedMatch] = []
     for match_id in sorted(upcoming):
@@ -722,15 +845,44 @@ def generate_feed_from_history(
             continue
         home, away = names[match_id]
         match_model: FeedMatchModel | None = None
-        context = models.get(fixture.competition_id)
-        if context is not None and cfg.model is not None:
-            prediction = context.predict(fixture, generated)
+        match_context: MatchContext | None = None
+        if cfg.context is not None:
+            match_context = compute_match_context(
+                fixture,
+                t_decision_utc=generated,
+                schedule=schedule,
+                coverage=coverage,
+                venues=data.venues,
+                availability=data.availability,
+                player_stats=data.player_stats,
+                config=cfg.context.context,
+            ).context
+        competition_model = models.get(fixture.competition_id)
+        if competition_model is not None and cfg.model is not None:
+            multipliers = (1.0, 1.0) if match_context is None else lambda_multipliers(match_context)
+            prediction = competition_model.predict(fixture, generated, multipliers)
             if prediction is not None:
                 match_model = _feed_match_model(prediction)
                 markets = [
-                    _blended_market(m, prediction, context, fixture, generated, cfg.model.blend)
+                    _blended_market(
+                        m,
+                        prediction,
+                        competition_model,
+                        fixture,
+                        generated,
+                        cfg.model.blend,
+                        CONTEXT_MODEL if match_context is not None else BLENDED_MODEL,
+                    )
                     for m in markets
                 ]
+                if match_context is not None and prediction.base_lambdas is not None:
+                    match_context = with_lambda_base(match_context, *prediction.base_lambdas)
+                    markets = [_exact_kelly(m) for m in markets]
+        if moves_config is not None:
+            markets = [
+                _with_moves(m, by_match.get(match_id, ()), fixture, generated, moves_config)
+                for m in markets
+            ]
         matches.append(
             FeedMatch(
                 match_id=match_id,
@@ -740,6 +892,7 @@ def generate_feed_from_history(
                 kickoff_utc=fixture.kickoff_utc,
                 markets=tuple(markets),
                 model=match_model,
+                context=match_context,
             )
         )
     hashed: dict[str, object] = {
@@ -757,13 +910,32 @@ def generate_feed_from_history(
             "blend": asdict(cfg.model.blend),
             "oos_window": cfg.model.oos_window,
         }
+    version: MesaFeedVersion = MESA_FEED_VERSION if cfg.model is None else MESA_FEED_VERSION_2
+    model_version = cfg.model_version if cfg.model is None else BLENDED_MODEL
+    if cfg.context is not None and moves_config is not None:
+        version = MESA_FEED_VERSION_3
+        model_version = cfg.model_version if cfg.model is None else CONTEXT_MODEL
+        hashed["context"] = {
+            "version": CONTEXT_VERSION,
+            "config": asdict(cfg.context.context),
+            "moves": asdict(moves_config),
+            "all_competitions": cfg.context.all_competitions,
+            "apply_in_oos": cfg.context.apply_in_oos,
+            "venues": None
+            if data.venues is None
+            else {k: list(v) for k, v in sorted(data.venues.items())},
+            "synthetic": cfg.synthetic,
+        }
     feed = MesaFeed(
-        schema_version=MESA_FEED_VERSION if cfg.model is None else MESA_FEED_VERSION_2,
+        schema_version=version,
+        synthetic=cfg.synthetic,
         generated_at_utc=generated,
-        model_version=cfg.model_version if cfg.model is None else BLENDED_MODEL,
+        model_version=model_version,
         config_hash=config_hash(hashed),
         matches=tuple(matches),
     )
+    # Fail-closed: model_copy() não revalida; a ida e volta em JSON valida o feed inteiro.
+    feed = read_feed_json(feed_to_json(feed))
     return FeedBuild(
         feed=feed,
         skipped=tuple(skipped),
@@ -776,7 +948,12 @@ def generate_feed_from_history(
 class _ModelContext:
     report: CompetitionModel
 
-    def predict(self, fixture: MatchFixture, generated: datetime) -> MatchPrediction | None:
+    def predict(
+        self,
+        fixture: MatchFixture,
+        generated: datetime,
+        multipliers: tuple[float, float] = (1.0, 1.0),
+    ) -> MatchPrediction | None:
         fit = self.report.fit
         if fit is None:
             return None
@@ -786,7 +963,76 @@ class _ModelContext:
             fixture.away_team_id,
             kickoff_utc=fixture.kickoff_utc,
             t_decision_utc=generated,
+            lambda_multipliers=multipliers,
         )
+
+
+def _schedule(*groups: Sequence[MatchResult]) -> tuple[MatchResult, ...]:
+    """Calendário único por ``match_id`` (fica o resultado conhecido mais cedo)."""
+    out: dict[str, MatchResult] = {}
+    for group in groups:
+        for result in group:
+            previous = out.get(result.match_id)
+            if previous is None or result.effective_ts_utc < previous.effective_ts_utc:
+                out[result.match_id] = result
+    return tuple(out[k] for k in sorted(out))
+
+
+def _context_adjust(
+    config: ContextConfig,
+    schedule: Sequence[MatchResult],
+    coverage: ScheduleCoverage,
+    data: ContextData,
+) -> Callable[[MatchResult, datetime], tuple[float, float]]:
+    """Multiplicadores do contexto de um jogo passado no instante da sua previsão OOS."""
+
+    def adjust(result: MatchResult, at: datetime) -> tuple[float, float]:
+        fixture = MatchFixture(
+            match_id=result.match_id,
+            competition_id=result.competition_id,
+            home_team_id=result.home_team_id,
+            away_team_id=result.away_team_id,
+            kickoff_utc=result.kickoff_utc,
+        )
+        report = compute_match_context(
+            fixture,
+            t_decision_utc=at,
+            schedule=schedule,
+            coverage=coverage,
+            venues=data.venues,
+            availability=data.availability,
+            player_stats=data.player_stats,
+            config=config,
+        )
+        return lambda_multipliers(report.context)
+
+    return adjust
+
+
+def _exact_kelly(market: FeedMarket) -> FeedMarket:
+    """Com modelo (v3), a linha de quarto usa o Kelly E[log] da distribuição: sem a flag."""
+    if QualityFlag.KELLY_BINARY_APPROX not in market.flags:
+        return market
+    flags = tuple(f for f in market.flags if f is not QualityFlag.KELLY_BINARY_APPROX)
+    return market.model_copy(update={"flags": flags})
+
+
+def _with_moves(
+    market: FeedMarket,
+    quotes: Sequence[OddsQuote],
+    fixture: MatchFixture,
+    generated: datetime,
+    config: MovesConfig,
+) -> FeedMarket:
+    moves = analyse_moves(
+        quotes,
+        match_id=fixture.match_id,
+        market=market.key,
+        kickoff_utc=fixture.kickoff_utc,
+        t_decision_utc=generated,
+        config=config,
+    )
+    return market.model_copy(update={"moves": moves})
 
 
 def _past_markets(results: Sequence[MatchResult], quotes: Sequence[OddsQuote]) -> list[PastMarket]:
@@ -825,6 +1071,7 @@ def _competition_model(
     sharp_quotes: Sequence[OddsQuote],
     generated: datetime,
     settings: ModelSettings,
+    adjust: Callable[[MatchResult, datetime], tuple[float, float]] | None = None,
 ) -> _ModelContext:
     """Walk-forward OOS + ajuste final em ``generated`` (com o último ajuste como fallback)."""
     walk = WalkForward((), 0, 0, 0, None)
@@ -834,6 +1081,7 @@ def _competition_model(
             _past_markets(results, sharp_quotes),
             t_decision_utc=generated,
             config=settings.dc,
+            adjust=adjust,
         )
     oos = oos_performance(walk.observations, t_decision_utc=generated, window=settings.oos_window)
     fit: DCFit | None = None
@@ -877,6 +1125,7 @@ def _blended_market(
     fixture: MatchFixture,
     generated: datetime,
     blend_config: BlendConfig,
+    model_version: str = BLENDED_MODEL,
 ) -> FeedMarket:
     fit = context.report.fit
     if fit is None:
@@ -897,7 +1146,7 @@ def _blended_market(
     return market.model_copy(
         update={
             "p_model": result.p_model,
-            "model_version": BLENDED_MODEL,
+            "model_version": model_version,
             "p_used": result.p_model,
             "p_source": ProbabilitySource.MODEL,
             "blend": FeedBlend(
@@ -969,11 +1218,30 @@ def _parse_utc(text: str) -> datetime:
     return ensure_utc(value, field="generated_at_utc")
 
 
+def _read_venues(path: Path) -> dict[str, tuple[float, float]]:
+    """``{"team_id": [lat, lon]}``; qualquer outra forma é recusada (nada é adivinhado)."""
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise FeedFormatError("venues: esperado um objeto JSON {team_id: [lat, lon]}")
+    out: dict[str, tuple[float, float]] = {}
+    for team, coords in raw.items():
+        if (
+            not isinstance(coords, list)
+            or len(coords) != 2
+            or not all(isinstance(c, int | float) and not isinstance(c, bool) for c in coords)
+        ):
+            raise FeedFormatError(f"venues[{team!r}]: esperado [lat, lon]")
+        out[str(team)] = (float(coords[0]), float(coords[1]))
+    return out
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """``python -m evquant.presentation_alerts.feed --csv E0_2425.csv --csv E0.csv --aliases
-    aliases.yaml --generated-at 2026-05-24T14:30:00Z --model --json out.json --out-csv out.csv``
+    aliases.yaml --generated-at 2026-05-24T14:30:00Z --model --context --json out.json``
 
-    Sem ``--model`` gera ``mesa-feed/1`` (só mercado); com ``--model``, ``mesa-feed/2``."""
+    Sem ``--model`` gera ``mesa-feed/1`` (só mercado); com ``--model``, ``mesa-feed/2``; com
+    ``--context`` (e opcionalmente ``--venues`` = JSON ``{"team_id": [lat, lon]}``),
+    ``mesa-feed/3``."""
     parser = argparse.ArgumentParser(description="Gera um mesa-feed a partir de CSV históricos")
     parser.add_argument("--csv", type=Path, action="append", required=True)
     parser.add_argument("--aliases", type=Path, required=True)
@@ -982,11 +1250,21 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--out-csv", type=Path)
     parser.add_argument("--target", action="append", default=None)
     parser.add_argument("--model", action="store_true", help="Dixon-Coles + blend (mesa-feed/2)")
+    parser.add_argument(
+        "--context", action="store_true", help="contexto + movimentos de linha (mesa-feed/3)"
+    )
+    parser.add_argument("--venues", type=Path, help="JSON {team_id: [lat, lon]} (com --context)")
     args = parser.parse_args(argv)
+    if args.venues is not None and not args.context:
+        parser.error("--venues exige --context")
 
     cfg = GeneratorConfig(
         target_books=tuple(args.target or ("bet365",)),
         model=ModelSettings() if args.model else None,
+        context=ContextSettings() if args.context else None,
+    )
+    data = ContextData(
+        venues=None if args.venues is None else _read_venues(args.venues),
     )
     adapter = FootballDataCsvAdapter(books=(cfg.sharp_book, *cfg.target_books))
     parts = []
@@ -997,12 +1275,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         fixtures=tuple(f for p in parts for f in p.fixtures),
         odds=tuple(o for p in parts for o in p.odds),
         closing=(),
-        results=tuple(r for p in parts for r in p.results) if args.model else (),
+        results=tuple(r for p in parts for r in p.results) if args.model or args.context else (),
         rejected=tuple(r for p in parts for r in p.rejected),
     )
     aliases = AliasTable.from_yaml(args.aliases.read_text(encoding="utf-8"))
     build = generate_feed_from_history(
-        batch, aliases, generated_at_utc=args.generated_at, config=cfg
+        batch, aliases, generated_at_utc=args.generated_at, config=cfg, context_data=data
     )
     if args.json_out:
         args.json_out.write_text(feed_to_json(build.feed) + "\n", encoding="utf-8")

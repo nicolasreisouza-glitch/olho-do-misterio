@@ -686,6 +686,8 @@ class MatchPrediction:
     model_version: str
     matrix: ScoreMatrix
     flags: tuple[QualityFlag, ...]
+    # (λ, μ) do ajuste antes dos multiplicadores de contexto (iguais aos finais sem contexto).
+    base_lambdas: tuple[float, float] | None = None
 
     @property
     def lambda_home(self) -> float:
@@ -733,15 +735,22 @@ def predict_match(
     kickoff_utc: datetime,
     t_decision_utc: datetime,
     tail_tolerance: float = DEFAULT_TAIL_TOLERANCE,
+    lambda_multipliers: tuple[float, float] = (1.0, 1.0),
 ) -> MatchPrediction:
     """Previsão causal: exige ``fit.t_decision_utc <= t_decision_utc < kickoff_utc``.
 
-    O ρ do ajuste só garante τ > 0 nos jogos do treino; se o (λ, μ) deste jogo o tornar
-    inválido, é projetado com :func:`feasible_rho` e marcado ``RHO_CLAMPED`` (nunca falha)."""
+    ``lambda_multipliers`` (contexto: fadiga, viagem, ausências) multiplica ``(λ, μ)`` do ajuste
+    antes da grelha; as bases ficam em ``base_lambdas``. O ρ do ajuste só garante τ > 0 nos
+    jogos do treino; se o (λ, μ) deste jogo o tornar inválido, é projetado com
+    :func:`feasible_rho` e marcado ``RHO_CLAMPED`` (nunca falha)."""
     require_decision_window(
         effective_ts_utc=fit.t_decision_utc, t_decision_utc=t_decision_utc, kickoff_utc=kickoff_utc
     )
-    lam, mu, complete = expected_goals(fit, home_team_id, away_team_id)
+    for factor in lambda_multipliers:
+        if isinstance(factor, bool) or not math.isfinite(factor) or factor <= 0.0:
+            raise ValueError(f"multiplicador de λ tem de ser finito e > 0, recebido {factor!r}")
+    base_lam, base_mu, complete = expected_goals(fit, home_team_id, away_team_id)
+    lam, mu = base_lam * lambda_multipliers[0], base_mu * lambda_multipliers[1]
     rho, clamped = feasible_rho(fit.rho, lam, mu)
     matrix = score_matrix(lam, mu, rho, tail_tolerance=tail_tolerance)
     thin = set(fit.thin_teams())
@@ -759,6 +768,7 @@ def predict_match(
         model_version=fit.model_version,
         matrix=matrix,
         flags=_flags(fit.flags, team_flags, matrix.flags),
+        base_lambdas=(base_lam, base_mu),
     )
 
 

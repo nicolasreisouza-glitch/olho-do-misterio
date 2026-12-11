@@ -85,6 +85,18 @@ def size_new_bet(
     b = o - 1.0
     raw_kelly = p - (1.0 - p) / b
     kelly = raw_kelly if raw_kelly > 0.0 else 0.0
+    return apply_risk_limits(ev, kelly, candidate, open_positions, config)
+
+
+def apply_risk_limits(
+    ev: float,
+    kelly: float,
+    candidate: BetCandidate,
+    open_positions: Sequence[OpenPosition],
+    config: KellyConfig,
+) -> SequentialDecision:
+    """Passos 2–6 do pipeline a partir de ``EV`` e do Kelly completo ``f*`` (partilhado pelo
+    Kelly binário e pelo Kelly sobre a distribuição de liquidação)."""
     fractional = config.alpha * kelly
 
     same_event = [x for x in open_positions if x.event_id == candidate.event_id]

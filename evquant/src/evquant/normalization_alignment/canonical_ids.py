@@ -37,11 +37,16 @@ from pydantic import BaseModel, ConfigDict, StringConstraints, ValidationError
 from evquant.core_contracts.errors import CanonicalMappingError, ConfigurationError
 from evquant.core_contracts.hashing import config_hash
 from evquant.core_contracts.schemas import (
+    AvailabilityStatus,
     MatchFixture,
     MatchResult,
     OddsQuote,
+    PlayerAvailability,
+    PlayerMatchStats,
+    SourceContextRecord,
     SourceFixtureRecord,
     SourceOddsRecord,
+    SourcePlayerStatsRecord,
     SourceResultRecord,
 )
 from evquant.core_contracts.timeutils import ensure_utc
@@ -330,3 +335,67 @@ def normalize_result_batch(table: AliasTable, records: Sequence[SourceResultReco
                 continue
         out[result.match_id] = result
     return ResultBatch(results=tuple(out[k] for k in sorted(out)), unresolved=tuple(unresolved))
+
+
+# --------------------------------------------------------------------------- jogadores
+
+
+def player_id(source: str, alias: str) -> str:
+    """Id canónico de jogador: ``"<fonte>:<id nativo>"`` (sem tabela de aliases: os ids
+    nativos são estáveis dentro da fonte e não se cruzam entre fontes)."""
+    if not source or not alias.strip():
+        raise CanonicalMappingError(f"jogador sem fonte ou id: {source!r}/{alias!r}")
+    return f"{source}:{alias.strip()}"
+
+
+def _team_in_fixture(table: AliasTable, fixture: MatchFixture, source: str, alias: str) -> str:
+    team = table.resolve(EntityKind.TEAM, source, alias)
+    if team not in (fixture.home_team_id, fixture.away_team_id):
+        raise CanonicalMappingError(f"{team} não joga {fixture.match_id}")
+    return team
+
+
+def normalize_availability(table: AliasTable, record: SourceContextRecord) -> PlayerAvailability:
+    """Onze/lesão/castigo de fonte → :class:`PlayerAvailability`. Uma ausência sem estado
+    explícito é ``OUT`` (a fonte só a publica para quem não vai jogar)."""
+    fixture = normalize_fixture(table, record.fixture)
+    source = record.fixture.source
+    return PlayerAvailability(
+        match_id=fixture.match_id,
+        team_id=_team_in_fixture(table, fixture, source, record.team_alias),
+        player_id=player_id(source, record.player_alias),
+        kind=record.kind,
+        status=record.status or AvailabilityStatus.OUT,
+        kickoff_utc=fixture.kickoff_utc,
+        effective_ts_utc=record.effective_ts_utc,
+        source=source,
+        flags=record.flags,
+    )
+
+
+def normalize_player_stats(
+    table: AliasTable, record: SourcePlayerStatsRecord
+) -> PlayerMatchStats | None:
+    """Estatística de fonte → :class:`PlayerMatchStats`; ``None`` se o jogador não jogou
+    (minutos vazios). ``attack_involvement`` = remates + passes para remate, vazio se faltar
+    algum dos dois (nunca se assume 0)."""
+    if record.minutes is None:
+        return None
+    fixture = normalize_fixture(table, record.fixture)
+    source = record.fixture.source
+    involvement = (
+        None
+        if record.shots_total is None or record.key_passes is None
+        else float(record.shots_total + record.key_passes)
+    )
+    return PlayerMatchStats(
+        match_id=fixture.match_id,
+        team_id=_team_in_fixture(table, fixture, source, record.team_alias),
+        player_id=player_id(source, record.player_alias),
+        kickoff_utc=fixture.kickoff_utc,
+        effective_ts_utc=record.effective_ts_utc,
+        source=source,
+        minutes=record.minutes,
+        attack_involvement=involvement,
+        flags=record.flags,
+    )

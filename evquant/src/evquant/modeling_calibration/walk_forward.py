@@ -16,7 +16,7 @@ Sem I/O, sem relógio, sem estado global mutável.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import date, datetime
 
@@ -74,8 +74,13 @@ def walk_forward_oos(
     *,
     t_decision_utc: datetime,
     config: DCConfig | None = None,
+    adjust: Callable[[MatchResult, datetime], tuple[float, float]] | None = None,
 ) -> WalkForward:
-    """Observações OOS (modelo vs mercado) de jogos com resultado conhecido em ``t_decision``."""
+    """Observações OOS (modelo vs mercado) de jogos com resultado conhecido em ``t_decision``.
+
+    ``adjust(jogo, instante)`` devolve os multiplicadores de ``(λ, μ)`` do contexto desse jogo
+    nesse instante (a mesma função pura usada no feed), para que o desempenho OOS meça o modelo
+    tal como ele é usado. Tem de ser causal: só pode usar dados conhecidos no instante dado."""
     t_dec = ensure_utc(t_decision_utc, field="t_decision_utc")
     known = filter_asof(results, t_decision_utc=t_dec, effective_ts=lambda r: r.effective_ts_utc)
     by_id = {r.match_id: r for r in known.records}
@@ -116,6 +121,9 @@ def walk_forward_oos(
                 result.away_team_id,
                 kickoff_utc=result.kickoff_utc,
                 t_decision_utc=market.effective_ts_utc,
+                lambda_multipliers=(1.0, 1.0)
+                if adjust is None
+                else adjust(result, market.effective_ts_utc),
             )
             if not UNRELIABLE_MODEL_FLAGS.isdisjoint(prediction.flags):
                 skipped += 1

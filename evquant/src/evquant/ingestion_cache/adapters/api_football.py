@@ -26,6 +26,17 @@ Factos confirmados na documentação oficial "API-FOOTBALL (3.9.3)"
   ``team``, ``player``, ``date``, ``ids`` (máx. 20), ``timezone``. Item: ``player{id, name,
   type ("Missing Fixture" | "Questionable"), reason}``, ``team{id, name}``, ``fixture{id,
   timezone, date, timestamp}``, ``league{…}``. Dados desde abril de 2021, atualizados a cada 4 h.
+  ``Missing Fixture`` = "The player will not play the fixture" (→ ``OUT``); ``Questionable`` = "the
+  player may eventually play the fixture" (→ ``DOUBTFUL``).
+* ``GET /fixtures/lineups``: ``fixture`` (obrigatório), ``team``, ``player``, ``type``. Item:
+  ``team{id, name, logo, colors}``, ``formation``, ``startXI[{player{id, name, number, pos,
+  grid}}]``, ``substitutes[…]``, ``coach{…}``. "Lineups are available between 20 and 40 minutes
+  before the fixture when the competition covers this feature" (cobertura em ``/leagues``);
+  atualizado a cada 15 minutos.
+* ``GET /fixtures/players``: ``fixture`` (obrigatório), ``team``. Item: ``team{id, name, logo,
+  update}``, ``players[{player{id, name, photo}, statistics[{games{minutes, number, position,
+  rating, captain, substitute}, shots{total, on}, goals{…}, passes{total, key, accuracy}, …}]}]``.
+  O exemplo oficial tem campos ``null`` (``goals.total``, ``tackles.total``).
 * ``/fixtures`` e ``/injuries`` não documentam o parâmetro ``page``.
 
 # TODO [VERIFY]: quota do plano gratuito. A documentação só mostra um exemplo de ``/status`` com
@@ -42,8 +53,12 @@ Factos confirmados na documentação oficial "API-FOOTBALL (3.9.3)"
 #   ``/fixtures/statistics`` (não documentada); impacto: sem ela, esta fonte não alimenta
 #   ``xg_strength``. ``xg_stat_type`` fica ``None`` até ser confirmado. Fonte: resposta real de
 #   uma liga principal e changelog oficial.
-# TODO [VERIFY]: secção ``/fixtures/lineups`` (onzes) por ler; fica para a Entrega 2B
-#   (contexto). Fonte: mesma documentação, secção "Lineups".
+# TODO [VERIFY]: se ``shots.total``/``passes.key`` ``null`` em ``/fixtures/players`` significa 0 ou
+#   "sem dados" (o exemplo oficial traz ``0`` nesses campos mas ``null`` noutros); impacto: um
+#   ``null`` tratado como 0 subestimaria o peso ofensivo do jogador. Aqui ``null`` = sem dados
+#   (``attack_involvement`` vazio → ``PLAYER_DATA_MISSING``). Fonte: respostas reais de jogos FT.
+# TODO [VERIFY]: se ``player.id`` dos onzes pode vir ``null`` (jogadores sem ficha); impacto: o
+#   jogador não entra no onze confirmado. Aqui é recusado com relatório. Fonte: respostas reais.
 """
 
 from __future__ import annotations
@@ -63,9 +78,11 @@ from evquant.core_contracts.errors import (
     SourcePayloadError,
 )
 from evquant.core_contracts.schemas import (
+    AvailabilityStatus,
     ContextKind,
     SourceContextRecord,
     SourceFixtureRecord,
+    SourcePlayerStatsRecord,
     SourceResultRecord,
 )
 from evquant.core_contracts.timeutils import UtcDatetime, effective_ts, ensure_utc
@@ -185,6 +202,60 @@ class _Injury(_Lenient):
     player: _Player
     team: _Team
     fixture: _InjuryFixture
+
+
+INJURY_STATUS: Final = {
+    "Missing Fixture": AvailabilityStatus.OUT,
+    "Questionable": AvailabilityStatus.DOUBTFUL,
+}
+
+
+class _LineupPlayer(_Lenient):
+    id: int | None = None
+    name: str
+
+
+class _LineupEntry(_Lenient):
+    player: _LineupPlayer
+
+
+class _Lineup(_Lenient):
+    team: _Team
+    startXI: list[_LineupEntry]  # noqa: N815 (nome do campo na API)
+    substitutes: list[_LineupEntry]
+
+
+class _Games(_Lenient):
+    minutes: int | None = None
+
+
+class _Shots(_Lenient):
+    total: int | None = None
+
+
+class _Passes(_Lenient):
+    key: int | None = None
+
+
+class _PlayerStatBlock(_Lenient):
+    games: _Games
+    shots: _Shots | None = None
+    passes: _Passes | None = None
+
+
+class _StatsPlayer(_Lenient):
+    id: int
+    name: str
+
+
+class _PlayerStats(_Lenient):
+    player: _StatsPlayer
+    statistics: list[_PlayerStatBlock]
+
+
+class _TeamPlayers(_Lenient):
+    team: _Team
+    players: list[_PlayerStats]
 
 
 @dataclass(frozen=True, slots=True)
@@ -332,6 +403,14 @@ class ApiFootballAdapter:
     def build_context_request(self, source_event_ids: Sequence[str]) -> HttpRequest:
         """Ausências (``/injuries``) de até 20 jogos."""
         return self._request("injuries", [("ids", _ids_param(source_event_ids))])
+
+    def build_lineups_request(self, source_event_id: str) -> HttpRequest:
+        """Onzes de um jogo (``/fixtures/lineups``; publicados 20–40 min antes do início)."""
+        return self._request("fixtures/lineups", [("fixture", _ids_param([source_event_id]))])
+
+    def build_players_request(self, source_event_id: str) -> HttpRequest:
+        """Estatísticas por jogador de um jogo (``/fixtures/players``)."""
+        return self._request("fixtures/players", [("fixture", _ids_param([source_event_id]))])
 
     def request_cost(self, request: HttpRequest) -> int:
         """Cada pedido conta 1 na quota diária (``/status`` não conta)."""
@@ -507,6 +586,10 @@ class ApiFootballAdapter:
             detail = injury.player.type + (
                 f": {injury.player.reason}" if injury.player.reason else ""
             )
+            status = INJURY_STATUS.get(injury.player.type)
+            if status is None:
+                rejected.append(RejectedRow(where, f"tipo não documentado {injury.player.type!r}"))
+                continue
             stamp = effective_ts(fetched)
             try:
                 out.append(
@@ -514,7 +597,9 @@ class ApiFootballAdapter:
                         fixture=fixture,
                         kind=ContextKind.INJURY,
                         team_alias=injury.team.name,
-                        player_alias=injury.player.name,
+                        player_alias=str(injury.player.id),
+                        player_name=injury.player.name,
+                        status=status,
                         detail=detail,
                         source_ts_utc=None,
                         fetched_at_utc=fetched,
@@ -525,6 +610,111 @@ class ApiFootballAdapter:
             except ValidationError as exc:
                 rejected.append(RejectedRow(where, f"ausência inválida: {exc}"))
         return ParseReport(records=tuple(out), rejected=tuple(rejected))
+
+    def parse_lineups(
+        self, body: bytes, *, fixture: SourceFixtureRecord, fetched_at_utc: datetime
+    ) -> ParseReport[SourceContextRecord]:
+        """Onzes → ``LINEUP`` com ``STARTING`` (``startXI``) ou ``BENCH`` (``substitutes``).
+
+        ``player_alias`` = id do jogador na API. Um onze lido depois do kickoff é recusado:
+        não serve para decidir antes do jogo."""
+        fetched = ensure_utc(fetched_at_utc, field="fetched_at_utc")
+        env = _envelope(body, "fixtures/lineups")
+        rejected = list(env.rejected)
+        if fetched >= fixture.kickoff_utc:
+            rejected.append(RejectedRow("onze", "lido depois do kickoff: inútil para decidir"))
+            return ParseReport(records=(), rejected=tuple(rejected))
+        out: list[SourceContextRecord] = []
+        stamp = effective_ts(fetched)
+        for index, raw in enumerate(env.items):
+            try:
+                lineup = _Lineup.model_validate(raw)
+            except ValidationError as exc:
+                rejected.append(RejectedRow(f"onze #{index}", f"bloco inválido: {exc}"))
+                continue
+            team = lineup.team.name
+            if team not in (fixture.home_alias, fixture.away_alias):
+                rejected.append(RejectedRow(f"onze {team}", "equipa fora do jogo"))
+                continue
+            entries = [(e, AvailabilityStatus.STARTING) for e in lineup.startXI]
+            entries += [(e, AvailabilityStatus.BENCH) for e in lineup.substitutes]
+            for entry, status in entries:
+                where = f"onze {team}/{entry.player.name}"
+                if entry.player.id is None:
+                    rejected.append(RejectedRow(where, "jogador sem id"))
+                    continue
+                try:
+                    out.append(
+                        SourceContextRecord(
+                            fixture=fixture,
+                            kind=ContextKind.LINEUP,
+                            team_alias=team,
+                            player_alias=str(entry.player.id),
+                            player_name=entry.player.name,
+                            status=status,
+                            source_ts_utc=None,
+                            fetched_at_utc=fetched,
+                            effective_ts_utc=stamp.effective_ts_utc,
+                            flags=tuple(stamp.flags),
+                        )
+                    )
+                except ValidationError as exc:
+                    rejected.append(RejectedRow(where, f"registo inválido: {exc}"))
+        return ParseReport(records=tuple(out), rejected=tuple(rejected))
+
+    def parse_player_stats(
+        self, body: bytes, *, result: SourceResultRecord, fetched_at_utc: datetime
+    ) -> ParseReport[SourcePlayerStatsRecord]:
+        """Minutos, remates e passes para remate por jogador de um jogo **terminado**.
+
+        Recebe o resultado ``FT`` já lido (prova de que o jogo acabou: estatísticas de um jogo
+        em curso seriam parciais) e recusa uma leitura anterior a esse resultado.
+        ``effective_ts`` = momento da leitura. Jogadores sem ``statistics`` contam em
+        ``skipped``."""
+        fetched = ensure_utc(fetched_at_utc, field="fetched_at_utc")
+        env = _envelope(body, "fixtures/players")
+        rejected = list(env.rejected)
+        fixture = result.fixture
+        if fetched < result.effective_ts_utc:
+            rejected.append(RejectedRow("jogadores", "lidos antes do resultado FT: parciais"))
+            return ParseReport(records=(), rejected=tuple(rejected))
+        stamp = effective_ts(fetched)
+        out: list[SourcePlayerStatsRecord] = []
+        skipped = 0
+        for index, raw in enumerate(env.items):
+            try:
+                block = _TeamPlayers.model_validate(raw)
+            except ValidationError as exc:
+                rejected.append(RejectedRow(f"equipa #{index}", f"bloco inválido: {exc}"))
+                continue
+            team = block.team.name
+            if team not in (fixture.home_alias, fixture.away_alias):
+                rejected.append(RejectedRow(f"jogadores {team}", "equipa fora do jogo"))
+                continue
+            for item in block.players:
+                if not item.statistics:
+                    skipped += 1
+                    continue
+                stats = item.statistics[0]
+                where = f"{team}/{item.player.name}"
+                try:
+                    out.append(
+                        SourcePlayerStatsRecord(
+                            fixture=fixture,
+                            team_alias=team,
+                            player_alias=str(item.player.id),
+                            player_name=item.player.name,
+                            minutes=stats.games.minutes,
+                            shots_total=None if stats.shots is None else stats.shots.total,
+                            key_passes=None if stats.passes is None else stats.passes.key,
+                            fetched_at_utc=fetched,
+                            effective_ts_utc=stamp.effective_ts_utc,
+                            flags=tuple(stamp.flags),
+                        )
+                    )
+                except (ValidationError, CausalityViolationError) as exc:
+                    rejected.append(RejectedRow(where, f"estatística inválida: {exc}"))
+        return ParseReport(records=tuple(out), rejected=tuple(rejected), skipped=skipped)
 
 
 def _stat_number(value: int | float | str | None) -> float | None:

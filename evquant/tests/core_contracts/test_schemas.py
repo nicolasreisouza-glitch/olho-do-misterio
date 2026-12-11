@@ -645,9 +645,9 @@ class TestMesaFeedV2:
             match_model(**{field: value})
 
     def test_v1_cannot_carry_v2_fields(self) -> None:
-        with pytest.raises(ValidationError, match="só existe"):
+        with pytest.raises(ValidationError, match="não existe"):
             feed_v2((feed_market(T_DEC),), match_model(), version="mesa-feed/1")
-        with pytest.raises(ValidationError, match="só existe"):
+        with pytest.raises(ValidationError, match="não existe"):
             feed_v2((blended_market(T_DEC),), None, version="mesa-feed/1")
 
     def test_model_fit_from_the_future_is_look_ahead(self) -> None:

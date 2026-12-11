@@ -61,3 +61,14 @@ class QualityFlag(StrEnum):
     # --- modelo (cont.) -------------------------------------------------------------------
     # ρ do ajuste projetado para a região em que τ > 0 com o (λ, μ) deste jogo.
     RHO_CLAMPED = "rho_clamped"
+    # --- contexto e mercado (Entrega 2B) ------------------------------------------------------
+    # Onze inicial ainda não publicado: as ausências vêm só de lesões/castigos (OUT/DOUBTFUL).
+    LINEUP_UNCONFIRMED = "lineup_unconfirmed"
+    # Sem minutos/contribuição ofensiva suficientes dos jogadores: ausências não ponderadas.
+    PLAYER_DATA_MISSING = "player_data_missing"
+    # O calendário não cobre todas as competições ou toda a janela: fadiga subestimada.
+    CONTEXT_WINDOW_INCOMPLETE = "context_window_incomplete"
+    # Sem coordenadas dos estádios: a distância da viagem é desconhecida (penalização 0).
+    TRAVEL_UNKNOWN = "travel_unknown"
+    # Série pré-jogo curta demais para detetar Steam/RLM ("sem sinais" ≠ "sem movimento").
+    MOVES_INSUFFICIENT_DATA = "moves_insufficient_data"

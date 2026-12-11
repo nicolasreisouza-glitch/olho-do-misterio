@@ -265,7 +265,7 @@ class TestCsv:
     @pytest.mark.parametrize(
         ("column", "value", "message"),
         [
-            ("schema_version", "mesa-feed/3", "schema_version"),
+            ("schema_version", "mesa-feed/9", "schema_version"),
             ("generated_at_utc", "2026-01-07 19:00", "formato"),
             ("generated_at_utc", "", "vazio"),
         ],

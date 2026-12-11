@@ -5,9 +5,11 @@ Dois níveis:
 * **Registos de fonte** (``Source*Record``): o que um adaptador extraiu, ainda com nomes/ids
   nativos da fonte (``*_alias``). Só a camada ``normalization_alignment`` os converte.
 * **Registos canónicos** (``MatchFixture``, ``OddsQuote``, ``ProbabilityQuote``,
-  ``DecisionRecord``, ``ExecutionRecord``, ``ClosingRecord``) e o contrato de alimentação da
-  Mesa ``MesaFeed`` (``mesa-feed/1`` e ``mesa-feed/2``, que acrescenta o modelo por jogo e a
-  auditoria do blend modelo/mercado por mercado).
+  ``DecisionRecord``, ``ExecutionRecord``, ``ClosingRecord``, ``PlayerAvailability``,
+  ``PlayerMatchStats``) e o contrato de alimentação da Mesa ``MesaFeed`` (``mesa-feed/1``;
+  ``mesa-feed/2``, que acrescenta o modelo por jogo e a auditoria do blend modelo/mercado;
+  ``mesa-feed/3``, que acrescenta o contexto do jogo — fadiga, viagem, ausências —, os
+  movimentos de linha por mercado — Steam/RLM — e a marca ``synthetic``).
 
 Odds de um mercado vêm sempre na ordem canónica de :data:`OUTCOMES`. As linhas de Asian
 Handicap seguem a convenção "handicap aplicado à equipa da casa"; as de Over/Under são o total
@@ -27,6 +29,7 @@ from pydantic import (
     ConfigDict,
     Field,
     Strict,
+    StrictBool,
     StringConstraints,
     field_validator,
     model_validator,
@@ -44,8 +47,14 @@ from evquant.core_contracts.timeutils import (
 SCHEMA_VERSION: Final = "evquant/1"
 MESA_FEED_VERSION: Final = "mesa-feed/1"
 MESA_FEED_VERSION_2: Final = "mesa-feed/2"
-MESA_FEED_VERSIONS: Final = (MESA_FEED_VERSION, MESA_FEED_VERSION_2)
+MESA_FEED_VERSION_3: Final = "mesa-feed/3"
+MESA_FEED_VERSIONS: Final = (MESA_FEED_VERSION, MESA_FEED_VERSION_2, MESA_FEED_VERSION_3)
+MesaFeedVersion = Literal["mesa-feed/1", "mesa-feed/2", "mesa-feed/3"]
+CONTEXT_VERSION: Final = "context/1"
+MOVES_VERSION: Final = "moves/1"
 BLEND_POOL_TOLERANCE: Final = 1e-12
+# |λ_final − λ_base·ataque·defesa| <= tolerância·λ_final (ordem das multiplicações livre).
+CONTEXT_LAMBDA_TOLERANCE: Final = 1e-12
 PROBABILITY_SUM_TOLERANCE: Final = 1e-9
 EV_TOLERANCE: Final = 1e-12
 
@@ -273,13 +282,42 @@ class ContextKind(StrEnum):
     SUSPENSION = "suspension"
 
 
+class AvailabilityStatus(StrEnum):
+    """Estado de um jogador para um jogo.
+
+    ``STARTING``/``BENCH`` só existem num onze publicado (``LINEUP``); ``OUT`` = não joga
+    (lesão ou castigo confirmados); ``DOUBTFUL`` = em dúvida."""
+
+    STARTING = "starting"
+    BENCH = "bench"
+    OUT = "out"
+    DOUBTFUL = "doubtful"
+
+
+LINEUP_STATUSES: Final = frozenset({AvailabilityStatus.STARTING, AvailabilityStatus.BENCH})
+
+
+def _availability_problem(kind: ContextKind, status: AvailabilityStatus | None) -> str | None:
+    if kind is ContextKind.LINEUP:
+        return None if status in LINEUP_STATUSES else f"onze exige starting/bench, não {status}"
+    if status in LINEUP_STATUSES:
+        return f"{kind.value} não pode ter estado {status}"
+    return None
+
+
 class SourceContextRecord(_Frozen):
-    """Observação de contexto (onze inicial, lesão, castigo) com os seus timestamps."""
+    """Observação de contexto (onze inicial, lesão, castigo) com os seus timestamps.
+
+    ``player_alias`` é o identificador nativo do jogador na fonte (estável); ``player_name`` o
+    nome legível. ``status`` é obrigatório nos onzes (``STARTING``/``BENCH``) e opcional nas
+    ausências (``OUT``/``DOUBTFUL``; sem ele a normalização assume ``OUT``)."""
 
     fixture: SourceFixtureRecord
     kind: ContextKind
     team_alias: NonEmptyStr
     player_alias: NonEmptyStr
+    player_name: NonEmptyStr | None = None
+    status: AvailabilityStatus | None = None
     detail: str | None = None
     source_ts_utc: UtcDatetime | None
     fetched_at_utc: UtcDatetime
@@ -291,6 +329,38 @@ class SourceContextRecord(_Frozen):
         _check_timestamps(
             self.source_ts_utc, self.fetched_at_utc, self.effective_ts_utc, self.flags
         )
+        problem = _availability_problem(self.kind, self.status)
+        if problem is not None:
+            raise ValueError(problem)
+        return self
+
+
+Minutes = Annotated[int, Strict(), Field(ge=0, le=150)]
+Count = Annotated[int, Strict(), Field(ge=0)]
+
+
+class SourcePlayerStatsRecord(_Frozen):
+    """Minutos e ações ofensivas de um jogador num jogo disputado (fonte nativa).
+
+    ``None`` = a fonte não deu o valor (nunca convertido em 0 aqui). ``effective_ts_utc`` tem de
+    ser posterior ao kickoff: são métricas de um jogo já jogado."""
+
+    fixture: SourceFixtureRecord
+    team_alias: NonEmptyStr
+    player_alias: NonEmptyStr
+    player_name: NonEmptyStr | None = None
+    minutes: Minutes | None
+    shots_total: Count | None = None
+    key_passes: Count | None = None
+    fetched_at_utc: UtcDatetime
+    effective_ts_utc: UtcDatetime
+    flags: Flags = ()
+
+    @model_validator(mode="after")
+    def _check(self) -> SourcePlayerStatsRecord:
+        _check_timestamps(None, self.fetched_at_utc, self.effective_ts_utc, self.flags)
+        if self.effective_ts_utc <= self.fixture.kickoff_utc:
+            raise CausalityViolationError("estatísticas de jogador antes do kickoff (look-ahead)")
         return self
 
 
@@ -373,6 +443,55 @@ class TeamMatchXg(_Frozen):
         if self.effective_ts_utc <= self.kickoff_utc:
             raise CausalityViolationError(
                 f"{self.match_id}/{self.team_id}: métricas disponíveis antes do kickoff"
+            )
+        return self
+
+
+class PlayerAvailability(_Frozen):
+    """Disponibilidade canónica de um jogador para um jogo (onze, lesão ou castigo).
+
+    ``player_id`` = ``"<fonte>:<alias nativo>"``. Só entra numa decisão em ``t_decision`` se
+    ``effective_ts_utc <= t_decision < kickoff_utc`` (``asof.filter_asof``)."""
+
+    match_id: NonEmptyStr
+    team_id: NonEmptyStr
+    player_id: NonEmptyStr
+    kind: ContextKind
+    status: AvailabilityStatus
+    kickoff_utc: UtcDatetime
+    effective_ts_utc: UtcDatetime
+    source: NonEmptyStr
+    flags: Flags = ()
+
+    @model_validator(mode="after")
+    def _check(self) -> PlayerAvailability:
+        problem = _availability_problem(self.kind, self.status)
+        if problem is not None:
+            raise ValueError(problem)
+        return self
+
+
+class PlayerMatchStats(_Frozen):
+    """Minutos e envolvimento ofensivo (remates + passes para remate) de um jogador num jogo.
+
+    ``attack_involvement`` ``None`` = sem dados (o contexto degrada com ``PLAYER_DATA_MISSING``).
+    """
+
+    match_id: NonEmptyStr
+    team_id: NonEmptyStr
+    player_id: NonEmptyStr
+    kickoff_utc: UtcDatetime
+    effective_ts_utc: UtcDatetime
+    source: NonEmptyStr
+    minutes: Minutes
+    attack_involvement: NonNegativeMetric | None = None
+    flags: Flags = ()
+
+    @model_validator(mode="after")
+    def _check(self) -> PlayerMatchStats:
+        if self.effective_ts_utc <= self.kickoff_utc:
+            raise CausalityViolationError(
+                f"{self.match_id}/{self.player_id}: estatísticas antes do kickoff"
             )
         return self
 
@@ -612,6 +731,162 @@ class FeedMatchModel(_Frozen):
     flags: Flags = ()
 
 
+# --------------------------------------------------------------------------- mesa-feed/3
+
+
+class TeamContext(_Frozen):
+    """Contexto de uma equipa para um jogo (``modeling_calibration.context``).
+
+    ``attack_multiplier`` multiplica os golos esperados da própria equipa; ``defence_multiplier``
+    os do adversário. ``rest_hours`` ``None`` = nenhum jogo anterior na janela; ``travel_km`` da
+    equipa da casa é 0 por definição. Componentes em falta são ``None`` e marcados por flag."""
+
+    team_id: NonEmptyStr
+    rest_hours: NonNegativeMetric | None
+    matches_window: Count
+    travel_km: NonNegativeMetric | None
+    lineup_confirmed: StrictBool
+    absent_minutes_share: UnitInterval | None
+    absent_attack_share: UnitInterval | None
+    fatigue: UnitInterval
+    attack_multiplier: PositiveFinite
+    defence_multiplier: PositiveFinite
+    flags: Flags = ()
+
+    @model_validator(mode="after")
+    def _check(self) -> TeamContext:
+        if self.lineup_confirmed == (QualityFlag.LINEUP_UNCONFIRMED in self.flags):
+            raise ValueError("LINEUP_UNCONFIRMED ⇔ lineup_confirmed = false")
+        if (self.travel_km is None) != (QualityFlag.TRAVEL_UNKNOWN in self.flags):
+            raise ValueError("TRAVEL_UNKNOWN tem de acompanhar exatamente travel_km vazio")
+        missing = self.absent_minutes_share is None or self.absent_attack_share is None
+        if missing and QualityFlag.PLAYER_DATA_MISSING not in self.flags:
+            raise ValueError("ausências sem valor exigem PLAYER_DATA_MISSING")
+        return self
+
+
+class MatchContext(_Frozen):
+    """Contexto de um jogo em ``t_decision_utc`` e o efeito nos golos esperados.
+
+    Com modelo: ``λ = lambda_home_base · casa.ataque · fora.defesa`` e ``μ = lambda_away_base ·
+    fora.ataque · casa.defesa`` (verificado no ``FeedMatch``). Sem modelo as bases ficam vazias
+    e o contexto é só informativo."""
+
+    context_version: Literal["context/1"] = CONTEXT_VERSION
+    t_decision_utc: UtcDatetime
+    window_days: Annotated[int, Strict(), Field(ge=1, le=60)]
+    home: TeamContext
+    away: TeamContext
+    lambda_home_base: PositiveFinite | None = None
+    lambda_away_base: PositiveFinite | None = None
+
+    @model_validator(mode="after")
+    def _check(self) -> MatchContext:
+        if self.home.team_id == self.away.team_id:
+            raise ValueError(f"casa e fora iguais: {self.home.team_id!r}")
+        if (self.lambda_home_base is None) != (self.lambda_away_base is None):
+            raise ValueError("lambda_home_base e lambda_away_base vão juntos")
+        if self.home.travel_km != 0.0:
+            raise ValueError("a equipa da casa não viaja (travel_km = 0)")
+        return self
+
+    @property
+    def flags(self) -> tuple[QualityFlag, ...]:
+        return _sorted_flags((*self.home.flags, *self.away.flags))
+
+    def adjusted_lambdas(self) -> tuple[float, float] | None:
+        """``(λ, μ)`` finais a partir das bases (``None`` sem modelo)."""
+        if self.lambda_home_base is None or self.lambda_away_base is None:
+            return None
+        return (
+            self.lambda_home_base * self.home.attack_multiplier * self.away.defence_multiplier,
+            self.lambda_away_base * self.away.attack_multiplier * self.home.defence_multiplier,
+        )
+
+
+class MoveKind(StrEnum):
+    # Subida rápida, consistente e corroborada da probabilidade justa nas casas sharp, sem
+    # acompanhamento equivalente nas casas soft.
+    STEAM = "steam"
+    # Proxy de Reverse Line Movement: sharp e consenso soft movem-se em sentidos opostos.
+    RLM = "rlm"
+
+
+Shift = Annotated[float, Strict(), Field(ge=-1.0, le=1.0, allow_inf_nan=False)]
+
+
+class MoveSignal(_Frozen):
+    """Sinal de movimento a favor de ``outcome`` (``sharp_shift`` > 0, em pontos de prob.)."""
+
+    kind: MoveKind
+    outcome: NonEmptyStr
+    start_utc: UtcDatetime
+    end_utc: UtcDatetime
+    sharp_shift: Annotated[float, Strict(), Field(gt=0.0, le=1.0, allow_inf_nan=False)]
+    soft_shift: Shift | None = None
+    consistency: UnitInterval
+    intensity: UnitInterval
+    books: Annotated[tuple[NonEmptyStr, ...], Field(min_length=1)]
+
+    @model_validator(mode="after")
+    def _check(self) -> MoveSignal:
+        if self.end_utc <= self.start_utc:
+            raise ValueError("sinal com fim não posterior ao início")
+        if list(self.books) != sorted(set(self.books)):
+            raise ValueError("books do sinal têm de vir ordenados e sem repetições")
+        if self.kind is MoveKind.RLM and (self.soft_shift is None or self.soft_shift >= 0.0):
+            raise ValueError("RLM exige soft_shift < 0 (consenso soft no sentido contrário)")
+        return self
+
+
+class MarketMoves(_Frozen):
+    """Análise causal dos movimentos de linha de um mercado (``market_moves``).
+
+    Só cotações pré-jogo com ``t_decision − lookback <= effective_ts <= t_decision``."""
+
+    moves_version: Literal["moves/1"] = MOVES_VERSION
+    t_decision_utc: UtcDatetime
+    lookback_hours: PositiveFinite
+    snapshots: Count
+    sharp_books: tuple[NonEmptyStr, ...] = ()
+    soft_books: tuple[NonEmptyStr, ...] = ()
+    first_ts_utc: UtcDatetime | None = None
+    last_ts_utc: UtcDatetime | None = None
+    signals: tuple[MoveSignal, ...] = ()
+    flags: Flags = ()
+
+    @model_validator(mode="after")
+    def _check(self) -> MarketMoves:
+        first, last = self.first_ts_utc, self.last_ts_utc
+        if first is None or last is None:
+            if first is not None or last is not None or self.snapshots != 0:
+                raise ValueError("first_ts_utc/last_ts_utc vazios exatamente quando snapshots = 0")
+        else:
+            if self.snapshots == 0:
+                raise ValueError("first_ts_utc/last_ts_utc vazios exatamente quando snapshots = 0")
+            if first > last:
+                raise ValueError("first_ts_utc posterior a last_ts_utc")
+            if last > self.t_decision_utc:
+                raise CausalityViolationError("cotação posterior a t_decision_utc nos movimentos")
+            span = (self.t_decision_utc - first).total_seconds() / 3600.0
+            if span > self.lookback_hours + 1e-9:
+                raise ValueError("cotação anterior à janela lookback_hours")
+        for books in (self.sharp_books, self.soft_books):
+            if list(books) != sorted(set(books)):
+                raise ValueError("listas de casas têm de vir ordenadas e sem repetições")
+        if set(self.sharp_books) & set(self.soft_books):
+            raise ValueError("uma casa não pode ser sharp e soft")
+        insufficient = QualityFlag.MOVES_INSUFFICIENT_DATA in self.flags
+        if insufficient == bool(self.sharp_books):
+            raise ValueError("MOVES_INSUFFICIENT_DATA ⇔ nenhuma casa sharp com série suficiente")
+        for signal in self.signals:
+            if not set(signal.books) <= set(self.sharp_books):
+                raise ValueError("sinal apoiado em casas que não são sharp com série")
+            if first is None or last is None or signal.start_utc < first or signal.end_utc > last:
+                raise ValueError("sinal fora do intervalo das cotações")
+        return self
+
+
 class FeedMarket(_Frozen):
     """Um mercado de um jogo no feed: referência sharp, casas alvo e probabilidades."""
 
@@ -627,6 +902,7 @@ class FeedMarket(_Frozen):
     p_used: tuple[OpenProbability, ...]
     p_source: ProbabilitySource
     blend: FeedBlend | None = None
+    moves: MarketMoves | None = None
     flags: Flags = ()
 
     @field_validator("line")
@@ -657,6 +933,10 @@ class FeedMarket(_Frozen):
         if QualityFlag.KELLY_BINARY_APPROX in self.flags and not is_quarter_line(self.line):
             raise ValueError("KELLY_BINARY_APPROX só se aplica a linhas x.25/x.75")
         self._check_blend(len(key.outcomes))
+        if self.moves is not None:
+            unknown = [s.outcome for s in self.moves.signals if s.outcome not in self.outcomes]
+            if unknown:
+                raise ValueError(f"sinais com resultados fora do mercado: {unknown}")
         return self
 
     def _check_blend(self, size: int) -> None:
@@ -693,6 +973,7 @@ class FeedMatch(_Frozen):
     kickoff_utc: UtcDatetime
     markets: Annotated[tuple[FeedMarket, ...], Field(min_length=1)]
     model: FeedMatchModel | None = None
+    context: MatchContext | None = None
 
     @model_validator(mode="after")
     def _check(self) -> FeedMatch:
@@ -701,20 +982,48 @@ class FeedMatch(_Frozen):
         keys = [(m.market, m.line) for m in self.markets]
         if len(set(keys)) != len(keys):
             raise ValueError(f"mercados repetidos em {self.match_id}: {keys}")
+        for market in self.markets:
+            if market.moves is not None and market.moves.t_decision_utc >= self.kickoff_utc:
+                raise CausalityViolationError(f"{self.match_id}: movimentos depois do kickoff")
+        if self.context is not None:
+            self._check_context(self.context)
         return self
+
+    def _check_context(self, context: MatchContext) -> None:
+        if context.t_decision_utc >= self.kickoff_utc:
+            raise CausalityViolationError(f"{self.match_id}: contexto não anterior ao kickoff")
+        adjusted = context.adjusted_lambdas()
+        if self.model is None:
+            if adjusted is not None:
+                raise ValueError("bases λ do contexto sem modelo do jogo")
+            return
+        if adjusted is None:
+            raise ValueError("com modelo, o contexto tem de trazer lambda_home_base/away_base")
+        for name, final, expected in (
+            ("λ casa", self.model.lambda_home, adjusted[0]),
+            ("λ fora", self.model.lambda_away, adjusted[1]),
+        ):
+            if abs(final - expected) > CONTEXT_LAMBDA_TOLERANCE * final:
+                raise ValueError(
+                    f"{name} do modelo ({final!r}) ≠ base × multiplicadores ({expected!r})"
+                )
 
 
 class MesaFeed(_Frozen):
-    """Contrato ``mesa-feed/1`` / ``mesa-feed/2``: jogos futuros, odds e probabilidades.
+    """Contrato ``mesa-feed/1`` / ``/2`` / ``/3``: jogos futuros, odds e probabilidades.
 
     Invariantes (fail-closed): nenhum dado com ``effective_ts_utc > generated_at_utc``
     (o feed não pode conter informação que ainda não existia quando foi gerado), nenhum ajuste
-    de modelo com ``fit_t_decision_utc > generated_at_utc`` e todos os jogos com
-    ``kickoff_utc > generated_at_utc``. Um ficheiro ``mesa-feed/1`` não pode trazer os campos
-    da v2 (``model``, ``blend``); na v2 as linhas x.25/x.75 levam ``KELLY_BINARY_APPROX``.
+    de modelo, contexto ou análise de movimentos posterior a ``generated_at_utc`` e todos os jogos
+    com ``kickoff_utc > generated_at_utc``. Cada versão só aceita os seus campos: v1 sem
+    ``model``/``blend``; v1 e v2 sem ``context``/``moves`` e com ``synthetic = false``. Na v2 as
+    linhas x.25/x.75 levam sempre ``KELLY_BINARY_APPROX``; na v3 levam-na exatamente quando o
+    jogo não tem modelo (com modelo, o Kelly maximiza E[log] sobre a distribuição Dixon-Coles).
+    ``synthetic = true`` marca dados de demonstração: a app não regista apostas a partir deles.
     """
 
-    schema_version: Literal["mesa-feed/1", "mesa-feed/2"] = MESA_FEED_VERSION
+    schema_version: MesaFeedVersion = MESA_FEED_VERSION
+    synthetic: StrictBool = False
     generated_at_utc: UtcDatetime
     model_version: NonEmptyStr
     config_hash: ConfigHash
@@ -741,20 +1050,38 @@ class MesaFeed(_Frozen):
         return self
 
     def _check_version(self, match: FeedMatch) -> None:
-        v2 = self.schema_version == MESA_FEED_VERSION_2
+        version = self.schema_version
+        v1, v3 = version == MESA_FEED_VERSION, version == MESA_FEED_VERSION_3
+        where = match.match_id
+        if self.synthetic and not v3:
+            raise ValueError(f"'synthetic' só existe em {MESA_FEED_VERSION_3}")
         if match.model is not None:
-            if not v2:
-                raise ValueError(f"{match.match_id}: 'model' só existe em {MESA_FEED_VERSION_2}")
+            if v1:
+                raise ValueError(f"{where}: 'model' não existe em {MESA_FEED_VERSION}")
             if match.model.fit_t_decision_utc > self.generated_at_utc:
-                raise CausalityViolationError(
-                    f"{match.match_id}: ajuste do modelo posterior a generated_at_utc"
-                )
+                raise CausalityViolationError(f"{where}: ajuste do modelo posterior a generated_at")
+        if match.context is not None:
+            if not v3:
+                raise ValueError(f"{where}: 'context' só existe em {MESA_FEED_VERSION_3}")
+            if match.context.t_decision_utc > self.generated_at_utc:
+                raise CausalityViolationError(f"{where}: contexto posterior a generated_at_utc")
         for market in match.markets:
-            if market.blend is not None and not v2:
-                raise ValueError(f"{match.match_id}: 'blend' só existe em {MESA_FEED_VERSION_2}")
-            quarter = is_quarter_line(market.line)
-            if v2 and quarter and QualityFlag.KELLY_BINARY_APPROX not in market.flags:
+            label = f"{where}/{market.market} {market.line}"
+            if market.blend is not None and v1:
+                raise ValueError(f"{where}: 'blend' não existe em {MESA_FEED_VERSION}")
+            if market.moves is not None:
+                if not v3:
+                    raise ValueError(f"{where}: 'moves' só existe em {MESA_FEED_VERSION_3}")
+                if market.moves.t_decision_utc > self.generated_at_utc:
+                    raise CausalityViolationError(
+                        f"{label}: movimentos posteriores a generated_at_utc"
+                    )
+            if v1 or not is_quarter_line(market.line):
+                continue
+            approx = QualityFlag.KELLY_BINARY_APPROX in market.flags
+            if not v3 and not approx:
+                raise ValueError(f"{label}: linha x.25/x.75 sem KELLY_BINARY_APPROX")
+            if v3 and approx != (match.model is None):
                 raise ValueError(
-                    f"{match.match_id}/{market.market} {market.line}: linha x.25/x.75 sem "
-                    "KELLY_BINARY_APPROX"
+                    f"{label}: na {MESA_FEED_VERSION_3}, KELLY_BINARY_APPROX ⇔ jogo sem modelo"
                 )
