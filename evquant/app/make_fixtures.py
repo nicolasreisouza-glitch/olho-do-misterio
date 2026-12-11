@@ -23,12 +23,33 @@ from evquant.core_contracts.errors import (
     CausalityViolationError,
     DevigNumericalError,
     FeedFormatError,
+    ModelFitError,
 )
+from evquant.core_contracts.numeric import logarithmic_pool
 from evquant.core_contracts.quality import QualityFlag
-from evquant.core_contracts.schemas import FeedMarket, FeedMatch
+from evquant.core_contracts.schemas import (
+    FeedMarket,
+    FeedMatch,
+    MarketKey,
+    MarketKind,
+    is_quarter_line,
+)
 from evquant.core_contracts.timeutils import UtcDatetime, epoch_microseconds, from_db_text
 from evquant.modeling_calibration.devig import DevigMethod, devig
-from evquant.presentation_alerts.feed import FEED_CSV_COLUMNS, read_feed_csv, read_feed_json
+from evquant.modeling_calibration.dixon_coles import (
+    DEFAULT_TAIL_TOLERANCE,
+    feasible_rho,
+    grid_size,
+    market_probabilities,
+    score_matrix,
+)
+from evquant.presentation_alerts.feed import (
+    FEED_CSV_COLUMNS,
+    FEED_CSV_COLUMNS_V2,
+    model_inconsistency,
+    read_feed_csv,
+    read_feed_json,
+)
 from evquant.risk_bankroll.clv import closing_line_value
 from evquant.risk_bankroll.kelly import BetCandidate, KellyConfig, size_stakes
 from evquant.risk_bankroll.sequential import (
@@ -389,11 +410,14 @@ def _verdict(model: type[FeedMarket] | type[FeedMatch], obj: Json) -> Json:
             "p_used": list(v.p_used),
         }  # fmt: skip
     assert isinstance(v, FeedMatch)
+    problem = model_inconsistency(v)  # o leitor do feed exige-a; o JS valida-a no jogo
+    if problem is not None:
+        return {"ok": False, "why": problem}
     return {"ok": True, "home": v.home, "away": v.away, "markets": len(v.markets)}
 
 
 def feed_json_cases() -> tuple[list[Json], list[Json], list[Json]]:
-    feed = json.loads((EXAMPLES / "mesa-feed-exemplo.json").read_text("utf-8"))
+    feed = json.loads((EXAMPLES / "mesa-feed-v1-exemplo.json").read_text("utf-8"))
     markets = []
     for base in feed["matches"][0]["markets"]:
         for name, mutate in market_mutations(base["market"]).items():
@@ -482,7 +506,7 @@ def _insert_raw(text: str, after_line: int, raw: str) -> str:
 
 
 def csv_cases() -> list[Json]:
-    base = (EXAMPLES / "mesa-feed-exemplo.csv").read_text("utf-8")
+    base = (EXAMPLES / "mesa-feed-v1-exemplo.csv").read_text("utf-8")
     head = _rows(base)[0]
     match1 = list(range(1, 7))  # 6 linhas do 1.º jogo (3 mercados × sharp + bet365)
 
@@ -612,6 +636,292 @@ def csv_cases() -> list[Json]:
     return cases
 
 
+# --------------------------------------------------------------------------- modelo de golos
+
+_OU_LINES = (0.5, 1.75, 2.0, 2.25, 2.5, 3.75)
+_AH_LINES = (-2.75, -1.5, -1.0, -0.25, 0.0, 0.25, 0.75, 1.0, 2.5)
+
+
+def dixon_coles_cases(rng: np.random.Generator) -> list[Json]:
+    """Matrizes e mercados derivados (1X2, OU e AH, inteiras, meias e quartos)."""
+    cases: list[Json] = []
+    for i in range(60):
+        lam = float(rng.uniform(0.15, 4.0))
+        mu = float(rng.uniform(0.15, 4.0))
+        rho, _ = feasible_rho(float(rng.uniform(-0.3, 0.3)), lam, mu)
+        goals = (
+            int(rng.integers(1, 31)) if i % 3 == 0 else grid_size(lam, mu, DEFAULT_TAIL_TOLERANCE)
+        )
+        sm = score_matrix(lam, mu, rho, max_goals=goals)
+        markets: list[list[Any]] = [
+            [
+                "1X2",
+                None,
+                list(market_probabilities(sm, MarketKey(kind=MarketKind.ONE_X_TWO)).probabilities),
+            ]
+        ]
+        for kind, lines in (
+            (MarketKind.OVER_UNDER, _OU_LINES),
+            (MarketKind.ASIAN_HANDICAP, _AH_LINES),
+        ):
+            for line in lines:
+                try:
+                    probs = market_probabilities(sm, MarketKey(kind=kind, line=line)).probabilities
+                except ModelFitError:
+                    continue  # sem massa fora do push (grelha mínima)
+                markets.append([kind.value, line, list(probs)])
+        cases.append({
+            "lam": lam, "mu": mu, "rho": rho, "goals": goals,
+            "matrix": sm.probabilities.ravel().tolist(), "tail": sm.tail_mass, "markets": markets,
+        })  # fmt: skip
+    for lam, mu, rho in ((2.0, 1.5, 0.4), (3.0, 0.5, -0.5), (0.5, 0.5, 1.0)):
+        try:
+            score_matrix(lam, mu, rho, max_goals=10)
+            ok = True
+        except ModelFitError:
+            ok = False
+        cases.append({"lam": lam, "mu": mu, "rho": rho, "goals": 10, "error": not ok})
+    return cases
+
+
+def pool_cases(rng: np.random.Generator) -> list[Json]:
+    cases: list[Json] = []
+    for i in range(80):
+        size = 3 if i % 2 else 2
+        a = rng.dirichlet(np.ones(size)).tolist()
+        b = rng.dirichlet(np.ones(size)).tolist()
+        if min(a) <= 1e-6 or min(b) <= 1e-6:
+            continue
+        w = (0.0, 1.0, float(rng.uniform()))[i % 3]
+        cases.append({"a": a, "b": b, "w": w, "p": list(logarithmic_pool(a, b, w))})
+    return cases
+
+
+def quarter_cases() -> list[Json]:
+    lines = [-2.75, -2.5, -2.25, -1.0, -0.75, -0.25, 0.0, 0.125, 0.25, 0.5, 0.75, 1.0, 1.25,
+             2.5 + 1e-10, 2.25 + 1e-10, 2.25 + 1e-8, 3.75]  # fmt: skip
+    return [{"line": x, "quarter": is_quarter_line(x)} for x in lines]
+
+
+# --------------------------------------------------------------------------- mesa-feed/2
+
+
+def _v2_market_mutations(kind: str) -> dict[str, Mutation]:
+    def market_only(obj: Json) -> None:
+        obj["blend"]["weight"] = 0.0
+        obj["p_model"] = list(obj["p_market_fair"])
+        obj["p_used"] = list(obj["p_market_fair"])
+        obj["flags"] = sorted({*obj["flags"], "blend_market_only"})
+
+    def shift_model(delta: float) -> Mutation:
+        def apply(obj: Json) -> None:
+            obj["p_model"][0] += delta
+            obj["p_model"][1] -= delta
+            obj["p_used"] = list(obj["p_model"])
+
+        return apply
+
+    def no_model(obj: Json) -> None:
+        obj["p_model"] = None
+        obj["model_version"] = None
+        obj["p_used"] = list(obj["p_market_fair"])
+        obj["p_source"] = "market_fair"
+        obj["flags"] = sorted({*obj["flags"], "model_missing"})
+
+    def flag(name: str) -> Mutation:
+        return lambda o: o.__setitem__("flags", sorted({*o["flags"], name}))
+
+    def unflag(name: str) -> Mutation:
+        return lambda o: o.__setitem__("flags", [f for f in o["flags"] if f != name])
+
+    def raw_shift(delta: float) -> Mutation:
+        return lambda o: o["blend"]["p_model_raw"].__setitem__(
+            0, o["blend"]["p_model_raw"][0] + delta
+        )
+
+    return {
+        "v2 base": lambda o: None,
+        "v2 blend null": _set("blend", None),
+        "v2 blend ausente": _drop("blend"),
+        "v2 blend campo extra": _set("blend.nota", 1),
+        "v2 blend sem weight": _drop("blend.weight"),
+        "v2 só mercado coerente": market_only,
+        "v2 weight 0 sem flag": _both(market_only, unflag("blend_market_only")),
+        "v2 flag só mercado com weight > 0": flag("blend_market_only"),
+        "v2 oos_insufficient com blend": flag("oos_insufficient"),
+        "v2 oos_insufficient sem blend": _both(no_model, flag("oos_insufficient")),
+        "v2 p_model fora do pool 1e-11": shift_model(1e-11),
+        "v2 p_model dentro do pool 1e-14": shift_model(1e-14),
+        "v2 blend sem p_model": no_model,
+        "v2 com kelly_binary_approx": flag("kelly_binary_approx"),
+        "v2 sem kelly_binary_approx (regra do feed)": unflag("kelly_binary_approx"),
+        "v2 weight 1.5": _set("blend.weight", 1.5),
+        "v2 weight booleano": _set("blend.weight", True),
+        "v2 weight texto": _set("blend.weight", "0.1"),
+        "v2 oos_matches -1": _set("blend.oos_matches", -1),
+        "v2 oos_matches 2.5": _set("blend.oos_matches", 2.5),
+        "v2 oos_matches booleano": _set("blend.oos_matches", True),
+        "v2 oos_skill -0.1": _set("blend.oos_skill", -0.1),
+        "v2 model_freshness 0": _set("blend.model_freshness", 0.0),
+        "v2 market_freshness 1.0001": _set("blend.market_freshness", 1.0001),
+        "v2 tau_factor 0.99": _set("blend.tau_factor", 0.99),
+        "v2 p_model_raw tamanho errado": lambda o: o["blend"]["p_model_raw"].append(0.1),
+        "v2 p_model_raw soma fora 1e-8": raw_shift(1e-8),
+        "v2 p_model_raw com 0": _set("blend.p_model_raw.0", 0.0),
+    }  # fmt: skip
+
+
+def _strip_v2(obj: Json) -> None:
+    """p_model sem blend nem model continua válido na v2 (um modelo sem auditoria do blend)."""
+    for match in obj["matches"]:
+        match["model"] = None
+        for market in match["markets"]:
+            market.pop("blend")
+
+
+def feed_v2_json_cases() -> tuple[list[Json], list[Json], list[Json]]:
+    feed = json.loads((EXAMPLES / "mesa-feed-exemplo.json").read_text("utf-8"))
+    markets = []
+    for base in feed["matches"][0]["markets"]:
+        for name, mutate in _v2_market_mutations(base["market"]).items():
+            obj = copy.deepcopy(base)
+            mutate(obj)
+            markets.append({"name": f"{base['market']} {base.get('line')}: {name}", "obj": obj,
+                            "py": _verdict(FeedMarket, obj)})  # fmt: skip
+
+    def scale(field: str, factor: float) -> Mutation:
+        return lambda o: o["model"].__setitem__(field, o["model"][field] * factor)
+
+    match_mutations: dict[str, Mutation] = {
+        "v2 base": lambda o: None,
+        "v2 model campo extra": _set("model.nota", 1),
+        "v2 model sem rho": _drop("model.rho"),
+        "v2 model null com blend": _set("model", None),
+        "v2 rho 1.5": _set("model.rho", 1.5),
+        "v2 rho -1 (τ inválido)": _set("model.rho", -1.0),
+        "v2 max_goals 31": _set("model.max_goals", 31),
+        "v2 max_goals 0": _set("model.max_goals", 0),
+        "v2 max_goals texto": _set("model.max_goals", "14"),
+        "v2 max_goals 10 (não reproduz)": _set("model.max_goals", 10),
+        "v2 lambda_home 0": _set("model.lambda_home", 0.0),
+        "v2 lambda adulterado 1%": scale("lambda_home", 1.01),
+        "v2 lambda perturbado 1e-13": scale("lambda_home", 1.0 + 1e-13),
+        "v2 rho adulterado": scale("rho", 0.5),
+        "v2 fit naive": _set("model.fit_t_decision_utc", "2026-01-07T19:00:00"),
+        "v2 flag de modelo desconhecida": _set("model.flags", ["xg_missing", "inventada"]),
+        "v2 sem flags de modelo": _drop("model.flags"),
+    }  # fmt: skip
+    matches = []
+    for name, mutate in match_mutations.items():
+        obj = copy.deepcopy(feed["matches"][0])
+        mutate(obj)
+        matches.append({"name": name, "obj": obj, "py": _verdict(FeedMatch, obj)})
+
+    def first_quarter(obj: Json) -> Json:
+        for match in obj["matches"]:
+            for market in match["markets"]:
+                if is_quarter_line(market.get("line")):
+                    return market  # type: ignore[no-any-return]
+        raise AssertionError("o exemplo v2 tem de ter uma linha x.25/x.75")
+
+    late = "2026-01-07T19:00:01Z"
+
+    def tamper_lambda(obj: Json) -> None:
+        obj["matches"][1]["model"]["lambda_home"] = 2.0
+
+    file_mutations: dict[str, tuple[Mutation, bool]] = {
+        "v2 base": (lambda o: None, False),
+        "v2 rotulado mesa-feed/1": (_set("schema_version", "mesa-feed/1"), False),
+        "v2 mesa-feed/3": (_set("schema_version", "mesa-feed/3"), False),
+        "v2 ajuste posterior ao feed": (_set("matches.0.model.fit_t_decision_utc", late), False),
+        "v2 quarto sem kelly": (lambda o: first_quarter(o).__setitem__("flags", []), False),
+        "v2 lambda adulterado": (tamper_lambda, True),
+        "v2 jogo sem model com blend": (_set("matches.2.model", None), True),
+        "v2 jogos sem model nem blend": (_strip_v2, False),
+    }  # fmt: skip
+    files = []
+    for name, (mutate, item) in file_mutations.items():
+        obj = copy.deepcopy(feed)
+        mutate(obj)
+        text = json.dumps(obj)
+        try:
+            parsed = read_feed_json(text)
+            py: Json = {"fatal": False, "matches": len(parsed.matches)}
+        except (FeedFormatError, CausalityViolationError) as exc:
+            py = {"fatal": True, "kind": type(exc).__name__}
+        files.append({"name": name, "text": text, "py": py, "item": item})
+    return markets, matches, files
+
+
+def csv_v2_cases() -> list[Json]:
+    base = (EXAMPLES / "mesa-feed-exemplo.csv").read_text("utf-8")
+    match1 = list(range(1, 7))
+
+    def drop_column(text: str, column: str) -> str:
+        rows = _rows(text)
+        i = rows[0].index(column)
+        return _write([r[:i] + r[i + 1 :] for r in rows])
+
+    def scale_cell(text: str, rows_idx: list[int], column: str, factor: float) -> str:
+        rows = _rows(text)
+        i = rows[0].index(column)
+        for r in rows_idx:
+            rows[r][i] = repr(float(rows[r][i]) * factor)
+        return _write(rows)
+
+    def no_model(text: str) -> str:
+        for column in ("match_model_version", "fit_t_decision_utc", "lambda_home", "lambda_away",
+                       "rho", "max_goals", "match_model_flags"):  # fmt: skip
+            text = _cells(text, match1, column, "")
+        return text
+
+    late_us = "2026-01-07T19:00:01.000000Z"
+    no_raw = drop_column(base, "p_model_raw")
+    variants: dict[str, str] = {
+        "v2 base": base,
+        "v2 lambda adulterado no 1.º jogo": scale_cell(base, match1, "lambda_home", 1.01),
+        "v2 lambda diferente numa linha": scale_cell(base, [2], "lambda_home", 1.01),
+        "v2 weight diferente numa linha": _cell(base, 2, "blend_weight", "0.2"),
+        "v2 blend incompleto": _cells(base, [1, 2], "tau_factor", ""),
+        "v2 oos_matches -1": _cells(base, [1, 2], "oos_matches", "-1"),
+        "v2 max_goals 14.0": _cells(base, match1, "max_goals", "14.0"),
+        "v2 rho texto": _cells(base, match1, "rho", "abc"),
+        "v2 modelo incompleto": _cells(base, match1, "lambda_away", ""),
+        "v2 jogo sem modelo com blend": no_model(base),
+        "v2 kelly no 1X2": _cells(base, [1, 2], "market_flags", "kelly_binary_approx"),
+        "v2 quarto sem kelly": _cells(base, [3, 4], "market_flags", ""),
+        "v2 ajuste posterior ao feed": _cells(base, match1, "fit_t_decision_utc", late_us),
+        "v2 rotulado mesa-feed/1": _all(base, "schema_version", "mesa-feed/1"),
+        "v2 sem coluna tau_factor": drop_column(base, "tau_factor"),
+        "v2 rotulado mesa-feed/1 sem p_model_raw": _all(no_raw, "schema_version", "mesa-feed/1"),
+        "v1 com colunas v2 vazias": _write([
+            [*r, *(list(FEED_CSV_COLUMNS_V2[len(FEED_CSV_COLUMNS):]) if i == 0 else [""] * 14)]
+            for i, r in enumerate(_rows((EXAMPLES / "mesa-feed-v1-exemplo.csv").read_text("utf-8")))
+        ]),
+    }  # fmt: skip
+    cases = []
+    for name, text in variants.items():
+        try:
+            report = read_feed_csv(text)
+        except (FeedFormatError, CausalityViolationError) as exc:
+            cases.append({"name": name, "text": text,
+                          "py": {"fatal": True, "kind": type(exc).__name__}})  # fmt: skip
+            continue
+        cases.append({
+            "name": name, "text": text,
+            "py": {
+                "fatal": False,
+                "rejected": [r.locator for r in report.rejected],
+                "matches": [
+                    [m.match_id, m.home, [[k.market.value, k.line, [t.book for t in k.targets]]
+                                          for k in m.markets]]
+                    for m in report.feed.matches
+                ],
+            },
+        })  # fmt: skip
+    return cases
+
+
 def main(out: Path) -> None:
     rng = np.random.default_rng(20_261_210)
     devig_cases, kelly_cases = devig_and_kelly(rng)
@@ -620,7 +930,14 @@ def main(out: Path) -> None:
     iso, strict = timestamps()
     markets, matches, files = feed_json_cases()
     csv_feed = csv_cases()
+    dc = dixon_coles_cases(rng)
+    pool = pool_cases(rng)
+    markets2, matches2, files2 = feed_v2_json_cases()
+    csv2 = csv_v2_cases()
     out.write_text(json.dumps({
+        "dc": dc, "pool": pool, "quarter": quarter_cases(), "feed_markets_v2": markets2,
+        "feed_matches_v2": matches2, "feed_files_v2": files2, "feed_csv_v2": csv2,
+        "csv_columns_v2": list(FEED_CSV_COLUMNS_V2),
         "devig": devig_cases, "kelly": kelly_cases, "sequential": seq, "settle": settle,
         "clv": clv, "counts": counts, "flags": [f.value for f in QualityFlag],
         "iso": iso, "strict": strict, "feed_markets": markets, "feed_matches": matches,
@@ -630,7 +947,8 @@ def main(out: Path) -> None:
         f"{len(devig_cases)} devig, {len(kelly_cases)} kelly, {len(seq)} sequencial, "
         f"{len(settle)} liquidação, {len(clv)} CLV, {len(iso) + len(strict)} datas, "
         f"{len(markets)} mercados, {len(matches)} jogos, {len(files)} ficheiros JSON, "
-        f"{len(csv_feed)} CSV -> {out}"
+        f"{len(csv_feed)} CSV; v2: {len(dc)} Dixon-Coles, {len(pool)} pool, {len(markets2)} "
+        f"mercados, {len(matches2)} jogos, {len(files2)} ficheiros, {len(csv2)} CSV -> {out}"
     )
 
 

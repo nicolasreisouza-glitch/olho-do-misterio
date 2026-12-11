@@ -13,14 +13,18 @@ Regras (vetorizadas com numpy sobre microssegundos UTC exatos):
 3. ``t_decision_utc >= kickoff_utc`` → ``AFTER_KICKOFF`` (sem cotação). Sem elegíveis →
    ``MISSING``. Idade ``> max_staleness`` → ``STALE`` (a cotação é devolvida só para auditoria).
 4. Cada seleção é reverificada com ``require_decision_window`` (defesa em profundidade).
+
+:func:`filter_asof` aplica a mesma regra de elegibilidade a entradas de modelos (resultados,
+métricas xG): só ``effective_ts_utc <= t_decision_utc``, e só para decidir antes do kickoff.
 """
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from enum import StrEnum
+from typing import Generic, TypeVar
 
 import numpy as np
 import numpy.typing as npt
@@ -35,6 +39,7 @@ from evquant.core_contracts.timeutils import (
 )
 
 _MICROS_PER_SECOND = 1_000_000
+T = TypeVar("T")
 
 
 @dataclass(frozen=True, slots=True, order=True)
@@ -246,4 +251,56 @@ def select_closing(quotes: Sequence[OddsQuote], key: AsOfKey) -> ClosingRecord |
         kickoff_utc=last.kickoff_utc,
         source=last.source,
         flags=last.flags,
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class AsOfFilter(Generic[T]):
+    """Entradas elegíveis em ``t_decision_utc`` (ordem de entrada preservada) e auditoria."""
+
+    records: tuple[T, ...]
+    t_decision_utc: datetime
+    future_excluded: int
+    max_effective_ts_utc: datetime | None
+    flags: tuple[QualityFlag, ...]
+
+
+def filter_asof(
+    records: Iterable[T],
+    *,
+    t_decision_utc: datetime,
+    effective_ts: Callable[[T], datetime],
+    kickoff_utc: datetime | None = None,
+) -> AsOfFilter[T]:
+    """Filtro as-of genérico para entradas de modelos (resultados, métricas xG, contexto).
+
+    Elegível ⇔ ``effective_ts(r) <= t_decision_utc``; os restantes são contados em
+    ``future_excluded`` (flag ``FUTURE_EXCLUDED``) e nunca devolvidos. Com ``kickoff_utc`` (o
+    jogo a decidir) exige também ``t_decision_utc < kickoff_utc``, e cada entrada mantida é
+    reverificada com ``require_decision_window``: o padrão é ``effective <= t_decision < kickoff``.
+    """
+    t_dec = ensure_utc(t_decision_utc, field="t_decision_utc")
+    kick = None if kickoff_utc is None else ensure_utc(kickoff_utc, field="kickoff_utc")
+    if kick is not None and t_dec >= kick:
+        raise CausalityViolationError(
+            f"t_decision_utc {t_dec.isoformat()} não é anterior ao kickoff {kick.isoformat()}"
+        )
+    kept: list[T] = []
+    newest: datetime | None = None
+    excluded = 0
+    for record in records:
+        stamp = ensure_utc(effective_ts(record), field="effective_ts_utc")
+        if stamp > t_dec:
+            excluded += 1
+            continue
+        if kick is not None:
+            require_decision_window(effective_ts_utc=stamp, t_decision_utc=t_dec, kickoff_utc=kick)
+        kept.append(record)
+        newest = stamp if newest is None or stamp > newest else newest
+    return AsOfFilter(
+        records=tuple(kept),
+        t_decision_utc=t_dec,
+        future_excluded=excluded,
+        max_effective_ts_utc=newest,
+        flags=(QualityFlag.FUTURE_EXCLUDED,) if excluded else (),
     )

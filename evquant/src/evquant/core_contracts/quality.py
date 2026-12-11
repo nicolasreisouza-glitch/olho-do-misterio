@@ -36,3 +36,28 @@ class QualityFlag(StrEnum):
     QUOTA_EXHAUSTED = "quota_exhausted"
     # A própria fonte declara que não consegue atualizar este preço (pode estar desatualizado).
     PROVIDER_STALE = "provider_stale"
+    # --- modelos (Marco 2) ------------------------------------------------------------------
+    # O otimizador não convergiu ou devolveu um ajuste numericamente inválido.
+    MODEL_NOT_CONVERGED = "model_not_converged"
+    # Ajuste substituído pelo último ajuste válido anterior (fallback determinístico).
+    MODEL_FALLBACK_PREVIOUS = "model_fallback_previous"
+    # Ajuste substituído pela solução estável documentada (forças nulas, médias da liga).
+    MODEL_FALLBACK_PRIOR = "model_fallback_prior"
+    # Histórico abaixo do mínimo (jogos ou peso efetivo) para a liga ou para uma equipa.
+    INSUFFICIENT_HISTORY = "insufficient_history"
+    # npxG em falta em jogos elegíveis: a força xG foi degradada ou não existe.
+    XG_MISSING = "xg_missing"
+    # xGOT em falta em jogos elegíveis: o termo de finalização foi omitido nesses jogos.
+    XGOT_MISSING = "xgot_missing"
+    # Massa fora da grelha de golos acima da tolerância antes da renormalização.
+    SCORE_TAIL_TRUNCATED = "score_tail_truncated"
+    # Peso nulo no modelo: o p_model final é exatamente p_market_fair.
+    BLEND_MARKET_ONLY = "blend_market_only"
+    # Sem desempenho fora da amostra suficiente para dar peso pleno ao modelo.
+    OOS_INSUFFICIENT = "oos_insufficient"
+    # --- risco ----------------------------------------------------------------------------
+    # Kelly binário numa linha de quarto (meio ganho/meio perdido): aproximação, não E[log] exato.
+    KELLY_BINARY_APPROX = "kelly_binary_approx"
+    # --- modelo (cont.) -------------------------------------------------------------------
+    # ρ do ajuste projetado para a região em que τ > 0 com o (λ, μ) deste jogo.
+    RHO_CLAMPED = "rho_clamped"

@@ -1,6 +1,8 @@
 /* evquant — núcleo quantitativo para o browser.
  * Porta de evquant/src/evquant/modeling_calibration/devig.py, risk_bankroll/{kelly,sequential,
- * settlement,clv}.py e da validação do contrato mesa-feed/1 (core_contracts/schemas.py e
+ * settlement,clv}.py, da matriz de placares e dos mercados derivados de
+ * modeling_calibration/dixon_coles.py, do pool logarítmico (core_contracts/numeric.py) e da
+ * validação dos contratos mesa-feed/1 e mesa-feed/2 (core_contracts/schemas.py e
  * presentation_alerts/feed.py).
  * Funções puras: sem relógio, sem rede, sem estado global. Validado contra o Python
  * por app/quant.test.mjs (fixtures geradas pelo núcleo Python).
@@ -300,6 +302,9 @@
     'non_positive_margin', 'devig_solver_failed', 'devig_fallback_multiplicative', 'clock_skew',
     'backfill_proxy_ts', 'future_excluded', 'stale', 'missing', 'after_kickoff', 'model_missing',
     'source_unavailable', 'circuit_open', 'rate_limited', 'quota_exhausted', 'provider_stale',
+    'model_not_converged', 'model_fallback_previous', 'model_fallback_prior', 'insufficient_history',
+    'xg_missing', 'xgot_missing', 'score_tail_truncated', 'blend_market_only', 'oos_insufficient',
+    'kelly_binary_approx', 'rho_clamped',
   ]);
   const sortedFlags = (...groups) => [...new Set(groups.flat().filter((f) => QUALITY_FLAGS.includes(f)))].sort();
 
@@ -327,9 +332,133 @@
     };
   }
 
-  /* ------------------------------------------------- mesa-feed/1 */
+  /* ------------------------------------------------- modelo de golos (Dixon-Coles) */
+
+  const MAX_GRID_GOALS = 30;
+  const MATRIX_SUM_TOLERANCE = 1e-12;
+  const BLEND_POOL_TOLERANCE = 1e-12;
+  const MODEL_REPRODUCTION_TOLERANCE = 1e-9;
+
+  function checkRate(v, name) {
+    if (typeof v !== 'number' || !Number.isFinite(v) || v <= 0) throw new QuantError('model_invalid', `${name} tem de ser finito e > 0`);
+    return v;
+  }
+
+  /* Pois(k; rate), k = 0..maxGoals, pela recorrência p_k = p_{k−1}·rate/k (como no Python). */
+  function poissonPmf(rate, maxGoals) {
+    const lam = checkRate(rate, 'rate');
+    const out = [Math.exp(-lam)];
+    for (let k = 1; k <= maxGoals; k++) out.push(out[k - 1] * lam / k);
+    return out;
+  }
+
+  /* Matriz de Dixon-Coles P(casa = i, fora = j), i, j = 0..maxGoals, com a correção τ nas quatro
+   * células de poucos golos e normalizada pela soma sequencial (mesma ordem de operações do
+   * Python). O feed traz sempre maxGoals (a grelha adaptativa só existe no ajuste em Python). */
+  function scoreMatrix(lambdaHome, lambdaAway, rho, maxGoals) {
+    const lam = checkRate(lambdaHome, 'lambda_home');
+    const mu = checkRate(lambdaAway, 'lambda_away');
+    if (typeof rho !== 'number' || !Number.isFinite(rho)) throw new QuantError('model_invalid', 'rho tem de ser real finito');
+    if (!Number.isInteger(maxGoals) || maxGoals < 1 || maxGoals > MAX_GRID_GOALS) throw new QuantError('model_invalid', `max_goals tem de ser inteiro em [1, ${MAX_GRID_GOALS}]`);
+    const taus = [1 - lam * mu * rho, 1 + lam * rho, 1 + mu * rho, 1 - rho];
+    if (Math.min(...taus) <= 0) throw new QuantError('model_invalid', `τ <= 0 com λ=${lam}, μ=${mu}, ρ=${rho}: matriz inválida`);
+    const px = poissonPmf(lam, maxGoals), py = poissonPmf(mu, maxGoals);
+    const rows = px.map((x) => py.map((y) => x * y));
+    rows[0][0] *= taus[0]; rows[0][1] *= taus[1]; rows[1][0] *= taus[2]; rows[1][1] *= taus[3];
+    let total = 0;
+    for (const row of rows) for (const v of row) total += v;
+    const matrix = rows.map((row) => row.map((v) => v / total));
+    const check = fsum(matrix.flat());
+    if (!(Math.abs(check - 1) <= MATRIX_SUM_TOLERANCE) || matrix.some((row) => row.some((v) => !(v >= 0)))) {
+      throw new QuantError('model_invalid', `matriz de placares mal formada (soma ${check})`);
+    }
+    return Object.freeze({ probabilities: matrix, lambdaHome: lam, lambdaAway: mu, rho, maxGoals, tailMass: 1 - total });
+  }
+
+  /* Totais T[k] (k = 0..2G) e diferenças D[m + G] (m = −G..G), somas por i crescente. */
+  function distributions(matrix) {
+    const g = matrix.length - 1;
+    const totals = new Array(2 * g + 1).fill(0), diffs = new Array(2 * g + 1).fill(0);
+    for (let i = 0; i <= g; i++) for (let j = 0; j <= g; j++) { totals[i + j] += matrix[i][j]; diffs[i - j + g] += matrix[i][j]; }
+    return { totals, diffs };
+  }
+
+  function lineLegs(line) {
+    const q = Math.round(line * 4);
+    if (Math.abs(line * 4 - q) > 1e-9) throw new QuantError('invalid_line', `linha ${line} não é múltiplo de 0,25`);
+    return q % 2 === 0 ? [q / 4] : [(q - 1) / 4, (q + 1) / 4];
+  }
+
+  /* Linha x.25/x.75 (dividida em duas meias apostas): o Kelly binário é só aproximado. */
+  function isQuarterLine(line) {
+    if (line === null || line === undefined) return false;
+    const q = Math.round(line * 4);
+    return Math.abs(line * 4 - q) <= 1e-9 && q % 2 !== 0;
+  }
+
+  const signOf = (v) => (v > 0 ? 1 : v < 0 ? -1 : 0);
+  /* Seleção 0 de um mercado de duas vias (over: margem = valor − perna; AH casa: valor + perna). */
+  function twoWay(support, masses, legs, over) {
+    let win = 0, halfWin = 0, voidP = 0, halfLoss = 0, loss = 0;
+    support.forEach((value, idx) => {
+      const mass = masses[idx];
+      const s = legs.map((leg) => signOf(over ? value - leg : value + leg)).sort((a, b) => a - b);
+      if (s.length === 1) { if (s[0] > 0) win += mass; else if (s[0] < 0) loss += mass; else voidP += mass; }
+      else if (s[0] === 1 && s[1] === 1) win += mass;
+      else if (s[0] === 0 && s[1] === 1) halfWin += mass;
+      else if (s[0] === -1 && s[1] === 0) halfLoss += mass;
+      else if (s[0] === -1 && s[1] === -1) loss += mass;
+      else throw new QuantError('model_invalid', `pernas incoerentes na linha ${legs}`);
+    });
+    return { win, halfWin, void: voidP, halfLoss, loss };
+  }
+  const mirror = (s) => ({ win: s.loss, halfWin: s.halfLoss, void: s.void, halfLoss: s.halfWin, loss: s.win });
+
+  /* Probabilidades de um mercado a partir da matriz (1X2, OU, AH; DNB = AH 0), na ordem canónica
+   * de OUTCOMES: 1X2 dá os três resultados; duas vias dão q sem push (win + ½·half_win, …). */
+  function marketProbabilities(sm, kind, line) {
+    const matrix = sm.probabilities;
+    const g = matrix.length - 1;
+    const { totals, diffs } = distributions(matrix);
+    if (kind === '1X2') {
+      let home = 0, draw = 0, away = 0;
+      for (let m = -g; m <= g; m++) { const mass = diffs[m + g]; if (m > 0) home += mass; else if (m === 0) draw += mass; else away += mass; }
+      const sel = [home, draw, away].map((p) => ({ win: p, halfWin: 0, void: 0, halfLoss: 0, loss: 1 - p }));
+      return { probabilities: [home, draw, away], selections: sel };
+    }
+    if (kind !== 'OU' && kind !== 'AH') throw new QuantError('invalid_market', `mercado desconhecido: ${kind}`);
+    if (typeof line !== 'number' || !Number.isFinite(line)) throw new QuantError('invalid_line', `${kind} exige linha`);
+    const legs = lineLegs(line);
+    const first = kind === 'OU'
+      ? twoWay(Array.from({ length: 2 * g + 1 }, (_, k) => k), totals, legs, true)
+      : twoWay(Array.from({ length: 2 * g + 1 }, (_, k) => k - g), diffs, legs, false);
+    const a = first.win + first.halfWin / 2, b = first.loss + first.halfLoss / 2;
+    if (!(a + b > 0)) throw new QuantError('model_invalid', `${kind} ${line}: sem massa fora do push`);
+    return { probabilities: [a / (a + b), b / (a + b)], selections: [first, mirror(first)] };
+  }
+
+  /* Pool logarítmico p_i ∝ a_i^w · b_i^(1−w): w = 0 devolve b e w = 1 devolve a exatamente
+   * (core_contracts/numeric.py::logarithmic_pool, mesma ordem de operações). */
+  function logPool(a, b, weight) {
+    const open = (v) => Array.isArray(v) && v.length >= 2 && v.every((x) => typeof x === 'number' && Number.isFinite(x) && x > 0 && x < 1);
+    if (!open(a) || !open(b)) throw new QuantError('invalid_probability', 'pool: probabilidades fora de (0, 1)');
+    if (a.length !== b.length) throw new QuantError('invalid_probability', `pool: tamanhos diferentes ${a.length} e ${b.length}`);
+    if (typeof weight !== 'number' || !Number.isFinite(weight) || weight < 0 || weight > 1) throw new QuantError('invalid_probability', 'pool: peso fora de [0, 1]');
+    if (weight === 0) return [...b];
+    if (weight === 1) return [...a];
+    const logs = a.map((x, i) => weight * Math.log(x) + (1 - weight) * Math.log(b[i]));
+    const top = Math.max(...logs);
+    const expo = logs.map((v) => Math.exp(v - top));
+    let total = 0;
+    for (const v of expo) total += v;
+    return expo.map((v) => v / total);
+  }
+
+  /* ------------------------------------------------- mesa-feed/1 e /2 */
 
   const FEED_VERSION = 'mesa-feed/1';
+  const FEED_VERSION_2 = 'mesa-feed/2';
+  const FEED_VERSIONS = Object.freeze([FEED_VERSION, FEED_VERSION_2]);
   const OUTCOMES = Object.freeze({ '1X2': ['home', 'draw', 'away'], OU: ['over', 'under'], AH: ['home', 'away'] });
   const DEVIG_METHODS = ['shin', 'power', 'multiplicative'];
   const PROB_TOL = 1e-9;
@@ -340,6 +469,9 @@
     'p_model', 'market_model_version', 'p_used', 'p_source', 'market_flags', 'role', 'book', 'odds',
     'source_ts_utc', 'fetched_at_utc', 'effective_ts_utc', 'quote_flags',
   ]);
+  const MATCH_MODEL_COLUMNS = Object.freeze(['match_model_version', 'fit_t_decision_utc', 'lambda_home', 'lambda_away', 'rho', 'max_goals', 'match_model_flags']);
+  const BLEND_COLUMNS = Object.freeze(['p_model_raw', 'blend_weight', 'oos_skill', 'oos_matches', 'model_freshness', 'market_freshness', 'tau_factor']);
+  const FEED_CSV_COLUMNS_V2 = Object.freeze([...FEED_CSV_COLUMNS, ...MATCH_MODEL_COLUMNS, ...BLEND_COLUMNS]);
 
   class FeedError extends Error {
     constructor(message, fatal = false) { super(message); this.name = 'FeedError'; this.fatal = fatal; }
@@ -383,8 +515,10 @@
   const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
   const KEYS = Object.freeze({
     quote: ['book', 'odds', 'source_ts_utc', 'fetched_at_utc', 'effective_ts_utc', 'flags'],
-    market: ['market', 'line', 'outcomes', 'sharp', 'targets', 'devig_method', 'p_market_fair', 'p_model', 'model_version', 'p_used', 'p_source', 'flags'],
-    match: ['match_id', 'competition', 'home', 'away', 'kickoff_utc', 'markets'],
+    market: ['market', 'line', 'outcomes', 'sharp', 'targets', 'devig_method', 'p_market_fair', 'p_model', 'model_version', 'p_used', 'p_source', 'blend', 'flags'],
+    match: ['match_id', 'competition', 'home', 'away', 'kickoff_utc', 'markets', 'model'],
+    blend: ['p_model_raw', 'weight', 'oos_skill', 'oos_matches', 'model_freshness', 'market_freshness', 'tau_factor'],
+    model: ['model_version', 'fit_t_decision_utc', 'lambda_home', 'lambda_away', 'rho', 'max_goals', 'flags'],
     feed: ['schema_version', 'generated_at_utc', 'model_version', 'config_hash', 'matches'],
   });
   function onlyKeys(obj, kind) {
@@ -443,6 +577,69 @@
     return { book, odds: [...q.odds], flags, source_ts_utc: srcText, fetched_at_utc: q.fetched_at_utc, effective_ts_utc: q.effective_ts_utc, effectiveUs: eff };
   }
 
+  function required(obj, kind) {
+    const missing = KEYS[kind].filter((k) => k !== 'flags' && !Object.hasOwn(obj, k));
+    if (missing.length) bad(`${kind}: campos em falta ${missing.join(', ')}`);
+  }
+  const inRange = (v, name, lo, hi, loOpen = false) => {
+    if (!isNum(v) || (loOpen ? v <= lo : v < lo) || v > hi) bad(`${name}: valor fora de ${loOpen ? '(' : '['}${lo}, ${hi}]`);
+    return v;
+  };
+  /* oos_matches/max_goals são inteiros estritos no Python; num JSON já lido, 3 e 3.0 são o mesmo
+   * número em JS, por isso só booleanos, texto e frações são distinguíveis (e recusados). */
+  const strictInt = (v, name, lo, hi) => {
+    if (typeof v !== 'number' || !Number.isSafeInteger(v) || v < lo || v > hi) bad(`${name}: inteiro em [${lo}, ${hi}]`);
+    return v;
+  };
+
+  /* FeedBlend (mesa-feed/2): p_model = pool(p_model_raw, p_market_fair, weight) e componentes. */
+  function validateBlend(b, size) {
+    if (!isObj(b)) bad('blend: esperado um objeto');
+    onlyKeys(b, 'blend');
+    required(b, 'blend');
+    return {
+      p_model_raw: [...distribution(b.p_model_raw, size, 'p_model_raw')],
+      weight: inRange(b.weight, 'blend.weight', 0, 1),
+      oos_skill: inRange(b.oos_skill, 'blend.oos_skill', 0, Infinity),
+      oos_matches: strictInt(b.oos_matches, 'blend.oos_matches', 0, Number.MAX_SAFE_INTEGER),
+      model_freshness: inRange(b.model_freshness, 'blend.model_freshness', 0, 1, true),
+      market_freshness: inRange(b.market_freshness, 'blend.market_freshness', 0, 1, true),
+      tau_factor: inRange(b.tau_factor, 'blend.tau_factor', 1, Infinity),
+    };
+  }
+
+  /* FeedMatchModel (mesa-feed/2): (λ, μ, ρ) e a grelha de golos do jogo. */
+  function validateMatchModel(x, strictTs) {
+    if (!isObj(x)) bad('model: esperado um objeto');
+    onlyKeys(x, 'model');
+    required(x, 'model');
+    return {
+      model_version: text(x.model_version, 'model.model_version'),
+      fit_t_decision_utc: x.fit_t_decision_utc,
+      fitUs: parseUtcMicros(x.fit_t_decision_utc, 'model.fit_t_decision_utc', strictTs),
+      lambda_home: inRange(x.lambda_home, 'model.lambda_home', 0, Infinity, true),
+      lambda_away: inRange(x.lambda_away, 'model.lambda_away', 0, Infinity, true),
+      rho: inRange(x.rho, 'model.rho', -1, 1),
+      max_goals: strictInt(x.max_goals, 'model.max_goals', 1, MAX_GRID_GOALS),
+      flags: flagsOf(optional(x, 'flags', []), 'flags do modelo'),
+    };
+  }
+
+  /* Motivo pelo qual (λ, μ, ρ, max_goals) não reproduz p_model_raw (null se coerente). */
+  function modelInconsistency(match) {
+    const blended = match.markets.filter((m) => m.blend);
+    if (!match.model) return blended.length ? 'blend sem o modelo do jogo (model)' : null;
+    const md = match.model;
+    let sm;
+    try { sm = scoreMatrix(md.lambda_home, md.lambda_away, md.rho, md.max_goals); } catch (e) { if (e instanceof QuantError) return `modelo não avaliável: ${e.message}`; throw e; }
+    for (const mk of blended) {
+      const expected = marketProbabilities(sm, mk.market, mk.line).probabilities;
+      const worst = Math.max(...expected.map((p, i) => Math.abs(p - mk.blend.p_model_raw[i])));
+      if (worst > MODEL_REPRODUCTION_TOLERANCE) return `${mk.market}${mk.line === null ? '' : ' ' + mk.line}: p_model_raw não reproduz (λ, μ, ρ) (diferença ${worst.toExponential(3)})`;
+    }
+    return null;
+  }
+
   /* FeedMarket (cotações já validadas ou ainda por validar). */
   function validateMarket(m, quotesValidated = false) {
     if (!isObj(m)) bad('mercado: esperado um objeto');
@@ -485,10 +682,25 @@
     }
     const expected = m.p_source === 'model' ? model : fair;
     if (!expected || expected.some((p, i) => p !== used[i])) bad(`p_used tem de ser exatamente a probabilidade de p_source=${m.p_source}`);
-    return { market: kind, line, outcomes: [...outcomes], sharp, targets, devig_method: m.devig_method, p_market_fair: [...fair], p_model: model && [...model], model_version: mv, p_used: [...used], p_source: m.p_source, flags };
+    if (flags.includes('kelly_binary_approx') && !isQuarterLine(line)) bad('KELLY_BINARY_APPROX só se aplica a linhas x.25/x.75');
+    const rawBlend = optional(m, 'blend', null);
+    const blend = rawBlend === null ? null : validateBlend(rawBlend, size);
+    const marketOnly = flags.includes('blend_market_only');
+    if (blend === null) {
+      if (marketOnly || flags.includes('oos_insufficient')) bad('flags de blend sem bloco blend');
+    } else {
+      if (model === null) bad('blend exige p_model (a probabilidade final do modelo)');
+      if ((blend.weight === 0) !== marketOnly) bad('BLEND_MARKET_ONLY tem de acompanhar exatamente weight = 0');
+      const pooled = logPool(blend.p_model_raw, fair, blend.weight);
+      const worst = Math.max(...pooled.map((p, i) => Math.abs(p - model[i])));
+      if (worst > BLEND_POOL_TOLERANCE) bad(`p_model ≠ pool(p_model_raw, p_market_fair, weight) (diferença ${worst.toExponential(3)})`);
+    }
+    return { market: kind, line, outcomes: [...outcomes], sharp, targets, devig_method: m.devig_method, p_market_fair: [...fair], p_model: model && [...model], model_version: mv, p_used: [...used], p_source: m.p_source, blend, flags };
   }
 
-  function validateMatchShell(x, markets) {
+  /* FeedMatch + reprodutibilidade do modelo (presentation_alerts/feed.py::model_inconsistency).
+   * model: undefined/null = sem modelo; objeto já validado (CSV) ou por validar (JSON). */
+  function validateMatchShell(x, markets, model = null) {
     const match_id = text(x.match_id, 'match_id');
     const competition = text(x.competition, 'competition');
     const home = text(x.home, 'home');
@@ -498,7 +710,10 @@
     if (!markets.length) bad('jogo sem mercados');
     const keys = markets.map((m) => `${m.market}|${m.line}`);
     if (new Set(keys).size !== keys.length) bad(`mercados repetidos em ${match_id}`);
-    return { match_id, competition, home, away, kickoff_utc: x.kickoff_utc, kickoffUs, markets };
+    const match = { match_id, competition, home, away, kickoff_utc: x.kickoff_utc, kickoffUs, markets, model };
+    const problem = modelInconsistency(match);
+    if (problem !== null) bad(problem);
+    return match;
   }
 
   /* Validação isolada (mesmas regras de FeedMarket/FeedMatch do Python); lançam FeedError. */
@@ -507,23 +722,38 @@
     if (!isObj(x)) bad('jogo: esperado um objeto');
     onlyKeys(x, 'match');
     if (!Array.isArray(x.markets)) bad('markets: esperada uma lista');
-    return validateMatchShell({ ...x, strictTs: false }, x.markets.map((m) => validateMarket(m)));
+    const markets = x.markets.map((m) => validateMarket(m));
+    const raw = optional(x, 'model', null);
+    return validateMatchShell({ ...x, strictTs: false }, markets, raw === null ? null : validateMatchModel(raw, false));
   }
 
   function feedHead(h, strict) {
     const version = Object.hasOwn(h, 'schema_version') ? h.schema_version : FEED_VERSION; // default do pydantic
-    if (version !== FEED_VERSION) throw new FeedError(`schema_version ${JSON.stringify(version)} ≠ ${FEED_VERSION}`, true);
+    if (!FEED_VERSIONS.includes(version)) throw new FeedError(`schema_version ${JSON.stringify(version)} ∉ ${FEED_VERSIONS.join(', ')}`, true);
     let generatedUs;
     try { generatedUs = parseUtcMicros(h.generated_at_utc, 'generated_at_utc', strict); } catch (e) { throw new FeedError(e.message, true); }
     if (typeof h.model_version !== 'string' || !h.model_version.trim()) throw new FeedError('model_version vazio', true);
     if (typeof h.config_hash !== 'string' || !HASH_RE.test(h.config_hash)) throw new FeedError('config_hash inválido', true);
-    return { schemaVersion: FEED_VERSION, generatedAt: h.generated_at_utc, generatedUs, modelVersion: h.model_version.trim(), configHash: h.config_hash };
+    return { schemaVersion: version, generatedAt: h.generated_at_utc, generatedUs, modelVersion: h.model_version.trim(), configHash: h.config_hash };
   }
 
-  /* Causalidade do feed inteiro: kickoff > generated_at e effective_ts <= generated_at. */
+  /* Regras do feed inteiro (MesaFeed): kickoff > generated_at, effective_ts <= generated_at,
+   * ajuste do modelo <= generated_at; model/blend só na v2; na v2 as linhas x.25/x.75 levam
+   * kelly_binary_approx. Qualquer falha recusa o ficheiro (como o Python). */
   function finishFeed(meta, matches, rejected, nowUs) {
+    const v2 = meta.schemaVersion === FEED_VERSION_2;
     for (const m of matches) {
       if (m.kickoffUs <= meta.generatedUs) causality(`${m.match_id}: kickoff não é posterior a generated_at_utc`);
+      if (m.model) {
+        if (!v2) throw new FeedError(`${m.match_id}: 'model' só existe em ${FEED_VERSION_2}`, true);
+        if (m.model.fitUs > meta.generatedUs) causality(`${m.match_id}: ajuste do modelo posterior a generated_at_utc`);
+      }
+      for (const mk of m.markets) {
+        if (mk.blend && !v2) throw new FeedError(`${m.match_id}: 'blend' só existe em ${FEED_VERSION_2}`, true);
+        if (v2 && isQuarterLine(mk.line) && !mk.flags.includes('kelly_binary_approx')) {
+          throw new FeedError(`${m.match_id}/${mk.market} ${mk.line}: linha x.25/x.75 sem kelly_binary_approx`, true);
+        }
+      }
       for (const mk of m.markets) {
         for (const q of [mk.sharp, ...mk.targets]) {
           if (q.effectiveUs > meta.generatedUs) causality(`${m.match_id}/${q.book}: effective_ts_utc posterior a generated_at_utc (look-ahead no feed)`);
@@ -543,12 +773,19 @@
   function parseFeedJson(raw, nowMs) {
     let obj;
     try { obj = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch (e) { return fatalResult('JSON inválido: ' + e.message); }
-    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return fatalResult('mesa-feed/1: esperado um objeto JSON');
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return fatalResult('mesa-feed: esperado um objeto JSON');
     try {
       const extra = Object.keys(obj).filter((k) => !KEYS.feed.includes(k));
       if (extra.length) throw new FeedError(`feed: campos desconhecidos ${extra.join(', ')}`, true);
       const meta = feedHead(obj, false);
       if (!Array.isArray(obj.matches)) throw new FeedError('matches: esperada uma lista', true);
+      if (meta.schemaVersion === FEED_VERSION) {
+        for (const x of obj.matches) {
+          if (!isObj(x)) continue;
+          if (optional(x, 'model', null) !== null) throw new FeedError(`'model' só existe em ${FEED_VERSION_2}`, true);
+          if (Array.isArray(x.markets) && x.markets.some((m) => isObj(m) && optional(m, 'blend', null) !== null)) throw new FeedError(`'blend' só existe em ${FEED_VERSION_2}`, true);
+        }
+      }
       const rejected = [], matches = [], seen = new Set();
       obj.matches.forEach((x, i) => {
         const where = `matches[${i}]`;
@@ -560,7 +797,8 @@
         if (!markets.length && x.markets.length) return;
         try {
           onlyKeys(x, 'match');
-          const match = validateMatchShell({ ...x, strictTs: false }, markets);
+          const rawModel = optional(x, 'model', null);
+          const match = validateMatchShell({ ...x, strictTs: false }, markets, rawModel === null ? null : validateMatchModel(rawModel, false));
           if (seen.has(match.match_id)) bad(`match_id repetido: ${match.match_id}`);
           seen.add(match.match_id);
           matches.push(match);
@@ -621,26 +859,70 @@
     return first;
   }
 
-  /* CSV mesa-feed/1: mesma semântica de presentation_alerts/feed.py::read_feed_csv (recusa por
-   * linha, mercado ou jogo, com "linha N"/"linhas a, b"; ficheiro inteiro só no cabeçalho). */
+  function csvNumber(s, name) {
+    if (!NUM_RE.test(s)) bad(`${name}: número inválido ${JSON.stringify(s)}`);
+    const x = Number(s);
+    if (!Number.isFinite(x)) bad(`${name}: valor não finito ${JSON.stringify(s)}`);
+    return x;
+  }
+  function csvInt(s, name) {
+    if (!/^\d+$/.test(s)) bad(`${name}: inteiro inválido ${JSON.stringify(s)}`);
+    return Number(s);
+  }
+  /* Blocos da v2 no CSV: vazios = ausentes; parcialmente preenchidos = recusa. */
+  function csvBlend(c) {
+    const values = BLEND_COLUMNS.map((k) => c[k]);
+    if (!values.some((v) => v !== '')) return null;
+    const empty = BLEND_COLUMNS.filter((k) => c[k] === '');
+    if (empty.length) bad(`blend incompleto: ${empty.join(', ')} vazios`);
+    return {
+      p_model_raw: floats(c.p_model_raw, 'p_model_raw'), weight: csvNumber(c.blend_weight, 'blend_weight'),
+      oos_skill: csvNumber(c.oos_skill, 'oos_skill'), oos_matches: csvInt(c.oos_matches, 'oos_matches'),
+      model_freshness: csvNumber(c.model_freshness, 'model_freshness'), market_freshness: csvNumber(c.market_freshness, 'market_freshness'),
+      tau_factor: csvNumber(c.tau_factor, 'tau_factor'),
+    };
+  }
+  function csvMatchModel(c) {
+    const fields = MATCH_MODEL_COLUMNS.filter((k) => k !== 'match_model_flags');
+    if (!fields.some((k) => c[k] !== '') && c.match_model_flags === '') return null;
+    const empty = fields.filter((k) => c[k] === '');
+    if (empty.length) bad(`modelo do jogo incompleto: ${empty.join(', ')} vazios`);
+    return validateMatchModel({
+      model_version: c.match_model_version, fit_t_decision_utc: c.fit_t_decision_utc,
+      lambda_home: csvNumber(c.lambda_home, 'lambda_home'), lambda_away: csvNumber(c.lambda_away, 'lambda_away'),
+      rho: csvNumber(c.rho, 'rho'), max_goals: csvInt(c.max_goals, 'max_goals'), flags: splitList(c.match_model_flags),
+    }, true);
+  }
+
+  /* CSV mesa-feed/1 e /2: mesma semântica de presentation_alerts/feed.py::read_feed_csv (recusa
+   * por linha, mercado ou jogo, com "linha N"/"linhas a, b"; ficheiro inteiro só no cabeçalho e
+   * nas regras do feed inteiro). */
   function parseFeedCsv(src, nowMs) {
     try {
       const table = parseCsv(String(src));
       if (!table.length) throw new FeedError('CSV vazio', true);
       const header = table[0];
       const missing = FEED_CSV_COLUMNS.filter((c) => !header.includes(c));
-      if (missing.length) throw new FeedError(`CSV mesa-feed/1 sem colunas: ${missing.join(', ')}`, true);
+      if (missing.length) throw new FeedError(`CSV mesa-feed sem colunas: ${missing.join(', ')}`, true);
       const raw = [];
       table.slice(1).forEach((cells, i) => {
         const c = {};
         header.forEach((h, j) => { c[h] = (cells[j] ?? '').trim(); });
         if (Object.values(c).some((v) => v !== '')) raw.push({ n: i + 2, c }); // n = registo CSV, como o DictReader
       });
-      if (!raw.length) throw new FeedError('CSV mesa-feed/1 sem linhas: os campos do feed vêm em cada linha', true);
+      if (!raw.length) throw new FeedError('CSV mesa-feed sem linhas: os campos do feed vêm em cada linha', true);
       const heads = new Set(raw.map((r) => FEED_CSV_COLUMNS.slice(0, 4).map((k) => r.c[k]).join('\u0000')));
       if (heads.size !== 1) throw new FeedError('campos do feed diferentes entre linhas', true);
       const h = raw[0].c;
-      if (h.schema_version !== FEED_VERSION) throw new FeedError(`schema_version ${JSON.stringify(h.schema_version)} ≠ ${FEED_VERSION}`, true);
+      if (!FEED_VERSIONS.includes(h.schema_version)) throw new FeedError(`schema_version ${JSON.stringify(h.schema_version)} ∉ ${FEED_VERSIONS.join(', ')}`, true);
+      const v2 = h.schema_version === FEED_VERSION_2;
+      const v2Only = [...MATCH_MODEL_COLUMNS, ...BLEND_COLUMNS];
+      if (v2) {
+        const missingV2 = v2Only.filter((c) => !header.includes(c));
+        if (missingV2.length) throw new FeedError(`CSV ${FEED_VERSION_2} sem colunas: ${missingV2.join(', ')}`, true);
+      } else if (raw.some((r) => v2Only.some((k) => (r.c[k] ?? '') !== ''))) {
+        throw new FeedError(`campos de ${FEED_VERSION_2} num ficheiro ${FEED_VERSION}`, true);
+      }
       if (h.generated_at_utc === '') throw new FeedError('generated_at_utc vazio', true);
       const meta = feedHead(h, true);
       const rejected = [], rows = [];
@@ -663,7 +945,7 @@
       const byMatch = new Map();
       for (const g of groups.values()) {
         try {
-          const c = sameFields(g, FEED_CSV_COLUMNS.slice(9, 19), 'mercado');
+          const c = sameFields(g, [...FEED_CSV_COLUMNS.slice(9, 19), ...(v2 ? BLEND_COLUMNS : [])], 'mercado');
           const sharp = g.filter((r) => r.c.role === 'sharp');
           if (sharp.length !== 1) bad(`esperada 1 linha sharp por mercado, encontradas ${sharp.length}`);
           let line = null;
@@ -678,7 +960,7 @@
             targets: g.filter((r) => r.c.role === 'target').map((r) => r.quote), devig_method: c.devig_method,
             p_market_fair: floats(c.p_market_fair, 'p_market_fair'), p_model: pModel.length ? pModel : null,
             model_version: c.market_model_version || null, p_used: floats(c.p_used, 'p_used'), p_source: c.p_source,
-            flags: splitList(c.market_flags),
+            blend: v2 ? csvBlend(c) : null, flags: splitList(c.market_flags),
           }, true);
           if (!byMatch.has(c.match_id)) byMatch.set(c.match_id, []);
           byMatch.get(c.match_id).push({ market, rows: g });
@@ -688,9 +970,9 @@
       for (const entries of byMatch.values()) {
         const all = entries.flatMap((e) => e.rows);
         try {
-          const c = sameFields(all, FEED_CSV_COLUMNS.slice(4, 9), 'jogo');
+          const c = sameFields(all, [...FEED_CSV_COLUMNS.slice(4, 9), ...(v2 ? MATCH_MODEL_COLUMNS : [])], 'jogo');
           if (c.kickoff_utc === '') bad('kickoff_utc vazio');
-          matches.push(validateMatchShell({ ...c, strictTs: true }, entries.map((e) => e.market)));
+          matches.push(validateMatchShell({ ...c, strictTs: true }, entries.map((e) => e.market), v2 ? csvMatchModel(c) : null));
         } catch (e) { if (!(e instanceof FeedError) || e.fatal) throw e; rejected.push({ first: all[0].n, where: linesTxt(all), reason: e.message }); }
       }
       rejected.sort((a, b) => a.first - b.first);
@@ -710,7 +992,7 @@
         for (const t of mk.targets) {
           t.odds.forEach((o, i) => {
             const p = mk.p_used[i];
-            out.push({ match: m, market: mk, target: t, outcome: i, odds: o, p, ev: p * o - 1, minOdds: (1 + minEv) / p, flags: sortedFlags(mk.flags, t.flags, mk.sharp.flags) });
+            out.push({ match: m, market: mk, target: t, outcome: i, odds: o, p, ev: p * o - 1, minOdds: (1 + minEv) / p, flags: sortedFlags(mk.flags, t.flags, mk.sharp.flags), modelFlags: m.model ? [...m.model.flags] : [] });
           });
         }
       }
@@ -724,9 +1006,10 @@
     brier, logLoss, ece, blockBootstrapMean, rng,
     validateMinEv, minValueOdds, finalStake, binaryOutcome, calibrationCounts,
     QUALITY_FLAGS, sortedFlags, migrateBet,
-    FEED_VERSION, FEED_CSV_COLUMNS, FeedError, parseUtcMicros, parseCsv, parseFeedJson, parseFeedCsv,
-    validateFeedMarket, validateFeedMatch,
-    feedOpportunities,
+    FEED_VERSION, FEED_VERSION_2, FEED_VERSIONS, FEED_CSV_COLUMNS, FEED_CSV_COLUMNS_V2, FeedError,
+    parseUtcMicros, parseCsv, parseFeedJson, parseFeedCsv, validateFeedMarket, validateFeedMatch,
+    feedOpportunities, poissonPmf, scoreMatrix, marketProbabilities, logPool, isQuarterLine,
+    modelInconsistency,
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Quant = Object.freeze(api);

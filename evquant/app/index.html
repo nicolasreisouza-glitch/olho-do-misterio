@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mesa de valor +EV</title>
-<meta name="claude:search" content="Calculadora de apostas de valor para futebol: retira a margem das odds de referência pelos métodos Shin e Power, calcula o valor esperado e a stake por Kelly fracionado com tetos por aposta, evento e jornada. Importa um feed de oportunidades em JSON ou CSV com relatório de recusas, e tem um registo de apostas com closing line value (CLV) e uma revisão semanal com ROI, Brier, log-loss e calibração. Parece um painel de trader, com uma régua de odds num painel verde-relvado.">
+<meta name="claude:search" content="Calculadora de apostas de valor para futebol: retira a margem das odds de referência pelos métodos Shin e Power, calcula o valor esperado e a stake por Kelly fracionado com tetos por aposta, evento e jornada. Importa um feed de oportunidades em JSON ou CSV com relatório de recusas, mostra a probabilidade do modelo Dixon-Coles ao lado da do mercado e o peso de cada uma, com um painel por jogo com a grelha de placares, e tem um registo de apostas com closing line value (CLV) e uma revisão semanal com ROI, Brier, log-loss e calibração. Parece um painel de trader, com uma régua de odds num painel verde-relvado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
    TYPE Barlow Condensed 700 for figures and title + Barlow for text
    LAYOUT laptop: inputs 5/12 left, sticky result 7/12 right; ≤900 px (tablet e telemóvel): uma coluna,
           barra fina de resultado, painel de resultado, entradas — duas colunas aos 768 px truncavam as odds */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b100d);--ink:light-dark(#0d1210,#e9efeb);--mut:light-dark(#53605a,#9fafa6);--line:light-dark(#d5ddd8,#27342d);--soft:light-dark(#f1f5f2,#111a15);--pitch:light-dark(#0b6b3a,#0f4029);--deep:light-dark(#08522c,#0b301f);--sun:#ffd23f;--red:light-dark(#c62828,#ff7a70);--pos:light-dark(#0b6b3a,#63d69a);--focus:light-dark(#0b6b3a,#ffd23f)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b100d);--ink:light-dark(#0d1210,#e9efeb);--mut:light-dark(#53605a,#9fafa6);--line:light-dark(#d5ddd8,#27342d);--soft:light-dark(#f1f5f2,#111a15);--pitch:light-dark(#0b6b3a,#0f4029);--deep:light-dark(#08522c,#0b301f);--sun:#ffd23f;--red:light-dark(#c62828,#ff7a70);--pos:light-dark(#0b6b3a,#63d69a);--focus:light-dark(#0b6b3a,#ffd23f);--mdl:light-dark(#2448c2,#93b2ff)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -139,11 +139,57 @@ textarea{min-height:140px;font-size:13px;margin-top:10px}
 .started td{color:var(--mut)}
 .origin{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mut);margin:0}
 .origin button{min-height:36px;padding:4px 10px;font-size:14px}
-@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Probabilidades: modelo (azul, cheio), mercado justo (contorno neutro), p usada (amarelo do ponteiro) */
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:5px;flex:none}
+.sw.m{background:var(--mdl)}
+.sw.f{border:2px solid var(--mut)}
+.sw.u{background:var(--sun);border:1px solid #151515}
+.pmod{color:var(--mdl);font-weight:600}
+.cap{display:block;font-size:12px;color:var(--mut);white-space:normal;font-weight:400;line-height:1.25}
+.plegend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut);margin:0 0 10px}
+.plegend span{display:inline-flex;align-items:center}
+.ract .on{border-color:var(--pitch);background:var(--soft)}
+tr.sel td{background:var(--soft)}
+.det{margin:0 0 18px;display:grid;gap:16px;scroll-margin-top:16px}
+.det-hd{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.det-hd h3{margin:0}
+.det-hd .note{margin-inline-end:auto}
+.det-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+.det-col{display:grid;gap:12px;align-content:start}
+.params{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.param{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.param b{display:block;font:700 24px/1.1 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.param span{font-size:13px;color:var(--mut)}
+.heatw{overflow-x:auto}
+.heat{border-collapse:separate;border-spacing:2px;width:auto;font-size:12px;font-variant-numeric:tabular-nums}
+.heat caption{caption-side:top;text-align:left;font-size:13px;color:var(--mut);padding-bottom:4px}
+.heat th,.heat td{border:0;padding:0;text-align:center;min-width:36px;height:30px;vertical-align:middle;white-space:nowrap}
+.heat th{font-size:12px}
+.heat td{border-radius:4px;color:var(--ink)}
+.heat td.top{outline:2px solid var(--sun);outline-offset:-2px;font-weight:700}
+.mks{display:grid;gap:14px}
+.mk{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:8px}
+.mkh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.mkh b{font-family:'Barlow Condensed',sans-serif;font-size:19px;margin-inline-end:auto}
+.ptab{font-size:14px}
+.ptab th,.ptab td{padding:5px 4px}
+.ptab td{font-variant-numeric:tabular-nums}
+.ptab th:not(:first-child),.ptab td:not(:first-child){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;width:22%}
+.ptab th{white-space:nowrap}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:14px}
+.wbar{grid-column:1/-1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.wbar i{display:block;height:100%;background:var(--mdl)}
+.comp{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;margin:0}
+.comp span{white-space:nowrap}
+.pstrip{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;font-size:14px;font-variant-numeric:tabular-nums}
+.pstrip span{display:inline-flex;align-items:center;white-space:nowrap}
+.result .sw.f{border-color:rgba(255,255,255,.8)}
+.result .sw.m{background:#b9ccff}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.det-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.rv{grid-template-columns:minmax(0,1fr)}.calc{grid-template-columns:minmax(0,1fr)}.rcol{display:contents}.result{order:-1}.slim{display:flex;position:sticky;top:0;z-index:5;justify-content:space-between;gap:10px;background:var(--deep);color:#fff;padding:8px 16px;font-weight:600}}
-@media(max-width:900px){#feed-tbl thead{display:none}#feed-tbl tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 14px;padding-block:12px;border-bottom:1px solid var(--line)}#feed-tbl td{display:block;border:0;padding:0;text-align:left}#feed-tbl td:nth-child(-n+2),#feed-tbl td:nth-child(n+8){grid-column:1/-1}#feed-tbl td::before{content:none}#feed-tbl td:nth-child(n+3):nth-child(-n+7)::before{content:attr(data-l);display:block;color:var(--mut);font-size:12px}#feed-tbl .ract{justify-content:flex-start}}
+@media(max-width:900px){#feed-tbl thead{display:none}#feed-tbl tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 14px;padding-block:12px;border-bottom:1px solid var(--line)}#feed-tbl td{display:block;border:0;padding:0;text-align:left}#feed-tbl td:nth-child(-n+2),#feed-tbl td:nth-child(n+10){grid-column:1/-1}#feed-tbl td::before{content:none}#feed-tbl td:nth-child(n+3):nth-child(-n+9)::before{content:attr(data-l);display:block;color:var(--mut);font-size:12px}#feed-tbl td.n{text-align:left}#feed-tbl .ract{justify-content:flex-start}}
 @media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hr{margin-inline-start:0}.bank{text-align:left}}
-@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.stack td:empty{display:none}.stack td.wide{display:block;text-align:left}.ract{justify-content:flex-start}.outs{grid-template-columns:36px minmax(0,1.2fr) minmax(0,1fr) minmax(0,.9fr)}.outs .h0{visibility:hidden}#feed-tbl tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.stack td:empty{display:none}.stack td.wide{display:block;text-align:left}.ract{justify-content:flex-start}.outs{grid-template-columns:36px minmax(0,1.2fr) minmax(0,1fr) minmax(0,.9fr)}.outs .h0{visibility:hidden}#feed-tbl tr{grid-template-columns:repeat(3,minmax(0,1fr))}.params{grid-template-columns:repeat(2,minmax(0,1fr))}.heat{width:100%;table-layout:fixed;font-size:11px}.heat th,.heat td{min-width:0;height:28px}}
 @media(prefers-reduced-motion:reduce){.trk i{transition:none}}
 </style>
 </head>
@@ -226,6 +272,7 @@ textarea{min-height:140px;font-size:13px;margin-top:10px}
         <div><div class="lbl">Valor esperado</div><div class="big" id="ev">—</div><div class="sub" id="evsub"></div></div>
         <div><div class="lbl">Stake sugerida</div><div class="big" id="stake">—</div><div class="sub" id="stsub"></div></div>
       </div>
+      <p class="pstrip" id="pstrip" hidden></p>
       <p class="mincalc" id="mincalc"></p>
       <div class="qf" id="qflags" aria-label="Qualidade dos dados"></div>
       <p class="chain" id="chain"></p>
@@ -250,17 +297,19 @@ textarea{min-height:140px;font-size:13px;margin-top:10px}
       <button type="button" id="feed-ex">Carregar exemplo</button>
       <button type="button" id="feed-srv" hidden>Carregar do servidor</button>
     </div>
-    <p class="note" id="feed-meta">Importa um ficheiro <b>mesa-feed/1</b> (JSON ou CSV) gerado pelo evquant, ou carrega o exemplo com jogos reais da Premier League.</p>
+    <p class="note" id="feed-meta">Importa um ficheiro <b>mesa-feed/1</b> ou <b>mesa-feed/2</b> (JSON ou CSV) gerado pelo evquant, ou carrega o exemplo com jogos reais da Premier League (modelo Dixon-Coles combinado com o mercado).</p>
     <div class="rej" id="feed-rej" hidden></div>
+    <section class="panel det" id="feed-det" hidden aria-live="polite" aria-label="Detalhe do jogo"></section>
     <div class="bar" id="feed-tools" hidden>
       <div class="seg" id="feed-f" role="group" aria-label="Filtro de oportunidades">
         <button type="button" data-ff="value" aria-pressed="true">Só com valor</button>
         <button type="button" data-ff="all" aria-pressed="false">Todas</button>
       </div>
     </div>
-    <div class="scroll"><table class="stack" id="feed-tbl" hidden><thead><tr><th>Jogo</th><th>Mercado e seleção</th><th>Casa</th><th class="n">Odd</th><th class="n">p usada</th><th class="n">EV</th><th class="n">Odd mín.</th><th>Qualidade</th><th></th></tr></thead><tbody id="feed-body"></tbody></table></div>
+    <p class="plegend" id="feed-legend" hidden><span><i class="sw m"></i>Modelo: Dixon-Coles antes do blend</span><span><i class="sw f"></i>Mercado justo: odds sharp sem margem</span><span><i class="sw u"></i>p usada: a que entra no EV (blend ou mercado)</span></p>
+    <div class="scroll"><table class="stack" id="feed-tbl" hidden><thead><tr><th>Jogo</th><th>Mercado e seleção</th><th>Casa</th><th class="n">Odd</th><th class="n"><i class="sw m"></i>Modelo</th><th class="n"><i class="sw f"></i>Mercado justo</th><th class="n"><i class="sw u"></i>p usada</th><th class="n">EV</th><th class="n">Odd mín.</th><th>Qualidade</th><th></th></tr></thead><tbody id="feed-body"></tbody></table></div>
     <p class="empty" id="feed-empty" hidden></p>
-    <p class="note">EV = p usada × odd − 1, com a probabilidade que o feed declara em p_source (modelo ou justa do mercado), sem recalcular. Odd mínima com valor = (1 + EV mín.) ÷ p usada. Jogos que já começaram ficam visíveis, mas não se registam.</p>
+    <p class="note">EV = p usada × odd − 1, com a probabilidade que o feed declara em p_source, sem recalcular. Na mesa-feed/2 a p usada é o pool logarítmico p ∝ modelo<sup>w</sup> · mercado<sup>1−w</sup>; o peso w do modelo (desempenho fora da amostra, frescura e proximidade do início) está no detalhe de cada jogo. Odd mínima com valor = (1 + EV mín.) ÷ p usada. Jogos que já começaram ficam visíveis, mas não se registam.</p>
   </div>
 </section>
 
@@ -344,6 +393,17 @@ const QF = {
   rate_limited: ['limite de pedidos', 'A fonte limitou os pedidos.', 'w'],
   quota_exhausted: ['quota esgotada', 'A quota da fonte esgotou-se.', 'w'],
   provider_stale: ['fonte desatualizada', 'A própria fonte declara que não consegue atualizar este preço.', 'w'],
+  model_not_converged: ['modelo não convergiu', 'O otimizador do Dixon-Coles não convergiu; usou-se o último ajuste válido ou o prior.', 'w'],
+  model_fallback_previous: ['ajuste anterior', 'O ajuste mais recente falhou: o modelo usa o último ajuste que convergiu.', 'w'],
+  model_fallback_prior: ['só o prior', 'Sem ajuste válido: o modelo é só o prior da liga e não entra no blend (peso 0).', 'w'],
+  insufficient_history: ['histórico curto', 'Poucos jogos no histórico da liga ou de uma das equipas: o modelo não entra no blend (peso 0).', 'w'],
+  xg_missing: ['sem xG', 'O modelo correu só com golos: não havia npxG alinhado no instante de decisão.', 'i'],
+  xgot_missing: ['sem xGOT', 'Sem xGOT (golos esperados dos remates à baliza): usou-se só o npxG.', 'i'],
+  score_tail_truncated: ['cauda truncada', 'A grelha de placares não cobre toda a probabilidade (médias de golos muito altas).', 'w'],
+  blend_market_only: ['só mercado', 'Peso do modelo = 0: a p usada é exatamente a justa do mercado.', 'i'],
+  oos_insufficient: ['OOS curto', 'Poucos jogos fora da amostra para avaliar o modelo: o peso dele está encolhido.', 'w'],
+  kelly_binary_approx: ['Kelly aproximado', 'Linha x,25/x,75 (metade da stake em cada linha vizinha): o Kelly binário é só uma aproximação.', 'i'],
+  rho_clamped: ['ρ limitado', 'O ρ do ajuste foi limitado neste jogo para a matriz de placares continuar válida.', 'w'],
 };
 const badges = (flags) => (flags || []).map((f) => { const [t, d, k] = QF[f] || [f, '', 'w']; return `<span class="qb ${k}" title="${esc(d)}">${esc(t)}</span>`; }).join('');
 const SRC_TXT = { model: 'modelo', market_fair: 'justa do mercado' };
@@ -364,7 +424,7 @@ const S = {
   bets: [], db: null, loaded: false, note: 'A ligar ao armazenamento…',
   view: 'analisar', filter: 'pending', win: '30', editing: null, busy: false, last: null, series: [],
   calc: { kind: 3, labels: [...DEF_LABELS[3]], odds: ['2,10', '3,40', '3,60'], sel: 0, oexec: '2,25', book: '', pown: '', event: 'Sporting – Braga', date: dayStr(new Date()), time: '', round: '', roundAuto: true, direction: '', origin: null },
-  feed: null, feedFilter: 'value', feedOpps: [],
+  feed: null, feedFilter: 'value', feedOpps: [], feedDet: null,
 };
 
 /* ------------------------------------------------------------ derivados */
@@ -395,6 +455,8 @@ function compute() {
   } else if (odds.some(ok)) out.err = 'Preenche a odd sharp de todos os resultados.';
   const pown = num(c.pown), og = out.origin;
   out.manual = ok(pown);
+  out.pRaw = og && og.p_model_raw ? og.p_model_raw[c.sel] : null;
+  out.weight = og && ok(og.blend_weight) ? og.blend_weight : null;
   if (og) {
     out.pFair = og.p_market_fair[c.sel];
     out.pModel = og.p_model ? og.p_model[c.sel] : null;
@@ -463,6 +525,13 @@ function renderCalc() {
   $('#dv-note').className = 'note' + (o.err ? ' err' : '');
   $('#rmeta').textContent = ok(o.p) ? `p usada (${o.manual ? 'tua' : SRC_TXT[o.src]}) ${pct(o.p, 1)} · odd justa ${odd(1 / o.p)}` : '';
   $('#qflags').innerHTML = ok(o.p) ? badges(o.flags) : '';
+  const strip = $('#pstrip');
+  const modelP = o.manual ? o.p : o.pRaw ?? o.pModel;
+  strip.hidden = !ok(o.p);
+  strip.innerHTML = ok(o.p)
+    ? `<span><i class="sw m"></i>${o.manual ? 'A tua' : 'Modelo'} ${ok(modelP) ? pct(modelP, 1) : '—'}</span><span><i class="sw f"></i>Mercado justo ${pct(o.pFair, 1)}</span>` +
+      `<span><i class="sw u"></i>Usada ${pct(o.p, 1)}${o.weight !== null && !o.manual ? ` (peso do modelo ${pct(o.weight, 1)})` : ''}</span>`
+    : '';
   $('#origin').hidden = !og;
   if (og) $('#origin-txt').textContent = `Do feed ${og.source === 'server' ? 'do servidor' : og.name} · decisão às ${new Date(og.t_decision_utc).toLocaleString('pt-PT', { dateStyle: 'short', timeStyle: 'short' })}`;
 
@@ -557,7 +626,7 @@ async function register(ev) {
     odds_exec: o.oexec, book: c.book.trim(),
     ev: o.res.ev, kelly_full: o.res.kellyFull, kelly_frac: o.res.kellyFrac, corr: o.res.corr, stake_pct: o.final,
     stake_eur: Math.round(o.final * bank * 100) / 100, bankroll_at_bet: bank, adjustments: o.res.adjustments,
-    origin: og ? { source: og.source, name: og.name, match_id: og.match_id, market: og.market, line: og.line, config_hash: og.config_hash, generated_at_utc: og.generated_at_utc, model_version: og.model_version } : null,
+    origin: og ? { source: og.source, name: og.name, match_id: og.match_id, market: og.market, line: og.line, config_hash: og.config_hash, generated_at_utc: og.generated_at_utc, model_version: og.model_version, p_model_raw: o.pRaw, blend_weight: o.weight } : null,
     execution_id: null, execution_logged: null,
     status: 'pending', result: null, close_odds: null, p_close: null,
     clv_odds: null, clv_novig: null, pnl_eur: null, settled_at: null,
@@ -805,7 +874,7 @@ function drawChart() {
 const chartObs = new ResizeObserver(drawChart);
 chartObs.observe($('#csvg'));
 
-/* ------------------------------------------------------------ feed mesa-feed/1 */
+/* ------------------------------------------------------------ feed mesa-feed/1 e /2 */
 function outcomeLabels(m, mk) {
   if (mk.market === '1X2') return [m.home, 'Empate', m.away];
   if (mk.market === 'OU') return [`Over ${nf(mk.line)}`, `Under ${nf(mk.line)}`];
@@ -819,6 +888,7 @@ function loadFeed(text, name, source) {
   try { result = isJson ? Q.parseFeedJson(String(text), Date.now()) : Q.parseFeedCsv(String(text), Date.now()); }
   catch (e) { result = { fatal: `Erro inesperado a ler o ficheiro: ${e.message}`, meta: null, matches: [], rejected: [], counts: { matches: 0, markets: 0, quotes: 0, started: 0 } }; }
   S.feed = { result, name, source, format: isJson ? 'JSON' : 'CSV' };
+  S.feedDet = null;
   renderFeed();
 }
 
@@ -831,9 +901,9 @@ function renderFeed() {
   if (r.fatal) {
     rej.hidden = false; rej.className = 'rej fatal';
     rej.innerHTML = `<b>Ficheiro recusado</b><p class="note">${esc(f.name)} (${f.format}): ${esc(r.fatal)}</p><p class="note">Nada foi importado. ${/^causalidade/.test(r.fatal) ? 'O ficheiro tem dados posteriores ao instante em que diz ter sido gerado: usá-lo seria apostar com informação do futuro.' : 'Corrige o ficheiro ou gera-o de novo com o evquant.'}</p>`;
-    $('#feed-tbl').hidden = true; $('#feed-empty').hidden = true; S.feedOpps = [];
+    $('#feed-tbl').hidden = true; $('#feed-empty').hidden = true; $('#feed-legend').hidden = true; S.feedOpps = [];
     $('#feed-meta').textContent = 'Sem feed carregado.';
-    $('#nfeed').hidden = true;
+    $('#nfeed').hidden = true; S.feedDet = null; renderFeedDetail();
     return;
   }
   const m = r.meta, c = r.counts;
@@ -849,21 +919,95 @@ function renderFeed() {
     .sort(([a], [b]) => (a.match.started - b.match.started) || (b.ev - a.ev));
   const live = all.filter((o) => !o.match.started && o.ev >= S.cfg.min_ev).length;
   $('#nfeed').hidden = live === 0; $('#nfeed').textContent = String(live);
-  const H = ['Jogo', 'Mercado e seleção', 'Casa', 'Odd', 'p usada', 'EV', 'Odd mín.', 'Qualidade', ''];
+  const H = ['Jogo', 'Mercado e seleção', 'Casa', 'Odd', 'Modelo', 'Mercado justo', 'p usada', 'EV', 'Odd mín.', 'Qualidade', ''];
   $('#feed-body').innerHTML = shown.map(([o, i]) => {
-    const mt = o.match, k = new Date(mt.kickoffUs / 1000), labels = outcomeLabels(mt, o.market);
+    const mt = o.match, mk = o.market, k = new Date(mt.kickoffUs / 1000), labels = outcomeLabels(mt, mk);
     const when = k.toLocaleString('pt-PT', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-    const act = mt.started ? '<span class="tag">começou</span>' : `<button type="button" data-o="${i}">Analisar</button>`;
-    return `<tr class="${mt.started ? 'started' : ''}"><td data-l="${H[0]}"><b>${esc(mt.home)} – ${esc(mt.away)}</b><br><small>${esc(when)} · ${esc(mt.competition)}</small></td>` +
-      `<td data-l="${H[1]}">${esc(marketTxt(o.market))}<br><b>${esc(labels[o.outcome])}</b></td><td data-l="${H[2]}">${esc(o.target.book)}</td>` +
-      `<td data-l="${H[3]}" class="n">${odd(o.odds)}</td><td data-l="${H[4]}" class="n" title="${esc(SRC_TXT[o.market.p_source])}">${pct(o.p, 1)}</td>` +
-      `<td data-l="${H[5]}" class="n ${cls(o.ev)}">${pct(o.ev, 1, true)}</td><td data-l="${H[6]}" class="n">${odd(o.minOdds)}</td>` +
-      `<td data-l="${H[7]}"><span class="qf">${badges(o.flags)}</span></td><td data-l="" class="wide"><div class="ract">${act}</div></td></tr>`;
+    const det = `<button type="button" data-d="${esc(mt.match_id)}" aria-controls="feed-det" aria-pressed="${S.feedDet === mt.match_id}" class="${S.feedDet === mt.match_id ? 'on' : ''}">Jogo</button>`;
+    const act = det + (mt.started ? '<span class="tag">começou</span>' : `<button type="button" data-o="${i}">Analisar</button>`);
+    const raw = probModel(mk);
+    const used = mk.blend ? `<span class="cap">peso do modelo ${pct(mk.blend.weight, 1)}</span>` : `<span class="cap">${esc(SRC_TXT[mk.p_source])}</span>`;
+    return `<tr class="${mt.started ? 'started' : ''}${S.feedDet === mt.match_id ? ' sel' : ''}"><td data-l="${H[0]}"><b>${esc(mt.home)} – ${esc(mt.away)}</b><br><small>${esc(when)} · ${esc(mt.competition)}</small></td>` +
+      `<td data-l="${H[1]}">${esc(marketTxt(mk))}<br><b>${esc(labels[o.outcome])}</b></td><td data-l="${H[2]}">${esc(o.target.book)}</td>` +
+      `<td data-l="${H[3]}" class="n">${odd(o.odds)}</td>` +
+      `<td data-l="${H[4]}" class="n pmod">${raw ? pct(raw[o.outcome], 1) : '—'}</td>` +
+      `<td data-l="${H[5]}" class="n">${pct(mk.p_market_fair[o.outcome], 1)}</td>` +
+      `<td data-l="${H[6]}" class="n"><b>${pct(o.p, 1)}</b>${used}</td>` +
+      `<td data-l="${H[7]}" class="n ${cls(o.ev)}">${pct(o.ev, 1, true)}</td><td data-l="${H[8]}" class="n">${odd(o.minOdds)}</td>` +
+      `<td data-l="${H[9]}"><span class="qf">${badges(Q.sortedFlags(o.flags, o.modelFlags))}</span></td><td data-l="" class="wide"><div class="ract">${act}</div></td></tr>`;
   }).join('');
   $('#feed-tbl').hidden = shown.length === 0;
+  $('#feed-legend').hidden = shown.length === 0;
   const empty = $('#feed-empty');
   empty.hidden = shown.length > 0;
   empty.textContent = all.length ? `Nenhuma cotação com EV ≥ ${pct(S.cfg.min_ev, 1)}. Mostra todas para ver o EV de cada uma.` : 'O feed não tem casas alvo: só há odds de referência.';
+  renderFeedDetail();
+}
+
+/* Probabilidade do modelo antes do blend: p_model_raw (v2) ou p_model sem blend (v1). */
+const probModel = (mk) => (mk.blend ? mk.blend.p_model_raw : mk.p_model);
+const dec = (x, d) => (ok(x) ? fmt(d).format(x) : '—');
+
+/* Placares 0..cap e uma linha/coluna "cap+1 ou mais" que soma o resto da grelha. */
+function heatGrid(matrix, cap) {
+  const g = matrix.length - 1, n = Math.min(cap, g) + (g > cap ? 2 : 1);
+  const out = Array.from({ length: n }, () => new Array(n).fill(0));
+  for (let i = 0; i <= g; i++) for (let j = 0; j <= g; j++) out[Math.min(i, n - 1)][Math.min(j, n - 1)] += matrix[i][j];
+  return { cells: out, label: (k) => (g > cap && k === n - 1 ? `${k}+` : String(k)) };
+}
+
+function heatTable(m) {
+  const md = m.model;
+  let sm;
+  try { sm = Q.scoreMatrix(md.lambda_home, md.lambda_away, md.rho, md.max_goals); } catch (e) { return `<p class="note err">Matriz indisponível: ${esc(e.message)}</p>`; }
+  const { cells, label } = heatGrid(sm.probabilities, 5);
+  const top = Math.max(...cells.flat());
+  let best = [0, 0];
+  cells.forEach((row, i) => row.forEach((v, j) => { if (v === top) best = [i, j]; }));
+  const head = `<tr><th scope="col"><span class="sr">${esc(m.home)} (linhas) contra ${esc(m.away)} (colunas)</span></th>${cells.map((_, j) => `<th scope="col">${label(j)}</th>`).join('')}</tr>`;
+  const body = cells.map((row, i) => `<tr><th scope="row">${label(i)}</th>${row.map((v, j) => {
+    const a = Math.round(4 + 66 * (v / top));
+    const isTop = i === best[0] && j === best[1];
+    return `<td class="${isTop ? 'top' : ''}" style="background:color-mix(in srgb,var(--pitch) ${a}%,var(--bg))" title="${esc(m.home)} ${label(i)} – ${label(j)} ${esc(m.away)}: ${pct(v, 2)}">${dec(v * 100, 1)}</td>`;
+  }).join('')}</tr>`).join('');
+  return `<div class="heatw"><table class="heat"><caption>Placar (%): golos de ${esc(m.home)} nas linhas, de ${esc(m.away)} nas colunas; contorno = placar mais provável</caption><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+}
+
+function marketCard(m, mk) {
+  const labels = outcomeLabels(m, mk), raw = probModel(mk);
+  const rows = labels.map((l, i) => `<tr><td>${esc(l)}</td><td class="pmod">${raw ? pct(raw[i], 1) : '—'}</td><td>${pct(mk.p_market_fair[i], 1)}</td><td><b>${pct(mk.p_used[i], 1)}</b></td></tr>`).join('');
+  const b = mk.blend;
+  const foot = b
+    ? `<div class="wrow"><span>Peso do modelo no blend</span><b>${pct(b.weight, 1)}</b><div class="wbar" role="img" aria-label="Peso do modelo ${pct(b.weight, 1)}"><i style="width:${(b.weight * 100).toFixed(2)}%"></i></div></div>` +
+      `<p class="comp"><span title="Jogos fora da amostra usados para medir o modelo contra o mercado">OOS ${b.oos_matches} jogos</span><span title="Encolhimento × razão de verosimilhança face ao mercado (0 = sem confiança)">skill ${dec(b.oos_skill, 3)}</span>` +
+      `<span title="Decai com a idade da informação do modelo">frescura do modelo ${dec(b.model_freshness, 2)}</span><span title="Decai com a idade da cotação sharp">frescura do mercado ${dec(b.market_freshness, 2)}</span>` +
+      `<span title="Aumenta a precisão do mercado perto do início do jogo">fator τ ${dec(b.tau_factor, 2)}</span></p>`
+    : `<p class="comp">${mk.p_model ? 'p_model sem auditoria de blend (mesa-feed/1): a p usada vem de p_source.' : 'Sem modelo: a p usada é a justa do mercado.'}</p>`;
+  return `<article class="mk"><div class="mkh"><b>${esc(marketTxt(mk))}</b><span class="qf">${badges(mk.flags)}</span></div>` +
+    `<table class="ptab"><thead><tr><th>Seleção</th><th><i class="sw m"></i>Modelo</th><th><i class="sw f"></i>Mercado</th><th><i class="sw u"></i>Usada</th></tr></thead><tbody>${rows}</tbody></table>${foot}</article>`;
+}
+
+function renderFeedDetail() {
+  const box = $('#feed-det'), r = S.feed && S.feed.result;
+  const m = r && !r.fatal ? r.matches.find((x) => x.match_id === S.feedDet) : null;
+  if (!m) { box.hidden = true; box.innerHTML = ''; return; }
+  const md = m.model, k = new Date(m.kickoffUs / 1000);
+  const when = k.toLocaleString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  let left;
+  if (md) {
+    const fit = new Date(md.fitUs / 1000).toLocaleString('pt-PT', { dateStyle: 'medium', timeStyle: 'short' });
+    left = `<div class="params">` +
+      `<div class="param"><span>λ golos ${esc(m.home)}</span><b>${dec(md.lambda_home, 2)}</b></div>` +
+      `<div class="param"><span>μ golos ${esc(m.away)}</span><b>${dec(md.lambda_away, 2)}</b></div>` +
+      `<div class="param"><span>ρ (placares baixos)</span><b>${dec(md.rho, 3)}</b></div></div>` +
+      `<p class="note">${esc(md.model_version)} · ajuste com dados até ${esc(fit)} · grelha 0–${md.max_goals} golos</p>` +
+      (md.flags.length ? `<span class="qf">${badges(md.flags)}</span>` : '') + heatTable(m);
+  } else {
+    left = `<p class="note">Jogo sem modelo de golos${S.feed.result.meta.schemaVersion === Q.FEED_VERSION ? ' (mesa-feed/1)' : ''}: a p usada é a justa do mercado ou a p_model declarada.</p>`;
+  }
+  box.hidden = false;
+  box.innerHTML = `<div class="det-hd"><h3>${esc(m.home)} – ${esc(m.away)}</h3><p class="note">${esc(when)} · ${esc(m.competition)}</p><button type="button" id="det-x">Fechar</button></div>` +
+    `<div class="det-grid"><div class="det-col">${left}</div><div class="det-col mks">${m.markets.map((mk) => marketCard(m, mk)).join('')}</div></div>`;
 }
 
 function analyseOpp(i) {
@@ -878,7 +1022,8 @@ function analyseOpp(i) {
       source: f.source, name: f.name, config_hash: meta.configHash, generated_at_utc: meta.generatedAt, model_version: mk.model_version || meta.modelVersion,
       match_id: m.match_id, market: mk.market, line: mk.line, book: o.target.book, kickoff_utc: m.kickoff_utc,
       sharp: [...mk.sharp.odds], p_used: [...mk.p_used], p_model: mk.p_model ? [...mk.p_model] : null, p_market_fair: [...mk.p_market_fair],
-      p_source: mk.p_source, devig_method: mk.devig_method, flags: Q.sortedFlags(mk.flags, mk.sharp.flags),
+      p_model_raw: mk.blend ? [...mk.blend.p_model_raw] : null, blend_weight: mk.blend ? mk.blend.weight : null,
+      p_source: mk.p_source, devig_method: mk.devig_method, flags: Q.sortedFlags(mk.flags, mk.sharp.flags, m.model ? m.model.flags : []),
       t_decision_utc: new Date().toISOString(),
     },
   });
@@ -1050,7 +1195,18 @@ $('#feed-f').addEventListener('click', (e) => {
   S.feedFilter = b.dataset.ff; for (const x of document.querySelectorAll('#feed-f button')) x.setAttribute('aria-pressed', String(x === b));
   renderFeed();
 });
-$('#feed-body').addEventListener('click', (e) => { const b = e.target.closest('button[data-o]'); if (b) analyseOpp(Number(b.dataset.o)); });
+$('#feed-body').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-o]'); if (b) { analyseOpp(Number(b.dataset.o)); return; }
+  const d = e.target.closest('button[data-d]'); if (!d) return;
+  S.feedDet = S.feedDet === d.dataset.d ? null : d.dataset.d;
+  renderFeed();
+  if (S.feedDet) { $('#feed-det').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('#det-x').focus({ preventScroll: true }); }
+});
+$('#feed-det').addEventListener('click', (e) => {
+  if (!e.target.closest('#det-x')) return;
+  const id = S.feedDet; S.feedDet = null; renderFeed();
+  document.querySelector(`#feed-body button[data-d="${CSS.escape(id)}"]`)?.focus();
+});
 $('#del-ex').addEventListener('click', deleteExamples);
 $('#sbtn').addEventListener('click', () => toggleSettings($('#settings-band').hidden));
 $('#s-cancel').addEventListener('click', () => toggleSettings(false));

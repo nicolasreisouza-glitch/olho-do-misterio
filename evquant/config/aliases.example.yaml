@@ -1,12 +1,13 @@
 # Tabela de aliases canónicos (exemplo versionado). Carregar com AliasTable.from_yaml().
 #
 # Verificado: códigos de divisão e nomes de equipas do Football-Data (ficheiros 2025/26
-# mmz4281/2526/{E0,SP1,I1,D1,F1,P1}.csv) e chaves de liga da The Odds API v4.
+# mmz4281/2526/{E0,SP1,I1,D1,F1,P1}.csv; E0 2024/25 em mmz4281/2425/E0.csv para Ipswich,
+# Leicester e Southampton) e chaves de liga da The Odds API v4.
 # TODO [VERIFY]: nomes de equipas da The Odds API e ids de torneio/participante da OddsPapi;
 #   impacto: sem eles esses registos ficam em 'unresolved' (nunca mal atribuídos). Fonte: uma
 #   resposta real de cada API (/v4/sports/{sport}/odds e /v4/tournaments, /v4/participants).
 # Mudanças de equipa entre épocas (promoções/descidas) exigem nova 'version'.
-version: "2026-12-10"
+version: "2026-12-11"
 competitions:
   eng.premier_league:
     football_data: [E0]
@@ -48,8 +49,12 @@ teams:
     football_data: ["Everton"]
   eng.fulham:
     football_data: ["Fulham"]
+  eng.ipswich_town:
+    football_data: ["Ipswich"]
   eng.leeds_united:
     football_data: ["Leeds"]
+  eng.leicester_city:
+    football_data: ["Leicester"]
   eng.liverpool:
     football_data: ["Liverpool"]
   eng.manchester_city:
@@ -60,6 +65,8 @@ teams:
     football_data: ["Newcastle"]
   eng.nottingham_forest:
     football_data: ["Nott'm Forest"]
+  eng.southampton:
+    football_data: ["Southampton"]
   eng.sunderland:
     football_data: ["Sunderland"]
   eng.tottenham_hotspur:

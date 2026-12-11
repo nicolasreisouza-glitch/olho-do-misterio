@@ -6,7 +6,8 @@ Dois níveis:
   nativos da fonte (``*_alias``). Só a camada ``normalization_alignment`` os converte.
 * **Registos canónicos** (``MatchFixture``, ``OddsQuote``, ``ProbabilityQuote``,
   ``DecisionRecord``, ``ExecutionRecord``, ``ClosingRecord``) e o contrato de alimentação da
-  Mesa ``MesaFeed`` (``mesa-feed/1``).
+  Mesa ``MesaFeed`` (``mesa-feed/1`` e ``mesa-feed/2``, que acrescenta o modelo por jogo e a
+  auditoria do blend modelo/mercado por mercado).
 
 Odds de um mercado vêm sempre na ordem canónica de :data:`OUTCOMES`. As linhas de Asian
 Handicap seguem a convenção "handicap aplicado à equipa da casa"; as de Over/Under são o total
@@ -32,6 +33,7 @@ from pydantic import (
 )
 
 from evquant.core_contracts.errors import CausalityViolationError
+from evquant.core_contracts.numeric import logarithmic_pool
 from evquant.core_contracts.quality import QualityFlag
 from evquant.core_contracts.timeutils import (
     UtcDatetime,
@@ -41,6 +43,9 @@ from evquant.core_contracts.timeutils import (
 
 SCHEMA_VERSION: Final = "evquant/1"
 MESA_FEED_VERSION: Final = "mesa-feed/1"
+MESA_FEED_VERSION_2: Final = "mesa-feed/2"
+MESA_FEED_VERSIONS: Final = (MESA_FEED_VERSION, MESA_FEED_VERSION_2)
+BLEND_POOL_TOLERANCE: Final = 1e-12
 PROBABILITY_SUM_TOLERANCE: Final = 1e-9
 EV_TOLERANCE: Final = 1e-12
 
@@ -77,6 +82,14 @@ OUTCOMES: Final[dict[MarketKind, tuple[str, ...]]] = {
     MarketKind.OVER_UNDER: ("over", "under"),
     MarketKind.ASIAN_HANDICAP: ("home", "away"),
 }
+
+
+def is_quarter_line(line: float | None) -> bool:
+    """Linha x.25/x.75 (dividida em duas meias apostas): Kelly binário é só aproximado."""
+    if line is None:
+        return False
+    quarters = round(line * 4.0)
+    return abs(line * 4.0 - quarters) <= 1e-9 and quarters % 2 != 0
 
 
 def _is_quarter_multiple(line: float) -> bool:
@@ -300,6 +313,70 @@ class MatchFixture(_Frozen):
         return self
 
 
+class MatchResult(_Frozen):
+    """Resultado final canónico (golos em tempo regulamentar), entrada dos modelos de golos.
+
+    ``effective_ts_utc`` é o instante em que o resultado ficou conhecido (estritamente depois do
+    kickoff): é ele, e não o kickoff, que decide se o jogo pode entrar num ajuste as-of.
+    """
+
+    match_id: NonEmptyStr
+    competition_id: NonEmptyStr
+    home_team_id: NonEmptyStr
+    away_team_id: NonEmptyStr
+    kickoff_utc: UtcDatetime
+    effective_ts_utc: UtcDatetime
+    home_goals: Annotated[int, Strict(), Field(ge=0)]
+    away_goals: Annotated[int, Strict(), Field(ge=0)]
+    flags: Flags = ()
+
+    @model_validator(mode="after")
+    def _check(self) -> MatchResult:
+        if self.home_team_id == self.away_team_id:
+            raise ValueError(f"casa e fora iguais: {self.home_team_id!r}")
+        if self.effective_ts_utc <= self.kickoff_utc:
+            raise CausalityViolationError(
+                f"{self.match_id}: resultado conhecido antes do kickoff (look-ahead)"
+            )
+        return self
+
+
+NonNegativeMetric = Annotated[float, Strict(), Field(ge=0.0, allow_inf_nan=False)]
+
+
+class TeamMatchXg(_Frozen):
+    """Métricas de golos esperados de uma equipa num jogo já disputado.
+
+    ``npxg_*`` exclui penáltis; ``xgot_*`` é o xG pós-remate (só remates à baliza). Qualquer
+    métrica pode faltar (``None``): a camada de modelo degrada com ``XG_MISSING``/``XGOT_MISSING``
+    em vez de inventar. ``effective_ts_utc`` (quando a métrica ficou disponível) tem de ser
+    posterior ao kickoff.
+    """
+
+    match_id: NonEmptyStr
+    team_id: NonEmptyStr
+    opponent_id: NonEmptyStr
+    is_home: bool
+    kickoff_utc: UtcDatetime
+    effective_ts_utc: UtcDatetime
+    source: NonEmptyStr
+    npxg_for: NonNegativeMetric | None = None
+    npxg_against: NonNegativeMetric | None = None
+    xgot_for: NonNegativeMetric | None = None
+    xgot_against: NonNegativeMetric | None = None
+    flags: Flags = ()
+
+    @model_validator(mode="after")
+    def _check(self) -> TeamMatchXg:
+        if self.team_id == self.opponent_id:
+            raise ValueError(f"equipa e adversário iguais: {self.team_id!r}")
+        if self.effective_ts_utc <= self.kickoff_utc:
+            raise CausalityViolationError(
+                f"{self.match_id}/{self.team_id}: métricas disponíveis antes do kickoff"
+            )
+        return self
+
+
 class OddsQuote(_Frozen):
     """Cotação canónica, pronta para o join as-of.
 
@@ -499,6 +576,42 @@ class FeedQuote(_Frozen):
         return self
 
 
+PositiveFinite = Annotated[float, Strict(), Field(gt=0.0, allow_inf_nan=False)]
+UnitInterval = Annotated[float, Strict(), Field(ge=0.0, le=1.0, allow_inf_nan=False)]
+
+
+class FeedBlend(_Frozen):
+    """Auditoria do blend (``mesa-feed/2``): ``p_model = pool(p_model_raw, p_market_fair, w)``.
+
+    ``p_model_raw`` é a saída do modelo antes do blend; ``weight`` o peso do modelo no pool
+    logarítmico; as componentes explicam o peso (desempenho OOS, frescura e τ até ao kickoff).
+    """
+
+    p_model_raw: tuple[OpenProbability, ...]
+    weight: UnitInterval
+    oos_skill: Annotated[float, Strict(), Field(ge=0.0, allow_inf_nan=False)]
+    oos_matches: Annotated[int, Strict(), Field(ge=0)]
+    model_freshness: Annotated[float, Strict(), Field(gt=0.0, le=1.0, allow_inf_nan=False)]
+    market_freshness: Annotated[float, Strict(), Field(gt=0.0, le=1.0, allow_inf_nan=False)]
+    tau_factor: Annotated[float, Strict(), Field(ge=1.0, allow_inf_nan=False)]
+
+
+class FeedMatchModel(_Frozen):
+    """Modelo de golos de um jogo (``mesa-feed/2``): Dixon-Coles com ``(λ, μ, ρ)`` e a grelha.
+
+    ``fit_t_decision_utc`` é o instante de informação do ajuste (só resultados conhecidos até
+    aí). O feed verifica que ``p_model_raw`` de cada mercado é reproduzível a partir destes
+    parâmetros (``presentation_alerts.feed``)."""
+
+    model_version: NonEmptyStr
+    fit_t_decision_utc: UtcDatetime
+    lambda_home: PositiveFinite
+    lambda_away: PositiveFinite
+    rho: Annotated[float, Strict(), Field(ge=-1.0, le=1.0, allow_inf_nan=False)]
+    max_goals: Annotated[int, Strict(), Field(ge=1, le=30)]  # = dixon_coles.MAX_GRID_GOALS
+    flags: Flags = ()
+
+
 class FeedMarket(_Frozen):
     """Um mercado de um jogo no feed: referência sharp, casas alvo e probabilidades."""
 
@@ -513,6 +626,7 @@ class FeedMarket(_Frozen):
     model_version: NonEmptyStr | None = None
     p_used: tuple[OpenProbability, ...]
     p_source: ProbabilitySource
+    blend: FeedBlend | None = None
     flags: Flags = ()
 
     @field_validator("line")
@@ -540,7 +654,28 @@ class FeedMarket(_Frozen):
             p_source=self.p_source,
             flags=self.flags,
         )
+        if QualityFlag.KELLY_BINARY_APPROX in self.flags and not is_quarter_line(self.line):
+            raise ValueError("KELLY_BINARY_APPROX só se aplica a linhas x.25/x.75")
+        self._check_blend(len(key.outcomes))
         return self
+
+    def _check_blend(self, size: int) -> None:
+        market_only = QualityFlag.BLEND_MARKET_ONLY in self.flags
+        if self.blend is None:
+            if market_only or QualityFlag.OOS_INSUFFICIENT in self.flags:
+                raise ValueError("flags de blend sem bloco blend")
+            return
+        if self.p_model is None:
+            raise ValueError("blend exige p_model (a probabilidade final do modelo)")
+        _check_distribution("p_model_raw", self.blend.p_model_raw, size)
+        if (self.blend.weight == 0.0) != market_only:
+            raise ValueError("BLEND_MARKET_ONLY tem de acompanhar exatamente weight = 0")
+        pooled = logarithmic_pool(self.blend.p_model_raw, self.p_market_fair, self.blend.weight)
+        worst = max(abs(a - b) for a, b in zip(pooled, self.p_model, strict=True))
+        if worst > BLEND_POOL_TOLERANCE:
+            raise ValueError(
+                f"p_model ≠ pool(p_model_raw, p_market_fair, weight) (diferença {worst:.3e})"
+            )
 
     @property
     def key(self) -> MarketKey:
@@ -557,6 +692,7 @@ class FeedMatch(_Frozen):
     away: NonEmptyStr
     kickoff_utc: UtcDatetime
     markets: Annotated[tuple[FeedMarket, ...], Field(min_length=1)]
+    model: FeedMatchModel | None = None
 
     @model_validator(mode="after")
     def _check(self) -> FeedMatch:
@@ -569,14 +705,16 @@ class FeedMatch(_Frozen):
 
 
 class MesaFeed(_Frozen):
-    """Contrato ``mesa-feed/1``: jogos futuros, odds e probabilidades para a Mesa de valor +EV.
+    """Contrato ``mesa-feed/1`` / ``mesa-feed/2``: jogos futuros, odds e probabilidades.
 
     Invariantes (fail-closed): nenhum dado com ``effective_ts_utc > generated_at_utc``
-    (o feed não pode conter informação que ainda não existia quando foi gerado) e todos os
-    jogos com ``kickoff_utc > generated_at_utc``.
+    (o feed não pode conter informação que ainda não existia quando foi gerado), nenhum ajuste
+    de modelo com ``fit_t_decision_utc > generated_at_utc`` e todos os jogos com
+    ``kickoff_utc > generated_at_utc``. Um ficheiro ``mesa-feed/1`` não pode trazer os campos
+    da v2 (``model``, ``blend``); na v2 as linhas x.25/x.75 levam ``KELLY_BINARY_APPROX``.
     """
 
-    schema_version: Literal["mesa-feed/1"] = MESA_FEED_VERSION
+    schema_version: Literal["mesa-feed/1", "mesa-feed/2"] = MESA_FEED_VERSION
     generated_at_utc: UtcDatetime
     model_version: NonEmptyStr
     config_hash: ConfigHash
@@ -592,6 +730,7 @@ class MesaFeed(_Frozen):
                 raise CausalityViolationError(
                     f"{match.match_id}: kickoff não é posterior a generated_at_utc"
                 )
+            self._check_version(match)
             for market in match.markets:
                 for quote in market.quotes():
                     if quote.effective_ts_utc > self.generated_at_utc:
@@ -600,3 +739,22 @@ class MesaFeed(_Frozen):
                             "generated_at_utc (look-ahead no feed)"
                         )
         return self
+
+    def _check_version(self, match: FeedMatch) -> None:
+        v2 = self.schema_version == MESA_FEED_VERSION_2
+        if match.model is not None:
+            if not v2:
+                raise ValueError(f"{match.match_id}: 'model' só existe em {MESA_FEED_VERSION_2}")
+            if match.model.fit_t_decision_utc > self.generated_at_utc:
+                raise CausalityViolationError(
+                    f"{match.match_id}: ajuste do modelo posterior a generated_at_utc"
+                )
+        for market in match.markets:
+            if market.blend is not None and not v2:
+                raise ValueError(f"{match.match_id}: 'blend' só existe em {MESA_FEED_VERSION_2}")
+            quarter = is_quarter_line(market.line)
+            if v2 and quarter and QualityFlag.KELLY_BINARY_APPROX not in market.flags:
+                raise ValueError(
+                    f"{match.match_id}/{market.market} {market.line}: linha x.25/x.75 sem "
+                    "KELLY_BINARY_APPROX"
+                )

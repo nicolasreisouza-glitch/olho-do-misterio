@@ -15,6 +15,7 @@ from evquant.normalization_alignment.asof import (
     AsOfKey,
     AsOfStatus,
     asof_select,
+    filter_asof,
     max_input_effective_ts,
     select_closing,
 )
@@ -246,3 +247,52 @@ def test_select_closing() -> None:
     twin = quote(KICKOFF, 1.8, is_closing=True, ingestion_seq_id=2)
     with pytest.raises(AlignmentAmbiguityError):
         select_closing([final, twin], key)
+
+
+# --------------------------------------------------------------------------- filtro genérico
+
+
+class TestFilterAsof:
+    STAMPS = (
+        T_DEC - timedelta(days=3),
+        T_DEC,
+        T_DEC + timedelta(seconds=1),
+        T_DEC - timedelta(hours=1),
+        KICKOFF + timedelta(hours=2),
+    )
+
+    def run(self, **kw: Any) -> Any:
+        return filter_asof(list(self.STAMPS), t_decision_utc=T_DEC, effective_ts=lambda s: s, **kw)
+
+    def test_keeps_only_known_records_in_input_order(self) -> None:
+        out = self.run()
+        assert out.records == (self.STAMPS[0], self.STAMPS[1], self.STAMPS[3])
+        assert out.future_excluded == 2
+        assert out.flags == (QualityFlag.FUTURE_EXCLUDED,)
+        assert out.max_effective_ts_utc == T_DEC
+
+    def test_empty_and_clean(self) -> None:
+        nothing: list[datetime] = []
+        empty = filter_asof(nothing, t_decision_utc=T_DEC, effective_ts=lambda s: s)
+        assert empty.records == ()
+        assert empty.max_effective_ts_utc is None
+        assert empty.flags == ()
+
+    def test_decision_must_precede_kickoff(self) -> None:
+        assert self.run(kickoff_utc=KICKOFF).future_excluded == 2
+        with pytest.raises(CausalityViolationError, match="kickoff"):
+            filter_asof([], t_decision_utc=KICKOFF, effective_ts=lambda s: s, kickoff_utc=KICKOFF)
+
+    def test_naive_timestamps_are_rejected(self) -> None:
+        naive = T_DEC.replace(tzinfo=None)
+        with pytest.raises(ValueError, match="naive"):
+            filter_asof([naive], t_decision_utc=T_DEC, effective_ts=lambda s: s)
+
+    @pytest.mark.parametrize("seed", range(5))
+    def test_adversarial_shuffle_never_leaks_future(self, seed: int) -> None:
+        rng = random.Random(seed)
+        stamps = [T_DEC + timedelta(minutes=rng.randint(-600, 600)) for _ in range(200)]
+        out = filter_asof(stamps, t_decision_utc=T_DEC, effective_ts=lambda s: s)
+        assert all(s <= T_DEC for s in out.records)
+        assert len(out.records) + out.future_excluded == len(stamps)
+        assert out.records == tuple(s for s in stamps if s <= T_DEC)

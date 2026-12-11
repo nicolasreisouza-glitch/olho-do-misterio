@@ -38,9 +38,11 @@ from evquant.core_contracts.errors import CanonicalMappingError, ConfigurationEr
 from evquant.core_contracts.hashing import config_hash
 from evquant.core_contracts.schemas import (
     MatchFixture,
+    MatchResult,
     OddsQuote,
     SourceFixtureRecord,
     SourceOddsRecord,
+    SourceResultRecord,
 )
 from evquant.core_contracts.timeutils import ensure_utc
 
@@ -193,6 +195,22 @@ def normalize_odds(
     )
 
 
+def normalize_result(table: AliasTable, record: SourceResultRecord) -> MatchResult:
+    """Resultado de fonte → :class:`MatchResult` (mesmo ``match_id`` do jogo e das odds)."""
+    fixture = normalize_fixture(table, record.fixture)
+    return MatchResult(
+        match_id=fixture.match_id,
+        competition_id=fixture.competition_id,
+        home_team_id=fixture.home_team_id,
+        away_team_id=fixture.away_team_id,
+        kickoff_utc=fixture.kickoff_utc,
+        effective_ts_utc=record.effective_ts_utc,
+        home_goals=record.home_goals,
+        away_goals=record.away_goals,
+        flags=record.flags,
+    )
+
+
 @dataclass(frozen=True, slots=True)
 class Unresolved:
     """Registo não normalizado e o motivo (alias desconhecido)."""
@@ -275,3 +293,40 @@ def normalize_odds_batch(
             where = f"{_locator(record.fixture)}/{record.market.kind.value}/{record.book_alias}"
             unresolved.append(Unresolved(where, str(exc)))
     return OddsBatch(quotes=tuple(quotes), unresolved=tuple(unresolved))
+
+
+@dataclass(frozen=True, slots=True)
+class ResultBatch:
+    results: tuple[MatchResult, ...]
+    unresolved: tuple[Unresolved, ...]
+
+
+def normalize_result_batch(table: AliasTable, records: Sequence[SourceResultRecord]) -> ResultBatch:
+    """Normaliza resultados; aliases desconhecidos vão para ``unresolved``. Dois resultados
+    diferentes para o mesmo ``match_id`` levantam :class:`CanonicalMappingError`; o mesmo
+    resultado repetido (dois ficheiros ou fontes) fica uma vez, com o ``effective_ts`` mais cedo:
+    foi nesse instante que o resultado passou a ser conhecido."""
+    out: dict[str, MatchResult] = {}
+    unresolved: list[Unresolved] = []
+    for record in records:
+        try:
+            result = normalize_result(table, record)
+        except CanonicalMappingError as exc:
+            unresolved.append(Unresolved(_locator(record.fixture), str(exc)))
+            continue
+        previous = out.get(result.match_id)
+        if previous is not None:
+            if (previous.home_goals, previous.away_goals, previous.kickoff_utc) != (
+                result.home_goals,
+                result.away_goals,
+                result.kickoff_utc,
+            ):
+                raise CanonicalMappingError(
+                    f"{result.match_id}: resultados contraditórios "
+                    f"{previous.home_goals}-{previous.away_goals} vs "
+                    f"{result.home_goals}-{result.away_goals}"
+                )
+            if previous.effective_ts_utc <= result.effective_ts_utc:
+                continue
+        out[result.match_id] = result
+    return ResultBatch(results=tuple(out[k] for k in sorted(out)), unresolved=tuple(unresolved))

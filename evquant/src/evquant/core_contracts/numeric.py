@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 
@@ -49,3 +51,33 @@ def as_open_probabilities(values: ArrayLike, *, min_size: int = 1) -> NDArray[np
     if bool(np.any((arr <= 0.0) | (arr >= 1.0))):
         raise InvalidProbabilityError(f"probabilidades fora de (0, 1): {arr.tolist()}")
     return arr
+
+
+def logarithmic_pool(p_a: ArrayLike, p_b: ArrayLike, weight: float) -> tuple[float, ...]:
+    """Pool logarítmico p_i ∝ a_i^w · b_i^(1−w) (em duas vias: média ponderada de logits).
+
+    ``w = 0`` devolve ``b`` e ``w = 1`` devolve ``a`` exatamente. Operações e somas sequenciais
+    na ordem dos resultados, como ``logPool`` em ``app/quant.js``.
+    """
+    a = as_open_probabilities(p_a, min_size=2)
+    b = as_open_probabilities(p_b, min_size=2)
+    if a.size != b.size:
+        raise InvalidProbabilityError(f"pool: tamanhos diferentes {a.size} e {b.size}")
+    if isinstance(weight, bool) or not isinstance(weight, int | float):
+        raise InvalidProbabilityError(f"pool: peso tem de ser real, recebido {weight!r}")
+    w = float(weight)
+    if not (math.isfinite(w) and 0.0 <= w <= 1.0):
+        raise InvalidProbabilityError(f"pool: peso fora de [0, 1]: {weight!r}")
+    first = [float(v) for v in a.tolist()]
+    second = [float(v) for v in b.tolist()]
+    if w == 0.0:
+        return tuple(second)
+    if w == 1.0:
+        return tuple(first)
+    logs = [w * math.log(x) + (1.0 - w) * math.log(y) for x, y in zip(first, second, strict=True)]
+    top = max(logs)
+    expo = [math.exp(v - top) for v in logs]
+    total = 0.0
+    for v in expo:
+        total += v
+    return tuple(v / total for v in expo)

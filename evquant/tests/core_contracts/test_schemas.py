@@ -10,16 +10,20 @@ from pydantic import ValidationError
 
 from evquant.core_contracts.errors import CausalityViolationError
 from evquant.core_contracts.hashing import config_hash
+from evquant.core_contracts.numeric import logarithmic_pool
 from evquant.core_contracts.quality import QualityFlag
 from evquant.core_contracts.schemas import (
     ClosingRecord,
     DecisionRecord,
     ExecutionRecord,
+    FeedBlend,
     FeedMarket,
     FeedMatch,
+    FeedMatchModel,
     FeedQuote,
     MarketKey,
     MarketKind,
+    MatchResult,
     MesaFeed,
     OddsQuote,
     ProbabilityQuote,
@@ -27,8 +31,10 @@ from evquant.core_contracts.schemas import (
     SourceFixtureRecord,
     SourceOddsRecord,
     SourceResultRecord,
+    TeamMatchXg,
     check_closing,
     check_execution,
+    is_quarter_line,
     line_error,
 )
 
@@ -423,3 +429,254 @@ class TestMesaFeed:
         data["extra"] = 1
         with pytest.raises(ValidationError, match="Extra inputs"):
             MesaFeed.model_validate(data)
+
+
+# --------------------------------------------------------------------------- resultados e xG
+
+
+def match_result(**over: Any) -> MatchResult:
+    data: dict[str, Any] = {
+        "match_id": "m1",
+        "competition_id": "eng.premier_league",
+        "home_team_id": "eng.arsenal",
+        "away_team_id": "eng.chelsea",
+        "kickoff_utc": KICKOFF,
+        "effective_ts_utc": KICKOFF + timedelta(hours=3),
+        "home_goals": 2,
+        "away_goals": 1,
+    }
+    data.update(over)
+    return MatchResult(**data)
+
+
+def team_xg(**over: Any) -> TeamMatchXg:
+    data: dict[str, Any] = {
+        "match_id": "m1",
+        "team_id": "eng.arsenal",
+        "opponent_id": "eng.chelsea",
+        "is_home": True,
+        "kickoff_utc": KICKOFF,
+        "effective_ts_utc": KICKOFF + timedelta(hours=24),
+        "source": "understat",
+        "npxg_for": 1.4,
+        "npxg_against": 0.6,
+    }
+    data.update(over)
+    return TeamMatchXg(**data)
+
+
+class TestMatchResultAndXg:
+    def test_valid(self) -> None:
+        assert match_result().home_goals == 2
+        assert team_xg().xgot_for is None
+
+    def test_result_known_at_or_before_kickoff_is_look_ahead(self) -> None:
+        with pytest.raises(CausalityViolationError):
+            match_result(effective_ts_utc=KICKOFF)
+        with pytest.raises(CausalityViolationError):
+            team_xg(effective_ts_utc=KICKOFF - timedelta(minutes=1))
+
+    @pytest.mark.parametrize(
+        ("field", "value"),
+        [
+            ("home_goals", -1),
+            ("home_goals", 1.0),
+            ("home_goals", True),
+            ("away_team_id", "eng.arsenal"),
+        ],
+    )
+    def test_invalid_result(self, field: str, value: object) -> None:
+        with pytest.raises(ValidationError):
+            match_result(**{field: value})
+
+    @pytest.mark.parametrize(
+        ("field", "value"),
+        [
+            ("npxg_for", -0.1),
+            ("npxg_for", float("nan")),
+            ("xgot_for", "1.0"),
+            ("opponent_id", "eng.arsenal"),
+        ],
+    )
+    def test_invalid_xg(self, field: str, value: object) -> None:
+        with pytest.raises(ValidationError):
+            team_xg(**{field: value})
+
+
+@pytest.mark.parametrize(
+    ("line", "quarter"),
+    [
+        (None, False),
+        (0.0, False),
+        (0.25, True),
+        (-0.75, True),
+        (-1.0, False),
+        (2.5, False),
+        (2.25, True),
+    ],
+)
+def test_is_quarter_line(line: float | None, quarter: bool) -> None:
+    assert is_quarter_line(line) is quarter
+
+
+# --------------------------------------------------------------------------- mesa-feed/2
+
+RAW = (0.55, 0.25, 0.20)
+
+
+def blended_market(effective: datetime, weight: float = 0.3, **over: Any) -> FeedMarket:
+    pooled = logarithmic_pool(RAW, FAIR, weight)
+    flags = (QualityFlag.BLEND_MARKET_ONLY,) if weight == 0.0 else ()
+    blend = FeedBlend(
+        p_model_raw=RAW,
+        weight=weight,
+        oos_skill=0.4,
+        oos_matches=300,
+        model_freshness=0.8,
+        market_freshness=0.95,
+        tau_factor=1.5,
+    )
+    data: dict[str, Any] = {
+        "p_model": pooled,
+        "model_version": "dixon-coles/1+logpool-blend/1",
+        "p_used": pooled,
+        "p_source": ProbabilitySource.MODEL,
+        "blend": blend,
+        "flags": flags,
+    }
+    data.update(over)
+    return feed_market(effective, **data)
+
+
+def match_model(**over: Any) -> FeedMatchModel:
+    data: dict[str, Any] = {
+        "model_version": "dixon-coles/1",
+        "fit_t_decision_utc": T_DEC,
+        "lambda_home": 1.6,
+        "lambda_away": 1.1,
+        "rho": -0.08,
+        "max_goals": 14,
+        "flags": (QualityFlag.XG_MISSING,),
+    }
+    data.update(over)
+    return FeedMatchModel(**data)
+
+
+def feed_v2(
+    markets: tuple[FeedMarket, ...], model: FeedMatchModel | None, version: str = "mesa-feed/2"
+) -> MesaFeed:
+    return MesaFeed(
+        schema_version=version,  # type: ignore[arg-type]
+        generated_at_utc=T_DEC,
+        model_version="dixon-coles/1+logpool-blend/1",
+        config_hash=HASH,
+        matches=(
+            FeedMatch(
+                match_id="m1",
+                competition="eng.premier_league",
+                home="Arsenal",
+                away="Chelsea",
+                kickoff_utc=KICKOFF,
+                markets=markets,
+                model=model,
+            ),
+        ),
+    )
+
+
+class TestMesaFeedV2:
+    def test_valid_v2_roundtrips(self) -> None:
+        original = feed_v2((blended_market(T_DEC),), match_model())
+        assert MesaFeed.model_validate_json(original.model_dump_json()) == original
+
+    def test_p_model_must_be_the_pool(self) -> None:
+        with pytest.raises(ValidationError, match="pool"):
+            blended_market(T_DEC, p_model=RAW, p_used=RAW)
+
+    def test_market_only_flag_iff_zero_weight(self) -> None:
+        zero = blended_market(T_DEC, weight=0.0)
+        assert zero.p_model == FAIR
+        with pytest.raises(ValidationError, match="BLEND_MARKET_ONLY"):
+            blended_market(T_DEC, weight=0.0, flags=())
+        with pytest.raises(ValidationError, match="BLEND_MARKET_ONLY"):
+            blended_market(T_DEC, flags=(QualityFlag.BLEND_MARKET_ONLY,))
+
+    def test_blend_requires_p_model_and_flags_require_blend(self) -> None:
+        with pytest.raises(ValidationError, match="exige p_model"):
+            blended_market(
+                T_DEC,
+                p_model=None,
+                model_version=None,
+                p_used=FAIR,
+                p_source=ProbabilitySource.MARKET_FAIR,
+                flags=(QualityFlag.MODEL_MISSING,),
+            )
+        with pytest.raises(ValidationError, match="sem bloco"):
+            feed_market(T_DEC, flags=(QualityFlag.MODEL_MISSING, QualityFlag.OOS_INSUFFICIENT))
+
+    @pytest.mark.parametrize(
+        ("field", "value"),
+        [
+            ("weight", 1.5),
+            ("weight", -0.1),
+            ("oos_matches", -1),
+            ("model_freshness", 0.0),
+            ("tau_factor", 0.5),
+        ],
+    )
+    def test_blend_field_bounds(self, field: str, value: float) -> None:
+        data = blended_market(T_DEC).blend
+        assert data is not None
+        with pytest.raises(ValidationError):
+            FeedBlend(**{**data.model_dump(), field: value})
+
+    @pytest.mark.parametrize(
+        ("field", "value"),
+        [
+            ("lambda_home", 0.0),
+            ("rho", 1.5),
+            ("max_goals", 0),
+            ("max_goals", 31),
+            ("lambda_away", float("inf")),
+        ],
+    )
+    def test_match_model_bounds(self, field: str, value: float) -> None:
+        with pytest.raises(ValidationError):
+            match_model(**{field: value})
+
+    def test_v1_cannot_carry_v2_fields(self) -> None:
+        with pytest.raises(ValidationError, match="só existe"):
+            feed_v2((feed_market(T_DEC),), match_model(), version="mesa-feed/1")
+        with pytest.raises(ValidationError, match="só existe"):
+            feed_v2((blended_market(T_DEC),), None, version="mesa-feed/1")
+
+    def test_model_fit_from_the_future_is_look_ahead(self) -> None:
+        with pytest.raises(CausalityViolationError, match="ajuste"):
+            feed_v2(
+                (blended_market(T_DEC),),
+                match_model(fit_t_decision_utc=T_DEC + timedelta(seconds=1)),
+            )
+
+    def test_quarter_lines_need_the_kelly_flag_in_v2(self) -> None:
+        quote = FeedQuote(
+            book="pinnacle", odds=(1.9, 2.0), fetched_at_utc=T_DEC, effective_ts_utc=T_DEC
+        )
+        ah: dict[str, Any] = {
+            "market": MarketKind.ASIAN_HANDICAP,
+            "line": -0.25,
+            "outcomes": ("home", "away"),
+            "sharp": quote,
+            "targets": (),
+            "p_market_fair": (0.51, 0.49),
+            "p_used": (0.51, 0.49),
+        }
+        flagged = feed_market(
+            T_DEC, **ah, flags=(QualityFlag.MODEL_MISSING, QualityFlag.KELLY_BINARY_APPROX)
+        )
+        assert feed_v2((flagged,), None).matches[0].markets[0] == flagged
+        plain = feed_market(T_DEC, **ah)
+        with pytest.raises(ValidationError, match="KELLY_BINARY_APPROX"):
+            feed_v2((plain,), None)
+        assert feed_v2((plain,), None, version="mesa-feed/1").schema_version == "mesa-feed/1"
+        with pytest.raises(ValidationError, match=r"x\.25/x\.75"):
+            feed_market(T_DEC, flags=(QualityFlag.MODEL_MISSING, QualityFlag.KELLY_BINARY_APPROX))

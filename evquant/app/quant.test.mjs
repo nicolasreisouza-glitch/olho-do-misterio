@@ -99,6 +99,70 @@ for (const c of fx.feed_csv) {
   n++;
 }
 
+// Modelo de golos: matriz de Dixon-Coles e mercados derivados (mesmas somas sequenciais).
+assert.deepEqual([...Q.FEED_CSV_COLUMNS_V2], fx.csv_columns_v2, 'colunas do CSV mesa-feed/2');
+for (const c of fx.dc) {
+  const where = `λ=${c.lam} μ=${c.mu} ρ=${c.rho} G=${c.goals}`;
+  if (c.error) { assert.throws(() => Q.scoreMatrix(c.lam, c.mu, c.rho, c.goals), (e) => e.code === 'model_invalid', where); n++; continue; }
+  const sm = Q.scoreMatrix(c.lam, c.mu, c.rho, c.goals);
+  sm.probabilities.flat().forEach((p, i) => close(p, c.matrix[i], 1e-15, `matriz ${where}`));
+  close(sm.tailMass, c.tail, 1e-15, `cauda ${where}`);
+  for (const [kind, line, probs] of c.markets) {
+    Q.marketProbabilities(sm, kind, line).probabilities.forEach((p, i) => close(p, probs[i], 1e-14, `${kind} ${line} ${where}`));
+  }
+}
+for (const c of fx.pool) {
+  const got = Q.logPool(c.a, c.b, c.w);
+  if (c.w === 0 || c.w === 1) { assert.deepEqual(got, c.p, `pool exato w=${c.w}`); n++; }
+  else got.forEach((p, i) => close(p, c.p[i], 1e-15, `pool w=${c.w}`));
+}
+for (const c of fx.quarter) { assert.equal(Q.isQuarterLine(c.line), c.quarter, `quarto ${c.line}`); n++; }
+assert.throws(() => Q.logPool([0.5, 0.5], [0.5, 0.5], 1.5), /peso/);
+assert.throws(() => Q.logPool([0.5, 0.5], [0.2, 0.3, 0.5], 0.5), /tamanhos/);
+
+// mesa-feed/2: veredicto do Python para mercados, jogos (com a reprodutibilidade do modelo),
+// ficheiros JSON e CSV. Diferença deliberada: no JSON o JS recusa só o jogo com o modelo
+// incoerente (como o CSV), onde o read_feed_json recusa o ficheiro inteiro ("item").
+for (const c of fx.feed_markets_v2) {
+  const r = verdict(() => Q.validateFeedMarket(c.obj));
+  assert.equal(r.ok, c.py.ok, `mercado v2 «${c.name}»: JS ${r.ok ? 'aceita' : 'recusa (' + r.why + ')'}, Python ${c.py.ok ? 'aceita' : 'recusa (' + c.py.why + ')'}`);
+  if (r.ok) { assert.deepEqual(r.v.flags, c.py.flags, `flags «${c.name}»`); assert.deepEqual(r.v.p_used, c.py.p_used, `p_used «${c.name}»`); }
+  n++;
+}
+for (const c of fx.feed_matches_v2) {
+  const r = verdict(() => Q.validateFeedMatch(c.obj));
+  assert.equal(r.ok, c.py.ok, `jogo v2 «${c.name}»: JS ${r.ok ? 'aceita' : 'recusa (' + r.why + ')'}, Python ${c.py.ok ? 'aceita' : 'recusa (' + c.py.why + ')'}`);
+  n++;
+}
+for (const c of fx.feed_files_v2) {
+  const r = Q.parseFeedJson(c.text, NOW);
+  if (c.item) {
+    assert.ok(c.py.fatal, `«${c.name}» é fatal no Python`);
+    assert.equal(r.fatal, null, `«${c.name}»: JS recusa só o jogo (${r.fatal})`);
+    assert.equal(r.rejected.length, 1, `«${c.name}»: um jogo recusado ${JSON.stringify(r.rejected)}`);
+    assert.equal(r.counts.matches, 5, `«${c.name}»: os outros jogos ficam`);
+  } else {
+    assert.equal(r.fatal !== null, c.py.fatal, `ficheiro v2 «${c.name}»: JS ${r.fatal ?? 'aceita'}`);
+    if (!c.py.fatal) { assert.equal(r.counts.matches, c.py.matches, `jogos «${c.name}»`); assert.deepEqual(r.rejected, []); }
+    else if (c.py.kind === 'CausalityViolationError') assert.match(r.fatal, /^causalidade/, `causalidade «${c.name}»`);
+    else assert.doesNotMatch(r.fatal, /^causalidade/, `formato «${c.name}»`);
+  }
+  n++;
+}
+for (const c of fx.feed_csv_v2) {
+  const r = Q.parseFeedCsv(c.text, NOW);
+  assert.equal(r.fatal !== null, c.py.fatal, `CSV v2 «${c.name}»: JS ${r.fatal ?? 'aceita'} / recusas ${JSON.stringify(r.rejected)}`);
+  if (c.py.fatal) {
+    if (c.py.kind === 'CausalityViolationError') assert.match(r.fatal, /^causalidade/, `causalidade «${c.name}»`);
+    else assert.doesNotMatch(r.fatal, /^causalidade/, `formato «${c.name}»`);
+  } else {
+    assert.deepEqual(r.rejected.map((x) => x.where), c.py.rejected, `localizadores «${c.name}»: ${JSON.stringify(r.rejected)}`);
+    const got = r.matches.map((m) => [m.match_id, m.home, m.markets.map((k) => [k.market, k.line, k.targets.map((t) => t.book)])]);
+    assert.deepEqual(got, c.py.matches, `conteúdo «${c.name}»`);
+  }
+  n++;
+}
+
 // Migração v1 → v2 do registo (só JS: o registo vive no browser).
 const v1 = { v: 1, sel: 1, p_model: 0.3, p_source: 'sharp', p_fair: [0.5, 0.29, 0.21], flags: ['clock_skew', 'inventada'], created_at: '2026-01-02T10:00:00.000Z' };
 assert.deepEqual(Q.migrateBet(v1), {

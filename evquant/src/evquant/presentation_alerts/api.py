@@ -1,7 +1,7 @@
 """API HTTP da Mesa (imperative shell): ``GET /v1/feed``, ``POST /v1/executions`` e a app.
 
-* ``GET /v1/feed`` — devolve o ``mesa-feed/1`` atual (JSON canónico). O ficheiro é relido e
-  validado em cada pedido; um feed inválido ou com look-ahead nunca é servido (503).
+* ``GET /v1/feed`` — devolve o ``mesa-feed/1`` ou ``/2`` atual (JSON canónico). O ficheiro é
+  relido e validado em cada pedido; um feed inválido ou com look-ahead nunca é servido (503).
 * ``POST /v1/executions`` — regista uma execução feita na Mesa. Fail-closed:
   ``feed_generated_at <= t_decision <= t_execution < kickoff``, ``t_execution`` não pode estar
   mais de ``max_client_skew`` à frente do relógio do servidor (dentro da tolerância fica a flag
@@ -305,7 +305,9 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     from evquant.ingestion_cache.clock import SystemClock
 
-    parser = argparse.ArgumentParser(description="Serve a Mesa de valor +EV e o mesa-feed/1")
+    parser = argparse.ArgumentParser(
+        description="Serve a Mesa de valor +EV e o mesa-feed (v1 ou v2)"
+    )
     parser.add_argument("--feed", type=Path, required=True)
     parser.add_argument("--db", type=Path, required=True)
     parser.add_argument("--app-dir", type=Path, default=Path(__file__).resolve().parents[3] / "app")

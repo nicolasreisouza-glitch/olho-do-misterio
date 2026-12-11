@@ -7,13 +7,18 @@ from pathlib import Path
 
 import pytest
 
-from evquant.core_contracts.errors import CanonicalMappingError, ConfigurationError
+from evquant.core_contracts.errors import (
+    CanonicalMappingError,
+    CausalityViolationError,
+    ConfigurationError,
+)
 from evquant.core_contracts.quality import QualityFlag
 from evquant.core_contracts.schemas import (
     MarketKey,
     MarketKind,
     SourceFixtureRecord,
     SourceOddsRecord,
+    SourceResultRecord,
 )
 from evquant.normalization_alignment.canonical_ids import (
     AliasTable,
@@ -24,6 +29,8 @@ from evquant.normalization_alignment.canonical_ids import (
     normalize_fixture_batch,
     normalize_odds,
     normalize_odds_batch,
+    normalize_result,
+    normalize_result_batch,
 )
 
 EXAMPLE = Path(__file__).resolve().parents[2] / "config" / "aliases.example.yaml"
@@ -200,3 +207,40 @@ def test_same_match_id_with_different_kickoff_is_rejected() -> None:
     moved = source_fixture().model_copy(update={"kickoff_utc": KICKOFF + timedelta(hours=1)})
     with pytest.raises(CanonicalMappingError, match="kickoffs diferentes"):
         normalize_fixture_batch(table(), [source_fixture(), moved])
+
+
+def result_record(home_goals: int = 2, away_goals: int = 1, **over: object) -> SourceResultRecord:
+    data: dict[str, object] = {
+        "fixture": source_fixture(),
+        "home_goals": home_goals,
+        "away_goals": away_goals,
+        "fetched_at_utc": KICKOFF + timedelta(hours=3),
+        "effective_ts_utc": KICKOFF + timedelta(hours=3),
+    }
+    data.update(over)
+    return SourceResultRecord.model_validate(data)
+
+
+def test_normalize_result_shares_the_match_id() -> None:
+    result = normalize_result(table(), result_record())
+    fixture = normalize_fixture(table(), source_fixture())
+    assert result.match_id == fixture.match_id
+    assert (result.home_team_id, result.away_team_id) == ("eng.arsenal", "eng.manchester_united")
+    assert (result.home_goals, result.away_goals) == (2, 1)
+
+
+def test_result_before_kickoff_is_rejected_at_the_source() -> None:
+    with pytest.raises(CausalityViolationError):
+        result_record(effective_ts_utc=KICKOFF)
+
+
+def test_result_batch_dedupes_keeps_earliest_and_rejects_contradictions() -> None:
+    early = result_record(effective_ts_utc=KICKOFF + timedelta(hours=2))
+    late = result_record(effective_ts_utc=KICKOFF + timedelta(days=1))
+    unknown = result_record(fixture=source_fixture(home="Unknown FC"))
+    batch = normalize_result_batch(table(), [late, early, unknown])
+    assert len(batch.results) == 1
+    assert batch.results[0].effective_ts_utc == KICKOFF + timedelta(hours=2)
+    assert len(batch.unresolved) == 1
+    with pytest.raises(CanonicalMappingError, match="contraditórios"):
+        normalize_result_batch(table(), [early, result_record(1, 1)])

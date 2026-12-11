@@ -75,3 +75,8 @@ class SettlementError(QuantError, ValueError):
 
 class FeedFormatError(QuantError, ValueError):
     """Ficheiro ``mesa-feed/1`` ilegível como um todo (JSON/CSV, versão ou cabeçalho)."""
+
+
+class ModelFitError(QuantError, ArithmeticError):
+    """Modelo impossível de ajustar ou de avaliar mesmo após o fallback (sem dados elegíveis,
+    intensidades não finitas, τ ≤ 0 na matriz de golos ou distribuição mal formada)."""

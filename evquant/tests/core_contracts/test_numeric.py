@@ -6,7 +6,11 @@ import numpy as np
 import pytest
 
 from evquant.core_contracts.errors import InvalidOddsError, InvalidProbabilityError
-from evquant.core_contracts.numeric import as_decimal_odds, as_open_probabilities
+from evquant.core_contracts.numeric import (
+    as_decimal_odds,
+    as_open_probabilities,
+    logarithmic_pool,
+)
 
 
 def test_odds_returns_copy_not_alias() -> None:
@@ -41,3 +45,42 @@ def test_min_size_enforced() -> None:
 def test_invalid_probabilities_fail_closed(bad: object) -> None:
     with pytest.raises(InvalidProbabilityError):
         as_open_probabilities(bad)  # type: ignore[arg-type]
+
+
+# --------------------------------------------------------------------------- pool logarítmico
+
+
+@pytest.mark.parametrize("weight", [0.0, 0.1, 0.5, 0.9, 1.0])
+def test_logarithmic_pool_formula_and_bounds(weight: float) -> None:
+    a, b = (0.5, 0.3, 0.2), (0.4, 0.35, 0.25)
+    pooled = logarithmic_pool(a, b, weight)
+    raw = [x**weight * y ** (1 - weight) for x, y in zip(a, b, strict=True)]
+    assert pooled == pytest.approx(tuple(v / sum(raw) for v in raw), abs=1e-15)
+    assert math.fsum(pooled) == pytest.approx(1.0, abs=1e-15)
+    if weight == 0.0:
+        assert pooled == b  # exatamente o mercado
+    if weight == 1.0:
+        assert pooled == a
+
+
+def test_logarithmic_pool_two_way_is_a_logit_average() -> None:
+    pooled = logarithmic_pool((0.7, 0.3), (0.55, 0.45), 0.3)
+    logit = 0.3 * math.log(0.7 / 0.3) + 0.7 * math.log(0.55 / 0.45)
+    assert pooled[0] == pytest.approx(1 / (1 + math.exp(-logit)), abs=1e-15)
+
+
+@pytest.mark.parametrize(
+    ("a", "b", "w"),
+    [
+        ((0.5, 0.5), (0.2, 0.3, 0.5), 0.5),
+        ((1.0, 0.0), (0.5, 0.5), 0.5),
+        ((0.5,), (0.5,), 0.5),
+        ((0.5, 0.5), (0.5, 0.5), 1.5),
+        ((0.5, 0.5), (0.5, 0.5), math.nan),
+        ((0.5, 0.5), (0.5, 0.5), True),
+        ((0.5, 0.5), (0.5, 0.5), "0.5"),
+    ],
+)
+def test_logarithmic_pool_rejects_invalid_inputs(a: object, b: object, w: object) -> None:
+    with pytest.raises(InvalidProbabilityError):
+        logarithmic_pool(a, b, w)  # type: ignore[arg-type]
