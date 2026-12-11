@@ -186,5 +186,21 @@
       "url": "https://youtube.com/shorts/Nact2ZMrecY",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-11T23:15",
+    "tema": "A Batalha das Ardenas (1944): O Último Ataque Desesperado de Hitler",
+    "titulo": "Como 20 mil americanos pararam 200 mil alemães? Bastogne 1944",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_a-batalha-das-ardenas-1944-o-ultimo-ataq_20261211-221506.mp4",
+    "youtube": {
+      "id": "m5euxKpVjig",
+      "url": "https://youtube.com/shorts/m5euxKpVjig",
+      "privacidade": "private"
+    }
   }
 ]
