@@ -322,7 +322,9 @@ def upcoming_odds(
                     shift[:, 0] += move
                     shift[:, 1] -= move
                 if number == 4 and market.kind is MarketKind.ASIAN_HANDICAP and sharp:
-                    move = _drift(SNAPSHOTS, 50, 52, 0.03)
+                    # +5 p.p. casa em 40 min só nas sharp: as soft ficam para trás e a linha de
+                    # quarto passa a ter valor nelas (Kelly sobre a distribuição na Mesa).
+                    move = _drift(SNAPSHOTS, 50, 52, 0.05)
                     shift[:, 0] += move
                     shift[:, 1] -= move
                 noise = rng.normal(0.0, 0.0012, (SNAPSHOTS, size)).cumsum(axis=0) * 0.5
