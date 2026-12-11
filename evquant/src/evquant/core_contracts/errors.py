@@ -66,3 +66,12 @@ class CircuitOpenError(QuantError, RuntimeError):
 
 class AlignmentAmbiguityError(QuantError, ValueError):
     """Dois registos empatados em (effective_ts, prioridade, seq) com valores diferentes."""
+
+
+class SettlementError(QuantError, ValueError):
+    """Liquidação ou CLV impossível: seleção fora do mercado, golos inválidos, linha de fecho
+    diferente da apostada ou distribuição de resultados mal formada."""
+
+
+class FeedFormatError(QuantError, ValueError):
+    """Ficheiro ``mesa-feed/1`` ilegível como um todo (JSON/CSV, versão ou cabeçalho)."""

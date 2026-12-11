@@ -1,20 +1,49 @@
-"""Gera fixtures do núcleo Python para validar a porta JS (app/quant.js)."""
+"""Gera fixtures do núcleo Python para validar a porta JS (app/quant.js).
+
+Uso: ``PYTHONPATH=src python3 app/make_fixtures.py <saída.json>`` e depois
+``node app/quant.test.mjs <saída.json>``. Cada caso traz o veredicto do Python (valor exato,
+erro ou localizadores de recusa); o teste JS exige o mesmo resultado.
+"""
 
 from __future__ import annotations
 
+import copy
+import csv
+import io
 import json
 import sys
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 import numpy as np
+from pydantic import TypeAdapter, ValidationError
 
-from evquant.core_contracts.errors import DevigNumericalError
+from evquant.core_contracts.errors import (
+    CausalityViolationError,
+    DevigNumericalError,
+    FeedFormatError,
+)
+from evquant.core_contracts.quality import QualityFlag
+from evquant.core_contracts.schemas import FeedMarket, FeedMatch
+from evquant.core_contracts.timeutils import UtcDatetime, epoch_microseconds, from_db_text
 from evquant.modeling_calibration.devig import DevigMethod, devig
+from evquant.presentation_alerts.feed import FEED_CSV_COLUMNS, read_feed_csv, read_feed_json
+from evquant.risk_bankroll.clv import closing_line_value
 from evquant.risk_bankroll.kelly import BetCandidate, KellyConfig, size_stakes
+from evquant.risk_bankroll.sequential import (
+    OpenPosition,
+    final_stake,
+    min_value_odds,
+    size_new_bet,
+)
+from evquant.risk_bankroll.settlement import BetResult, calibration_counts, settle_pnl
+
+EXAMPLES = Path(__file__).resolve().parent / "examples"
+Json = dict[str, Any]
 
 
-def main(out: Path) -> None:
-    rng = np.random.default_rng(20_261_210)
+def devig_and_kelly(rng: np.random.Generator) -> tuple[list[Json], list[Json]]:
     markets: list[list[float]] = [
         [2.10, 3.40, 3.60], [1.90, 1.95], [2.0, 4.0, 4.0], [2.10, 3.90, 4.20],
         [2.05, 2.10], [2.0, 2.0], [1.001, 500.0], [1.0000001, 1e300], [1.5, 1.5],
@@ -27,7 +56,7 @@ def main(out: Path) -> None:
             implied = p * (1.0 + rng.uniform(-0.03, 0.12))
             if implied.max() < 0.97:
                 markets.append((1.0 / implied).round(3).tolist())
-    devig_cases = []
+    devig_cases: list[Json] = []
     for odds in markets:
         for method in (DevigMethod.SHIN, DevigMethod.POWER, DevigMethod.MULTIPLICATIVE):
             try:
@@ -39,18 +68,570 @@ def main(out: Path) -> None:
                 })  # fmt: skip
             except DevigNumericalError:
                 devig_cases.append({"odds": odds, "method": method.value, "error": "degenerate"})
-    kelly_cases = []
+    kelly_cases: list[Json] = []
     cfg = KellyConfig()
     for _ in range(400):
-        p = float(rng.uniform(0.05, 0.9))
+        pk = float(rng.uniform(0.05, 0.9))
         o = float(1.02 + rng.exponential(1.5))
-        (d,) = size_stakes([BetCandidate("a", "E", "R", p, o)], cfg)
+        (d,) = size_stakes([BetCandidate("a", "E", "R", pk, o)], cfg)
         kelly_cases.append({
-            "p": p, "o": o, "ev": d.expected_value, "kf": d.kelly_full,
-            "stake": d.stake_pct, "adj": sorted(a.value for a in d.adjustments),
+            "p": pk, "o": o, "ev": d.expected_value, "kf": d.kelly_full,
+            "stake": d.stake_pct, "adj": [a.value for a in d.adjustments],
         })  # fmt: skip
-    out.write_text(json.dumps({"devig": devig_cases, "kelly": kelly_cases}))
-    print(f"{len(devig_cases)} devig, {len(kelly_cases)} kelly -> {out}")
+    return devig_cases, kelly_cases
+
+
+def _config(rng: np.random.Generator) -> KellyConfig:
+    if rng.uniform() < 0.3:
+        return KellyConfig()
+    stake = float(rng.uniform(0.005, 0.05))
+    event = stake + float(rng.uniform(0.0, 0.05))
+    round_ = min(1.0, event + float(rng.uniform(0.0, 0.2)))
+    return KellyConfig(
+        alpha=float(rng.uniform(0.05, 1.0)),
+        max_stake_pct=stake,
+        max_event_pct=event,
+        max_round_pct=round_,
+        rho_event=float(rng.uniform(0.0, 1.0)),
+        rho_round=float(rng.uniform(0.0, 0.3)),
+        rho_direction=float(rng.uniform(0.0, 1.0)),
+    )
+
+
+def sequential(rng: np.random.Generator) -> list[Json]:
+    """Apostas abertas aleatórias: o JS tem de reproduzir cada campo bit a bit."""
+    events, rounds, dirs = ["E1", "E2", "E3", "E4"], ["R1", "R2"], [None, "OVER", "UNDER"]
+    cases: list[Json] = []
+    for _ in range(600):
+        cfg = _config(rng)
+        open_positions = [
+            OpenPosition(
+                event_id=str(rng.choice(events)),
+                round_id=str(rng.choice(rounds)),
+                stake_pct=0.0 if rng.uniform() < 0.1 else float(rng.uniform(0.0, 0.03)),
+                direction_key=dirs[int(rng.integers(3))],
+            )
+            for _ in range(int(rng.integers(0, 9)))
+        ]
+        cand = BetCandidate(
+            "novo",
+            str(rng.choice(events)),
+            str(rng.choice(rounds)),
+            float(rng.uniform(0.02, 0.95)),
+            float(1.01 + rng.exponential(1.5)),
+            dirs[int(rng.integers(3))],
+        )
+        d = size_new_bet(cand, open_positions, cfg)
+        min_ev = float(rng.choice([0.0, 0.02, 0.05, float(rng.uniform(0.0, 0.2))]))
+        cases.append({
+            "cfg": {
+                "alpha": cfg.alpha, "max_stake_pct": cfg.max_stake_pct,
+                "max_event_pct": cfg.max_event_pct, "max_round_pct": cfg.max_round_pct,
+                "rho_event": cfg.rho_event, "rho_round": cfg.rho_round,
+                "rho_direction": cfg.rho_direction,
+            },
+            "cand": {
+                "p": cand.p_model, "odds": cand.odds_exec, "event_id": cand.event_id,
+                "round": cand.round_id, "direction": cand.direction_key or "",
+            },
+            "open": [
+                {"event_id": o.event_id, "round": o.round_id,
+                 "direction": o.direction_key or "", "stake_pct": o.stake_pct}
+                for o in open_positions
+            ],
+            "out": {
+                "ev": d.expected_value, "kellyFull": d.kelly_full,
+                "kellyFrac": d.kelly_fractional, "corr": d.correlation_factor,
+                "stakePct": d.stake_pct, "usedEvent": d.used_event_pct,
+                "usedRound": d.used_round_pct, "adjustments": [a.value for a in d.adjustments],
+            },
+            "min_ev": min_ev,
+            "final": final_stake(d, min_ev),
+            "min_odds": min_value_odds(cand.p_model, min_ev),
+        })  # fmt: skip
+    return cases
+
+
+def settlement_and_clv(rng: np.random.Generator) -> tuple[list[Json], list[Json], list[Json]]:
+    settle: list[Json] = []
+    for _ in range(300):
+        stake = float(rng.uniform(0.0, 100.0))
+        odds = float(1.01 + rng.exponential(1.5))
+        settle.extend(
+            {"stake": stake, "odds": odds, "res": r.value, "pnl": settle_pnl(stake, odds, r)}
+            for r in BetResult
+        )
+    clv = []
+    for _ in range(300):
+        n = int(rng.choice([2, 3]))
+        p = rng.dirichlet(np.full(n, 2.0))
+        p = np.clip(p, 0.03, None)
+        p /= p.sum()
+        closing = (1.0 / (p * (1.0 + rng.uniform(0.01, 0.08)))).round(3).tolist()
+        if min(closing) <= 1.01:
+            continue
+        method = DevigMethod(str(rng.choice(["shin", "power", "multiplicative"])))
+        sel = int(rng.integers(n))
+        o = float(closing[sel] * rng.uniform(0.9, 1.15))
+        o = max(o, 1.01)
+        r = closing_line_value(o, closing, sel, method)
+        case: Json = {"o": o, "closing": closing, "sel": sel, "method": method.value}
+        case.update(clvOdds=r.clv_odds, clvNoVig=r.clv_no_vig, pClose=r.p_close)
+        clv.append(case)
+    counts = []
+    values = [r.value for r in BetResult]
+    for _ in range(50):
+        results = [values[int(i)] for i in rng.integers(0, len(values), int(rng.integers(0, 30)))]
+        c = calibration_counts([BetResult(v) for v in results])
+        counts.append({"results": results, "binary": c.binary, "void": c.void, "half": c.half})
+    return settle, clv, counts
+
+
+# --------------------------------------------------------------------------- tempo
+
+ISO_TEXTS = [
+    "2026-01-07T19:30:00Z", "2026-01-07 19:30:00Z", "2026-01-07t19:30:00z", "2026-01-07T19:30Z",
+    "2026-01-07T19:30:00.1234567Z", "2026-01-07T19:30:00.123Z", "2026-01-07T19:30:00,5Z",
+    "2026-01-07T19:30:00+0000", "2026-01-07T19:30:00+01:00", "2026-01-07T19:30:00-02:30",
+    "2026-01-07T19:30:00+23:59", "2026-01-07T19:30:00+24:00", "2026-01-07T19:30:00+05:60",
+    "2026-01-07T19:30:00", "2026-01-07", "2026-02-30T19:30:00Z", "2026-02-29T00:00:00Z",
+    "2028-02-29T00:00:00Z", "2026-01-07T24:00:00Z", "2026-01-07T19:60:00Z",
+    "2026-01-07T19:30:60Z", "+2026-01-07T19:30:00Z", "1767814200", "2026-01-07T19:30:00+01",
+    "2026-01-07T19:30:00.Z", "2026-13-01T00:00:00Z", "0001-01-01T00:00:00Z",
+    "1969-12-31T23:59:59.999999Z", "2026-01-07T19:30:00.000000Z", " 2026-01-07T19:30:00Z",
+    "2026-01-07T19:30:00Z ", "2026-1-07T19:30:00Z", "2026-01-07T19:30:00ZZ",
+]  # fmt: skip
+STRICT_TEXTS = [
+    "2026-01-07T19:30:00.000000Z", "2026-01-07T19:30:00.123456Z", "2026-01-07T19:30:00Z",
+    "2026-01-07 19:30:00.000000Z", "2026-01-07T19:30:00.000000+00:00",
+    "2026-01- 7T19:30:00.000000Z",
+    "2026-02-30T19:30:00.000000Z", "2026-01-07T19:30:00.0000000Z", "2026-01-07t19:30:00.000000Z",
+    "2026-01-07T19:30:00.000000z", "2026-01-07T24:00:00.000000Z",
+]  # fmt: skip
+
+
+def timestamps() -> tuple[list[Json], list[Json]]:
+    adapter = TypeAdapter(UtcDatetime)
+    iso = []
+    for text in ISO_TEXTS:
+        try:
+            value = adapter.validate_json(json.dumps(text))
+            iso.append({"text": text, "us": epoch_microseconds(value)})
+        except ValidationError:
+            iso.append({"text": text, "us": None})
+    strict = []
+    for text in STRICT_TEXTS:
+        try:
+            strict.append({"text": text, "us": epoch_microseconds(from_db_text(text))})
+        except ValueError:
+            strict.append({"text": text, "us": None})
+    return iso, strict
+
+
+# --------------------------------------------------------------------------- feed: JSON
+
+Mutation = Callable[[Json], None]
+
+
+def _set(path: str, value: Any) -> Mutation:
+    def apply(obj: Json) -> None:
+        *head, last = path.split(".")
+        target: Any = obj
+        for key in head:
+            target = target[int(key)] if isinstance(target, list) else target[key]
+        if isinstance(target, list):
+            target[int(last)] = value
+        else:
+            target[last] = value
+
+    return apply
+
+
+def _drop(path: str) -> Mutation:
+    def apply(obj: Json) -> None:
+        *head, last = path.split(".")
+        target: Any = obj
+        for key in head:
+            target = target[int(key)] if isinstance(target, list) else target[key]
+        del target[last]
+
+    return apply
+
+
+def _both(*mutations: Mutation) -> Mutation:
+    def apply(obj: Json) -> None:
+        for m in mutations:
+            m(obj)
+
+    return apply
+
+
+def _skewed(obj: Json) -> None:
+    sharp = obj["sharp"]
+    sharp["flags"] = ["clock_skew"]
+    sharp["fetched_at_utc"] = "2026-01-07T18:30:00.000000Z"
+    sharp["source_ts_utc"] = "2026-01-07T18:31:00.000000Z"
+    sharp["effective_ts_utc"] = "2026-01-07T18:31:00.000000Z"
+
+
+def _model(obj: Json) -> None:
+    obj["p_model"] = list(obj["p_market_fair"])
+    obj["model_version"] = "poisson/1"
+    obj["p_source"] = "model"
+    obj["flags"] = []
+
+
+def _join_outcomes(obj: Json) -> None:
+    obj["outcomes"] = ["|".join(obj["outcomes"][:2]), *obj["outcomes"][2:]]
+
+
+def _shift_fair(delta: float) -> Mutation:
+    def apply(obj: Json) -> None:
+        obj["p_market_fair"][0] += delta
+        obj["p_used"][0] = obj["p_market_fair"][0]
+
+    return apply
+
+
+def _ulp_used(obj: Json) -> None:
+    obj["p_used"][0] = float(np.nextafter(obj["p_used"][0], 1.0))
+
+
+def _dup_target(obj: Json) -> None:
+    obj["targets"] = [obj["targets"][0], {**obj["targets"][0], "book": " bet365 "}]
+
+
+def market_mutations(kind: str) -> dict[str, Mutation]:
+    """Mutações de um mercado válido (cada uma com o veredicto do FeedMarket)."""
+    first = 1 if kind == "1X2" else 0
+    m: dict[str, Mutation] = {
+        "base": lambda o: None,
+        "extra key": _set("nota", "x"),
+        "extra key sharp": _set("sharp.nota", "x"),
+        "odds texto": _set("sharp.odds.0", "2.5"),
+        "odds booleano": _set("sharp.odds.0", True),
+        "odds inteiro": _set("sharp.odds.0", 2),
+        "odds = 1": _set("sharp.odds.0", 1.0),
+        "odds vazias": _set("sharp.odds", []),
+        "target com odds a menos": _set("targets.0.odds", [2.0]),
+        "targets null": _set("targets", None),
+        "targets ausente": _drop("targets"),
+        "targets vazio": _set("targets", []),
+        "casas alvo repetidas (trim)": _dup_target,
+        "book em branco": _set("targets.0.book", "  "),
+        "book numérico": _set("targets.0.book", 365),
+        "flags null": _set("flags", None),
+        "flag desconhecida": _set("sharp.flags", ["backfill_proxy_ts", "inventada"]),
+        "flags repetidas": _set("flags", ["model_missing", "model_missing"]),
+        "flags ausentes (model_missing obrigatória)": _drop("flags"),
+        "linha texto": _set("line", "2.5"),
+        "linha booleana": _set("line", True),
+        "linha 2.3": _set("line", 2.3),
+        "linha quase 2.5 (dentro da tolerância)": _set("line", 2.5 + 1e-10),
+        "linha 2.5+1e-8": _set("line", 2.5 + 1e-8),
+        "linha 0": _set("line", 0.0),
+        "linha -0.0": _set("line", -0.0),
+        "linha null": _set("line", None),
+        "linha ausente": _drop("line"),
+        "linha -1.75": _set("line", -1.75),
+        "outcomes trocados": lambda o: o["outcomes"].reverse(),
+        "outcomes juntos por |": _join_outcomes,
+        "outcomes ausentes": _drop("outcomes"),
+        "mercado toString": _set("market", "toString"),
+        "mercado minúsculas": _set("market", kind.lower()),
+        "devig Shin": _set("devig_method", "Shin"),
+        "p 0": _set(f"p_market_fair.{first}", 0.0),
+        "p texto": _set("p_used.0", "0.5"),
+        "soma fora por 2e-9": _shift_fair(2e-9),
+        "soma fora por 5e-10": _shift_fair(5e-10),
+        "p_used difere 1 ulp": _ulp_used,
+        "p_model válido": _model,
+        "p_model sem model_version": _both(_model, _drop("model_version")),
+        "p_model com model_missing": _both(_model, _set("flags", ["model_missing"])),
+        "p_model com model_version vazio": _both(_model, _set("model_version", " ")),
+        "p_source model sem p_model": _set("p_source", "model"),
+        "model_version sem p_model": _set("model_version", "poisson/1"),
+        "p_model e p_used de market_fair": _both(_model, _set("p_source", "market_fair")),
+        "source_ts vazio": _set("sharp.source_ts_utc", ""),
+        "source_ts null": _set("sharp.source_ts_utc", None),
+        "fetched naive": _set("sharp.fetched_at_utc", "2026-01-07T18:30:00"),
+        "fetched número": _set("sharp.fetched_at_utc", 1767810600),
+        "clock skew coerente": _skewed,
+        "clock skew sem flag": _both(_skewed, _set("sharp.flags", [])),
+        "efetivo errado sem backfill": _both(
+            _skewed, _set("sharp.effective_ts_utc", "2026-01-07T18:30:00Z")
+        ),
+        "efetivo com outra escrita do mesmo instante": _both(
+            _skewed, _set("sharp.effective_ts_utc", "2026-01-07T19:31:00+01:00")
+        ),
+        "efetivo com fração truncada": _both(
+            _skewed,
+            _set("sharp.source_ts_utc", "2026-01-07T18:31:00.1234567Z"),
+            _set("sharp.effective_ts_utc", "2026-01-07T18:31:00.123456Z"),
+        ),
+        "backfill com efetivo arbitrário": _set("sharp.effective_ts_utc", "2020-01-01T00:00:00Z"),
+        "fuso +24:00": _set("sharp.fetched_at_utc", "2026-01-07T18:30:00+24:00"),
+        "sharp null": _set("sharp", None),
+        "sharp ausente": _drop("sharp"),
+    }  # fmt: skip
+    return m
+
+
+def _verdict(model: type[FeedMarket] | type[FeedMatch], obj: Json) -> Json:
+    try:
+        v = model.model_validate_json(json.dumps(obj))
+    except ValidationError as exc:
+        return {"ok": False, "why": "; ".join(str(e["msg"]) for e in exc.errors())[:200]}
+    if isinstance(v, FeedMarket):
+        return {
+            "ok": True, "line": v.line, "flags": [f.value for f in v.flags],
+            "sharp_flags": [f.value for f in v.sharp.flags], "books": [t.book for t in v.targets],
+            "p_used": list(v.p_used),
+        }  # fmt: skip
+    assert isinstance(v, FeedMatch)
+    return {"ok": True, "home": v.home, "away": v.away, "markets": len(v.markets)}
+
+
+def feed_json_cases() -> tuple[list[Json], list[Json], list[Json]]:
+    feed = json.loads((EXAMPLES / "mesa-feed-exemplo.json").read_text("utf-8"))
+    markets = []
+    for base in feed["matches"][0]["markets"]:
+        for name, mutate in market_mutations(base["market"]).items():
+            obj = copy.deepcopy(base)
+            mutate(obj)
+            markets.append({"name": f"{base['market']}: {name}", "obj": obj,
+                            "py": _verdict(FeedMarket, obj)})  # fmt: skip
+    match_mutations: dict[str, Mutation] = {
+        "base": lambda o: None,
+        "casa = fora": _set("away", "Bournemouth"),
+        "casa = fora após trim": _both(_set("home", " X"), _set("away", "X ")),
+        "match_id vazio": _set("match_id", " "),
+        "kickoff naive": _set("kickoff_utc", "2026-01-07T19:30:00"),
+        "kickoff número": _set("kickoff_utc", 1767814200),
+        "kickoff com fuso": _set("kickoff_utc", "2026-01-07T20:30:00+01:00"),
+        "mercados repetidos": lambda o: o["markets"].append(copy.deepcopy(o["markets"][0])),
+        "sem mercados": _set("markets", []),
+        "campo extra": _set("odds", 1),
+        "competition ausente": _drop("competition"),
+    }
+    matches = []
+    for name, mutate in match_mutations.items():
+        obj = copy.deepcopy(feed["matches"][0])
+        mutate(obj)
+        matches.append({"name": name, "obj": obj, "py": _verdict(FeedMatch, obj)})
+    file_mutations: dict[str, Mutation] = {
+        "base": lambda o: None,
+        "schema_version ausente (default)": _drop("schema_version"),
+        "schema_version 2": _set("schema_version", "mesa-feed/2"),
+        "generated naive": _set("generated_at_utc", "2026-01-07T19:00:00"),
+        "generated número": _set("generated_at_utc", 1767812400),
+        "config_hash inválido": _set("config_hash", "sha256:abc"),
+        "model_version vazio": _set("model_version", ""),
+        "campo extra": _set("extra", True),
+        "matches ausente": _drop("matches"),
+        "look-ahead (gerado antes do efetivo)": _set("generated_at_utc", "2026-01-07T18:00:00Z"),
+        "kickoff antes de generated": _set("generated_at_utc", "2026-01-07T19:45:00Z"),
+        "generated com fuso": _set("generated_at_utc", "2026-01-07T20:00:00+01:00"),
+    }
+    files = []
+    for name, mutate in file_mutations.items():
+        obj = copy.deepcopy(feed)
+        mutate(obj)
+        text = json.dumps(obj)
+        try:
+            parsed = read_feed_json(text)
+            py: Json = {"fatal": False, "matches": len(parsed.matches)}
+        except (FeedFormatError, CausalityViolationError) as exc:
+            py = {"fatal": True, "kind": type(exc).__name__}
+        files.append({"name": name, "text": text, "py": py})
+    return markets, matches, files
+
+
+# --------------------------------------------------------------------------- feed: CSV
+
+
+def _rows(text: str) -> list[list[str]]:
+    return list(csv.reader(io.StringIO(text, newline="")))
+
+
+def _write(rows: list[list[str]]) -> str:
+    out = io.StringIO()
+    csv.writer(out, lineterminator="\n").writerows(rows)
+    return out.getvalue()
+
+
+def _cell(text: str, row: int, column: str, value: str) -> str:
+    rows = _rows(text)
+    rows[row][rows[0].index(column)] = value
+    return _write(rows)
+
+
+def _cells(text: str, rows_idx: list[int], column: str, value: str) -> str:
+    for r in rows_idx:
+        text = _cell(text, r, column, value)
+    return text
+
+
+def _all(text: str, column: str, value: str) -> str:
+    return _cells(text, list(range(1, len(_rows(text)))), column, value)
+
+
+def _insert_raw(text: str, after_line: int, raw: str) -> str:
+    lines = text.split("\n")
+    return "\n".join([*lines[: after_line + 1], raw, *lines[after_line + 1 :]])
+
+
+def csv_cases() -> list[Json]:
+    base = (EXAMPLES / "mesa-feed-exemplo.csv").read_text("utf-8")
+    head = _rows(base)[0]
+    match1 = list(range(1, 7))  # 6 linhas do 1.º jogo (3 mercados × sharp + bet365)
+
+    def drop_column(text: str, column: str) -> str:
+        rows = _rows(text)
+        i = rows[0].index(column)
+        return _write([r[:i] + r[i + 1 :] for r in rows])
+
+    def extra_cells(text: str) -> str:
+        rows = _rows(text)
+        rows[3] = [*rows[3], "a", "b"]
+        return _write(rows)
+
+    def short_row(text: str) -> str:
+        rows = _rows(text)
+        rows[4] = rows[4][:-3]
+        return _write(rows)
+
+    def dup_target(text: str) -> str:
+        rows = _rows(text)
+        return _write([*rows[:3], rows[2], *rows[3:]])
+
+    def unterminated(text: str) -> str:
+        return text.rstrip("\n")[: text.rstrip("\n").rfind(",") + 1] + '"backfill_proxy_ts\n'
+
+    def ah_as_ou(text: str) -> str:
+        text = _cells(text, [3, 4], "market", "OU")
+        text = _cells(text, [3, 4], "line", "2.50")
+        return _cells(text, [3, 4], "outcomes", "over|under")
+
+    def clock_skew(text: str, flag: str) -> str:
+        text = _cell(text, 2, "source_ts_utc", "2026-01-07T18:31:00.000000Z")
+        text = _cell(text, 2, "fetched_at_utc", "2026-01-07T18:30:00.000000Z")
+        text = _cell(text, 2, "effective_ts_utc", "2026-01-07T18:31:00.000000Z")
+        return _cell(text, 2, "quote_flags", flag)
+
+    def model_cols(text: str, version: str) -> str:
+        rows = _rows(text)
+        i = rows[0].index
+        for r in (1, 2):
+            rows[r][i("p_model")] = rows[r][i("p_market_fair")]
+            rows[r][i("p_used")] = rows[r][i("p_market_fair")]
+            rows[r][i("p_source")] = "model"
+            rows[r][i("market_flags")] = ""
+            rows[r][i("market_model_version")] = version
+        return _write(rows)
+
+    def bad_odds_after_blank(text: str) -> str:
+        return _insert_raw(_cell(text, 4, "odds", "abc"), 3, "")
+
+    variants: dict[str, str] = {
+        "base": base,
+        "BOM e CRLF": "﻿" + base.replace("\n", "\r\n"),
+        "linha vazia não conta (odds má depois)": bad_odds_after_blank(base),
+        "linha só com espaços conta": _insert_raw(_cell(base, 4, "odds", "abc"), 3, "   "),
+        "competition com vírgula (aspas)": _cells(base, match1, "competition", "PL, EN"),
+        "home com quebra de linha + odds má depois": _cell(
+            _cells(base, match1, "home", "Bourne\nmouth"), 8, "odds", "abc"
+        ),
+        "aspa no meio do campo": _cell(base, 2, "book", 'bet"365'),
+        "odds inf": _cell(base, 2, "odds", "inf|3.6|3.3"),
+        "odds com espaço interno": _cell(base, 2, "odds", "2.5 |3.6|3.3"),
+        "odds 1_000": _cell(base, 2, "odds", "1_000|3.6|3.3"),
+        "odds vazias no target": _cell(base, 2, "odds", ""),
+        "odds 2 de 3": _cell(base, 2, "odds", "2.0|3.0"),
+        "role outra": _cell(base, 2, "role", "outra"),
+        "flag desconhecida": _cell(base, 4, "quote_flags", "inventada"),
+        "book vazio": _cell(base, 2, "book", ""),
+        "p_used diferente entre linhas": _cell(base, 2, "p_used", "0.5|0.3|0.2"),
+        "p_used soma errada": _cells(base, [1, 2], "p_used", "0.5|0.3|0.3"),
+        "outcomes a menos": _cells(base, [1, 2], "outcomes", "home|draw"),
+        "market_flags com vazio": _cells(base, [1, 2], "market_flags", "model_missing|"),
+        "p_model sem versão": model_cols(base, ""),
+        "p_model com versão": model_cols(base, "poisson/1"),
+        "devig Shin": _cells(base, [1, 2], "devig_method", "Shin"),
+        "linha -1/4": _cells(base, [3, 4], "line", "-1/4"),
+        "mercado ou": _cells(base, [5, 6], "market", "ou"),
+        "dois sharp": _cell(base, 2, "role", "sharp"),
+        "sem sharp": _cell(base, 1, "role", "target"),
+        "casas alvo repetidas": dup_target(base),
+        "mercados repetidos (2.5 = 2.50)": ah_as_ou(base),
+        "home diferente em parte do jogo": _cells(base, [3, 4], "home", "Outra"),
+        "casa = fora": _cells(base, match1, "away", "Bournemouth"),
+        "kickoff diferente": _cell(base, 1, "kickoff_utc", "2026-01-07T19:31:00.000000Z"),
+        "kickoff fora do formato": _cells(base, match1, "kickoff_utc", "2026-01-07T19:30:00Z"),
+        "fetched com +00:00": _cell(base, 2, "fetched_at_utc", "2026-01-07T18:30:00.000000+00:00"),
+        "clock skew coerente": clock_skew(base, "clock_skew"),
+        "clock skew sem flag": clock_skew(base, ""),
+        "generated diferente numa linha": _cell(
+            base, 5, "generated_at_utc", "2026-01-07T19:00:01.000000Z"
+        ),
+        "schema_version 2": _all(base, "schema_version", "mesa-feed/2"),
+        "config_hash inválido": _all(base, "config_hash", "sha256:xyz"),
+        "model_version em branco": _all(base, "model_version", " "),
+        "generated fora do formato": _all(base, "generated_at_utc", "2026-01-07T19:00:00Z"),
+        "look-ahead": _all(base, "generated_at_utc", "2026-01-07T18:00:00.000000Z"),
+        "sem coluna quote_flags": drop_column(base, "quote_flags"),
+        "cabeçalho com espaço": base.replace("odds,", " odds,", 1),
+        "coluna extra": _write([[*r, "x"] for r in _rows(base)]),
+        "células a mais": extra_cells(base),
+        "células a menos": short_row(base),
+        "campo acima do limite": _cell(base, 2, "book", "x" * 140_000),
+        "aspas por fechar no fim": unterminated(base),
+        "vazio": "",
+        "só cabeçalho": ",".join(head) + "\n",
+    }  # fmt: skip
+    cases = []
+    for name, text in variants.items():
+        try:
+            report = read_feed_csv(text)
+        except (FeedFormatError, CausalityViolationError) as exc:
+            py = {"fatal": True, "kind": type(exc).__name__}
+            cases.append({"name": name, "text": text, "py": py})
+            continue
+        cases.append({
+            "name": name, "text": text,
+            "py": {
+                "fatal": False,
+                "rejected": [r.locator for r in report.rejected],
+                "matches": [
+                    [m.match_id, m.home, [[k.market.value, k.line, [t.book for t in k.targets]]
+                                          for k in m.markets]]
+                    for m in report.feed.matches
+                ],
+            },
+        })  # fmt: skip
+    return cases
+
+
+def main(out: Path) -> None:
+    rng = np.random.default_rng(20_261_210)
+    devig_cases, kelly_cases = devig_and_kelly(rng)
+    seq = sequential(rng)
+    settle, clv, counts = settlement_and_clv(rng)
+    iso, strict = timestamps()
+    markets, matches, files = feed_json_cases()
+    csv_feed = csv_cases()
+    out.write_text(json.dumps({
+        "devig": devig_cases, "kelly": kelly_cases, "sequential": seq, "settle": settle,
+        "clv": clv, "counts": counts, "flags": [f.value for f in QualityFlag],
+        "iso": iso, "strict": strict, "feed_markets": markets, "feed_matches": matches,
+        "feed_files": files, "feed_csv": csv_feed, "csv_columns": list(FEED_CSV_COLUMNS),
+    }))  # fmt: skip
+    print(
+        f"{len(devig_cases)} devig, {len(kelly_cases)} kelly, {len(seq)} sequencial, "
+        f"{len(settle)} liquidação, {len(clv)} CLV, {len(iso) + len(strict)} datas, "
+        f"{len(markets)} mercados, {len(matches)} jogos, {len(files)} ficheiros JSON, "
+        f"{len(csv_feed)} CSV -> {out}"
+    )
 
 
 if __name__ == "__main__":

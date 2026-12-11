@@ -222,3 +222,32 @@ class TestEpochMicroseconds:
 
     def test_before_epoch_is_negative(self) -> None:
         assert epoch_microseconds(datetime(1969, 12, 31, 23, 59, 59, tzinfo=UTC)) == -1_000_000
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("2026-01-07T19:30:00Z", datetime(2026, 1, 7, 19, 30, tzinfo=UTC)),
+        ("2026-01-07 19:30Z", datetime(2026, 1, 7, 19, 30, tzinfo=UTC)),
+        ("2026-01-07t19:30:00.1234567z", datetime(2026, 1, 7, 19, 30, 0, 123456, tzinfo=UTC)),
+        ("2026-01-07T19:30:00,5+01:00", datetime(2026, 1, 7, 18, 30, 0, 500000, tzinfo=UTC)),
+        ("2026-01-07T19:30:00-0230", datetime(2026, 1, 7, 22, 0, tzinfo=UTC)),
+    ],
+)
+def test_utc_datetime_accepts_iso_text(text: str, expected: datetime) -> None:
+    assert TypeAdapter(UtcDatetime).validate_python(text) == expected
+
+
+@pytest.mark.parametrize(
+    "json_value",
+    ["1767814200", "1767814200.5", '"1767814200"', '"2026-01-07"', '"2026/01/07 19:30Z"', "true"],
+)
+def test_utc_datetime_rejects_unix_numbers_and_non_iso_text(json_value: str) -> None:
+    # O pydantic leria números (ou texto numérico) como Unix time: o contrato recusa-os.
+    with pytest.raises(ValidationError, match="ISO 8601"):
+        TypeAdapter(UtcDatetime).validate_json(json_value)
+
+
+def test_utc_datetime_naive_text_keeps_naive_error() -> None:
+    with pytest.raises(ValidationError, match="naive"):
+        TypeAdapter(UtcDatetime).validate_python("2026-01-07T19:30:00")

@@ -1,4 +1,4 @@
-// Gera apostas de exemplo (marcadas example:true) com o núcleo quant.js: node make_examples.mjs > ex.json
+// Gera apostas de exemplo (marcadas example:true, esquema v2) com o núcleo quant.js: node make_examples.mjs > ex.json
 import { createRequire } from 'node:module';
 const Q = createRequire(import.meta.url)('./quant.js');
 const L3 = ['Casa', 'Empate', 'Fora'];
@@ -42,6 +42,9 @@ SPEC.forEach(([date, event, labels, sharp, sel, edge, shift, result, book], i) =
     Object.assign(d, { close_odds: close, p_close: c.pClose, clv_odds: c.clvOdds, clv_novig: c.clvNoVig, status: 'settled', result, pnl_eur: r2(Q.settle(stake_eur, oexec, result)), settled_at: `${date}T22:00:00.000Z` });
     bank += d.pnl_eur;
   }
+  // Esquema v2 pela mesma regra da migração (sem inventar hora de início nem de fecho).
+  Object.assign(d, Q.migrateBet(d));
+  delete d.migrated_from; delete d.flags;
   out.push({ id: `ex-${String(i + 1).padStart(2, '0')}`, data: d });
 });
 process.stdout.write(JSON.stringify(out));

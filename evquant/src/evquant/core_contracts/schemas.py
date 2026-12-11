@@ -25,6 +25,7 @@ from pydantic import (
     BaseModel,
     ConfigDict,
     Field,
+    Strict,
     StringConstraints,
     field_validator,
     model_validator,
@@ -53,8 +54,11 @@ def _sorted_flags(flags: tuple[QualityFlag, ...]) -> tuple[QualityFlag, ...]:
 
 
 NonEmptyStr = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
-DecimalOdds = Annotated[float, Field(gt=1.0, allow_inf_nan=False)]
-OpenProbability = Annotated[float, Field(gt=0.0, lt=1.0, allow_inf_nan=False)]
+# Strict: um número em texto ("2.5") ou um booleano (true == 1.0) não passam por odd ou
+# probabilidade — num ficheiro importado isso esconde colunas trocadas. Inteiros continuam aceites.
+DecimalOdds = Annotated[float, Strict(), Field(gt=1.0, allow_inf_nan=False)]
+OpenProbability = Annotated[float, Strict(), Field(gt=0.0, lt=1.0, allow_inf_nan=False)]
+StrictLine = Annotated[float, Strict()]
 Flags = Annotated[tuple[QualityFlag, ...], AfterValidator(_sorted_flags)]
 ConfigHash = Annotated[str, StringConstraints(pattern=r"^sha256:[0-9a-f]{64}$")]
 
@@ -499,7 +503,7 @@ class FeedMarket(_Frozen):
     """Um mercado de um jogo no feed: referência sharp, casas alvo e probabilidades."""
 
     market: MarketKind
-    line: float | None = None
+    line: StrictLine | None = None
     outcomes: tuple[str, ...]
     sharp: FeedQuote
     targets: tuple[FeedQuote, ...] = ()
@@ -510,6 +514,11 @@ class FeedMarket(_Frozen):
     p_used: tuple[OpenProbability, ...]
     p_source: ProbabilitySource
     flags: Flags = ()
+
+    @field_validator("line")
+    @classmethod
+    def _no_negative_zero(cls, line: float | None) -> float | None:
+        return 0.0 if line == 0.0 else line  # -0.0 -> 0.0, como em MarketKey
 
     @model_validator(mode="after")
     def _check(self) -> FeedMarket:

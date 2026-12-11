@@ -22,13 +22,95 @@ for (const c of fx.devig) {
   else close(r.parameter, c.param, 1e-9 * Math.max(1, Math.abs(c.param)), `param ${c.method}`);
   close(r.probabilities.reduce((s, x) => s + x, 0), 1, 1e-12, 'soma');
 }
-for (const c of fx.kelly) {
-  const d = Q.sizeNewBet({ p: c.p, odds: c.o, event_id: 'E', round: 'R', direction: '' }, [], Q.DEFAULT_CONFIG);
-  close(d.ev, c.ev, 1e-12, 'ev');
-  close(d.kellyFull, c.kf, 1e-12, 'kelly');
-  close(d.stakePct, c.stake, 1e-12, 'stake');
-  assert.deepEqual([...d.adjustments].sort(), c.adj, `ajustes p=${c.p} o=${c.o}`);
+
+// Paridade bit a bit com risk_bankroll/sequential.py (apostas abertas e configurações aleatórias).
+const same = (a, b, msg) => { assert.ok(Object.is(a, b), `${msg}: ${a} vs ${b}`); n++; };
+for (const c of fx.sequential) {
+  const d = Q.sizeNewBet(c.cand, c.open, c.cfg);
+  const where = JSON.stringify(c.cand);
+  for (const k of ['ev', 'kellyFull', 'kellyFrac', 'corr', 'stakePct', 'usedEvent', 'usedRound']) same(d[k], c.out[k], `${k} ${where}`);
+  assert.deepEqual(d.adjustments, c.out.adjustments, `ajustes (ordem) ${where}`);
+  same(Q.finalStake(d, c.min_ev), c.final, `stake final ${where}`);
+  same(Q.minValueOdds(c.cand.p, c.min_ev), c.min_odds, `odd mínima ${where}`);
 }
+for (const c of fx.kelly) { // sem apostas abertas: igual ao size_stakes, também bit a bit
+  const d = Q.sizeNewBet({ p: c.p, odds: c.o, event_id: 'E', round: 'R', direction: '' }, [], Q.DEFAULT_CONFIG);
+  same(d.ev, c.ev, 'ev'); same(d.kellyFull, c.kf, 'kelly'); same(d.stakePct, c.stake, 'stake');
+  assert.deepEqual(d.adjustments, c.adj, `ajustes p=${c.p} o=${c.o}`);
+}
+for (const c of fx.settle) same(Q.settle(c.stake, c.odds, c.res), c.pnl, `liquidação ${c.res}`);
+for (const c of fx.clv) {
+  const r = Q.clv(c.o, c.closing, c.sel, c.method);
+  same(r.clvOdds, c.clvOdds, 'CLV em odd');
+  close(r.clvNoVig, c.clvNoVig, 1e-9, `CLV no-vig ${c.method}`);
+  close(r.pClose, c.pClose, 1e-10, `p de fecho ${c.method}`);
+}
+for (const c of fx.counts) assert.deepEqual(Q.calibrationCounts(c.results), { binary: c.binary, void: c.void, half: c.half });
+assert.deepEqual([...Q.QUALITY_FLAGS], fx.flags, 'lista de QualityFlag');
+assert.deepEqual([...Q.FEED_CSV_COLUMNS], fx.csv_columns, 'colunas do CSV mesa-feed/1');
+for (const v of [-0.01, 1, 1.5, NaN, Infinity, '0.02']) assert.throws(() => Q.validateMinEv(v), /EV mínimo/);
+assert.equal(Q.binaryOutcome('win'), 1); assert.equal(Q.binaryOutcome('loss'), 0);
+for (const r of ['void', 'half_win', 'half_loss']) assert.equal(Q.binaryOutcome(r), null);
+
+// Datas: mesmas formas aceites que o UtcDatetime (JSON) e o formato persistido (CSV).
+const micros = (text, strict) => { try { return Q.parseUtcMicros(text, 't', strict); } catch (e) { if (e instanceof Q.FeedError) return null; throw e; } };
+for (const c of fx.iso) assert.equal(micros(c.text, false), c.us, `ISO ${JSON.stringify(c.text)}`);
+for (const c of fx.strict) assert.equal(micros(c.text, true), c.us, `estrito ${JSON.stringify(c.text)}`);
+n += fx.iso.length + fx.strict.length;
+
+// mesa-feed/1: veredicto do FeedMarket/FeedMatch do Python para cada mutação.
+const verdict = (fn) => { try { return { ok: true, v: fn() }; } catch (e) { if (e instanceof Q.FeedError) return { ok: false, why: e.message }; throw e; } };
+for (const c of fx.feed_markets) {
+  const r = verdict(() => Q.validateFeedMarket(c.obj));
+  assert.equal(r.ok, c.py.ok, `mercado «${c.name}»: JS ${r.ok ? 'aceita' : 'recusa (' + r.why + ')'}, Python ${c.py.ok ? 'aceita' : 'recusa (' + c.py.why + ')'}`);
+  if (r.ok) {
+    assert.ok(Object.is(r.v.line, c.py.line), `linha normalizada «${c.name}»`);
+    assert.deepEqual(r.v.flags, c.py.flags, `flags «${c.name}»`);
+    assert.deepEqual(r.v.sharp.flags, c.py.sharp_flags, `flags sharp «${c.name}»`);
+    assert.deepEqual(r.v.targets.map((t) => t.book), c.py.books, `casas «${c.name}»`);
+    assert.deepEqual(r.v.p_used, c.py.p_used, `p_used «${c.name}»`);
+  }
+  n++;
+}
+for (const c of fx.feed_matches) {
+  const r = verdict(() => Q.validateFeedMatch(c.obj));
+  assert.equal(r.ok, c.py.ok, `jogo «${c.name}»: JS ${r.ok ? 'aceita' : 'recusa (' + r.why + ')'}, Python ${c.py.ok ? 'aceita' : 'recusa'}`);
+  if (r.ok) assert.deepEqual([r.v.home, r.v.away, r.v.markets.length], [c.py.home, c.py.away, c.py.markets], `jogo «${c.name}»`);
+  n++;
+}
+const NOW = Date.UTC(2026, 0, 7, 19, 5);
+for (const c of fx.feed_files) {
+  const r = Q.parseFeedJson(c.text, NOW);
+  assert.equal(r.fatal !== null, c.py.fatal, `ficheiro JSON «${c.name}»: JS ${r.fatal ?? 'aceita'}`);
+  if (!c.py.fatal) { assert.equal(r.counts.matches, c.py.matches, `jogos «${c.name}»`); assert.deepEqual(r.rejected, []); }
+  else if (c.py.kind === 'CausalityViolationError') assert.match(r.fatal, /^causalidade/, `causalidade «${c.name}»`);
+  n++;
+}
+for (const c of fx.feed_csv) {
+  const r = Q.parseFeedCsv(c.text, NOW);
+  assert.equal(r.fatal !== null, c.py.fatal, `CSV «${c.name}»: JS ${r.fatal ?? 'aceita'} / recusas ${JSON.stringify(r.rejected)}`);
+  if (c.py.fatal) {
+    if (c.py.kind === 'CausalityViolationError') assert.match(r.fatal, /^causalidade/, `causalidade «${c.name}»`);
+  } else {
+    assert.deepEqual(r.rejected.map((x) => x.where), c.py.rejected, `localizadores «${c.name}»: ${JSON.stringify(r.rejected)}`);
+    const got = r.matches.map((m) => [m.match_id, m.home, m.markets.map((k) => [k.market, k.line, k.targets.map((t) => t.book)])]);
+    assert.deepEqual(got, c.py.matches, `conteúdo «${c.name}»`);
+  }
+  n++;
+}
+
+// Migração v1 → v2 do registo (só JS: o registo vive no browser).
+const v1 = { v: 1, sel: 1, p_model: 0.3, p_source: 'sharp', p_fair: [0.5, 0.29, 0.21], flags: ['clock_skew', 'inventada'], created_at: '2026-01-02T10:00:00.000Z' };
+assert.deepEqual(Q.migrateBet(v1), {
+  v: 2, kickoff_utc: null, t_decision_utc: v1.created_at, t_execution_utc: v1.created_at, closing_ts_utc: null,
+  p_model: null, p_market_fair: 0.29, p_used: 0.3, p_source: 'market_fair',
+  quality_flags: ['clock_skew', 'model_missing'], migrated_from: 1,
+});
+const manual = Q.migrateBet({ ...v1, p_source: 'manual', flags: [] });
+assert.equal(manual.p_model, 0.3); assert.equal(manual.p_source, 'model'); assert.deepEqual(manual.quality_flags, []);
+assert.equal(Q.migrateBet({ ...v1, v: 2 }), null, 'v2 não migra');
+assert.equal(Q.migrateBet({ v: 1, sel: 0 }).p_used, null, 'sem p_model não inventa');
+n += 5;
 
 // Dimensionamento sequencial com apostas abertas (casos à mão).
 const cfg = Q.DEFAULT_CONFIG;

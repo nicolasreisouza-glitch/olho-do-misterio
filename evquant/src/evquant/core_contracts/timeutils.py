@@ -17,11 +17,12 @@ Convenções:
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Annotated, Final, Protocol
 
-from pydantic import AfterValidator
+from pydantic import AfterValidator, BeforeValidator
 
 from evquant.core_contracts.errors import CausalityViolationError, NaiveDatetimeError
 from evquant.core_contracts.quality import QualityFlag
@@ -44,8 +45,31 @@ def _validate_utc(value: datetime) -> datetime:
     return ensure_utc(value, field="UtcDatetime")
 
 
-UtcDatetime = Annotated[datetime, AfterValidator(_validate_utc)]
-"""Tipo pydantic: aceita apenas datetimes com fuso e normaliza-os para UTC."""
+# Texto aceite: data e hora ISO 8601 (separador T/t/espaço, segundos e fração opcionais, fuso
+# Z/z ou ±HH:MM/±HHMM). O fuso não é exigido aqui para que um texto naive chegue a
+# ``ensure_utc`` e falhe com ``NaiveDatetimeError``. Espelhado em ``app/quant.js``.
+ISO_DATETIME_PATTERN: Final = re.compile(
+    r"\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}(?::\d{2}(?:[.,]\d+)?)?(?:[Zz]|[+-]\d{2}:?\d{2})?"
+)
+
+
+def _require_iso_text(value: object) -> object:
+    """Recusa números (Unix time), datas sem hora e textos fora de ISO 8601.
+
+    O pydantic aceitaria ``1767814200`` ou ``"1767814200"`` como instante: num contrato de
+    dados isso esconde erros de coluna, por isso só ``datetime`` ou texto ISO passam.
+    """
+    if isinstance(value, datetime):
+        return value
+    if isinstance(value, str) and ISO_DATETIME_PATTERN.fullmatch(value):
+        return value
+    raise ValueError(
+        f"UtcDatetime: esperado datetime ou texto ISO 8601 com fuso, recebido {value!r}"
+    )
+
+
+UtcDatetime = Annotated[datetime, BeforeValidator(_require_iso_text), AfterValidator(_validate_utc)]
+"""Tipo pydantic: aceita apenas datetimes (ou texto ISO 8601) com fuso e normaliza-os para UTC."""
 
 
 class Clock(Protocol):
@@ -159,9 +183,15 @@ def to_db_text(value: datetime) -> str:
     return out
 
 
+_DB_PATTERN: Final = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z")
+
+
 def from_db_text(text: str) -> datetime:
-    """Inverso exato de :func:`to_db_text`; rejeita qualquer outro formato."""
-    if len(text) != _DB_LENGTH:
+    """Inverso exato de :func:`to_db_text`; rejeita qualquer outro formato.
+
+    O ``strptime`` sozinho aceitaria, p. ex., dia com espaço (``"- 7T"``) com a mesma largura.
+    """
+    if len(text) != _DB_LENGTH or not _DB_PATTERN.fullmatch(text):
         raise ValueError(f"timestamp persistido com formato inválido: {text!r}")
     return datetime.strptime(text, _DB_FORMAT).replace(tzinfo=UTC)
 
