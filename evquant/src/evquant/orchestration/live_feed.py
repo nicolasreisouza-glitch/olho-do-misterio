@@ -344,7 +344,7 @@ def build_live_feed(
     return LiveFeed(build=build, aliases=aliases, inputs=inputs, availability=len(availability))
 
 
-def _write_atomic(path: Path, text: str) -> None:
+def write_text_atomic(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(text, encoding="utf-8")
@@ -353,6 +353,6 @@ def _write_atomic(path: Path, text: str) -> None:
 
 def write_feed(build: FeedBuild, json_path: Path, csv_path: Path | None) -> None:
     """Escrita atómica (o servidor da Mesa relê o ficheiro em cada pedido: nunca vê meio feed)."""
-    _write_atomic(json_path, feed_to_json(build.feed) + "\n")
+    write_text_atomic(json_path, feed_to_json(build.feed) + "\n")
     if csv_path is not None:
-        _write_atomic(csv_path, feed_to_csv(build.feed))
+        write_text_atomic(csv_path, feed_to_csv(build.feed))

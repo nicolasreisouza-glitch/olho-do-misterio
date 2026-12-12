@@ -5,7 +5,7 @@ from __future__ import annotations
 import io
 import json
 from collections.abc import Iterator
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -26,7 +26,7 @@ from evquant.orchestration.aliases import (
     load_alias_config,
     missing_team_aliases,
 )
-from evquant.orchestration.cli import Runtime, feed_due, main
+from evquant.orchestration.cli import Runtime, feed_due, main, set_env_value
 from evquant.orchestration.collector import Collector, CycleReport
 from evquant.orchestration.live_feed import build_live_feed, gather_inputs, write_feed
 from evquant.orchestration.lock import LockBusyError, RunLock
@@ -37,6 +37,7 @@ from evquant.orchestration.settings import (
 )
 from evquant.orchestration.sources import build_sources
 from evquant.presentation_alerts.feed import read_feed_json
+from evquant.presentation_alerts.status import read_status_json
 
 ROOT = Path(__file__).resolve().parents[2]
 ALIASES = ROOT / "config" / "aliases.example.yaml"
@@ -502,6 +503,21 @@ class TestLockAndCli:
         assert "THE_ODDS_API_KEY=definida" in text
         assert "quota the_odds_api: usado 1/500" in text
         assert "salta soccer_epl: snapshot recente" in text
+        status_file = tmp_path / "mesa-status.json"
+        raw_status = status_file.read_text("utf-8")
+        assert TOA_KEY not in raw_status
+        status = read_status_json(raw_status)
+        assert status.generated_at_utc == clock.now_utc()
+        assert status.last_cycle_utc is not None  # do run anterior (o status não faz pedidos)
+        assert {k.name: k.configured for k in status.keys} == {
+            "THE_ODDS_API_KEY": True,
+            "API_FOOTBALL_KEY": False,
+        }
+        toa = next(q for q in status.quotas if q.source == "the_odds_api")
+        assert (toa.used, toa.limit, toa.period) == (1, 500, "month")
+        assert status.feed_matches == 2
+        assert status.feed_synthetic is False
+        assert "Brighton and Hove Albion" in status.provisional_teams
 
         runtime, out = self._runtime(clock, apis)
         at = "2026-12-12T10:05:00Z"
@@ -538,6 +554,35 @@ class TestLockAndCli:
         assert "THE_ODDS_API_KEY=ausente, API_FOOTBALL_KEY=definida" in text
         assert "vai na linha THE_ODDS_API_KEY=" in text
         assert (tmp_path / "data" / "evquant.sqlite").exists()
+
+    def test_cli_set_key_writes_env_without_echo(self, tmp_path: Path) -> None:
+        clock = ManualClock(NOW)
+        env = tmp_path / ".env"
+        env.write_text(
+            "# chaves\nAPI_FOOTBALL_KEY=abc\nTHE_ODDS_API_KEY=velha\n", encoding="utf-8-sig"
+        )
+        runtime, out = self._runtime(clock, FakeApis(clock))
+        prompts: list[str] = []
+
+        def read_secret(prompt: str) -> str:
+            prompts.append(prompt)
+            return f"  {TOA_KEY}\n"
+
+        runtime = replace(runtime, read_secret=read_secret)
+        assert main(["set-key", "THE_ODDS_API_KEY", "--env-file", str(env)], runtime) == 0
+        assert env.read_text("utf-8") == (
+            f"# chaves\nAPI_FOOTBALL_KEY=abc\nTHE_ODDS_API_KEY={TOA_KEY}\n"
+        )
+        assert TOA_KEY not in out.getvalue()
+        assert "não aparece" in prompts[0]
+        runtime = replace(runtime, read_secret=lambda _: "tem espaços dentro")
+        assert main(["set-key", "API_FOOTBALL_KEY", "--env-file", str(env)], runtime) == 2
+        assert "nada gravado" in out.getvalue()
+        assert "API_FOOTBALL_KEY=abc" in env.read_text("utf-8")
+
+    def test_set_env_value(self) -> None:
+        assert set_env_value("", "X", "1") == "X=1\n"
+        assert set_env_value("export X = 0\nY=2\nX=3", "X", "1") == "X=1\nY=2\n"
 
     def test_cli_refuses_a_second_runner(self, tmp_path: Path) -> None:
         clock = ManualClock(NOW)

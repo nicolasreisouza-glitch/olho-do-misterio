@@ -29,9 +29,17 @@ from evquant.presentation_alerts.api import (
     ExecutionLog,
     create_app,
     file_feed_source,
+    file_status_source,
     main,
 )
 from evquant.presentation_alerts.feed import feed_to_json
+from evquant.presentation_alerts.status import (
+    KeyStatus,
+    MesaStatus,
+    QuotaStatus,
+    read_status_json,
+    status_to_json,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 GENERATED = datetime(2026, 1, 7, 19, 0, tzinfo=UTC)
@@ -290,3 +298,74 @@ def test_main_wires_uvicorn(
     monkeypatch.setattr(uvicorn, "run", fake_run)
     assert main(["--feed", str(feed_file), "--db", str(tmp_path / "m.sqlite")]) == 0
     assert (seen["host"], seen["port"]) == ("127.0.0.1", 8000)
+
+
+STATUS = MesaStatus(
+    generated_at_utc=NOW,
+    keys=(
+        KeyStatus(name="THE_ODDS_API_KEY", configured=True, required=True),
+        KeyStatus(name="API_FOOTBALL_KEY", configured=False, required=False),
+    ),
+    quotas=(
+        QuotaStatus(
+            source="the_odds_api",
+            used=40,
+            limit=500,
+            remaining=460,
+            period="month",
+            circuit="closed",
+        ),
+    ),
+    last_cycle_utc=NOW - timedelta(minutes=10),
+    cycle_counts={"stored": 3},
+    feed_generated_at_utc=GENERATED,
+    feed_matches=1,
+    feed_synthetic=False,
+    provisional_teams=("Brighton and Hove Albion",),
+)
+
+
+class TestStatus:
+    def _client(self, feed_file: Path, log: ExecutionLog, path: Path | None) -> TestClient:
+        return TestClient(
+            create_app(
+                feed_source=file_feed_source(feed_file),
+                log=log,
+                clock=ManualClock(NOW),
+                app_dir=ROOT / "app",
+                status_source=file_status_source(path),
+            )
+        )
+
+    def test_serves_status_without_secrets(
+        self, tmp_path: Path, feed_file: Path, log: ExecutionLog
+    ) -> None:
+        path = tmp_path / "mesa-status.json"
+        path.write_text(status_to_json(STATUS), encoding="utf-8")
+        r = self._client(feed_file, log, path).get("/v1/status")
+        assert r.status_code == 200
+        assert r.headers["cache-control"] == "no-store"
+        data = r.json()
+        assert data["schema_version"] == "mesa-status/1"
+        assert data["quotas"][0]["remaining"] == 460
+        assert data["quotas"][0]["period"] == "month"
+        assert {k["name"]: k["configured"] for k in data["keys"]} == {
+            "THE_ODDS_API_KEY": True,
+            "API_FOOTBALL_KEY": False,
+        }
+        assert read_status_json(r.content) == STATUS
+
+    def test_missing_and_invalid(self, tmp_path: Path, feed_file: Path, log: ExecutionLog) -> None:
+        path = tmp_path / "mesa-status.json"
+        assert self._client(feed_file, log, path).get("/v1/status").status_code == 404
+        assert self._client(feed_file, log, None).get("/v1/status").status_code == 404
+        path.write_text('{"schema_version": "mesa-status/1", "keys": "x"}', encoding="utf-8")
+        assert self._client(feed_file, log, path).get("/v1/status").status_code == 503
+
+    def test_contract_checks(self) -> None:
+        with pytest.raises(ValueError, match="remaining"):
+            QuotaStatus(source="x", used=0, limit=10, remaining=11, period="day")
+        with pytest.raises(ValueError, match="vão juntos"):
+            MesaStatus(generated_at_utc=NOW, keys=(), quotas=(), feed_matches=3)
+        with pytest.raises(ValueError, match="último ciclo"):
+            MesaStatus(generated_at_utc=NOW, keys=(), quotas=(), last_cycle_utc=NOW + timedelta(1))

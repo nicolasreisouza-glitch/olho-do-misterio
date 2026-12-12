@@ -8,6 +8,8 @@
   ``CLOCK_SKEW``) e o jogo/mercado/linha tem de existir no feed atual com o mesmo kickoff.
   Idempotente por ``execution_id``: o mesmo corpo devolve 200 ``duplicate``; um corpo diferente
   com o mesmo id devolve 409. A tabela é append-only (triggers SQLite).
+* ``GET /v1/status`` — o ``mesa-status/1`` gravado pelo orquestrador (quotas, último ciclo,
+  equipas sem alias, chaves configuradas sim/não — nunca os valores); 404 sem ficheiro.
 * ``/`` e ``/quant.js`` — a app ``app/`` na mesma origem (lista fechada de ficheiros, nada
   mais do diretório é servido) e ``/examples/<nome>`` para os feeds de exemplo.
 
@@ -49,6 +51,7 @@ from evquant.core_contracts.schemas import (
 )
 from evquant.core_contracts.timeutils import Clock, UtcDatetime, to_db_text
 from evquant.presentation_alerts.feed import feed_to_json, read_feed_json
+from evquant.presentation_alerts.status import MesaStatus, read_status_json, status_to_json
 
 APP_FILES: Final = {"/": "index.html", "/quant.js": "quant.js"}
 EXAMPLE_SUFFIXES: Final = (".json", ".csv")
@@ -189,6 +192,26 @@ def file_feed_source(path: Path) -> FeedSource:
     return load
 
 
+StatusSource = Callable[[], MesaStatus | None]
+
+
+def file_status_source(path: Path | None) -> StatusSource:
+    """``None`` se não houver ficheiro (o orquestrador ainda não correu); inválido levanta."""
+
+    def load() -> MesaStatus | None:
+        if path is None:
+            return None
+        try:
+            text = path.read_text(encoding="utf-8")
+        except FileNotFoundError:
+            return None
+        except OSError as exc:
+            raise FeedFormatError(f"estado indisponível: {exc.strerror}") from None
+        return read_status_json(text)
+
+    return load
+
+
 def _find_market(feed: MesaFeed, body: ExecutionIn) -> FeedMarket:
     key = MarketKey(kind=body.market, line=body.line)
     for match in feed.matches:
@@ -227,6 +250,7 @@ def create_app(
     clock: Clock,
     app_dir: Path,
     max_client_skew: timedelta = DEFAULT_MAX_CLIENT_SKEW,
+    status_source: StatusSource | None = None,
 ) -> FastAPI:
     """Fábrica da aplicação (dependências injetadas: feed, registo, relógio e diretório da app)."""
     if max_client_skew < timedelta(0):
@@ -241,6 +265,18 @@ def create_app(
         except (FeedFormatError, CausalityViolationError) as exc:
             raise HTTPException(status_code=503, detail=str(exc)) from None
         return _with_headers(Response(feed_to_json(feed), media_type="application/json"))
+
+    @app.get("/v1/status")
+    def get_status() -> Response:
+        try:
+            status = status_source() if status_source is not None else None
+        except FeedFormatError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from None
+        if status is None:
+            raise HTTPException(
+                status_code=404, detail="sem estado: corre o orquestrador (run ou status)"
+            )
+        return _with_headers(Response(status_to_json(status), media_type="application/json"))
 
     @app.post("/v1/executions")
     def post_execution(body: ExecutionIn) -> Response:
@@ -310,6 +346,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument("--feed", type=Path, required=True)
     parser.add_argument("--db", type=Path, required=True)
+    parser.add_argument(
+        "--status",
+        type=Path,
+        help="mesa-status.json do orquestrador (por omissão, ao lado do --feed)",
+    )
     parser.add_argument("--app-dir", type=Path, default=Path(__file__).resolve().parents[3] / "app")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
@@ -321,6 +362,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             log=log,
             clock=SystemClock(),
             app_dir=args.app_dir,
+            status_source=file_status_source(
+                args.status or args.feed.with_name("mesa-status.json")
+            ),
         )
         uvicorn.run(app, host=args.host, port=args.port)
     finally:

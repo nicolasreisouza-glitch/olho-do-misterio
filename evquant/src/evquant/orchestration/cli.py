@@ -6,17 +6,25 @@ Comandos (corre-se a partir da pasta ``evquant/``; caminhos relativos são relat
   feed novo; ``--loop`` repete a cada ``cycle_interval`` (para cron, sem ``--loop``).
 * ``status`` — quotas, circuitos, o que o próximo ciclo pediria e o estado do feed (sem pedidos).
 * ``feed`` — só regenera o feed a partir do cache (``--generated-at`` para um instante passado).
+* ``set-key NOME`` — pede a chave sem a mostrar (``getpass``) e grava/atualiza ``NOME=`` no
+  ``.env``; a chave nunca passa pelo browser nem pela API (a Mesa só vê «configurada/em falta»).
 * ``aliases-missing`` — nomes de equipas (The Odds API e Football-Data) sem alias, com
   sugestões (``--write`` grava uma tabela nova para rever; a original nunca é alterada).
 
 Configuração: ``--config`` (por omissão ``config/orchestrator.yaml`` se existir, senão o
 exemplo). Chaves: ambiente do processo ou ``--env-file`` (por omissão ``.env`` se existir).
+
+``run`` e ``status`` gravam ``mesa-status.json`` (contrato ``mesa-status/1``) ao lado do feed:
+quotas, circuitos, último ciclo, equipas sem alias e se cada chave está configurada — nunca o
+valor. A API serve-o em ``GET /v1/status`` (``--status``).
 """
 
 from __future__ import annotations
 
 import argparse
+import getpass
 import os
+import re
 import sqlite3
 import sys
 from collections.abc import Callable, Sequence
@@ -40,12 +48,13 @@ from evquant.orchestration.aliases import (
     missing_aliases_yaml,
     missing_team_aliases,
 )
-from evquant.orchestration.collector import Collector, CycleReport, summarize
+from evquant.orchestration.collector import Collector, CycleReport, Preview, summarize
 from evquant.orchestration.live_feed import (
     LiveFeed,
     build_live_feed,
     gather_inputs,
     write_feed,
+    write_text_atomic,
 )
 from evquant.orchestration.lock import RunLock
 from evquant.orchestration.settings import (
@@ -56,10 +65,20 @@ from evquant.orchestration.settings import (
 )
 from evquant.orchestration.sources import build_sources
 from evquant.presentation_alerts.feed import read_feed_json
+from evquant.presentation_alerts.status import (
+    KeyStatus,
+    MesaStatus,
+    QuotaStatus,
+    read_status_json,
+    status_to_json,
+)
 
 DEFAULT_CONFIG: Final = Path("config/orchestrator.yaml")
 EXAMPLE_CONFIG: Final = Path("config/orchestrator.example.yaml")
 DEFAULT_ENV: Final = Path(".env")
+STATUS_NAME: Final = "mesa-status.json"
+SECRET_NAMES: Final = ("THE_ODDS_API_KEY", "API_FOOTBALL_KEY")
+_KEY_VALUE: Final = re.compile(r"^[A-Za-z0-9_.:+/=-]{8,256}$")
 
 
 @dataclass(frozen=True, slots=True)
@@ -72,6 +91,7 @@ class Runtime:
     environ: dict[str, str]
     out: TextIO
     err: TextIO
+    read_secret: Callable[[str], str] = getpass.getpass
 
 
 def default_runtime() -> Runtime:
@@ -212,6 +232,119 @@ def _make_feed(
     return live
 
 
+def status_path(settings: OrchestratorSettings) -> Path:
+    return settings.feed.json_path.with_name(STATUS_NAME)
+
+
+def _previous_status(path: Path) -> MesaStatus | None:
+    try:
+        return read_status_json(path.read_bytes())
+    except (OSError, QuantError):
+        return None
+
+
+def build_status(
+    settings: OrchestratorSettings,
+    secrets: Secrets,
+    preview: Preview,
+    breakers: dict[str, str],
+    report: CycleReport | None,
+    live: LiveFeed | None,
+) -> MesaStatus:
+    """Estado para a Mesa; o que este comando não sabe vem do ``mesa-status.json`` anterior."""
+    previous = _previous_status(status_path(settings))
+    quotas = settings.ingestion.quotas()
+    feed_at = feed_matches = feed_synthetic = None
+    try:
+        feed = read_feed_json(settings.feed.json_path.read_bytes())
+    except (OSError, QuantError, ValueError):
+        feed = None
+    if feed is not None:
+        feed_at, feed_matches, feed_synthetic = (
+            feed.generated_at_utc,
+            len(feed.matches),
+            feed.synthetic,
+        )
+    if live is not None:
+        provisional = tuple(sorted(live.aliases.provisional))
+    else:
+        provisional = previous.provisional_teams if previous is not None else ()
+    last_cycle: datetime | None
+    if report is not None:
+        last_cycle, counts = report.started_at_utc, summarize(report.lines)
+    elif previous is not None:
+        last_cycle, counts = previous.last_cycle_utc, dict(previous.cycle_counts)
+    else:
+        last_cycle, counts = None, {}
+    plan = preview.odds_plan
+    notes = (*preview.notes, *(report.notes if report is not None else ()))
+    return MesaStatus(
+        generated_at_utc=preview.now_utc,
+        keys=(
+            KeyStatus(
+                name="THE_ODDS_API_KEY",
+                configured=secrets.the_odds_api_key is not None,
+                required=True,
+            ),
+            KeyStatus(
+                name="API_FOOTBALL_KEY",
+                configured=secrets.api_football_key is not None,
+                required=False,
+            ),
+        ),
+        quotas=tuple(
+            QuotaStatus(
+                source=source,
+                used=decision.used,
+                limit=decision.limit,
+                remaining=decision.remaining,
+                period=quotas[source].period.value,
+                circuit=breakers.get(source),
+            )
+            for source, decision in sorted(preview.quotas.items())
+        ),
+        last_cycle_utc=last_cycle,
+        cycle_counts=counts,
+        next_odds_requests=len(plan.selected) if plan is not None else 0,
+        next_odds_credits=sum(x.cost for x in plan.selected) if plan is not None else 0,
+        feed_generated_at_utc=feed_at,
+        feed_matches=feed_matches,
+        feed_synthetic=feed_synthetic,
+        provisional_teams=provisional,
+        notes=tuple(dict.fromkeys(notes)),
+    )
+
+
+def _save_status(
+    settings: OrchestratorSettings,
+    secrets: Secrets,
+    collector: Collector,
+    report: CycleReport | None,
+    live: LiveFeed | None,
+) -> None:
+    status = build_status(
+        settings, secrets, collector.preview(), collector.breaker_states(), report, live
+    )
+    write_text_atomic(status_path(settings), status_to_json(status) + "\n")
+
+
+def set_env_value(text: str, name: str, value: str) -> str:
+    """Substitui (ou acrescenta) ``NOME=valor`` mantendo as outras linhas e comentários."""
+    out: list[str] = []
+    done = False
+    for line in text.splitlines():
+        stripped = line.strip()
+        if re.match(rf"^(?:export\s+)?{re.escape(name)}\s*=", stripped):
+            if not done:
+                out.append(f"{name}={value}")
+                done = True
+            continue
+        out.append(line)
+    if not done:
+        out.append(f"{name}={value}")
+    return "\n".join(out) + "\n"
+
+
 # --------------------------------------------------------------------------- comandos
 
 
@@ -237,14 +370,16 @@ def cmd_run(args: argparse.Namespace, runtime: Runtime) -> int:
             try:
                 report = collector.run_cycle()
                 _write_report(report, out)
+                live = None
                 if not args.no_feed:
                     now = runtime.clock.now_utc()
                     due, why = feed_due(settings, report, now)
                     if due:
                         out.write(f"feed: a regenerar ({why})\n")
-                        _make_feed(store, settings, secrets, now, out)
+                        live = _make_feed(store, settings, secrets, now, out)
                     else:
                         out.write(f"feed: {why}\n")
+                _save_status(settings, secrets, collector, report, live)
             except QuantError as exc:
                 if not args.loop:
                     raise
@@ -277,6 +412,8 @@ def cmd_status(args: argparse.Namespace, runtime: Runtime) -> int:
         )
         preview = collector.preview()
         breakers = collector.breaker_states()
+        status = build_status(settings, secrets, preview, breakers, None, None)
+    write_text_atomic(status_path(settings), status_to_json(status) + "\n")
     out.write(f"agora {_fmt_ts(preview.now_utc)}\n")
     for source, decision in sorted(preview.quotas.items()):
         out.write(
@@ -301,6 +438,31 @@ def cmd_status(args: argparse.Namespace, runtime: Runtime) -> int:
         out.write(f"  ! {note}\n")
     generated = _feed_generated_at(settings.feed.json_path)
     out.write(f"feed {settings.feed.json_path}: {_fmt_ts(generated)}\n")
+    if status.provisional_teams:
+        out.write(
+            f"{len(status.provisional_teams)} equipas sem alias (só mercado): corre "
+            "'aliases-missing'\n"
+        )
+    out.write(f"estado para a Mesa: {status_path(settings)}\n")
+    return 0
+
+
+def cmd_set_key(args: argparse.Namespace, runtime: Runtime) -> int:
+    """Grava a chave no ``.env`` sem a mostrar nem a pôr no histórico do terminal."""
+    name: str = args.name
+    path: Path = args.env_file or DEFAULT_ENV
+    value = runtime.read_secret(f"Cola a chave {name} (não aparece no ecrã) e carrega Enter: ")
+    value = value.strip()
+    if not _KEY_VALUE.match(value):
+        raise QuantError(
+            f"{name}: a chave tem de ter 8–256 caracteres sem espaços nem aspas — nada gravado"
+        )
+    text = path.read_text(encoding="utf-8-sig") if path.exists() else ""
+    write_text_atomic(path, set_env_value(text, name, value))
+    runtime.out.write(
+        f"{name} gravada em {path} ({len(value)} caracteres). Não a partilhes; se a colaste "
+        "noutro sítio, gera uma nova no painel da fonte.\n"
+    )
     return 0
 
 
@@ -367,6 +529,10 @@ def build_parser() -> argparse.ArgumentParser:
     feed = sub.add_parser("feed", parents=[common], help="regenera o feed a partir do cache")
     feed.add_argument("--generated-at", type=_parse_utc, help="instante de decisão (UTC)")
     feed.set_defaults(handler=cmd_feed)
+    set_key = sub.add_parser("set-key", help="grava uma chave no .env sem a mostrar")
+    set_key.add_argument("name", choices=SECRET_NAMES)
+    set_key.add_argument("--env-file", type=Path, help="ficheiro .env (por omissão .env)")
+    set_key.set_defaults(handler=cmd_set_key)
     missing = sub.add_parser(
         "aliases-missing", parents=[common], help="equipas sem alias (com sugestões)"
     )
@@ -392,4 +558,13 @@ def main(argv: Sequence[str] | None = None, runtime: Runtime | None = None) -> i
         return 2
 
 
-__all__ = ["Runtime", "build_parser", "default_runtime", "feed_due", "main"]
+__all__ = [
+    "Runtime",
+    "build_parser",
+    "build_status",
+    "default_runtime",
+    "feed_due",
+    "main",
+    "set_env_value",
+    "status_path",
+]
