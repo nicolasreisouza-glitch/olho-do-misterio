@@ -472,7 +472,8 @@ class TestLockAndCli:
         data = settings_data(tmp_path)
         config.write_text(yaml.safe_dump(data), encoding="utf-8")
         env = tmp_path / ".env"
-        env.write_text(f"THE_ODDS_API_KEY={TOA_KEY}\n", encoding="utf-8")
+        # Bloco de Notas do Windows pode gravar com BOM: tem de ser aceite
+        env.write_text(f"# chaves\nTHE_ODDS_API_KEY={TOA_KEY}\n", encoding="utf-8-sig")
         common = ["--config", str(config), "--env-file", str(env)]
         runtime, out = self._runtime(clock, apis)
 

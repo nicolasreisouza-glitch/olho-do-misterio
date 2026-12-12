@@ -99,20 +99,20 @@ def _config_path(arg: Path | None) -> Path:
 
 def _env_text(arg: Path | None) -> str | None:
     if arg is not None:
-        return arg.read_text(encoding="utf-8")
-    return DEFAULT_ENV.read_text(encoding="utf-8") if DEFAULT_ENV.exists() else None
+        return arg.read_text(encoding="utf-8-sig")
+    return DEFAULT_ENV.read_text(encoding="utf-8-sig") if DEFAULT_ENV.exists() else None
 
 
 def _load(args: argparse.Namespace, runtime: Runtime) -> tuple[OrchestratorSettings, Secrets]:
     settings = load_orchestrator_settings_yaml(
-        _config_path(args.config).read_text(encoding="utf-8")
+        _config_path(args.config).read_text(encoding="utf-8-sig")
     )
     secrets = Secrets.from_environ(merged_environ(runtime.environ, _env_text(args.env_file)))
     return settings, secrets
 
 
 def _aliases(settings: OrchestratorSettings) -> AliasConfig:
-    return load_alias_config(settings.aliases.read_text(encoding="utf-8"))
+    return load_alias_config(settings.aliases.read_text(encoding="utf-8-sig"))
 
 
 def _lock(settings: OrchestratorSettings) -> RunLock:
