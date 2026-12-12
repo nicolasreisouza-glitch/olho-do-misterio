@@ -34,10 +34,10 @@
 - Decision: unknown The Odds API team names get exact provisional ids toa.<slug> (market-only), aliases-missing suggests by slug suffix or same alias elsewhere, writes separate file to review — Reason: no fuzzy matching, no silent mapping
 - Decision: live feed replays all /odds observations <= t incl duplicates; canonical kickoff per event from latest observation; FD only kickoff <= t, TOA only kickoff > t — Reason: as-of history + avoid conflicting kickoffs in normalize_fixture_batch/asof_select
 - Decision: feed regenerated when new data, missing/unreadable, or older than refresh_every 30 min; atomic writes — Reason: API re-reads file per request
-
-<!-- handoff:learnings:end -->
 - Decision: Entrega 3 multiples alpha 0.10, cap 1% per multiple, each multiple counts whole toward 3% per match and 10% per round (positions {events,rounds,stake_pct}; singles see them via projectPositions) — Reason: user-approved prudent sizing for correlated-risk products
 - Decision: recommend only among user's books (config/settings books, main_book); else min-odds card with «A minha odd»; quarter lines excluded from multiples; live markets 1X2 only — Reason: user decisions E3
 - Decision: confidence badge Baixa (stale/provider_stale, clock_skew, devig fallback, signal on another outcome) / Média (no context, incomplete context, fallback model, market-only blend) / Alta — Reason: user-approved rules
 - Decision: API keys only in .env via `set-key` (getpass); app shows configurada/em falta from GET /v1/status (mesa-status/1) — Reason: never expose keys in browser
 - Decision: demo and historical example viewed at their generated_at clock in Oportunidades; registration always uses real clock and is blocked — Reason: demo feed is fixed in Jan 2026
+
+<!-- handoff:learnings:end -->
