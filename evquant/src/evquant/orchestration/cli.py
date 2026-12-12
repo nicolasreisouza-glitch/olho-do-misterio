@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import sqlite3
 import sys
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
@@ -115,6 +116,21 @@ def _aliases(settings: OrchestratorSettings) -> AliasConfig:
     return load_alias_config(settings.aliases.read_text(encoding="utf-8-sig"))
 
 
+def _key_hint(settings: OrchestratorSettings, secrets: Secrets) -> str | None:
+    if secrets.the_odds_api_key is None and secrets.api_football_key is not None:
+        return (
+            "aviso: só API_FOOTBALL_KEY está preenchida — a chave da The Odds API vai na linha "
+            "THE_ODDS_API_KEY= do .env"
+        )
+    return None
+
+
+def _store(settings: OrchestratorSettings) -> SqliteStore:
+    """Abre (e cria, na primeira vez) a base de dados; a pasta ``data/`` não vem no código."""
+    settings.database.parent.mkdir(parents=True, exist_ok=True)
+    return SqliteStore(settings.database)
+
+
 def _lock(settings: OrchestratorSettings) -> RunLock:
     return RunLock(settings.database.with_name(settings.database.name + ".lock"))
 
@@ -204,8 +220,11 @@ def cmd_run(args: argparse.Namespace, runtime: Runtime) -> int:
     out = runtime.out
     if secrets.the_odds_api_key is None:
         out.write("aviso: THE_ODDS_API_KEY ausente — só CSV gratuitos e leitura do cache\n")
+        hint = _key_hint(settings, secrets)
+        if hint is not None:
+            out.write(hint + "\n")
     cycles = 0
-    with _lock(settings), SqliteStore(settings.database) as store:
+    with _lock(settings), _store(settings) as store:
         collector = Collector(
             settings=settings,
             secrets=secrets,
@@ -244,7 +263,10 @@ def cmd_status(args: argparse.Namespace, runtime: Runtime) -> int:
         f"chaves: THE_ODDS_API_KEY={'definida' if secrets.the_odds_api_key else 'ausente'}, "
         f"API_FOOTBALL_KEY={'definida' if secrets.api_football_key else 'ausente'}\n"
     )
-    with SqliteStore(settings.database) as store:
+    hint = _key_hint(settings, secrets)
+    if hint is not None:
+        out.write(hint + "\n")
+    with _store(settings) as store:
         collector = Collector(
             settings=settings,
             secrets=secrets,
@@ -285,7 +307,7 @@ def cmd_status(args: argparse.Namespace, runtime: Runtime) -> int:
 def cmd_feed(args: argparse.Namespace, runtime: Runtime) -> int:
     settings, secrets = _load(args, runtime)
     generated_at = args.generated_at or runtime.clock.now_utc()
-    with _lock(settings), SqliteStore(settings.database) as store:
+    with _lock(settings), _store(settings) as store:
         _make_feed(store, settings, secrets, generated_at, runtime.out)
     return 0
 
@@ -294,7 +316,7 @@ def cmd_aliases_missing(args: argparse.Namespace, runtime: Runtime) -> int:
     settings, secrets = _load(args, runtime)
     config = _aliases(settings)
     now = runtime.clock.now_utc()
-    with SqliteStore(settings.database) as store:
+    with _store(settings) as store:
         inputs = gather_inputs(store, settings, build_sources(settings, secrets), now)
     seen = (*inputs.batch.fixtures, *inputs.odds_fixtures)
     missing = missing_team_aliases(config, seen)
@@ -365,7 +387,7 @@ def main(argv: Sequence[str] | None = None, runtime: Runtime | None = None) -> i
     except KeyboardInterrupt:
         rt.err.write("interrompido\n")
         return 130
-    except (QuantError, OSError, ValueError) as exc:
+    except (QuantError, OSError, ValueError, sqlite3.Error) as exc:
         rt.err.write(f"erro: {exc}\n")
         return 2
 

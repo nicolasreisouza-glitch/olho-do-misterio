@@ -524,6 +524,21 @@ class TestLockAndCli:
         assert main(bad, runtime) == 2
         assert "tabela em uso" in out.getvalue()
 
+    def test_cli_status_creates_the_data_folder(self, tmp_path: Path) -> None:
+        clock = ManualClock(NOW)
+        data = settings_data(tmp_path)
+        data["database"] = str(tmp_path / "data" / "evquant.sqlite")  # pasta ainda não existe
+        config = tmp_path / "orchestrator.yaml"
+        config.write_text(yaml.safe_dump(data), encoding="utf-8")
+        env = tmp_path / ".env"
+        env.write_text(f"THE_ODDS_API_KEY=\nAPI_FOOTBALL_KEY={APIF_KEY}\n", encoding="utf-8")
+        runtime, out = self._runtime(clock, FakeApis(clock))
+        assert main(["status", "--config", str(config), "--env-file", str(env)], runtime) == 0
+        text = out.getvalue()
+        assert "THE_ODDS_API_KEY=ausente, API_FOOTBALL_KEY=definida" in text
+        assert "vai na linha THE_ODDS_API_KEY=" in text
+        assert (tmp_path / "data" / "evquant.sqlite").exists()
+
     def test_cli_refuses_a_second_runner(self, tmp_path: Path) -> None:
         clock = ManualClock(NOW)
         config = tmp_path / "orchestrator.yaml"
