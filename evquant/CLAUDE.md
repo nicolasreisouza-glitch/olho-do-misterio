@@ -5,11 +5,16 @@
 
 ### Implicit Rules
 - evquant: Python 3.11+ syntax (runs 3.13), pydantic v2 frozen extra=forbid, numpy/scipy, ruff line 100, mypy strict on src+tests, pytest pythonpath=src importlib filterwarnings=error, Node 22 for quant.js parity
-- Layer order core_contracts→ingestion_cache→normalization_alignment→modeling_calibration→risk_bankroll→presentation_alerts; only ingestion_cache/clock.py reads clock
 - Unconfirmed external details marked '# TODO [VERIFY]: <what, impact, source>'
 - Risk premises: alpha 0.25; caps 2%/3%/10%; rho 0.50/0.05/0.20; min EV 2%
 - User communicates in European Portuguese, terse; app text PT-PT with tabular-nums
 - Commit trailers Co-Authored-By Claude Opus 5.5 + Claude-Session URL; push only to claude/dreamy-noether-ixjtqv; no PR unless asked; no model ids in repo
+- Only ingestion_cache/clock.py reads the clock
+- Layer order now core_contracts→ingestion_cache→normalization_alignment→modeling_calibration→risk_bankroll→presentation_alerts→orchestration (tests/test_architecture.py LAYERS)
+- Env vars: THE_ODDS_API_KEY (required for live odds), API_FOOTBALL_KEY (optional, free plan lacks current season); process env overrides evquant/.env
+- CLI run from evquant/: PYTHONPATH=src python3 -m evquant.orchestration run|status|feed|aliases-missing; config default config/orchestrator.yaml else example
+- The Odds API has no Portuguese-licensed books; bet365 only bet365_au (paid); defaults pinnacle + 9 EU/UK books = 1 credit per h2h snapshot
+- Single-process lock data/evquant.sqlite.lock required for probe rebase (may lower used)
 
 ### Key Decisions
 - Decision: Steam/RLM signals informational only, never change p_used — Reason: no calibration vs CLV yet; avoid unvalidated edge
@@ -22,5 +27,12 @@
 - Decision: <=600px calc outcome grid two rows per outcome — Reason: AH labels truncated at 360px
 - Decision: pct/pp/rel use NBSP before % and p.p. — Reason: numbers split from units on wrap
 - Decision: handoff written to evquant/ not repo root — Reason: repo-root CLAUDE.md learnings block belongs to video project and would be overwritten
+- Decision: free /v4/sports probe each cycle rebases quota ledger to source counter — Reason: period misalignment and uncharged empty responses; safe only with single-process lock
+- Decision: odds snapshots by bands (longa 36h/12h, media 12h/6h, curta 3h/2h, fecho 75m/1h) with monthly pacing 15% burst + elapsed fraction of (500-60); curta/fecho may use reserve — Reason: stay within 500 credits while keeping closing lines for CLV
+- Decision: default markets h2h only — Reason: docs say spreads/totals mainly US sports; each market multiplies cost
+- Decision: API-Football disabled in example; refusal → 24h backoff + note — Reason: free plan only seasons Year-4..Year-2 (2022-2024)
+- Decision: unknown The Odds API team names get exact provisional ids toa.<slug> (market-only), aliases-missing suggests by slug suffix or same alias elsewhere, writes separate file to review — Reason: no fuzzy matching, no silent mapping
+- Decision: live feed replays all /odds observations <= t incl duplicates; canonical kickoff per event from latest observation; FD only kickoff <= t, TOA only kickoff > t — Reason: as-of history + avoid conflicting kickoffs in normalize_fixture_batch/asof_select
+- Decision: feed regenerated when new data, missing/unreadable, or older than refresh_every 30 min; atomic writes — Reason: API re-reads file per request
 
 <!-- handoff:learnings:end -->
