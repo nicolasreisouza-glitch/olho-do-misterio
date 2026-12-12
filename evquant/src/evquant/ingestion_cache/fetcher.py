@@ -142,7 +142,11 @@ class Fetcher:
         fetched_at = self._clock.now_utc()
         observation = client.quota_observation(response)
         if observation is not None:
-            self._quota.observe(source, fetched_at, observation)
+            if client.request_cost(request) == 0:
+                # Sonda que a fonte não cobra: o contador dela passa a mandar (ver quota.py).
+                self._quota.rebase_from_probe(source, fetched_at, observation)
+            else:
+                self._quota.observe(source, fetched_at, observation)
         verdict = client.classify(response)
 
         if verdict.kind is ResponseKind.OK:

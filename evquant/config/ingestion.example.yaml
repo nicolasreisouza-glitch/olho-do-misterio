@@ -1,7 +1,7 @@
 # Configuração de ingestão (exemplo). Carregar com load_ingestion_settings_yaml().
 #
-# IMPORTANTE: os valores de "quota.limit" abaixo são PLACEHOLDERS conservadores desta
-# configuração, NÃO são os limites dos planos gratuitos. O livro de quotas usa sempre
+# IMPORTANTE: salvo indicação "Verificado", os valores de "quota.limit" abaixo são PLACEHOLDERS
+# conservadores desta configuração, NÃO são os limites dos planos gratuitos. O livro de quotas usa sempre
 # min(configurado, reportado pela fonte) e max(consumo local, consumo reportado), por isso um
 # placeholder baixo nunca gasta a mais; um alto é corrigido pela primeira resposta da fonte.
 # Chaves de API: NUNCA aqui. Vêm de variáveis de ambiente lidas pela casca (ver README).
@@ -35,12 +35,20 @@ sources:
     priority: 1
     # Documentado: "currently 30 API calls per second"; usamos muito menos (política).
     bucket: {capacity: 2, refill_per_second: 0.5}
-    # TODO [VERIFY]: substituir pelos créditos mensais do plano (painel the-odds-api.com);
-    #   custo por pedido = mercados x regiões; o livro reconcilia com x-requests-remaining.
-    quota: {limit: 100, period: month, reserve_high_priority: 20}
+    # Verificado (página de preços, 2026-12-11): plano Starter gratuito = 500 créditos/mês;
+    #   custo de /odds = mercados x regiões (até 10 casas = 1 região); /v4/sports e /events
+    #   não gastam. O livro reconcilia com x-requests-used / x-requests-remaining.
+    quota: {limit: 500, period: month, reserve_high_priority: 60}
 
   - source_id: football_data
     priority: 0
     # Sem quota publicada: limite de cortesia desta configuração (ficheiros mudam ~2x/semana).
     bucket: {capacity: 1, refill_per_second: 0.2}
     quota: {limit: 200, period: day, reserve_high_priority: 0}
+
+  - source_id: api_football
+    priority: 3
+    # TODO [VERIFY]: limite por minuto do plano gratuito (X-RateLimit-Limit numa resposta real).
+    bucket: {capacity: 1, refill_per_second: 0.1}
+    # Verificado (página de preços, 2026-12-11): gratuito = 100 pedidos/dia, épocas 2022–2024.
+    quota: {limit: 100, period: day, reserve_high_priority: 10}

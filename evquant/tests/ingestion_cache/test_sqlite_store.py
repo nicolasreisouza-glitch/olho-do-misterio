@@ -168,6 +168,58 @@ def test_failed_attempts_do_not_count_as_success(store: SqliteStore) -> None:
     assert store.fetch_log_outcomes("toa", KEY) == ("failed",)
 
 
+def test_observations_include_duplicates_and_cut_by_time(store: SqliteStore) -> None:
+    for minutes, body in ((0, b"[1]"), (5, b"[1]"), (10, b"[2]")):
+        store.record_fetch(
+            source="toa",
+            request_key=KEY,
+            body=body,
+            http_status=200,
+            fetched_at_utc=T0 + timedelta(minutes=minutes),
+        )
+    store.record_attempt(
+        source="toa",
+        request_key=KEY,
+        fetched_at_utc=T0 + timedelta(minutes=15),
+        outcome="failed",
+        flags=frozenset(),
+        http_status=500,
+        detail="server_error: 500",
+    )
+    seen = store.observations("toa", KEY)
+    assert [o.fetched_at_utc for o in seen] == [T0 + timedelta(minutes=m) for m in (0, 5, 10)]
+    assert seen[0].snapshot_seq_id == seen[1].snapshot_seq_id != seen[2].snapshot_seq_id
+    assert [o.fetch_id for o in seen] == sorted(o.fetch_id for o in seen)
+    until = store.observations("toa", KEY, until_utc=T0 + timedelta(minutes=5))
+    assert len(until) == 2
+    assert store.observations("toa", "outro") == ()
+    attempt = store.last_attempt("toa", KEY)
+    assert attempt is not None
+    assert (attempt.outcome, attempt.http_status, attempt.detail) == (
+        "failed",
+        500,
+        "server_error: 500",
+    )
+    assert store.last_attempt("toa", "outro") is None
+
+
+def test_request_keys_by_exact_prefix(store: SqliteStore) -> None:
+    keys = (
+        "https://x/v4/sports/soccer_epl/odds/?markets=h2h",
+        "https://x/v4/sports/soccer_epl/odds/?markets=h2h,totals",
+        "https://x/v4/sports/soccerXepl/odds/?markets=h2h",  # '_' não é curinga
+        "https://x/v4/sports/SOCCER_EPL/odds/?markets=h2h",  # maiúsculas não contam
+        "https://x/v4/sports/soccer_epl/events/",
+    )
+    for key in keys:
+        store.record_fetch(
+            source="toa", request_key=key, body=key.encode(), http_status=200, fetched_at_utc=T0
+        )
+    found = store.request_keys("toa", "https://x/v4/sports/soccer_epl/odds/")
+    assert found == keys[:2]
+    assert store.request_keys("outra", "https://x/") == ()
+
+
 class BoomError(RuntimeError):
     """Erro arbitrário a meio de uma transação."""
 

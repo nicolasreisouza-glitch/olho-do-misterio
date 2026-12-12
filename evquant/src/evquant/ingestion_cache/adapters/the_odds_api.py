@@ -1,21 +1,35 @@
 """Adaptador The Odds API v4 (odds de várias casas por liga).
 
 Factos confirmados na documentação oficial (the-odds-api.com/liveapi/guides/v4, lida a
-2026-12-10):
+2026-12-10 e de novo a 2026-12-11):
 
 * Host ``https://api.the-odds-api.com``; ``GET /v4/sports/{sport}/odds/`` com ``regions``,
   ``markets`` (``h2h``, ``spreads``, ``totals``), ``oddsFormat=decimal``, ``dateFormat=iso``,
   ``bookmakers`` (prioridade sobre ``regions``; cada grupo de 10 casas conta como 1 região),
   ``commenceTimeFrom``/``commenceTimeTo`` em ISO 8601 (``2023-09-09T00:00:00Z``).
 * Chave no cabeçalho ``x-api-key`` ("for extra privacy"): nunca vai no URL nem nos logs.
-* Custo = mercados × regiões. Cabeçalhos ``x-requests-remaining``, ``x-requests-used``,
-  ``x-requests-last``. 429 = ``EXCEEDED_FREQ_LIMIT``; quota mensal esgotada =
-  ``OUT_OF_USAGE_CREDITS``.
+* Custo de ``/odds`` = mercados *pedidos* × regiões. Cabeçalhos ``x-requests-remaining``,
+  ``x-requests-used``, ``x-requests-last``. 429 = ``EXCEEDED_FREQ_LIMIT``; quota mensal esgotada
+  = ``OUT_OF_USAGE_CREDITS``. "If no events are returned, the request will not count against
+  the usage quota".
+* ``GET /v4/sports`` e ``GET /v4/sports/{sport}/events`` "do not count against the usage quota"
+  e devolvem os mesmos cabeçalhos ``x-requests-*``: servem de sonda de quota e de calendário
+  (``id``, ``sport_key``, ``commence_time``, ``home_team``, ``away_team``, sem odds) a custo 0.
+* Plano gratuito "Starter": 500 créditos por mês, "Most bookmakers", sem odds históricas
+  (página inicial, secção Get Access, lida a 2026-12-11).
+* Casas (página bookmaker-apis, lida a 2026-12-11): nenhuma casa com licença portuguesa; a bet365
+  só aparece como ``bet365_au`` (planos pagos, AFL/NRL). Para o mercado europeu: ``pinnacle``,
+  ``betfair_ex_eu``, ``betclic_fr``, ``betano_uk``/``betano_de``, ``sport888``, ``williamhill``,
+  ``betsson``, ``marathonbet``, ``onexbet``, ``unibet_*``, ``bwin_de``, entre outras.
+* O ``last_update`` ao nível do mercado é "the last time our system saw odds for that market";
+  o do bookmaker está obsoleto (usado só como recurso).
 * Resposta: lista de eventos ``{id, sport_key, commence_time, home_team, away_team,
   bookmakers: [{key, title, last_update, markets: [{key, outcomes: [{name, price, point?}]}]}]}``.
   Em ``spreads`` cada resultado traz o nome da equipa e o seu ``point`` (handicap).
 * Chaves de liga: ``soccer_epl``, ``soccer_spain_la_liga``, ``soccer_italy_serie_a``,
-  ``soccer_germany_bundesliga``, ``soccer_france_ligue_one``, ``soccer_portugal_primeira_liga``.
+  ``soccer_germany_bundesliga``, ``soccer_france_ligue_one``, ``soccer_portugal_primeira_liga``,
+  ``soccer_uefa_champs_league``, ``soccer_uefa_europa_league``,
+  ``soccer_uefa_europa_conference_league`` (página sports-apis, lida a 2026-12-11).
   A Pinnacle é ``pinnacle`` (região ``eu``), com a nota "Odds are from public website which may
   incur a delay".
 
@@ -25,6 +39,10 @@ Factos confirmados na documentação oficial (the-odds-api.com/liveapi/guides/v4
 # TODO [VERIFY]: formato do corpo de erro e status HTTP de OUT_OF_USAGE_CREDITS; o adaptador
 #   procura o código no corpo e usa ``x-requests-remaining = 0`` como sinal. Fonte: página
 #   api-error-codes.html e uma resposta real.
+# TODO [VERIFY]: dia e hora de reposição dos 500 créditos do plano gratuito (a página só diz que
+#   os planos pagos renovam no dia do mês da subscrição); impacto: ritmo mensal do planeador.
+#   O orquestrador reconcilia o consumo com a sonda gratuita ``/v4/sports`` em cada ciclo.
+#   Fonte: painel dash.the-odds-api.com e cabeçalhos x-requests-* após a renovação.
 """
 
 from __future__ import annotations
@@ -69,6 +87,8 @@ OVER_NAME: Final = "Over"
 UNDER_NAME: Final = "Under"
 BOOKMAKERS_PER_REGION: Final = 10
 QUOTA_EXHAUSTED_CODE: Final = b"OUT_OF_USAGE_CREDITS"
+SPORTS_PATH: Final = "/v4/sports/"
+FREE_SUFFIXES: Final = ("/v4/sports/", "/events/")
 
 
 class _Lenient(BaseModel):
@@ -136,6 +156,32 @@ class TheOddsApiAdapter:
 
     # ------------------------------------------------------------------ pedidos
 
+    def _headers(self) -> tuple[tuple[str, str], ...]:
+        return ((API_KEY_HEADER, self._api_key), ("Accept", "application/json"))
+
+    @staticmethod
+    def _sport(sport: str) -> str:
+        if not sport or "/" in sport or sport != sport.strip():
+            raise ConfigurationError(f"sport inválido: {sport!r}")
+        return sport
+
+    def build_sports_request(self) -> HttpRequest:
+        """``GET /v4/sports/`` (custo 0): valida a chave e devolve o estado da quota."""
+        return HttpRequest(
+            url=f"{BASE_URL}{SPORTS_PATH}",
+            headers=self._headers(),
+            secret_headers=frozenset({API_KEY_HEADER}),
+        )
+
+    def build_events_request(self, sport: str) -> HttpRequest:
+        """``GET /v4/sports/{sport}/events/`` (custo 0): calendário sem odds, datas ISO."""
+        return HttpRequest(
+            url=f"{BASE_URL}/v4/sports/{self._sport(sport)}/events/",
+            params=(("dateFormat", "iso"),),
+            headers=self._headers(),
+            secret_headers=frozenset({API_KEY_HEADER}),
+        )
+
     def build_odds_request(self, query: OddsQuery) -> HttpRequest:
         if len(query.competition_aliases) != 1:
             raise ConfigurationError("a The Odds API recebe uma liga (sport) por pedido")
@@ -157,18 +203,21 @@ class TheOddsApiAdapter:
             params.append(("commenceTimeFrom", _iso_seconds(query.commence_from_utc)))
         if query.commence_to_utc is not None:
             params.append(("commenceTimeTo", _iso_seconds(query.commence_to_utc)))
-        sport = query.competition_aliases[0]
-        if not sport or "/" in sport:
-            raise ConfigurationError(f"sport inválido: {sport!r}")
+        sport = self._sport(query.competition_aliases[0])
         return HttpRequest(
             url=f"{BASE_URL}/v4/sports/{sport}/odds/",
             params=tuple(params),
-            headers=((API_KEY_HEADER, self._api_key), ("Accept", "application/json")),
+            headers=self._headers(),
             secret_headers=frozenset({API_KEY_HEADER}),
         )
 
     def request_cost(self, request: HttpRequest) -> int:
-        """Mercados × regiões (10 casas = 1 região), como na documentação."""
+        """``/sports`` e ``/events``: 0. ``/odds``: mercados × regiões (10 casas = 1 região).
+
+        O custo é reservado antes do pedido; uma resposta sem eventos não conta na fonte e o
+        livro de quotas corrige-se com os cabeçalhos ``x-requests-*``."""
+        if request.url.endswith(FREE_SUFFIXES):
+            return 0
         params = dict(request.params)
         markets = len([m for m in params.get("markets", "").split(",") if m])
         if "bookmakers" in params:

@@ -146,6 +146,28 @@ class Revision:
     flags: frozenset[QualityFlag]
 
 
+@dataclass(frozen=True, slots=True)
+class Observation:
+    """Recolha bem-sucedida (guardada ou duplicada): o snapshot visto nesse instante."""
+
+    fetch_id: int
+    snapshot_seq_id: int
+    request_key: str
+    fetched_at_utc: datetime
+    effective_ts_utc: datetime
+
+
+@dataclass(frozen=True, slots=True)
+class Attempt:
+    """Última tentativa registada no ``fetch_log`` para um pedido."""
+
+    fetch_id: int
+    outcome: str
+    fetched_at_utc: datetime
+    http_status: int | None
+    detail: str
+
+
 class SqliteStore:
     """Ligação SQLite em WAL com transações ``BEGIN IMMEDIATE`` explícitas."""
 
@@ -378,6 +400,62 @@ class SqliteStore:
             (source, request_key),
         ).fetchone()
         return None if row is None else from_db_text(row[0])
+
+    def observations(
+        self, source: str, request_key: str, *, until_utc: datetime | None = None
+    ) -> tuple[Observation, ...]:
+        """Todas as recolhas bem-sucedidas (incluindo duplicadas), por ordem de ``fetch_id``.
+
+        Ao contrário de :meth:`revisions`, uma resposta igual à anterior também conta: confirma
+        que o conteúdo ainda era atual nesse instante. ``until_utc`` corta pelo ``fetched_at``."""
+        rows = self._conn.execute(
+            "SELECT fetch_id, snapshot_seq_id, fetched_at_utc, effective_ts_utc FROM fetch_log "
+            "WHERE source = ? AND request_key = ? AND outcome IN ('stored', 'duplicate') "
+            "ORDER BY fetch_id",
+            (source, request_key),
+        ).fetchall()
+        out = [
+            Observation(
+                fetch_id=int(fetch_id),
+                snapshot_seq_id=int(seq_id),
+                request_key=request_key,
+                fetched_at_utc=from_db_text(fetched),
+                effective_ts_utc=from_db_text(eff),
+            )
+            for fetch_id, seq_id, fetched, eff in rows
+        ]
+        if until_utc is None:
+            return tuple(out)
+        return tuple(o for o in out if o.fetched_at_utc <= until_utc)
+
+    def request_keys(self, source: str, url_prefix: str) -> tuple[str, ...]:
+        """Pedidos distintos já tentados desta fonte cujo ``request_key`` começa por
+        ``url_prefix`` (ex.: todas as variantes de parâmetros de um mesmo endpoint)."""
+        escaped = url_prefix.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        rows = self._conn.execute(
+            "SELECT DISTINCT request_key FROM fetch_log WHERE source = ? "
+            "AND request_key LIKE ? ESCAPE '\\' ORDER BY request_key",
+            (source, escaped + "%"),
+        ).fetchall()
+        # LIKE ignora maiúsculas em ASCII: o filtro final é exato.
+        return tuple(str(r[0]) for r in rows if str(r[0]).startswith(url_prefix))
+
+    def last_attempt(self, source: str, request_key: str) -> Attempt | None:
+        """Última linha do ``fetch_log`` deste pedido (qualquer resultado), ou ``None``."""
+        row = self._conn.execute(
+            "SELECT fetch_id, outcome, fetched_at_utc, http_status, detail FROM fetch_log "
+            "WHERE source = ? AND request_key = ? ORDER BY fetch_id DESC LIMIT 1",
+            (source, request_key),
+        ).fetchone()
+        if row is None:
+            return None
+        return Attempt(
+            fetch_id=int(row[0]),
+            outcome=str(row[1]),
+            fetched_at_utc=from_db_text(row[2]),
+            http_status=None if row[3] is None else int(row[3]),
+            detail=str(row[4]),
+        )
 
     def fetch_log_outcomes(self, source: str, request_key: str) -> tuple[str, ...]:
         rows = self._conn.execute(

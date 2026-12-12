@@ -208,6 +208,19 @@ def test_quota_observation_is_reconciled(
     assert fetcher.fetch(FakeClient(), REQUEST).status is FetchStatus.SKIPPED_QUOTA
 
 
+def test_zero_cost_probe_rebases_usage_down(
+    build: Build, store: SqliteStore, clock: ManualClock
+) -> None:
+    fetcher, _ = build([ok(b"[1]"), ok(b"[2]", **{"x-remaining": "99"})], quota_limit=100)
+    assert fetcher.fetch(FakeClient(cost=5), REQUEST).ok
+    ledger = SqliteQuotaLedger(store, {SOURCE: QuotaConfig(limit=100, period=QuotaPeriod.MONTH)})
+    assert ledger.status(SOURCE, clock.now_utc()).used == 5
+    probe = HttpRequest(url="https://api.example/v1/sports")
+    assert fetcher.fetch(FakeClient(cost=0), probe).ok
+    # a sonda grátis diz que a fonte só cobrou 1: o livro baixa (observe nunca o faria)
+    assert ledger.status(SOURCE, clock.now_utc()).used == 1
+
+
 def test_unconfigured_source_fails_closed(store: SqliteStore, clock: ManualClock) -> None:
     fetcher = Fetcher(
         store=store,

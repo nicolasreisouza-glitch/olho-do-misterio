@@ -2,12 +2,13 @@
 #
 # Verificado: códigos de divisão e nomes de equipas do Football-Data (ficheiros 2025/26
 # mmz4281/2526/{E0,SP1,I1,D1,F1,P1}.csv; E0 2024/25 em mmz4281/2425/E0.csv para Ipswich,
-# Leicester e Southampton) e chaves de liga da The Odds API v4.
+# Leicester e Southampton; promovidas de 2026/27 em mmz4281/2627/*.csv, lidas a 2026-12-12)
+# e chaves de liga da The Odds API v4 (incl. Liga dos Campeões e Liga Europa).
 # TODO [VERIFY]: nomes de equipas da The Odds API e ids de torneio/participante da OddsPapi;
 #   impacto: sem eles esses registos ficam em 'unresolved' (nunca mal atribuídos). Fonte: uma
 #   resposta real de cada API (/v4/sports/{sport}/odds e /v4/tournaments, /v4/participants).
 # Mudanças de equipa entre épocas (promoções/descidas) exigem nova 'version'.
-version: "2026-12-11"
+version: "2026-12-12"
 competitions:
   eng.premier_league:
     football_data: [E0]
@@ -27,6 +28,10 @@ competitions:
   por.primeira_liga:
     football_data: [P1]
     the_odds_api: [soccer_portugal_primeira_liga]
+  uefa.champions_league:
+    the_odds_api: [soccer_uefa_champs_league]
+  uefa.europa_league:
+    the_odds_api: [soccer_uefa_europa_league]
 teams:
   # E0
   eng.arsenal:
@@ -75,6 +80,10 @@ teams:
     football_data: ["West Ham"]
   eng.wolverhampton:
     football_data: ["Wolves"]
+  eng.coventry_city:
+    football_data: ["Coventry"]
+  eng.hull_city:
+    football_data: ["Hull"]
   # SP1
   esp.alaves:
     football_data: ["Alaves"]
@@ -116,6 +125,12 @@ teams:
     football_data: ["Vallecano"]
   esp.villarreal:
     football_data: ["Villarreal"]
+  esp.deportivo_la_coruna:
+    football_data: ["La Coruna"]
+  esp.malaga:
+    football_data: ["Malaga"]
+  esp.racing_santander:
+    football_data: ["Santander"]
   # I1
   ita.atalanta:
     football_data: ["Atalanta"]
@@ -157,6 +172,12 @@ teams:
     football_data: ["Udinese"]
   ita.hellas_verona:
     football_data: ["Verona"]
+  ita.frosinone:
+    football_data: ["Frosinone"]
+  ita.monza:
+    football_data: ["Monza"]
+  ita.venezia:
+    football_data: ["Venezia"]
   # D1
   ger.augsburg:
     football_data: ["Augsburg"]
@@ -194,6 +215,12 @@ teams:
     football_data: ["Werder Bremen"]
   ger.wolfsburg:
     football_data: ["Wolfsburg"]
+  ger.elversberg:
+    football_data: ["Elversberg"]
+  ger.paderborn:
+    football_data: ["Paderborn"]
+  ger.schalke_04:
+    football_data: ["Schalke 04"]
   # F1
   fra.angers:
     football_data: ["Angers"]
@@ -231,6 +258,10 @@ teams:
     football_data: ["Strasbourg"]
   fra.toulouse:
     football_data: ["Toulouse"]
+  fra.le_mans:
+    football_data: ["Le Mans"]
+  fra.troyes:
+    football_data: ["Troyes"]
   # P1
   por.avs:
     football_data: ["AVS"]
@@ -268,6 +299,10 @@ teams:
     football_data: ["Sp Lisbon"]
   por.tondela:
     football_data: ["Tondela"]
+  por.academico_viseu:
+    football_data: ["Academico Viseu"]
+  por.maritimo:
+    football_data: ["Maritimo"]
 books:
   pinnacle:
     football_data: [pinnacle]

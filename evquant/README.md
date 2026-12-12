@@ -7,7 +7,9 @@ Estado: Marco 1 completo (fundação, persistência, alinhamento as-of, risco, l
 `mesa-feed/1`, API e Mesa v2); Marco 2 — Entrega 2A (Dixon-Coles, forças por xG, blend com o
 mercado, adaptadores API-Football e soccerdata, feed `mesa-feed/2` e painel do modelo na Mesa) e
 Entrega 2B (contexto do jogo, Steam/RLM, Kelly de linhas de quarto sobre a distribuição de
-placares, feed `mesa-feed/3`, filtros rápidos e revisão semanal na Mesa).
+placares, feed `mesa-feed/3`, filtros rápidos e revisão semanal na Mesa). Orquestrador do plano
+gratuito (recolha agendada → SQLite → `mesa-feed/3` ao vivo): ver
+[Orquestrador](#orquestrador-plano-gratuito).
 
 | Camada | Conteúdo |
 | - | - |
@@ -17,14 +19,16 @@ placares, feed `mesa-feed/3`, filtros rápidos e revisão semanal na Mesa).
 | `modeling_calibration` | de-vig; Dixon-Coles com decaimento ξ, correção τ, L-BFGS-B com verificação de convergência e fallback determinístico (`dixon_coles`); forças casa/fora por npxG/xGOT (`xg_strength`); blend com o mercado (`market_blend`); desempenho OOS walk-forward (`walk_forward`); fadiga, viagem e ausências (`context`); Steam e proxy de RLM (`market_moves`) |
 | `risk_bankroll` | Kelly em lote (`kelly`), dimensionamento sequencial face às apostas abertas (`sequential`, paridade bit a bit com `quant.js`), Kelly E[log] sobre a distribuição de liquidação nas linhas x,25/x,75 (`quarter_kelly`), liquidação com linhas de quarto, push e meios resultados (`settlement`), CLV em odd e no-vig com limites para linhas com devolução (`clv`) |
 | `presentation_alerts` | `mesa-feed/1`, `/2` e `/3` em JSON e CSV com relatório de recusas e gerador a partir de CSVs históricos, com ou sem modelo e contexto (`feed`); API FastAPI (`api`) |
+| `orchestration` | casca do topo: configuração e segredos (`settings`, `.env`), ciclo de recolha com sonda/calendário grátis e snapshots de odds com ritmo mensal (`collector`, planeador puro em `ingestion_cache/collection_plan`), feed ao vivo a partir do cache (`live_feed`), aliases provisórios e sugestões (`aliases`), trinco de processo único (`lock`) e CLI (`python -m evquant.orchestration`) |
 
 Regras: nenhum dado com `effective_ts > t_decision` entra numa decisão; odds de fecho só com
 `closing_ts <= kickoff`; violações levantam `CausalityViolationError` (nunca convertida em erro de
 validação). Só `ingestion_cache/clock.py` lê o relógio do sistema (verificado em
 `tests/test_architecture.py`). Detalhes externos não confirmados estão marcados `TODO [VERIFY]`.
 
-Chaves de API: nunca em código nem em YAML. A casca lê-as do ambiente
-(`THE_ODDS_API_KEY`, `ODDSPAPI_KEY`) e passa-as aos adaptadores, que as tratam como segredo
+Chaves de API: nunca em código nem em YAML. A casca lê-as do ambiente ou de `evquant/.env`
+(ignorado pelo git; o ambiente do processo ganha) — `THE_ODDS_API_KEY`, `API_FOOTBALL_KEY`,
+`ODDSPAPI_KEY` — e passa-as aos adaptadores, que as tratam como segredo
 (fora de `request_key`, logs e `repr`). A resposta de `GET /v4/account` da OddsPapi contém a
 chave: não a guardar em `raw_snapshots`.
 
@@ -145,6 +149,66 @@ PYTHONPATH=src python3 -m evquant.presentation_alerts.api --feed app/examples/me
 `POST /v1/executions` valida a causalidade (`generated_at <= t_decision <= t_execution < kickoff`)
 e a existência do mercado, e responde 201 (registada), 200 (repetida) ou 409 (mesmo id, conteúdo
 diferente). Escuta só em `127.0.0.1` por omissão; não há chaves no browser.
+
+## Orquestrador (plano gratuito)
+
+Recolha agendada a custo zero → SQLite (append-only, com cache e quotas) → `mesa-feed/3` que a API
+serve. Só é precisa **uma** conta gratuita: a da The Odds API.
+
+```bash
+cp .env.example .env            # e cola a chave: THE_ODDS_API_KEY=...
+cp config/orchestrator.example.yaml config/orchestrator.yaml   # opcional: ajustar ligas/casas
+PYTHONPATH=src python3 -m evquant.orchestration status         # quotas e o que o ciclo pediria
+PYTHONPATH=src python3 -m evquant.orchestration run            # um ciclo + feed se houver novidades
+PYTHONPATH=src python3 -m evquant.orchestration run --loop     # ciclo a cada cycle_interval (15 min)
+PYTHONPATH=src python3 -m evquant.orchestration aliases-missing --write config/aliases.yaml
+PYTHONPATH=src python3 -m evquant.presentation_alerts.api --feed data/mesa-feed.json --db execucoes.db
+```
+
+Corre-se a partir de `evquant/` (os caminhos do YAML são relativos a ela). Agendamento: `--loop`
+num terminal/serviço, ou cron sem `--loop` (o trinco `data/evquant.sqlite.lock` impede dois
+processos ao mesmo tempo; o segundo sai com erro e não gasta nada):
+
+```bash
+*/15 * * * * cd /caminho/evquant && PYTHONPATH=src python3 -m evquant.orchestration run >> data/orquestrador.log 2>&1
+```
+
+O que cada ciclo faz (todos os pedidos passam por breaker → token bucket → quota → snapshot):
+
+1. `GET /v4/sports` (grátis): valida a chave e realinha o livro de quotas com `x-requests-used`.
+2. `GET /v4/sports/{liga}/events` (grátis, TTL 3 h): calendário.
+3. `GET /v4/sports/{liga}/odds` (1 crédito com `h2h` e até 10 casas) só quando a banda do próximo
+   jogo da liga o pede — longa (≤ 36 h, de 12 em 12 h), média (≤ 12 h, 6 h), curta (≤ 3 h, 2 h),
+   fecho (≤ 75 min, 1 h) — e o ritmo mensal o permite: consumo ≤ 15 % + fração do mês decorrida
+   × (500 − reserva 60). Curta e fecho podem usar a reserva (linha de fecho → CLV).
+4. Football-Data (grátis): época atual de 12 em 12 h, anterior semanal (resultados e Pinnacle
+   passada para ajustar o modelo e medir o OOS).
+5. Feed: só se houve dados novos ou o atual tem mais de 30 min (`refresh_every`); escrita atómica.
+
+Orçamento (política deste sistema, não limites da API): 8 competições × 1 crédito por snapshot;
+estimativa de 300–400 créditos num mês com 4–5 jornadas e 2 semanas europeias. O ritmo e a reserva
+garantem que nunca passa de 500; sem créditos, o feed continua a sair com as últimas odds (e as
+cotações velhas são marcadas pelo `max_staleness` de 12 h).
+
+Casas na The Odds API (confirmado na lista oficial, 2026-12-11): **não há casas com licença
+portuguesa** (sem Betano.pt, Betclic.pt, Placard; a bet365 só existe como `bet365_au`, pago e só
+AFL/NRL). Por omissão: `pinnacle` (referência sharp) + `betclic_fr`, `betano_uk`, `betfair_ex_eu`,
+`sport888`, `williamhill`, `betsson`, `marathonbet`, `onexbet`, `unibet_nl` (10 casas = 1
+crédito). As odds das versões FR/UK são indicativas: confirma sempre na casa onde apostas.
+
+API-Football: desligada no exemplo. O plano gratuito (100 pedidos/dia) só cobre as épocas
+Year-4..Year-2 (hoje 2022–2024), nunca a atual; com `api_football.enabled: true` cada liga
+recusada entra em recuo de 24 h e o `status` explica porquê. `API_FOOTBALL_KEY` só faz sentido
+com plano pago (dá ausências e onzes ao contexto).
+
+Equipas: a tabela de aliases ainda não tem os nomes da The Odds API. Esses jogos entram com um
+id provisório `toa.<nome>` (só mercado, sem modelo) até se correr `aliases-missing --write
+config/aliases.yaml`, rever o ficheiro gerado (sugestões só por sufixo igual ou nome já mapeado
+noutra fonte) e apontar `aliases:` para ele. A mesma ferramenta lista equipas novas do
+Football-Data (promoções).
+
+TODO [VERIFY] (marcados no código): dia de reposição dos créditos da The Odds API, nomes
+"Draw"/"Over"/"Under" no futebol, limite por minuto da API-Football e ids das outras ligas nela.
 
 ## App (`app/`)
 

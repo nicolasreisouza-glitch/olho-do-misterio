@@ -15,6 +15,7 @@ from evquant.ingestion_cache.quota import (
     decide_spend,
     effective_limit,
     period_key,
+    rebased_used,
     reconcile_used,
 )
 from evquant.ingestion_cache.sqlite_store import SqliteStore
@@ -113,3 +114,26 @@ def test_state_persists_across_instances(store: SqliteStore) -> None:
 def test_unknown_source_fails_closed(store: SqliteStore) -> None:
     with pytest.raises(ConfigurationError, match="quota"):
         SqliteQuotaLedger(store, {}).try_spend("x", T0, 1)
+
+
+def test_rebased_used_trusts_the_source_and_keeps_the_larger_number() -> None:
+    assert rebased_used(40, QuotaObservation(used=12), 500) == 12
+    assert rebased_used(40, QuotaObservation(used=12, remaining=480), 500) == 20
+    assert rebased_used(40, QuotaObservation(), 500) == 40
+    assert rebased_used(0, QuotaObservation(remaining=600), 500) == 0
+
+
+def test_probe_rebase_can_lower_usage_unlike_observe(store: SqliteStore) -> None:
+    ledger = SqliteQuotaLedger(
+        store, {"toa": QuotaConfig(limit=500, period=QuotaPeriod.MONTH, reserve_high_priority=50)}
+    )
+    for _ in range(30):
+        assert ledger.try_spend("toa", T0, 1).allowed
+    ledger.observe("toa", T0, QuotaObservation(used=5, remaining=495))
+    assert ledger.status("toa", T0).used == 30  # observe nunca baixa
+    assert ledger.rebase_from_probe("toa", T0, QuotaObservation(used=5, remaining=495)) == 5
+    status = ledger.status("toa", T0)
+    assert (status.used, status.limit) == (5, 500)
+    # a fonte diz que o plano tem menos créditos do que o configurado: o limite baixa
+    ledger.rebase_from_probe("toa", T0, QuotaObservation(used=10, remaining=90))
+    assert (ledger.status("toa", T0).used, ledger.status("toa", T0).limit) == (10, 100)

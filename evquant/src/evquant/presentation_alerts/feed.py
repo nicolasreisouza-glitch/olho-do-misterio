@@ -1218,7 +1218,7 @@ def _parse_utc(text: str) -> datetime:
     return ensure_utc(value, field="generated_at_utc")
 
 
-def _read_venues(path: Path) -> dict[str, tuple[float, float]]:
+def read_venues(path: Path) -> dict[str, tuple[float, float]]:
     """``{"team_id": [lat, lon]}``; qualquer outra forma é recusada (nada é adivinhado)."""
     raw = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(raw, dict):
@@ -1264,7 +1264,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         context=ContextSettings() if args.context else None,
     )
     data = ContextData(
-        venues=None if args.venues is None else _read_venues(args.venues),
+        venues=None if args.venues is None else read_venues(args.venues),
     )
     adapter = FootballDataCsvAdapter(books=(cfg.sharp_book, *cfg.target_books))
     parts = []

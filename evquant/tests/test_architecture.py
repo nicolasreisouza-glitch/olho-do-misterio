@@ -2,7 +2,7 @@
 
 * Camadas só importam camadas anteriores (ou a própria):
   ``core_contracts -> ingestion_cache -> normalization_alignment -> modeling_calibration
-  -> risk_bankroll -> presentation_alerts``.
+  -> risk_bankroll -> presentation_alerts -> orchestration``.
 * Só ``ingestion_cache/clock.py`` lê o relógio do sistema.
 * Zero stubs: nenhum ``pass``, ``...`` solto ou ``NotImplementedError``.
 * Nenhum segredo literal com aspeto de chave de API.
@@ -24,6 +24,7 @@ LAYERS = (
     "modeling_calibration",
     "risk_bankroll",
     "presentation_alerts",
+    "orchestration",
 )
 CLOCK_MODULE = SRC / "ingestion_cache" / "clock.py"
 CLOCK_CALLS = {"now", "utcnow", "today", "time", "monotonic", "perf_counter", "time_ns"}

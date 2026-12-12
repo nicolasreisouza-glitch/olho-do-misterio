@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from datetime import UTC, datetime, timedelta
 
 from evquant.core_contracts.timeutils import ensure_utc
@@ -31,3 +32,10 @@ class ManualClock:
 
     def set(self, value: datetime) -> None:
         self._now = ensure_utc(value, field="value")
+
+
+def sleep_seconds(seconds: float) -> None:
+    """Espera real (casca do orquestrador). Vive aqui: é o único módulo que toca no relógio."""
+    if not seconds >= 0:
+        raise ValueError(f"seconds tem de ser >= 0, recebido {seconds!r}")
+    time.sleep(seconds)

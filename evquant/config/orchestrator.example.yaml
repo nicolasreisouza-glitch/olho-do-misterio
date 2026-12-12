@@ -1,0 +1,101 @@
+# Orquestrador (exemplo) — plano 100% gratuito. Copiar para config/orchestrator.yaml e ajustar.
+# Carregar com: python -m evquant.orchestration status   (lê este ficheiro se o outro não existir)
+#
+# Chaves de API: NUNCA aqui. Vêm do ambiente ou de evquant/.env (ignorado pelo git):
+#   THE_ODDS_API_KEY  (necessária para odds/calendário ao vivo)
+#   API_FOOTBALL_KEY  (opcional; ver api_football.enabled abaixo)
+# Caminhos relativos: relativos à pasta onde se corre o comando (evquant/).
+
+database: data/evquant.sqlite
+aliases: config/aliases.example.yaml   # depois de rever 'aliases-missing --write', aponta para a tua
+cycle_interval: PT15M                  # política: com --loop, um ciclo a cada 15 min
+
+# Ids por fonte. Verificado (docs oficiais, 2026-12-11): chaves de liga da The Odds API v4,
+# divisões do Football-Data e liga 39 (Premier League) da API-Football.
+# TODO [VERIFY]: ids das restantes ligas na API-Football (GET /leagues?search=...; não gasta
+#   cota extra além de 1 pedido). Impacto: sem eles essas ligas ficam sem ausências/onzes.
+#   Fonte: https://www.api-football.com/documentation-v3 (endpoint leagues).
+leagues:
+  - {competition_id: eng.premier_league, the_odds_api: soccer_epl, football_data: E0, api_football: 39}
+  - {competition_id: esp.la_liga, the_odds_api: soccer_spain_la_liga, football_data: SP1}
+  - {competition_id: ita.serie_a, the_odds_api: soccer_italy_serie_a, football_data: I1}
+  - {competition_id: ger.bundesliga, the_odds_api: soccer_germany_bundesliga, football_data: D1}
+  - {competition_id: fra.ligue_1, the_odds_api: soccer_france_ligue_one, football_data: F1}
+  - {competition_id: por.primeira_liga, the_odds_api: soccer_portugal_primeira_liga, football_data: P1}
+  # Competições UEFA: sem CSV no Football-Data → só mercado (sem modelo próprio).
+  - {competition_id: uefa.champions_league, the_odds_api: soccer_uefa_champs_league}
+  - {competition_id: uefa.europa_league, the_odds_api: soccer_uefa_europa_league}
+
+the_odds_api:
+  # Casas que existem na API (região eu/uk/de/fr; não há casas com licença portuguesa — ver
+  # README). Até 10 casas = 1 "região" de custo: sharp + 9 alvo = 1 crédito por mercado.
+  sharp_book: pinnacle
+  target_books: [betclic_fr, betano_uk, betfair_ex_eu, sport888, williamhill, betsson,
+                 marathonbet, onexbet, unibet_nl]
+  # Só 1X2: no futebol "spreads and totals markets are mainly available for US sports" (docs) e
+  # cada mercado a mais multiplica o custo.
+  markets: [h2h]
+  events_ttl: PT3H         # /events é grátis; 3 h chega para remarcações
+  # Bandas por tempo até ao próximo jogo da liga (política deste sistema, não limites da API).
+  # high_priority: pode usar a reserva da quota (snapshots de fecho para CLV).
+  bands:
+    - {name: fecho, max_tau: PT75M, min_interval: PT60M, high_priority: true}
+    - {name: curta, max_tau: PT3H, min_interval: PT2H, high_priority: true}
+    - {name: media, max_tau: PT12H, min_interval: PT6H}
+    - {name: longa, max_tau: PT36H, min_interval: PT12H}
+  burst_fraction: 0.15     # pode adiantar-se 15 % do mês ao ritmo linear
+  # TODO [VERIFY]: dia de reposição dos créditos do plano gratuito (não documentado; ver o painel
+  #   em the-odds-api.com). Impacto: só o ritmo; a sonda grátis /v4/sports realinha o consumo
+  #   com x-requests-used em cada ciclo.
+  reset_day: 1
+
+football_data:
+  enabled: true
+  current_ttl: PT12H       # o ficheiro da época muda ~2x/semana
+  previous_ttl: P7D
+  previous_seasons: 1      # época atual + 1 anterior para ajustar o modelo
+
+api_football:
+  # Desligado: o plano gratuito só tem as épocas Year-4..Year-2 (hoje 2022–2024), nunca a atual
+  # (docs oficiais). Ligar só com plano pago; com plano gratuito cada liga recusada entra em
+  # recuo de 24 h e gasta 1 pedido/dia.
+  enabled: false
+  fixtures_ttl: PT12H
+  injuries_ttl: PT4H
+  injuries_horizon: PT48H
+  lineups_ttl: PT15M
+  lineup_window: PT45M
+  blocked_backoff: PT24H
+
+feed:
+  json_path: data/mesa-feed.json   # é este que se passa a 'python -m evquant.presentation_alerts.api --feed'
+  csv_path: data/mesa-feed.csv
+  model: true
+  context: true
+  max_staleness: PT12H
+  refresh_every: PT30M
+  provisional_teams: true          # equipas sem alias entram só com mercado (id 'toa.<nome>')
+
+ingestion:
+  timeout_s: 20
+  sources:
+    - source_id: the_odds_api
+      priority: 1
+      # Documentado: "currently 30 API calls per second"; usamos muito menos (política).
+      bucket: {capacity: 2, refill_per_second: 0.5}
+      # Verificado (página de preços, 2026-12-11): plano Starter gratuito = 500 créditos/mês.
+      # /v4/sports e /v4/sports/{liga}/events não gastam créditos.
+      quota: {limit: 500, period: month, reserve_high_priority: 60}
+    - source_id: football_data
+      priority: 0
+      # Sem quota publicada: limite de cortesia desta configuração.
+      bucket: {capacity: 1, refill_per_second: 0.2}
+      quota: {limit: 200, period: day, reserve_high_priority: 0}
+    - source_id: api_football
+      priority: 2
+      # TODO [VERIFY]: limite por minuto do plano gratuito (vem em X-RateLimit-Limit em cada
+      #   resposta; não está na página de preços). Impacto: um bucket alto daria 429; este é
+      #   conservador (1 pedido a cada 10 s). Fonte: cabeçalhos de uma resposta real.
+      bucket: {capacity: 1, refill_per_second: 0.1}
+      # Verificado (página de preços, 2026-12-11): gratuito = 100 pedidos/dia.
+      quota: {limit: 100, period: day, reserve_high_priority: 10}

@@ -108,6 +108,23 @@ def reconcile_used(used_local: int, observation: QuotaObservation, limit: int) -
     return max(0, *candidates)
 
 
+def rebased_used(used_local: int, observation: QuotaObservation, limit: int) -> int:
+    """Consumo depois de uma sonda de custo 0 (pedido que a fonte não cobra).
+
+    A sonda não acrescenta consumo, por isso o contador da fonte é a verdade: a contagem local só
+    existe para ser conservadora entre observações (pedidos falhados, respostas vazias que a fonte
+    não cobra) e para períodos que não coincidem com o da fonte (reposição a meio do mês). Entre
+    os dois números da fonte fica o maior. Sem números, mantém-se o local."""
+    reported: list[int] = []
+    if observation.used is not None:
+        reported.append(observation.used)
+    if observation.remaining is not None:
+        reported.append(limit - observation.remaining)
+    if not reported:
+        return used_local
+    return max(0, *reported)
+
+
 def _read(conn: sqlite3.Connection, source: str, key: str) -> tuple[int, int | None]:
     row = conn.execute(
         "SELECT used, observed_limit FROM quota_ledger WHERE source = ? AND period_key = ?",
@@ -205,6 +222,32 @@ class SqliteQuotaLedger:
             if reported_limit is not None:
                 observed = reported_limit if observed is None else min(observed, reported_limit)
             new_used = reconcile_used(used, observation, effective_limit(config, observed))
+            _write(conn, source=source, key=key, used=new_used, observed=observed, now_utc=now_utc)
+        return new_used
+
+    def rebase_from_probe(
+        self, source: str, now_utc: datetime, observation: QuotaObservation
+    ) -> int:
+        """Alinha o consumo com o contador da fonte a partir de uma sonda de custo 0.
+
+        Ao contrário de :meth:`observe`, pode baixar o consumo: só é chamado com a resposta de um
+        pedido que a fonte não cobra (``/v4/sports`` da The Odds API, ``/status`` da API-Football),
+        lida depois de todos os pedidos anteriores (um só processo, garantido pelo trinco do
+        orquestrador). Corrige períodos desalinhados e créditos não cobrados pela fonte."""
+        config = self.config(source)
+        key = period_key(now_utc, config.period)
+        reported_limit = observation.limit
+        if (
+            reported_limit is None
+            and observation.used is not None
+            and observation.remaining is not None
+        ):
+            reported_limit = observation.used + observation.remaining
+        with self._store.transaction() as conn:
+            used, observed = _read(conn, source, key)
+            if reported_limit is not None:
+                observed = reported_limit if observed is None else min(observed, reported_limit)
+            new_used = rebased_used(used, observation, effective_limit(config, observed))
             _write(conn, source=source, key=key, used=new_used, observed=observed, now_utc=now_utc)
         return new_used
 

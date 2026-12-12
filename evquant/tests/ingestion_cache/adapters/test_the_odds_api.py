@@ -124,6 +124,31 @@ class TestRequests:
         with pytest.raises(ConfigurationError):
             adapter().build_odds_request(query)
 
+    def test_free_sports_and_events_requests(self) -> None:
+        a = adapter()
+        sports = a.build_sports_request()
+        assert sports.url == "https://api.the-odds-api.com/v4/sports/"
+        assert a.request_cost(sports) == 0
+        events = a.build_events_request("soccer_uefa_champs_league")
+        assert (
+            events.url == "https://api.the-odds-api.com/v4/sports/soccer_uefa_champs_league/events/"
+        )
+        assert dict(events.params) == {"dateFormat": "iso"}
+        assert a.request_cost(events) == 0
+        for request in (sports, events):
+            assert dict(request.headers)["x-api-key"] == SECRET
+            assert SECRET not in request.request_key()
+        with pytest.raises(ConfigurationError):
+            a.build_events_request("../soccer_epl")
+
+    def test_events_payload_parses_as_fixtures(self) -> None:
+        listed = event()
+        del listed["bookmakers"]
+        report = adapter().parse_fixtures(body(listed), fetched_at_utc=FETCHED)
+        assert report.rejected == ()
+        assert report.records[0].source_event_id == "e912304de2b2ce35b473ce2ecd3d1502"
+        assert report.records[0].home_alias == "Arsenal"
+
     def test_empty_key_rejected_and_repr_redacted(self) -> None:
         with pytest.raises(ConfigurationError):
             TheOddsApiAdapter(api_key=" ")

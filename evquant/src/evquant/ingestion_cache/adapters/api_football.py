@@ -39,10 +39,26 @@ Factos confirmados na documentação oficial "API-FOOTBALL (3.9.3)"
   O exemplo oficial tem campos ``null`` (``goals.total``, ``tackles.total``).
 * ``/fixtures`` e ``/injuries`` não documentam o parâmetro ``page``.
 
-# TODO [VERIFY]: quota do plano gratuito. A documentação só mostra um exemplo de ``/status`` com
-#   ``"plan": "Free"`` e ``"limit_day": 100``; impacto: orçamento diário do planner (aqui não se
-#   fixa nenhum número: usa-se ``x-ratelimit-requests-*`` de cada resposta). Fonte: página de
-#   preços oficial (www.api-football.com/pricing, inacessível a 2026-12-11) e ``/status``.
+Plano gratuito (confirmado a 2026-12-11):
+
+* www.api-football.com/pricing: "Free — $0 — 100 Requests / day", todos os endpoints, "Free
+  plans are limited in terms of available seasons"; ao esgotar a quota "the API automatically
+  stops processing requests and sends an error message".
+* Guia oficial "How to get all data from a league with API-FOOTBALL": "Free access covers seasons
+  from ``Year-4`` through ``Year-2``, which currently means 2022, 2023 and 2024". Em 2026 o plano
+  gratuito NÃO dá a época atual (2026 = 2026/27): jogos, onzes e ausências por disputar ficam
+  fora do alcance a custo zero. ``season`` é o ano de início ("season 2021 represents the
+  2021/22 season"). Premier League = ``league=39`` (mesmo guia).
+* O mesmo guia: um pedido ``/fixtures`` com ``id`` traz ``events``, ``lineups``, ``statistics``
+  e ``players``; ``ids`` (até 20) "if your plan supports the ``ids`` parameter".
+
+# TODO [VERIFY]: limite de pedidos por minuto do plano gratuito (os cabeçalhos
+#   ``X-RateLimit-Limit``/``Remaining`` dão-no em cada resposta; não está na página de preços);
+#   impacto: risco de bloqueio pela firewall. O balde da configuração é conservador (política).
+#   Fonte: cabeçalhos de uma resposta real e o painel dashboard.api-football.com.
+# TODO [VERIFY]: texto e forma do erro "época fora do plano" e se esse pedido conta na quota
+#   diária; impacto: o orquestrador trata qualquer ``errors`` não vazio num pedido de jogos como
+#   bloqueio da liga/época (recuo de 24 h) e mostra o texto devolvido. Fonte: resposta real.
 # TODO [VERIFY]: forma do campo ``errors`` quando não vazio e status HTTP ao esgotar a quota ou
 #   o limite por minuto (a documentação só mostra ``"errors": []``); impacto: classificação de
 #   quota/ritmo. O adaptador trata qualquer ``errors`` não vazio como erro e usa os cabeçalhos
@@ -373,6 +389,10 @@ class ApiFootballAdapter:
             headers=((API_KEY_HEADER, self._api_key),),
             secret_headers=frozenset({API_KEY_HEADER}),
         )
+
+    def build_status_request(self) -> HttpRequest:
+        """``GET /status``: plano e consumo; "não conta para a quota diária" (custo 0)."""
+        return self._request("status", [])
 
     def build_fixtures_request(
         self,

@@ -130,6 +130,11 @@ def test_request_builders_validate_inputs() -> None:
 def test_request_cost_is_one_except_status() -> None:
     a = adapter()
     assert a.request_cost(a.build_context_request(["1"])) == 1
+    status = a.build_status_request()
+    assert status.url == "https://v3.football.api-sports.io/status"
+    assert status.params == ()
+    assert a.request_cost(status) == 0
+    assert SECRET not in status.request_key()
 
 
 # --------------------------------------------------------------------------- respostas

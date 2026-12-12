@@ -31,7 +31,13 @@ def minimal(**over: object) -> dict[str, object]:
 
 def test_example_file_loads() -> None:
     settings = load_ingestion_settings_yaml(EXAMPLE.read_text(encoding="utf-8"))
-    assert set(settings.priorities()) == {"oddspapi", "the_odds_api", "football_data"}
+    assert set(settings.priorities()) == {
+        "oddspapi",
+        "the_odds_api",
+        "football_data",
+        "api_football",
+    }
+    assert settings.quotas()["the_odds_api"].limit == 500
     assert settings.priorities()["oddspapi"] > settings.priorities()["football_data"]
     assert settings.quotas()["oddspapi"].period is QuotaPeriod.MONTH
     assert settings.buckets()["oddspapi"].capacity == 1
