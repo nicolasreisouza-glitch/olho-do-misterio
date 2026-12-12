@@ -1342,6 +1342,281 @@
     return out;
   }
 
+  /* ------------------------------------------------- múltiplas (risk_bankroll/multiples.py) */
+
+  /* Posição aberta: { events: [...], rounds: [...], stake_pct, direction } (uma múltipla tem
+   * vários jogos/jornadas). P = ∏p, Odd = ∏odd (produtos pela ordem das pernas); α 0,10 e teto
+   * de 1 % por múltipla; ρ e tetos de evento/jornada da configuração, aplicados a cada jogo e a
+   * cada jornada da múltipla. Uma só casa, jogos e equipas diferentes, sem linhas de quarto. */
+  const DEFAULT_MULTIPLE_CONFIG = Object.freeze({ alpha: 0.10, max_stake_pct: 0.01 });
+  const MIN_LEGS = 2, MAX_LEGS = 5;
+
+  function validateMultipleConfig(m, cfg) {
+    for (const k of ['alpha', 'max_stake_pct']) {
+      if (typeof m[k] !== 'number' || !Number.isFinite(m[k])) throw new QuantError('invalid_config', `${k} da múltipla tem de ser um número finito`);
+    }
+    if (!(m.alpha > 0 && m.alpha <= 1)) throw new QuantError('invalid_config', 'α da múltipla tem de estar em (0, 1]');
+    if (!(m.max_stake_pct > 0 && m.max_stake_pct <= 1)) throw new QuantError('invalid_config', 'teto da múltipla tem de estar em (0, 100 %]');
+    if (m.max_stake_pct > cfg.max_event_pct) throw new QuantError('invalid_config', 'o teto da múltipla não pode exceder o teto por evento');
+    return m;
+  }
+
+  function multipleProblem(legs) {
+    if (!(legs.length >= MIN_LEGS && legs.length <= MAX_LEGS)) return `uma múltipla tem de ${MIN_LEGS} a ${MAX_LEGS} pernas`;
+    if (new Set(legs.map((l) => l.book)).size !== 1) return 'todas as pernas têm de ser da mesma casa (um só boletim)';
+    const ids = legs.map((l) => l.match_id);
+    if (new Set(ids).size !== ids.length) return 'duas pernas do mesmo jogo não são independentes';
+    const teams = legs.flatMap((l) => l.teams);
+    if (new Set(teams).size !== teams.length) return 'a mesma equipa em duas pernas não é independente';
+    if (legs.some((l) => isQuarterLine(l.line))) return 'linhas de quarto (x,25/x,75) ainda não entram em múltiplas';
+    return null;
+  }
+
+  function multipleOf(legs) {
+    const problem = multipleProblem(legs);
+    if (problem !== null) throw new QuantError('invalid_multiple', problem);
+    let p = 1, odds = 1;
+    for (const l of legs) { p *= validateProb(l.p); odds *= validateOdds([l.odds], 1)[0]; }
+    if (!(p > 0 && p < 1)) throw new QuantError('invalid_multiple', `probabilidade combinada fora de (0, 1): ${p}`);
+    const raw = p - (1 - p) / (odds - 1);
+    return { legs, book: legs[0].book, p, odds, ev: p * odds - 1, kellyFull: raw > 0 ? raw : 0 };
+  }
+
+  const uniqueKeys = (xs) => { const out = []; for (const x of xs) if (!out.includes(x)) out.push(x); return out; };
+
+  function roomFor(keys, positions, cap, field) {
+    let room = cap;
+    for (const key of keys) {
+      let used = 0;
+      for (const x of positions) if (x[field].includes(key)) used += x.stake_pct;
+      const free = cap - used;
+      room = Math.min(room, free > 0 ? free : 0);
+    }
+    return room;
+  }
+
+  function sizeMultiple(mult, positions, cfg, mcfg) {
+    validateConfig(cfg); validateMultipleConfig(mcfg, cfg);
+    const frac = mcfg.alpha * mult.kellyFull;
+    if (frac <= 0) return { multiple: mult, kellyFrac: 0, corr: 1, stakePct: 0, adjustments: ['no_edge'] };
+    const events = uniqueKeys(mult.legs.map((l) => l.event_id));
+    const rounds = uniqueKeys(mult.legs.map((l) => l.round));
+    let corr = 1;
+    for (const e of events) corr = Math.min(corr, 1 / (1 + positions.filter((x) => x.events.includes(e)).length * cfg.rho_event));
+    for (const r of rounds) corr = Math.min(corr, 1 / (1 + positions.filter((x) => x.rounds.includes(r)).length * cfg.rho_round));
+    const adj = [];
+    if (corr < 1) adj.push('correlation_reduced');
+    let s = frac * corr;
+    if (s > mcfg.max_stake_pct) { s = mcfg.max_stake_pct; adj.push('capped_bet'); }
+    const roomEvent = roomFor(events, positions, cfg.max_event_pct, 'events');
+    if (s > roomEvent) { s = roomEvent; adj.push('capped_event'); }
+    const roomRound = roomFor(rounds, positions, cfg.max_round_pct, 'rounds');
+    if (s > roomRound) { s = roomRound; adj.push('capped_round'); }
+    return { multiple: mult, kellyFrac: frac, corr, stakePct: s, adjustments: adj };
+  }
+
+  /* Posições vistas por uma aposta simples em (eventId, round): uma múltipla que toca esse
+   * jogo/jornada conta lá com a stake inteira; as somas ficam as de uma lista de simples. */
+  const projectPositions = (positions, eventId, round) => positions.map((x) => ({
+    event_id: x.events.includes(eventId) ? eventId : x.events[0],
+    round: x.rounds.includes(round) ? round : x.rounds[0],
+    direction: x.direction || '', stake_pct: x.stake_pct,
+  }));
+
+  const LEG_RESULTS = Object.freeze(['win', 'loss', 'void']);
+  /* P&L de uma múltipla: perde tudo se alguma perna perder; pernas anuladas saem do produto. */
+  function settleMultiple(stake, legOdds, results) {
+    if (legOdds.length !== results.length || !legOdds.length) throw new QuantError('invalid_multiple', 'uma odd e um resultado por perna');
+    for (const r of results) if (!LEG_RESULTS.includes(r)) throw new QuantError('invalid_multiple', `resultado de perna inválido: ${r}`);
+    if (results.includes('loss')) return -stake;
+    let odds = 1;
+    legOdds.forEach((o, i) => { if (results[i] === 'win') odds *= validateOdds([o], 1)[0]; });
+    return stake * (odds - 1);
+  }
+
+  const expectedLogGrowth = (p, odds, s) => p * Math.log1p(s * (odds - 1)) + (1 - p) * Math.log1p(-s);
+
+  /* ------------------------------------------------- Oportunidades do Dia (opportunities.py) */
+
+  const MINUS = '−';
+  const AUTO_POOL = 12, AUTO_KEEP = 10, AUTO_SIZES = Object.freeze([2, 3]);
+  const formatLine = (v) => String(Math.abs(v)).replace('.', ',');
+  const signedLine = (v) => (v === 0 ? '0' : (v > 0 ? '+' : MINUS) + formatLine(v));
+
+  function selectionLabel(match, market, i) {
+    if (market.market === '1X2') return [`${match.home} vence`, 'Empate', `${match.away} vence`][i];
+    const line = market.line ?? 0;
+    if (market.market === 'OU') return `${['Mais', 'Menos'][i]} de ${formatLine(line)} golos`;
+    return i === 0 ? `${match.home} ${signedLine(line)} (AH)` : `${match.away} ${signedLine(-line)} (AH)`;
+  }
+
+  function marketLabel(market) {
+    if (market.market === '1X2') return 'Resultado final (1X2)';
+    const line = market.line ?? 0;
+    return market.market === 'OU' ? `Total de golos ${formatLine(line)}` : `Handicap asiático ${signedLine(line)}`;
+  }
+
+  const CONFIDENCE_LOW = Object.freeze([
+    [['stale', 'provider_stale'], 'Odds possivelmente desatualizadas'],
+    [['clock_skew'], 'Relógio da fonte adiantado'],
+    [['devig_fallback_multiplicative', 'devig_solver_failed', 'non_positive_margin'], 'Margem da referência calculada por recurso'],
+  ]);
+  const CONFIDENCE_MEDIUM = Object.freeze([
+    [['lineup_unconfirmed', 'player_data_missing', 'context_window_incomplete', 'travel_unknown'], 'Contexto incompleto'],
+    [['model_missing', 'model_fallback_previous', 'model_fallback_prior', 'model_not_converged', 'insufficient_history'], 'Modelo de recurso ou histórico curto'],
+    [['blend_market_only'], 'Probabilidade só do mercado (modelo sem peso)'],
+  ]);
+  const SIGNAL_AGAINST = 'Mercado afiado a mexer contra esta aposta';
+  const NO_CONTEXT = 'Sem dados de contexto (onzes, lesões, fadiga)';
+
+  function confidenceOf(match, market, i, quote) {
+    const flags = new Set([...market.flags, ...quote.flags, ...market.sharp.flags,
+      ...(match.model ? match.model.flags : []), ...(match.context ? match.context.flags : []), ...(market.moves ? market.moves.flags : [])]);
+    const hit = (group) => group.some((f) => flags.has(f));
+    const low = CONFIDENCE_LOW.filter(([g]) => hit(g)).map(([, t]) => t);
+    const signals = market.moves ? market.moves.signals : [];
+    if (signals.some((s) => s.outcome !== market.outcomes[i])) low.push(SIGNAL_AGAINST);
+    const medium = match.context ? [] : [NO_CONTEXT];
+    for (const [g, t] of CONFIDENCE_MEDIUM) if (hit(g)) medium.push(t);
+    return { level: low.length ? 'baixa' : medium.length ? 'media' : 'alta', reasons: [...low, ...medium] };
+  }
+
+  function bestQuote(quotes, i) {
+    let best = null;
+    for (const q of quotes) {
+      if (best === null || q.odds[i] > best.odds[i] || (q.odds[i] === best.odds[i] && cmpCodePoints(q.book, best.book) < 0)) best = q;
+    }
+    return best;
+  }
+
+  function cmpOrder(a, b) {
+    return cmpCodePoints(a.match_id, b.match_id) || cmpCodePoints(a.market, b.market)
+      || ((a.line ?? -1e9) - (b.line ?? -1e9)) || (a.outcome_index - b.outcome_index);
+  }
+  const byDesc = (key, tie) => (a, b) => (a[key] !== b[key] ? (a[key] > b[key] ? -1 : 1) : tie(a, b));
+
+  function preferencesOf(prefs) {
+    const cfg = validateConfig({ ...DEFAULT_CONFIG, ...(prefs.cfg || {}) });
+    const mcfg = validateMultipleConfig({ ...DEFAULT_MULTIPLE_CONFIG, ...(prefs.mcfg || {}) }, cfg);
+    return { books: prefs.books || [], minEv: validateMinEv(prefs.min_ev ?? 0.02), cfg, mcfg };
+  }
+
+  /* Cartões do dia de um feed validado. eventKey(match) → { event_id, round } (as chaves das
+   * apostas registadas); positions = posições abertas (simples e múltiplas). */
+  function recommend(feed, prefs, positions, eventKey) {
+    const { books, minEv, cfg } = preferencesOf(prefs);
+    const mine = new Set(books);
+    const withBook = [], minOddsCards = [];
+    for (const m of feed.matches) {
+      const { event_id: eventId, round } = eventKey(m);
+      const openHere = projectPositions(positions, eventId, round);
+      let grid = null;
+      for (const mk of m.markets) {
+        const mode = kellyModeOf(m, mk);
+        mk.outcomes.forEach((outcome, i) => {
+          const bestAll = bestQuote(mk.targets, i);
+          if (bestAll === null) return;
+          const p = mk.p_used[i];
+          const refOdds = bestAll.odds[i];
+          const refEv = p * refOdds - 1;
+          const bestMine = bestQuote(mk.targets.filter((t) => !mine.size || mine.has(t.book)), i);
+          const useBook = bestMine !== null && p * bestMine.odds[i] - 1 >= minEv;
+          if (!useBook && refEv < minEv) return;
+          const quote = useBook ? bestMine : bestAll;
+          const conf = confidenceOf(m, mk, i, quote);
+          const base = {
+            match_id: m.match_id, competition: m.competition, home: m.home, away: m.away, kickoff_utc: m.kickoff_utc,
+            event_id: eventId, round, market: mk.market, line: mk.line, outcome_index: i, outcome,
+            selection: selectionLabel(m, mk, i), market_label: marketLabel(mk), mode: 'min_odds',
+            book: null, odds: null, p_used: p, p_implied: null, edge: null, ev: null, min_odds: minValueOdds(p, minEv),
+            stake_pct: 0, kelly_mode: mode, adjustments: [], growth: 0, confidence: conf.level, reasons: conf.reasons,
+            ref_book: bestAll.book, ref_odds: refOdds, ref_ev: refEv, match: m, marketObj: mk,
+          };
+          if (!useBook) { minOddsCards.push(base); return; }
+          const odds = bestMine.odds[i];
+          const cand = { p, odds, event_id: eventId, round, direction: '' };
+          let decision, stake, growth;
+          if (mode === 'distribution') {
+            grid = grid ?? scoreMatrix(m.model.lambda_home, m.model.lambda_away, m.model.rho, m.model.max_goals);
+            const dist = selectionDistribution(m.model, mk, i, grid);
+            decision = sizeNewBetDist(cand, dist, openHere, cfg);
+            stake = finalStake(decision, minEv);
+            growth = logGrowth(tiltDistribution(dist, p), odds, stake);
+          } else {
+            decision = sizeNewBet(cand, openHere, cfg);
+            stake = finalStake(decision, minEv);
+            growth = expectedLogGrowth(p, odds, stake);
+          }
+          const implied = 1 / odds;
+          withBook.push({ ...base, mode: 'book', book: bestMine.book, odds, p_implied: implied, edge: p - implied,
+            ev: decision.ev, stake_pct: stake, adjustments: [...decision.adjustments], growth, decision });
+        });
+      }
+    }
+    withBook.sort(byDesc('growth', cmpOrder));
+    minOddsCards.sort(byDesc('ref_ev', cmpOrder));
+    return [...withBook, ...minOddsCards];
+  }
+
+  /* Melhor seleção +EV de cada jogo na casa (sem quartos), as AUTO_POOL de maior EV. */
+  function bookLegs(feed, book, minEv, eventKey) {
+    const picks = [];
+    for (const m of feed.matches) {
+      const { event_id: eventId, round } = eventKey(m);
+      let best = null;
+      for (const mk of m.markets) {
+        if (isQuarterLine(mk.line)) continue;
+        const q = mk.targets.find((t) => t.book === book);
+        if (!q) continue;
+        mk.outcomes.forEach((_, i) => {
+          const p = mk.p_used[i], odds = q.odds[i], ev = p * odds - 1;
+          if (ev < minEv || (best !== null && ev <= best.ev)) return;
+          best = { ev, label: selectionLabel(m, mk, i), leg: { match_id: m.match_id, event_id: eventId, round, teams: [m.home, m.away], book, line: mk.line, p, odds, outcome: mk.outcomes[i], market: mk.market, match: m } };
+        });
+      }
+      if (best !== null) picks.push(best);
+    }
+    picks.sort((a, b) => (a.ev !== b.ev ? (a.ev > b.ev ? -1 : 1) : cmpCodePoints(a.leg.match_id, b.leg.match_id)));
+    return picks.slice(0, AUTO_POOL);
+  }
+
+  function combinations(xs, k, start = 0, acc = [], out = []) {
+    if (acc.length === k) { out.push(acc.slice()); return out; }
+    for (let i = start; i < xs.length; i++) { acc.push(xs[i]); combinations(xs, k, i + 1, acc, out); acc.pop(); }
+    return out;
+  }
+
+  function cmpMultiple(a, b) {
+    const x = [a.decision.multiple.book, ...a.decision.multiple.legs.map((l) => l.match_id)];
+    const y = [b.decision.multiple.book, ...b.decision.multiple.legs.map((l) => l.match_id)];
+    for (let i = 0; i < Math.min(x.length, y.length); i++) { const d = cmpCodePoints(x[i], y[i]); if (d) return d; }
+    return x.length - y.length;
+  }
+
+  /* Duplas e triplas sugeridas (as AUTO_KEEP melhores de cada tamanho, por E[log]). */
+  function autoMultiples(feed, prefs, positions, eventKey) {
+    const { books, minEv, cfg, mcfg } = preferencesOf(prefs);
+    const all = new Set();
+    for (const m of feed.matches) for (const mk of m.markets) for (const t of mk.targets) all.add(t.book);
+    const list = [...(books.length ? new Set(books) : all)].sort(cmpCodePoints);
+    const found = Object.fromEntries(AUTO_SIZES.map((s) => [s, []]));
+    for (const book of list) {
+      const pool = bookLegs(feed, book, minEv, eventKey);
+      for (const size of AUTO_SIZES) {
+        for (const combo of combinations(pool, size)) {
+          const legs = combo.map((c) => c.leg);
+          if (multipleProblem(legs) !== null) continue;
+          const mult = multipleOf(legs);
+          if (mult.ev < minEv) continue;
+          const decision = sizeMultiple(mult, positions, cfg, mcfg);
+          if (decision.stakePct <= 0) continue;
+          found[size].push({ decision, growth: expectedLogGrowth(mult.p, mult.odds, decision.stakePct), selections: combo.map((c) => c.label) });
+        }
+      }
+    }
+    return AUTO_SIZES.flatMap((s) => found[s].sort(byDesc('growth', cmpMultiple)).slice(0, AUTO_KEEP));
+  }
+
   const api = {
     FLAG, DEFAULT_CONFIG, RESULTS, QuantError, devig, validateOdds, validateConfig,
     expectedValue, fullKelly, correlationFactor, sizeNewBet, settle, clv,
@@ -1356,6 +1631,9 @@
     modelInconsistency, kellyModeOf, selectionDistribution,
     BISECTION_STEPS, settlementDistribution, tiltDistribution, logGrowthSlope, logGrowth,
     kellyDistribution, applyRiskLimits, sizeNewBetDist,
+    DEFAULT_MULTIPLE_CONFIG, MIN_LEGS, MAX_LEGS, validateMultipleConfig, multipleProblem, multipleOf,
+    sizeMultiple, projectPositions, expectedLogGrowth, LEG_RESULTS, settleMultiple, AUTO_POOL, AUTO_KEEP, AUTO_SIZES,
+    formatLine, signedLine, selectionLabel, marketLabel, confidenceOf, recommend, autoMultiples,
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Quant = Object.freeze(api);

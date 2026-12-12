@@ -23,6 +23,7 @@ from evquant.core_contracts.errors import (
     CausalityViolationError,
     DevigNumericalError,
     FeedFormatError,
+    InvalidPortfolioError,
     InvalidRiskConfigError,
     ModelFitError,
 )
@@ -52,8 +53,19 @@ from evquant.presentation_alerts.feed import (
     read_feed_csv,
     read_feed_json,
 )
+from evquant.presentation_alerts.opportunities import Preferences, auto_multiples, recommend
 from evquant.risk_bankroll.clv import closing_line_value
 from evquant.risk_bankroll.kelly import BetCandidate, KellyConfig, size_stakes
+from evquant.risk_bankroll.multiples import (
+    Leg,
+    MultipleConfig,
+    Position,
+    multiple_of,
+    multiple_problem,
+    project_positions,
+    settle_multiple,
+    size_multiple,
+)
 from evquant.risk_bankroll.quarter_kelly import (
     SettlementDistribution,
     kelly_distribution,
@@ -1375,6 +1387,191 @@ def quarter_kelly_cases(rng: np.random.Generator) -> tuple[list[Json], list[Json
     return raw, sized, from_model
 
 
+def _cfg_json(cfg: KellyConfig) -> Json:
+    return {"alpha": cfg.alpha, "max_stake_pct": cfg.max_stake_pct,
+            "max_event_pct": cfg.max_event_pct, "max_round_pct": cfg.max_round_pct,
+            "rho_event": cfg.rho_event, "rho_round": cfg.rho_round,
+            "rho_direction": cfg.rho_direction}  # fmt: skip
+
+
+def _event_key(match: FeedMatch) -> tuple[str, str]:
+    """Chaves das fixtures: o jogo e o dia (2.º campo do match_id) como «jornada»."""
+    return match.match_id, match.match_id.split(":")[1]
+
+
+def _bumped_feed(rng: np.random.Generator, base: Json) -> Json:
+    """Demo com odds alvo aleatórias e casas extra (os alvos não entram nos invariantes)."""
+    feed = copy.deepcopy(base)
+    for match in feed["matches"]:
+        for market in match["markets"]:
+            targets = []
+            for target in market["targets"]:
+                if rng.uniform() < 0.15:
+                    continue
+                target["odds"] = [
+                    max(1.01, round(o * float(rng.uniform(0.9, 1.22)), 3)) for o in target["odds"]
+                ]
+                targets.append(target)
+            if targets and rng.uniform() < 0.5:
+                extra = copy.deepcopy(targets[0])
+                extra["book"] = "casa_extra"
+                extra["odds"] = [max(1.01, round(o * float(rng.uniform(0.95, 1.15)), 3))
+                                 for o in extra["odds"]]  # fmt: skip
+                if rng.uniform() < 0.3:
+                    extra["odds"] = list(targets[0]["odds"])  # empate de odds: casa de nome menor
+                targets.append(extra)
+            market["targets"] = targets
+    return feed
+
+
+def _positions(rng: np.random.Generator, feed: Any) -> list[Position]:
+    keys = [_event_key(m) for m in feed.matches]
+    out: list[Position] = []
+    for _ in range(int(rng.integers(0, 6))):
+        picks = rng.choice(len(keys), size=int(rng.integers(1, 4)), replace=False)
+        chosen = [keys[int(i)] for i in picks]
+        out.append(Position(
+            event_ids=tuple(dict.fromkeys(e for e, _ in chosen)),
+            round_ids=tuple(dict.fromkeys(r for _, r in chosen)),
+            stake_pct=float(rng.uniform(0.0, 0.02)),
+            direction_key=None,
+        ))  # fmt: skip
+    return out
+
+
+def _position_json(x: Position) -> Json:
+    return {"events": list(x.event_ids), "rounds": list(x.round_ids), "stake_pct": x.stake_pct,
+            "direction": x.direction_key or ""}  # fmt: skip
+
+
+def _prefs(rng: np.random.Generator, books: list[str]) -> Preferences:
+    cfg = _config(rng)
+    while cfg.max_event_pct < 0.015:
+        cfg = _config(rng)
+    chosen = tuple(b for b in books if rng.uniform() < 0.5) if rng.uniform() < 0.7 else ()
+    return Preferences(
+        books=chosen,
+        min_ev=float(rng.choice([0.0, 0.01, 0.02, 0.05])),
+        config=cfg,
+        multiple_config=MultipleConfig(alpha=float(rng.uniform(0.05, 0.15)),
+                                       max_stake_pct=float(rng.uniform(0.005, 0.015))),
+    )  # fmt: skip
+
+
+def opportunities_cases(rng: np.random.Generator) -> list[Json]:
+    """Cartões e múltiplas automáticas sobre variações da demo v3 e do exemplo v2."""
+    bases = [json.loads((EXAMPLES / name).read_text()) for name in
+             ("mesa-feed-demo-sintetico.json", "mesa-feed-v2-exemplo.json")]  # fmt: skip
+    cases: list[Json] = []
+    for n in range(80):
+        raw = _bumped_feed(rng, bases[n % 2])
+        text = json.dumps(raw)
+        feed = read_feed_json(text)
+        books = sorted({t.book for m in feed.matches for k in m.markets for t in k.targets})
+        prefs = _prefs(rng, books)
+        positions = _positions(rng, feed)
+        recs = recommend(feed, prefs, positions, _event_key)
+        mults = auto_multiples(feed, prefs, positions, _event_key)
+        cfg = prefs.config
+        cases.append({
+            "text": text,
+            "prefs": {"books": list(prefs.books), "min_ev": prefs.min_ev,
+                      "cfg": _cfg_json(cfg),
+                      "mcfg": {"alpha": prefs.multiple_config.alpha,
+                               "max_stake_pct": prefs.multiple_config.max_stake_pct}},
+            "positions": [_position_json(x) for x in positions],
+            "recs": [{
+                "match_id": r.match_id, "market": r.market.value, "line": r.line,
+                "outcome_index": r.outcome_index, "outcome": r.outcome, "selection": r.selection,
+                "market_label": r.market_label, "mode": r.mode, "book": r.book, "odds": r.odds,
+                "p_used": r.p_used, "p_implied": r.p_implied, "edge": r.edge,
+                "ev": r.expected_value, "min_odds": r.min_odds, "stake_pct": r.stake_pct,
+                "kelly_mode": r.kelly_mode, "adjustments": list(r.adjustments),
+                "growth": r.growth, "confidence": r.confidence, "reasons": list(r.reasons),
+                "ref_book": r.ref_book, "ref_odds": r.ref_odds, "ref_ev": r.ref_expected_value,
+                "event_id": r.event_id, "round": r.round_id,
+            } for r in recs],
+            "multiples": [{
+                "book": s.decision.multiple.book,
+                "legs": [leg.match_id for leg in s.decision.multiple.legs],
+                "selections": list(s.selections), "p": s.decision.multiple.p,
+                "odds": s.decision.multiple.odds, "ev": s.decision.multiple.expected_value,
+                "kellyFull": s.decision.multiple.kelly_full,
+                "kellyFrac": s.decision.kelly_fractional, "corr": s.decision.correlation_factor,
+                "stakePct": s.decision.stake_pct,
+                "adjustments": [a.value for a in s.decision.adjustments], "growth": s.growth,
+            } for s in mults],
+        })  # fmt: skip
+    return cases
+
+
+def multiple_cases(rng: np.random.Generator) -> list[Json]:
+    """Múltiplas aleatórias (válidas e inválidas) e dimensionamento bit a bit."""
+    teams = [f"T{i}" for i in range(40)]
+    events = [f"E{i}" for i in range(12)]
+    rounds = ["R1", "R2", "R3"]
+    out: list[Json] = []
+    for _ in range(500):
+        legs = []
+        for _ in range(int(rng.integers(1, 7))):
+            a, b = rng.choice(len(teams), size=2, replace=False)
+            event = str(rng.choice(events))
+            legs.append(Leg(
+                match_id=f"m-{event}", event_id=event, round_id=str(rng.choice(rounds)),
+                teams=(teams[int(a)], teams[int(b)]),
+                book="casa" if rng.uniform() < 0.9 else "outra",
+                line=float(rng.choice([2.5, 0.5, -1.0, 0.25])) if rng.uniform() < 0.3 else None,
+                p=float(rng.uniform(0.2, 0.85)), odds=float(1.05 + rng.exponential(1.2)),
+            ))  # fmt: skip
+        cfg = _config(rng)
+        while cfg.max_event_pct < 0.015:
+            cfg = _config(rng)
+        mcfg = MultipleConfig(alpha=float(rng.uniform(0.05, 0.3)),
+                              max_stake_pct=float(rng.uniform(0.002, 0.015)))  # fmt: skip
+        positions = [
+            Position(
+                event_ids=tuple(dict.fromkeys(str(e) for e in rng.choice(events, size=2))),
+                round_ids=tuple(dict.fromkeys(str(r) for r in rng.choice(rounds, size=2))),
+                stake_pct=float(rng.uniform(0.0, 0.03)),
+            )
+            for _ in range(int(rng.integers(0, 6)))
+        ]  # fmt: skip
+        problem = multiple_problem(legs)
+        case: Json = {
+            "legs": [{"match_id": leg.match_id, "event_id": leg.event_id, "round": leg.round_id,
+                      "teams": list(leg.teams), "book": leg.book, "line": leg.line, "p": leg.p,
+                      "odds": leg.odds} for leg in legs],
+            "cfg": {"alpha": cfg.alpha, "max_stake_pct": cfg.max_stake_pct,
+                    "max_event_pct": cfg.max_event_pct, "max_round_pct": cfg.max_round_pct,
+                    "rho_event": cfg.rho_event, "rho_round": cfg.rho_round,
+                    "rho_direction": cfg.rho_direction},
+            "mcfg": {"alpha": mcfg.alpha, "max_stake_pct": mcfg.max_stake_pct},
+            "positions": [_position_json(x) for x in positions],
+            "problem": problem,
+        }  # fmt: skip
+        if problem is None:
+            try:
+                m = multiple_of(legs)
+            except InvalidPortfolioError as exc:
+                case["error"] = str(exc)
+            else:
+                d = size_multiple(m, positions, cfg, mcfg)
+                case["out"] = {"p": m.p, "odds": m.odds, "ev": m.expected_value,
+                               "kellyFull": m.kelly_full, "kellyFrac": d.kelly_fractional,
+                               "corr": d.correlation_factor, "stakePct": d.stake_pct,
+                               "adjustments": [a.value for a in d.adjustments]}  # fmt: skip
+        stake = float(rng.uniform(1.0, 50.0))
+        results = [str(rng.choice(["win", "win", "void", "loss"])) for _ in legs]
+        pnl = settle_multiple(stake, [leg.odds for leg in legs], results)
+        case["settle"] = {"stake": stake, "results": results, "pnl": pnl}
+        projected = project_positions(positions, "E0", "R1")
+        case["projected"] = [{"event_id": o.event_id, "round": o.round_id,
+                              "direction": o.direction_key or "", "stake_pct": o.stake_pct}
+                             for o in projected]  # fmt: skip
+        out.append(case)
+    return out
+
+
 def main(out: Path) -> None:
     rng = np.random.default_rng(20_261_210)
     devig_cases, kelly_cases = devig_and_kelly(rng)
@@ -1390,13 +1587,15 @@ def main(out: Path) -> None:
     markets3, matches3, files3 = feed_v3_json_cases()
     csv3 = csv_v3_cases()
     raw_kelly, sized_kelly, model_kelly = quarter_kelly_cases(np.random.default_rng(20_261_211))
+    opportunities = opportunities_cases(np.random.default_rng(20_261_212))
+    multiples = multiple_cases(np.random.default_rng(20_261_213))
     out.write_text(json.dumps({
         "dc": dc, "pool": pool, "quarter": quarter_cases(), "feed_markets_v2": markets2,
         "feed_matches_v2": matches2, "feed_files_v2": files2, "feed_csv_v2": csv2,
         "csv_columns_v2": list(FEED_CSV_COLUMNS_V2), "csv_columns_v3": list(FEED_CSV_COLUMNS_V3),
         "feed_markets_v3": markets3, "feed_matches_v3": matches3, "feed_files_v3": files3,
         "feed_csv_v3": csv3, "kelly_dist": raw_kelly, "kelly_dist_sized": sized_kelly,
-        "kelly_dist_model": model_kelly,
+        "kelly_dist_model": model_kelly, "opportunities": opportunities, "multiples": multiples,
         "devig": devig_cases, "kelly": kelly_cases, "sequential": seq, "settle": settle,
         "clv": clv, "counts": counts, "flags": [f.value for f in QualityFlag],
         "iso": iso, "strict": strict, "feed_markets": markets, "feed_matches": matches,
@@ -1409,7 +1608,8 @@ def main(out: Path) -> None:
         f"{len(csv_feed)} CSV; v2: {len(dc)} Dixon-Coles, {len(pool)} pool, {len(markets2)} "
         f"mercados, {len(matches2)} jogos, {len(files2)} ficheiros, {len(csv2)} CSV; v3: "
         f"{len(markets3)} mercados, {len(matches3)} jogos, {len(files3)} ficheiros, {len(csv3)} "
-        f"CSV, {len(raw_kelly) + len(sized_kelly) + len(model_kelly)} Kelly de quartos -> {out}"
+        f"CSV, {len(raw_kelly) + len(sized_kelly) + len(model_kelly)} Kelly de quartos; E3: "
+        f"{len(opportunities)} feeds de oportunidades, {len(multiples)} múltiplas -> {out}"
     )
 
 

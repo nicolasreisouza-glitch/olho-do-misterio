@@ -265,6 +265,67 @@ assert.equal(Q.migrateBet({ ...v1, v: 2 }), null, 'v2 não migra');
 assert.equal(Q.migrateBet({ v: 1, sel: 0 }).p_used, null, 'sem p_model não inventa');
 n += 5;
 
+// Entrega 3: múltiplas (risk_bankroll/multiples.py), bit a bit.
+for (const c of fx.multiples) {
+  const where = JSON.stringify(c.legs.map((l) => [l.match_id, l.book, l.teams]));
+  assert.equal(Q.multipleProblem(c.legs), c.problem, `problema ${where}`);
+  assert.deepEqual(Q.projectPositions(c.positions, 'E0', 'R1'), c.projected, `projeção ${where}`);
+  same(Q.settleMultiple(c.settle.stake, c.legs.map((l) => l.odds), c.settle.results), c.settle.pnl, `liquidação ${where}`);
+  n += 2;
+  if (c.problem !== null) { assert.throws(() => Q.multipleOf(c.legs), (e) => e.code === 'invalid_multiple'); continue; }
+  if (c.error) { assert.throws(() => Q.multipleOf(c.legs), (e) => e.code === 'invalid_multiple'); n++; continue; }
+  const m = Q.multipleOf(c.legs);
+  const d = Q.sizeMultiple(m, c.positions, c.cfg, c.mcfg);
+  for (const [k, v] of [['p', m.p], ['odds', m.odds], ['ev', m.ev], ['kellyFull', m.kellyFull], ['kellyFrac', d.kellyFrac], ['corr', d.corr], ['stakePct', d.stakePct]]) same(v, c.out[k], `${k} ${where}`);
+  assert.deepEqual(d.adjustments, c.out.adjustments, `ajustes ${where}`);
+}
+
+// Entrega 3: «Oportunidades do Dia» e múltiplas automáticas (presentation_alerts/opportunities.py).
+// Bit a bit, exceto E[log] (log1p/fsum) e, nas linhas de quarto com modelo, a stake (grelha ~1e-15).
+const eventKey = (m) => ({ event_id: m.match_id, round: m.match_id.split(':')[1] });
+const OPP_EXACT = ['p_used', 'odds', 'p_implied', 'edge', 'min_odds', 'ref_odds', 'ref_ev'];
+let books = 0, minOdds = 0;
+for (const c of fx.opportunities) {
+  const feed = Q.parseFeedJson(c.text, NOW);
+  assert.equal(feed.fatal, null, feed.fatal);
+  const recs = Q.recommend(feed, c.prefs, c.positions, eventKey);
+  assert.equal(recs.length, c.recs.length, `n.º de cartões ${JSON.stringify(c.prefs.books)}`);
+  recs.forEach((r, i) => {
+    const e = c.recs[i];
+    const where = `${e.match_id} ${e.market} ${e.line} #${e.outcome_index}`;
+    for (const k of ['match_id', 'market', 'line', 'outcome_index', 'outcome', 'selection', 'market_label', 'mode', 'book', 'kelly_mode', 'confidence', 'ref_book', 'event_id', 'round']) assert.equal(r[k], e[k], `${k} ${where}`);
+    assert.deepEqual(r.reasons, e.reasons, `motivos ${where}`);
+    assert.deepEqual(r.adjustments, e.adjustments, `ajustes ${where}`);
+    for (const k of OPP_EXACT) same(r[k], e[k], `${k} ${where}`);
+    const tol = r.kelly_mode === 'distribution' ? 1e-12 : 0;
+    if (tol) { close(r.stake_pct, e.stake_pct, tol, `stake ${where}`); if (e.ev === null) assert.equal(r.ev, null); else same(r.ev, e.ev, `ev ${where}`); }
+    else { same(r.stake_pct, e.stake_pct, `stake ${where}`); same(r.ev, e.ev, `ev ${where}`); }
+    close(r.growth, e.growth, 1e-15, `E[log] ${where}`);
+    if (r.mode === 'book') books++; else minOdds++;
+  });
+  const mults = Q.autoMultiples(feed, c.prefs, c.positions, eventKey);
+  assert.equal(mults.length, c.multiples.length, 'n.º de múltiplas');
+  mults.forEach((s, i) => {
+    const e = c.multiples[i], m = s.decision.multiple;
+    const where = `${e.book} ${e.legs.join('+')}`;
+    assert.equal(m.book, e.book); assert.deepEqual(m.legs.map((l) => l.match_id), e.legs, `pernas ${where}`);
+    assert.deepEqual(s.selections, e.selections, `seleções ${where}`);
+    for (const [k, v] of [['p', m.p], ['odds', m.odds], ['ev', m.ev], ['kellyFull', m.kellyFull], ['kellyFrac', s.decision.kellyFrac], ['corr', s.decision.corr], ['stakePct', s.decision.stakePct]]) same(v, e[k], `${k} ${where}`);
+    assert.deepEqual(s.decision.adjustments, e.adjustments, `ajustes ${where}`);
+    close(s.growth, e.growth, 1e-15, `E[log] ${where}`);
+  });
+}
+assert.ok(books > 500 && minOdds > 50, `cobertura: ${books} com casa, ${minOdds} odd mínima`);
+assert.equal(Q.selectionLabel({ home: 'Porto', away: 'Braga' }, { market: 'AH', line: -0.25 }, 0), 'Porto −0,25 (AH)');
+assert.equal(Q.selectionLabel({ home: 'Porto', away: 'Braga' }, { market: 'AH', line: -0.25 }, 1), 'Braga +0,25 (AH)');
+assert.equal(Q.selectionLabel({ home: 'Benfica', away: 'Braga' }, { market: '1X2', line: null }, 0), 'Benfica vence');
+assert.equal(Q.selectionLabel({ home: 'Benfica', away: 'Braga' }, { market: 'OU', line: 2.5 }, 0), 'Mais de 2,5 golos');
+assert.throws(() => Q.sizeMultiple(Q.multipleOf([
+  { match_id: 'a', event_id: 'a', round: 'R', teams: ['A', 'B'], book: 'x', line: null, p: 0.6, odds: 2 },
+  { match_id: 'b', event_id: 'b', round: 'R', teams: ['C', 'D'], book: 'x', line: null, p: 0.6, odds: 2 },
+]), [], Q.DEFAULT_CONFIG, { alpha: 0.1, max_stake_pct: 0.05 }), /teto da múltipla/);
+n += 5;
+
 // Dimensionamento sequencial com apostas abertas (casos à mão).
 const cfg = Q.DEFAULT_CONFIG;
 const open = [{ event_id: 'E1', round: 'R', direction: 'OVER', stake_pct: 0.02 }];
