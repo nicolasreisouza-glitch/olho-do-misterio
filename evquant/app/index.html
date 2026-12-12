@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mesa de valor +EV</title>
-<meta name="claude:search" content="Calculadora de apostas de valor para futebol: retira a margem das odds de referência pelos métodos Shin e Power, calcula o valor esperado e a stake por Kelly fracionado com tetos por aposta, evento e jornada, e nas linhas asiáticas de quarto (x,25 e x,75) maximiza o crescimento logarítmico sobre a distribuição de placares do modelo. Importa um feed de oportunidades em JSON ou CSV com relatório de recusas, mostra a probabilidade do modelo Dixon-Coles ao lado da do mercado e o peso de cada uma, o contexto de cada jogo (fadiga, descanso, viagem e ausências) e os sinais de Steam e RLM dos movimentos de linha, com filtros rápidos e um painel por jogo com a grelha de placares. Tem um registo de apostas com closing line value (CLV) e uma revisão semanal aos domingos às 18:00 com CLV por semana, ROI, Brier, log-loss e calibração. Parece um painel de trader, com uma régua de odds num painel verde-relvado.">
+<meta name="claude:search" content="Assistente de apostas de valor para futebol: mostra as oportunidades do dia em cartões simples (aposta, melhor casa entre as tuas, probabilidade estimada contra implícita, EV, stake e selo de confiança), sugere e constrói duplas e triplas com Kelly prudente; retira a margem das odds de referência pelos métodos Shin e Power, calcula o valor esperado e a stake por Kelly fracionado com tetos por aposta, evento e jornada, e nas linhas asiáticas de quarto (x,25 e x,75) maximiza o crescimento logarítmico sobre a distribuição de placares do modelo. Importa um feed de oportunidades em JSON ou CSV com relatório de recusas, mostra a probabilidade do modelo Dixon-Coles ao lado da do mercado e o peso de cada uma, o contexto de cada jogo (fadiga, descanso, viagem e ausências) e os sinais de Steam e RLM dos movimentos de linha, com filtros rápidos e um painel por jogo com a grelha de placares. Tem um registo de apostas com closing line value (CLV) e uma revisão semanal aos domingos às 18:00 com CLV por semana, ROI, Brier, log-loss e calibração. Parece um painel de trader, com uma régua de odds num painel verde-relvado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -225,6 +225,56 @@ tr.sel td{background:var(--soft)}
 .due p{margin:0;margin-inline-end:auto}
 .due b{font-family:'Barlow Condensed',sans-serif;font-size:20px;margin-inline-end:6px}
 .due.ok{border-inline-start-color:var(--pos)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:16px;margin-bottom:22px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:10px;align-content:start}
+.card.mo{border-style:dashed}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ch small{color:var(--mut);font-size:13px;display:block}
+.ch h3{font-size:22px;margin:2px 0 0}
+.bet{font:700 26px/1.1 'Barlow Condensed',sans-serif}
+.bet small{display:block;font:500 14px/1.4 Barlow,sans-serif;color:var(--mut);margin-top:2px}
+.where{font-size:15px}.where b{font:700 21px 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}
+.where small{color:var(--mut);display:block}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0}
+.nums div{background:var(--soft);border-radius:8px;padding:6px 8px}
+.nums dt{font-size:12px;color:var(--mut);line-height:1.2}
+.nums dd{margin:0;font:700 19px 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stake{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+.stake b{font:700 30px 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}
+.conf{flex:none;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap;border:1px solid currentColor;cursor:help}
+.conf.alta{color:var(--pos)}.conf.media{color:light-dark(#8a5a00,#ffd23f)}.conf.baixa{color:var(--red)}
+.why{margin:0;padding-left:18px;font-size:13px;color:var(--mut)}
+.card details summary,.qc summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card details[open]{display:grid;gap:10px}
+.cact{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cnote{font-size:13px;color:var(--mut);margin:0}
+.cnote:empty{display:none}
+.live{font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.live.on{color:var(--pos);border-color:currentColor}
+.live.demo,.live.old{color:light-dark(#8a5a00,#ffd23f);border-color:currentColor}
+.qc{margin-bottom:18px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:12px}
+.qgrid fieldset{grid-column:1/-1;border:0;padding:0;margin:0}
+.qgrid legend{font-size:14px;font-weight:600;color:var(--mut);margin-bottom:6px}
+.qgrid .actions{grid-column:1/-1;align-items:center}
+.qstat{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:15px}
+.qstat ul{margin:6px 0;padding-left:18px}
+.qstat code,.card code{font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.mlegs{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px}
+.mlegs li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding-bottom:4px}
+.mlegs small{display:block;color:var(--mut)}
+.mlegs b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pick{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin-top:10px}
+.pick label{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-weight:500;color:var(--ink);min-height:44px;cursor:pointer}
+.pick label small{display:block;color:var(--mut)}
+.pick label .n{text-align:right;font-variant-numeric:tabular-nums}
+.pick input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--pitch)}
+.mbuild{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start;margin-bottom:22px}
+.mbuild .panel{display:grid;gap:10px;position:sticky;top:12px}
+.warn{color:var(--red);font-weight:600;margin:0}
+h3.sub{margin:8px 0 12px;font-size:26px}
+@media(max-width:900px){.mbuild{grid-template-columns:minmax(0,1fr)}.mbuild .panel{position:static}}
+@media(max-width:440px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.det-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.rv{grid-template-columns:minmax(0,1fr)}.calc{grid-template-columns:minmax(0,1fr)}.rcol{display:contents}.result{order:-1}.slim{display:flex;position:sticky;top:0;z-index:5;justify-content:space-between;gap:10px;background:var(--deep);color:#fff;padding:8px 16px;font-weight:600}}
 @media(max-width:900px){#feed-tbl thead{display:none}#feed-tbl tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 14px;padding-block:12px;border-bottom:1px solid var(--line)}#feed-tbl td{display:block;border:0;padding:0;text-align:left}#feed-tbl td:nth-child(-n+2),#feed-tbl td:nth-child(n+10){grid-column:1/-1}#feed-tbl td::before{content:none}#feed-tbl td:nth-child(n+3):nth-child(-n+9)::before{content:attr(data-l);display:block;color:var(--mut);font-size:12px}#feed-tbl td.n{text-align:left}#feed-tbl .ract{justify-content:flex-start}}
@@ -237,6 +287,8 @@ tr.sel td{background:var(--soft)}
 <header class="hd">
   <h1>Mesa de valor +EV</h1>
   <nav class="tabs" aria-label="Secções">
+    <a href="#oportunidades" data-v="oportunidades">Oportunidades <span class="badge" id="nop" hidden></span></a>
+    <a href="#multiplas" data-v="multiplas">Múltiplas</a>
     <a href="#analisar" data-v="analisar">Analisar</a>
     <a href="#feed" data-v="feed">Feed <span class="badge" id="nfeed" hidden></span></a>
     <a href="#registo" data-v="registo">Registo <span class="badge" id="npend" hidden></span></a>
@@ -272,7 +324,58 @@ tr.sel td{background:var(--soft)}
 </div>
 
 <main>
-<section class="band" id="v-analisar">
+<section class="band" id="v-oportunidades">
+  <div class="wrap">
+    <div class="bar">
+      <h2>Oportunidades do dia</h2>
+      <span class="live" id="op-live" aria-live="polite"></span>
+    </div>
+    <details class="panel qc" id="qc">
+      <summary><span>Configuração rápida</span><span class="note" id="qc-sum"></span></summary>
+      <form class="qgrid" id="qc-form" autocomplete="off">
+        <label>Banca inicial (€)<input id="qc-bank" inputmode="decimal"></label>
+        <label>Casa principal<select id="qc-main"></select></label>
+        <fieldset><legend>As minhas casas</legend><div class="chips" id="qc-books" role="group" aria-label="As minhas casas"></div><p class="note">Só recomenda nas casas escolhidas. Sem nenhuma escolhida, considera todas as casas do feed.</p></fieldset>
+        <div class="actions"><button type="submit" class="primary">Guardar</button><span class="note" id="qc-note" aria-live="polite"></span></div>
+      </form>
+      <div class="qstat" id="qc-status"></div>
+    </details>
+    <div class="synth" id="op-synth" role="note" hidden><b>Dados sintéticos</b>Demonstração com equipas e odds inventadas: serve para ver como funciona; nada daqui pode ser registado.</div>
+    <div class="empty" id="op-empty" hidden></div>
+    <div class="cards" id="op-cards"></div>
+    <div id="op-mo-box" hidden>
+      <h3 class="sub">Sem valor nas tuas casas: odd mínima</h3>
+      <p class="note">Estas apostas têm valor noutra casa, mas não nas que escolheste. Vê a odd na tua casa e escreve-a: a mesa recalcula o EV e a stake.</p>
+      <div class="cards" id="op-mo"></div>
+    </div>
+    <p class="note" id="op-foot">Probabilidade estimada = a p usada do feed (modelo combinado com o mercado sharp, ou só o mercado). Probabilidade implícita = 1 ÷ odd. Edge = estimada − implícita; EV = estimada × odd − 1. Stake por Kelly fracionado com os tetos da banca, já descontadas as apostas em aberto. Confiança: <b>baixa</b> com odds possivelmente desatualizadas, margem calculada por recurso ou o mercado afiado a mexer contra; <b>média</b> sem contexto, com contexto incompleto ou modelo fraco; <b>alta</b> sem alertas.</p>
+  </div>
+</section>
+
+<section class="band" id="v-multiplas" hidden>
+  <div class="wrap">
+    <div class="bar">
+      <h2>Múltiplas</h2>
+      <span class="live" id="mu-live" aria-live="polite"></span>
+    </div>
+    <div class="synth" id="mu-synth" role="note" hidden><b>Dados sintéticos</b>Demonstração: as múltiplas servem para explorar e não se registam.</div>
+    <p class="note">Uma múltipla junta 2 a 5 seleções da mesma casa, de jogos e equipas diferentes (sem linhas x,25/x,75). Probabilidade = produto das probabilidades estimadas; odd = produto das odds. Stake = 0,10 × Kelly da múltipla, no máximo 1 % da banca, e conta para o teto de 3 % de cada jogo e de 10 % de cada jornada. As pernas são tratadas como independentes: é uma aproximação.</p>
+    <h3 class="sub">Sugeridas</h3>
+    <div class="cards" id="mu-auto"></div>
+    <p class="empty" id="mu-auto-empty" hidden></p>
+    <h3 class="sub">Construir a minha</h3>
+    <div class="mbuild">
+      <div>
+        <label>Casa (um só boletim)<select id="mb-book"></select></label>
+        <div class="pick" id="mb-pick" role="group" aria-label="Seleções disponíveis"></div>
+        <p class="empty" id="mb-empty" hidden></p>
+      </div>
+      <div class="panel" id="mb-out" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="v-analisar" hidden>
   <div class="wrap calc">
     <form class="panel inputs" id="calc" autocomplete="off">
       <div class="seg" id="kind" role="group" aria-label="Tipo de mercado">
@@ -494,19 +597,29 @@ const LOCAL_NOTE = 'Sem armazenamento da Claude nesta vista: as apostas ficam s�
 const S = {
   cfg: { ...Q.DEFAULT_CONFIG, bankroll: 1000, min_ev: 0.02 },
   bets: [], db: null, loaded: false, note: 'A ligar ao armazenamento…',
-  view: 'analisar', filter: 'pending', win: '30', editing: null, busy: false, last: null, series: [],
+  view: 'oportunidades', filter: 'pending', win: '30', editing: null, busy: false, last: null, series: [],
   calc: { kind: 3, labels: [...DEF_LABELS[3]], odds: ['2,10', '3,40', '3,60'], sel: 0, oexec: '2,25', book: '', pown: '', event: 'Sporting – Braga', date: dayStr(new Date()), time: '', round: '', roundAuto: true, direction: '', origin: null },
   feed: null, feedFilter: 'value', feedOpps: [], feedDet: null, feedQ: new Set(),
+  prefs: { books: [], main_book: '' }, status: null, statusErr: '', qcDraft: null,
+  cards: [], cardOdds: {}, cardNote: {}, techOpen: new Set(), autoMult: [], mbBook: '', mbSel: [], mbPicks: [],
 };
 
 /* ------------------------------------------------------------ derivados */
 const settledPnl = () => S.bets.reduce((s, b) => s + (b.status === 'settled' && ok(b.pnl_eur) ? b.pnl_eur : 0), 0);
 const bankNow = () => S.cfg.bankroll + settledPnl();
 const evKey = (event, date) => `${String(event).trim().toLowerCase().replace(/\s+/g, ' ')}|${date}`;
-const openBets = () => {
+/* Posições abertas: uma simples toca um jogo e uma jornada; uma múltipla toca todos os seus. */
+const positions = () => {
   const bank = bankNow();
-  return S.bets.filter((b) => b.status !== 'settled').map((b) => ({ event_id: b.event_id, round: b.round, direction: b.direction || '', stake_pct: bank > 0 ? (b.stake_eur || 0) / bank : 0 }));
+  return S.bets.filter((b) => b.status !== 'settled').map((b) => ({
+    events: b.multi ? [...b.events] : [b.event_id], rounds: b.multi ? [...b.rounds] : [b.round],
+    direction: b.multi ? '' : b.direction || '', stake_pct: bank > 0 ? (b.stake_eur || 0) / bank : 0,
+  }));
 };
+/* Vistas por uma simples em (eventId, round): a múltipla conta lá com a stake inteira. */
+const openBets = (eventId, round) => Q.projectPositions(positions(), eventId, round);
+/* Chaves de um jogo do feed iguais às do registo: evento «Casa – Fora» no dia local do início. */
+const matchKey = (m) => { const d = dayStr(new Date(m.kickoffUs / 1000)); return { event_id: evKey(`${m.home} – ${m.away}`, d), round: isoWeek(d) }; };
 
 /* A análise só fica ligada ao feed enquanto as odds sharp, o tipo de mercado e a hora de início
  * forem as do ficheiro: aí a p usada é a do feed (sem recalcular); qualquer mudança desliga-a. */
@@ -555,8 +668,8 @@ function compute() {
         if (out.kellyMode === 'distribution') {
           out.tilted = Q.tiltDistribution(og.distribution, out.p);
           out.kellyBinary = Q.fullKelly(out.p, out.oexec);
-          out.res = Q.sizeNewBetDist(cand, og.distribution, openBets(), S.cfg);
-        } else out.res = Q.sizeNewBet(cand, openBets(), S.cfg);
+          out.res = Q.sizeNewBetDist(cand, og.distribution, openBets(cand.event_id, cand.round), S.cfg);
+        } else out.res = Q.sizeNewBet(cand, openBets(cand.event_id, cand.round), S.cfg);
       } catch (e) { out.err = e.message; }
     }
   }
@@ -714,8 +827,18 @@ rulerObs.observe($('#rsvg'));
 
 async function register(ev) {
   ev.preventDefault();
+  const msg = await commitBet();
+  if (!msg) return;
+  const note = $('#reg-note');
+  note.dataset.keep = '1'; note.textContent = msg;
+  setTimeout(() => { note.dataset.keep = ''; }, 6000);
+  renderCalc();
+}
+
+/* Grava a análise atual (S.last) como aposta; devolve a mensagem para o utilizador (ou '' se não havia nada a gravar). */
+async function commitBet() {
   const o = S.last, c = S.calc;
-  if (!S.db || !o || !o.res || o.final <= 0 || S.busy || o.started || o.synthetic) return;
+  if (!S.db || !o || !o.res || o.final <= 0 || S.busy || o.started || o.synthetic) return '';
   const bank = bankNow(), now = new Date().toISOString(), og = o.origin;
   const doc = {
     v: 2, example: false, created_at: now, date: c.date, kickoff_utc: o.kick ? o.kick.toISOString() : null,
@@ -736,8 +859,7 @@ async function register(ev) {
     clv_odds: null, clv_novig: null, pnl_eur: null, settled_at: null,
   };
   S.busy = true; renderCalc();
-  const note = $('#reg-note');
-  let logTxt = '';
+  let logTxt = '', msg;
   if (og && og.source === 'server') { // registo de auditoria no servidor (POST /v1/executions) antes do registo local
     doc.execution_id = crypto.randomUUID();
     try {
@@ -753,12 +875,12 @@ async function register(ev) {
   }
   try {
     await S.db.collection('bets').add(doc);
-    note.dataset.keep = '1'; note.textContent = `Registada: ${doc.labels[doc.sel]} @ ${odd(doc.odds_exec)}, ${eur(doc.stake_eur)}.${logTxt}`;
-    setTimeout(() => { note.dataset.keep = ''; }, 6000);
+    msg = `Registada: ${doc.labels[doc.sel]} @ ${odd(doc.odds_exec)}, ${eur(doc.stake_eur)}.${logTxt}`;
   } catch (e) {
-    note.dataset.keep = '1'; note.textContent = e && e.code === 'quota_exceeded' ? 'Armazenamento cheio: apaga apostas antigas ou exemplos.' : 'Não foi possível guardar. Tenta de novo.';
+    msg = e && e.code === 'quota_exceeded' ? 'Armazenamento cheio: apaga apostas antigas ou exemplos.' : 'Não foi possível guardar. Tenta de novo.';
   }
-  S.busy = false; renderCalc();
+  S.busy = false;
+  return msg;
 }
 
 function renderOpen() {
@@ -787,7 +909,7 @@ function renderTable() {
       ? `<button type="button" data-a="reopen" data-id="${esc(b.id)}">Reabrir</button><button type="button" class="danger" data-a="del" data-id="${esc(b.id)}">Apagar</button>`
       : `<button type="button" data-a="close" data-id="${esc(b.id)}">Fechar</button><button type="button" class="danger" data-a="del" data-id="${esc(b.id)}">Apagar</button>`;
     const qf = (b.quality_flags || []).length ? `<br><span class="qf">${badges(b.quality_flags)}</span>` : '';
-    return `<tr><td data-l="${H[0]}" class="n">${esc(b.date || '')}</td><td data-l="${H[1]}"><b>${esc(b.event)}</b>${b.example ? ' <span class="tag">exemplo</span>' : ''}<br>${esc(sel)}${b.book ? ' · ' + esc(b.book) : ''}${qf}</td>` +
+    return `<tr><td data-l="${H[0]}" class="n">${esc(b.date || '')}</td><td data-l="${H[1]}"><b>${esc(b.event)}</b>${b.example ? ' <span class="tag">exemplo</span>' : ''}${b.multi ? ` <span class="tag">múltipla de ${b.legs.length}</span>` : ''}<br>${esc(sel)}${b.book ? ' · ' + esc(b.book) : ''}${qf}</td>` +
       `<td data-l="${H[2]}" class="n">${odd(b.odds_exec)}</td><td data-l="${H[3]}" class="n">${eur(b.stake_eur)}</td><td data-l="${H[4]}" class="n">${pct(b.ev, 1, true)}</td>` +
       `<td data-l="${H[5]}" class="n ${cls(b.clv_novig)}">${pct(b.clv_novig, 1, true)}</td><td data-l="${H[6]}" class="n">${resTxt}</td><td data-l="" class="wide"><div class="ract">${acts}</div></td></tr>`;
   }).join('');
@@ -809,6 +931,17 @@ function openCloser(id, btn) {
   row.className = 'closer';
   const labels = b.labels || [];
   const pre = b.close_odds || b.sharp_odds || [];
+  if (b.multi) {
+    const LEG = { win: 'Ganha', loss: 'Perdida', void: 'Anulada' }, done = b.leg_results || [];
+    row.innerHTML = `<td colspan="8" data-l="" class="wide"><form class="cform" id="cf">` +
+      b.legs.map((l, j) => `<label>${esc(l.event)}: ${esc(l.selection)} @ ${odd(l.odds)}<select id="cf-l${j}"><option value="">Por decidir</option>${Object.entries(LEG).map(([k, t]) => `<option value="${k}"${done[j] === k ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`).join('') +
+      `<div class="actions"><button type="submit" class="primary">Guardar</button><button type="button" id="cf-x">Cancelar</button></div><p class="note" id="cf-n" style="grid-column:1/-1">Basta uma perna perdida para fechar a múltipla. Pernas anuladas saem do produto das odds.</p></form></td>`;
+    tr.after(row);
+    $('#cf').addEventListener('submit', (e) => saveCloseMultiple(e, b));
+    $('#cf-x').addEventListener('click', () => { closeCloser(); renderTable(); });
+    $('#cf-l0')?.focus();
+    return;
+  }
   row.innerHTML = `<td colspan="8" data-l="" class="wide"><form class="cform" id="cf">` +
     labels.map((l, i) => `<label>Fecho ${esc(l)}<input id="cf-o${i}" inputmode="decimal" value="${esc(ok(pre[i]) ? fmt(2).format(pre[i]) : '')}"></label>`).join('') +
     `<label>Resultado<select id="cf-r"><option value="">Por decidir</option>${Object.entries(RES_TXT).map(([k, t]) => `<option value="${k}"${b.result === k ? ' selected' : ''}>${t}</option>`).join('')}</select></label>` +
@@ -835,6 +968,25 @@ async function saveClose(e, b) {
   }
   if (res) Object.assign(patch, { result: res, status: 'settled', pnl_eur: Math.round(Q.settle(b.stake_eur, b.odds_exec, res) * 100) / 100, settled_at: new Date().toISOString() });
   if (!Object.keys(patch).length) { noteEl.textContent = 'Indica as odds de fecho, o resultado, ou ambos.'; return; }
+  noteEl.textContent = 'A guardar…';
+  try { await S.db.doc('bets/' + b.id).update(patch); closeCloser(); renderAll(); }
+  catch (err) { noteEl.textContent = 'Não foi possível guardar. Tenta de novo.'; noteEl.className = 'note err'; }
+}
+
+/* Fecho de uma múltipla perna a perna: perde se uma perna perder; anuladas saem do produto. */
+async function saveCloseMultiple(e, b) {
+  e.preventDefault();
+  const noteEl = $('#cf-n');
+  const results = b.legs.map((_, j) => $('#cf-l' + j).value);
+  const patch = { leg_results: results };
+  const lost = results.includes('loss'), all = results.every((r) => r !== '');
+  if (lost || all) {
+    // com uma perna perdida a múltipla está perdida, decidam-se ou não as outras
+    const pnl = lost ? -b.stake_eur : Q.settleMultiple(b.stake_eur, b.legs.map((l) => l.odds), results);
+    const allVoid = !lost && results.every((r) => r === 'void');
+    Object.assign(patch, { result: lost ? 'loss' : allVoid ? 'void' : 'win', partial_void: !lost && !allVoid && results.includes('void'),
+      status: 'settled', pnl_eur: Math.round(pnl * 100) / 100, settled_at: new Date().toISOString() });
+  }
   noteEl.textContent = 'A guardar…';
   try { await S.db.doc('bets/' + b.id).update(patch); closeCloser(); renderAll(); }
   catch (err) { noteEl.textContent = 'Não foi possível guardar. Tenta de novo.'; noteEl.className = 'note err'; }
@@ -925,7 +1077,7 @@ function renderReview() {
   const bb = Q.blockBootstrapMean([...byWeek.values()]);
   const clvOddsMean = withClv.length ? withClv.reduce((s, b) => s + (ok(b.clv_odds) ? b.clv_odds : 0), 0) / withClv.length : NaN;
   const beat = withClv.length ? withClv.filter((b) => b.clv_novig > 0).length / withClv.length : NaN;
-  const bin = settled.filter((b) => Q.binaryOutcome(b.result) !== null && ok(b.p_used));
+  const bin = settled.filter((b) => Q.binaryOutcome(b.result) !== null && ok(b.p_used) && !b.partial_void);
   const ps = bin.map((b) => b.p_used), ys = bin.map((b) => Q.binaryOutcome(b.result));
   const cc = Q.calibrationCounts(settled.map((b) => b.result));
   const br = Q.brier(ps, ys), ll = Q.logLoss(ps, ys), ec = Q.ece(ps, ys);
@@ -951,7 +1103,7 @@ function renderReview() {
 
   const bands = [[1, 1.8, '< 1,80'], [1.8, 2.5, '1,80–2,49'], [2.5, 4, '2,50–3,99'], [4, Infinity, '≥ 4,00']];
   $('#calb').innerHTML = bands.map(([a, z, name]) => {
-    const g = settled.filter((b) => b.odds_exec >= a && b.odds_exec < z), gb = g.filter((b) => Q.binaryOutcome(b.result) !== null && ok(b.p_used));
+    const g = settled.filter((b) => b.odds_exec >= a && b.odds_exec < z), gb = g.filter((b) => Q.binaryOutcome(b.result) !== null && ok(b.p_used) && !b.partial_void);
     const pm = gb.length ? gb.reduce((s, b) => s + b.p_used, 0) / gb.length : NaN;
     const hit = gb.length ? gb.filter((b) => b.result === 'win').length / gb.length : NaN;
     const gc = g.filter((b) => ok(b.clv_novig)), st = g.reduce((s, b) => s + b.stake_eur, 0);
@@ -1033,9 +1185,9 @@ function loadFeed(text, name, source) {
   let result;
   try { result = isJson ? Q.parseFeedJson(String(text), Date.now()) : Q.parseFeedCsv(String(text), Date.now()); }
   catch (e) { result = { fatal: `Erro inesperado a ler o ficheiro: ${e.message}`, meta: null, matches: [], rejected: [], counts: { matches: 0, markets: 0, quotes: 0, started: 0 } }; }
-  S.feed = { result, name, source, format: isJson ? 'JSON' : 'CSV' };
-  S.feedDet = null;
-  renderFeed();
+  S.feed = { result, name, source, format: isJson ? 'JSON' : 'CSV', text: String(text) };
+  S.feedDet = null; S.mbSel = []; S.cardOdds = {}; S.techOpen.clear();
+  renderAll();
 }
 
 /* Filtros rápidos (combinam-se com "Só com valor" / "Todas"). */
@@ -1239,12 +1391,20 @@ function renderFeedDetail() {
 }
 
 function analyseOpp(i) {
-  const o = S.feedOpps[i], f = S.feed; if (!o || !f) return; // jogo começado: só para rever (o registo fica bloqueado)
+  const o = S.feedOpps[i]; if (!o || !S.feed) return; // jogo começado: só para rever (o registo fica bloqueado)
+  fillCalc(o);
+  location.hash = '#analisar';
+  renderCalc();
+}
+
+/* Preenche a análise com uma cotação do feed; over = { oexec, book } para outra odd/casa (modo odd mínima). */
+function fillCalc(o, over = {}) {
+  const f = S.feed;
   const m = o.match, mk = o.market, n = mk.outcomes.length, k = new Date(m.kickoffUs / 1000), meta = f.result.meta;
   const labels = outcomeLabels(m, mk);
   Object.assign(S.calc, {
     kind: n, labels: [...labels, ''].slice(0, 3), odds: [...mk.sharp.odds.map(oddIn), ''].slice(0, 3), sel: o.outcome,
-    oexec: oddIn(o.odds), book: o.target.book, pown: '', event: `${m.home} – ${m.away}`, date: dayStr(k), time: hhmm(k),
+    oexec: oddIn(over.oexec ?? o.odds), book: over.book ?? o.target.book, pown: '', event: `${m.home} – ${m.away}`, date: dayStr(k), time: hhmm(k),
     round: '', roundAuto: true, direction: '',
     origin: {
       source: f.source, name: f.name, config_hash: meta.configHash, generated_at_utc: meta.generatedAt, model_version: mk.model_version || meta.modelVersion,
@@ -1261,8 +1421,6 @@ function analyseOpp(i) {
   });
   $('#sample-note').hidden = true;
   writeCalc(); readCalc();
-  location.hash = '#analisar';
-  renderCalc();
 }
 
 async function fetchFeed(url, name, source, btn) {
@@ -1277,6 +1435,385 @@ async function fetchFeed(url, name, source, btn) {
     rej.innerHTML = `<b>Não foi possível carregar</b><p class="note">${esc(name)}: ${esc(e.message)}</p>`;
   }
   btn.disabled = false; btn.textContent = label;
+}
+
+/* ------------------------------------------------------------ oportunidades do dia */
+const CONF_TXT = { alta: 'Confiança alta', media: 'Confiança média', baixa: 'Confiança baixa' };
+const SRC_NAME = { the_odds_api: 'The Odds API', football_data: 'football-data.co.uk', api_football: 'API-Football' };
+const CIRCUIT_TXT = { open: 'aberto', half_open: 'meio aberto', closed: 'fechado' };
+const SET_KEY = 'python -m evquant.orchestration set-key';
+const feedOk = () => { const r = S.feed && S.feed.result; return r && !r.fatal ? r : null; };
+const feedBooks = () => {
+  const r = feedOk(), out = new Set();
+  if (r) for (const m of r.matches) for (const mk of m.markets) for (const t of mk.targets) out.add(t.book);
+  return [...out].sort();
+};
+/* Demonstração e exemplo histórico veem-se no instante em que foram gerados (relógio do ficheiro);
+ * o registo usa sempre o relógio real e fica bloqueado. Feeds ao vivo e importados: relógio real. */
+const frozenClock = () => { const r = feedOk(); return !!r && (r.meta.synthetic || S.feed.source === 'example'); };
+const viewUs = () => (frozenClock() ? feedOk().meta.generatedUs : Date.now() * 1000);
+/* Só jogos por começar (o feed marca started ao carregar; o relógio continua a andar). */
+const dayFeed = () => { const r = feedOk(), now = viewUs(); return r ? { meta: r.meta, matches: r.matches.filter((m) => m.kickoffUs > now) } : null; };
+const recPrefs = () => ({ books: S.prefs.books, min_ev: S.cfg.min_ev, cfg: S.cfg, mcfg: Q.DEFAULT_MULTIPLE_CONFIG });
+const cardKey = (r) => `${r.match_id}|${r.market}|${r.line ?? ''}|${r.outcome_index}`;
+const legKey = (l) => `${l.match_id}|${l.market}|${l.line ?? ''}|${l.outcome}`;
+const multKey = (book, legs) => `M|${book}|${legs.map(legKey).sort().join('#')}`;
+/* Apostas em aberto já registadas a partir do feed: o cartão correspondente fica marcado. */
+function openKeys() {
+  const out = new Set();
+  for (const b of S.bets) {
+    if (b.status === 'settled') continue;
+    if (b.multi) out.add(multKey(b.book, b.legs));
+    else if (b.origin && b.origin.match_id) out.add(`${b.origin.match_id}|${b.origin.market}|${b.origin.line ?? ''}|${b.sel}`);
+  }
+  return out;
+}
+const DONE_TXT = 'Já registaste esta aposta: está no Registo.';
+const ago = (t) => {
+  const min = Math.max(0, Math.round((Date.now() - t) / 60000));
+  return min < 1 ? 'agora mesmo' : min < 60 ? `há ${min} min` : min < 1440 ? `há ${Math.floor(min / 60)} h` : `há ${Math.floor(min / 1440)} ${min < 2880 ? 'dia' : 'dias'}`;
+};
+const whenTxt = (m) => {
+  const k = new Date(m.kickoffUs / 1000), min = Math.round((m.kickoffUs - viewUs()) / 6e7);
+  const day = k.toLocaleString('pt-PT', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const left = min <= 0 ? 'já começou' : min < 60 ? `começa em ${min} min` : min < 1440 ? `começa em ${Math.floor(min / 60)} h ${p2(min % 60)} min` : 'por começar';
+  return `${day} · ${left}`;
+};
+
+/* Origem dos dados: ao vivo (servidor), exemplo histórico, ficheiro ou demonstração. */
+function liveState() {
+  const f = S.feed, r = feedOk();
+  if (!f) return ['Sem feed carregado', ''];
+  if (!r) return ['Feed recusado', 'old'];
+  const t = new Date(r.meta.generatedAt).getTime(), old = Date.now() - t > 90 * 60000;
+  if (r.meta.synthetic) return [`Demonstração · dados inventados · relógio parado a ${new Date(t).toLocaleString('pt-PT', { dateStyle: 'medium', timeStyle: 'short' })}`, 'demo'];
+  if (f.source === 'server') return [`Ao vivo · atualizado ${ago(t)}${old ? ' · confirma se o orquestrador está a correr' : ''}`, old ? 'old' : 'on'];
+  if (f.source === 'example') return [`Exemplo real (histórico) · visto como a ${new Date(t).toLocaleString('pt-PT', { dateStyle: 'medium', timeStyle: 'short' })}`, ''];
+  return [`Ficheiro ${f.name} · gerado ${ago(t)}`, old ? 'old' : ''];
+}
+
+function regBlock(r) {
+  if (openKeys().has(cardKey(r))) return DONE_TXT;
+  if (!S.db) return 'Armazenamento indisponível nesta vista: não é possível registar.';
+  if (!S.loaded) return 'A carregar as apostas…';
+  if (feedOk().meta.synthetic) return 'Demonstração: os números servem para explorar e não se registam.';
+  if (r.match.kickoffUs <= Date.now() * 1000) return S.feed.source === 'example' ? 'Exemplo histórico: o jogo já aconteceu e não se regista.' : 'O jogo já começou: já não se regista.';
+  return '';
+}
+function noStakeTxt(adj) {
+  if (adj.includes('capped_event')) return 'Stake 0: o teto deste jogo já está usado pelas apostas em aberto.';
+  if (adj.includes('capped_round')) return 'Stake 0: o teto da jornada já está usado pelas apostas em aberto.';
+  return 'Stake 0: sem valor suficiente depois dos tetos.';
+}
+
+const distOf = (r) => { const md = r.match.model; return Q.selectionDistribution(md, r.marketObj, r.outcome_index, Q.scoreMatrix(md.lambda_home, md.lambda_away, md.rho, md.max_goals)); };
+/* A mesma conta da análise (e de recommend) para uma odd escrita à mão. */
+function sizeFor(r, o) {
+  const cand = { p: r.p_used, odds: o, event_id: r.event_id, round: r.round, direction: '' };
+  const open = openBets(r.event_id, r.round);
+  const res = r.kelly_mode === 'distribution' ? Q.sizeNewBetDist(cand, distOf(r), open, S.cfg) : Q.sizeNewBet(cand, open, S.cfg);
+  return { res, final: Q.finalStake(res, S.cfg.min_ev) };
+}
+
+const confBadge = (r) => `<span class="conf ${r.confidence}" title="${esc(r.reasons.length ? r.reasons.join(' · ') : 'Sem alertas de qualidade nos dados')}">${CONF_TXT[r.confidence]}</span>`;
+const whyList = (r) => (r.reasons.length ? `<ul class="why">${r.reasons.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '');
+const numsBlock = (p, implied, edge, ev) => `<dl class="nums"><div><dt>Prob. estimada</dt><dd>${pct(p, 1)}</dd></div><div><dt>Prob. implícita</dt><dd>${pct(implied, 1)}</dd></div>` +
+  `<div><dt>Edge</dt><dd class="${cls(edge)}">${pp(edge)}</dd></div><div><dt>EV</dt><dd class="${cls(ev)}">${pct(ev, 1, true)}</dd></div></dl>`;
+const adjTxt = (adj) => adj.filter((a) => a !== 'no_edge').map((a) => ADJ_TXT[a] || a).join(', ');
+function stakeBlock(stakePct, adj) {
+  if (!(stakePct > 0)) return `<p class="cnote">${esc(noStakeTxt(adj))}</p>`;
+  const a = adjTxt(adj);
+  return `<div class="stake"><span>Stake</span><b>${eur(stakePct * bankNow())}</b><span>${pct(stakePct, 2)} da banca</span>${a ? `<small class="cnote">${esc(a)}</small>` : ''}</div>`;
+}
+
+function techDrawer(r) {
+  const k = cardKey(r), m = r.match, mk = r.marketObj, d = r.decision;
+  const kelly = d ? `<p class="note">${KM_TXT[r.kelly_mode]} · Kelly completo ${pct(d.kellyFull, 2)} · α ${fmt(2).format(S.cfg.alpha)} → ${pct(d.kellyFrac, 2)} · fator de correlação ${fmt(2).format(d.corr)}${adjTxt(r.adjustments) ? ' · ' + esc(adjTxt(r.adjustments)) : ''}</p>` : '';
+  return `<details class="tech" data-tk="${esc(k)}"${S.techOpen.has(k) ? ' open' : ''}><summary>Ver análise técnica</summary>${kelly}${marketCard(m, mk)}` +
+    (m.model ? heatTable(m) : '<p class="note">Jogo sem modelo de golos: a probabilidade estimada é a justa do mercado sharp.</p>') + ctxBlock(m) + '</details>';
+}
+
+function bookCard(r, i) {
+  const k = cardKey(r), blocked = regBlock(r) || (r.stake_pct > 0 ? '' : noStakeTxt(r.adjustments));
+  const shown = S.cardNote[k] && blocked === DONE_TXT ? '' : blocked; // depois de registar, basta a mensagem do registo
+  return `<article class="card"><div class="ch"><div><small>${esc(r.competition)} · ${esc(whenTxt(r.match))}</small><h3>${esc(r.home)} – ${esc(r.away)}</h3></div>${confBadge(r)}</div>` +
+    `<div class="bet">${esc(r.selection)}<small>${esc(r.market_label)}</small></div>` +
+    `<div class="where">Melhor casa: <b>${esc(r.book)}</b> @ <b>${odd(r.odds)}</b></div>` +
+    numsBlock(r.p_used, r.p_implied, r.edge, r.ev) + stakeBlock(r.stake_pct, r.adjustments) + whyList(r) +
+    `<div class="cact"><button type="button" class="primary" data-reg="${i}"${blocked ? ' disabled' : ''}>Registar aposta</button><button type="button" data-an="${i}">Abrir na análise</button></div>` +
+    (shown && (r.stake_pct > 0 || shown === DONE_TXT) ? `<p class="cnote">${esc(shown)}</p>` : '') + `<p class="cnote" aria-live="polite">${esc(S.cardNote[k] || '')}</p>` + techDrawer(r) + '</article>';
+}
+
+/* Modo odd mínima: a recomendação não tem casa tua; o utilizador escreve a odd que vê. */
+function minPreview(r) {
+  const v = S.cardOdds[cardKey(r)] || {}, o = num(v.odds);
+  if (!ok(o)) return { html: '<p class="cnote">Escreve a odd que vês na tua casa para ver o EV e a stake.</p>', can: false };
+  if (o <= 1) return { html: '<p class="warn">A odd tem de ser maior que 1,00.</p>', can: false };
+  let sz;
+  try { sz = sizeFor(r, o); } catch (e) { return { html: `<p class="warn">${esc(e.message)}</p>`, can: false }; }
+  const ev = r.p_used * o - 1;
+  const warn = ev < 0 ? `<p class="warn">EV negativo: a esta odd perdes ${pct(-ev, 1)} por euro apostado, em média. Não apostes.</p>`
+    : ev < S.cfg.min_ev ? `<p class="warn">Abaixo da odd mínima (${odd(r.min_odds)}): EV menor que ${pct(S.cfg.min_ev, 1)}.</p>` : '';
+  return { html: numsBlock(r.p_used, 1 / o, r.p_used - 1 / o, ev) + warn + (ev >= S.cfg.min_ev ? stakeBlock(sz.final, sz.res.adjustments) : ''), can: sz.final > 0 && !!String(v.book || '').trim() };
+}
+
+function minCard(r, i) {
+  const k = cardKey(r), v = S.cardOdds[k] || { odds: '', book: S.prefs.main_book || '' }, pv = minPreview(r), blocked = regBlock(r);
+  const shown = S.cardNote[k] && blocked === DONE_TXT ? '' : blocked;
+  return `<article class="card mo"><div class="ch"><div><small>${esc(r.competition)} · ${esc(whenTxt(r.match))}</small><h3>${esc(r.home)} – ${esc(r.away)}</h3></div>${confBadge(r)}</div>` +
+    `<div class="bet">${esc(r.selection)}<small>${esc(r.market_label)}</small></div>` +
+    `<div class="where">Odd mínima com valor: <b>${odd(r.min_odds)}</b><small>Probabilidade estimada ${pct(r.p_used, 1)} · fora das tuas casas: ${esc(r.ref_book)} @ ${odd(r.ref_odds)} (EV ${pct(r.ref_ev, 1, true)})</small></div>` +
+    `<div class="row2"><label>A minha odd<input data-mo="${i}" inputmode="decimal" value="${esc(v.odds)}" placeholder="${esc(oddIn(Math.ceil(r.min_odds * 100) / 100))} ou mais"></label><label>Casa<input data-mb="${i}" value="${esc(v.book)}" list="books"></label></div>` +
+    `<div data-out="${i}">${pv.html}</div>` + whyList(r) +
+    `<div class="cact"><button type="button" class="primary" data-reg="${i}"${blocked || !pv.can ? ' disabled' : ''}>Registar aposta</button><button type="button" data-an="${i}">Abrir na análise</button></div>` +
+    (shown ? `<p class="cnote">${esc(shown)}</p>` : '') + `<p class="cnote" aria-live="polite">${esc(S.cardNote[k] || '')}</p>` + techDrawer(r) + '</article>';
+}
+
+function renderLive(el) { const [t, c] = liveState(); el.textContent = t; el.className = 'live' + (c ? ' ' + c : ''); }
+
+function renderOpps() {
+  renderLive($('#op-live'));
+  const r = feedOk(), empty = $('#op-empty'), day = dayFeed();
+  $('#op-synth').hidden = !(r && r.meta.synthetic);
+  let recs = [];
+  if (day) { try { recs = Q.recommend(day, recPrefs(), positions(), matchKey); } catch (e) { recs = []; empty.dataset.err = e.message; } }
+  S.cards = recs;
+  const book = recs.filter((x) => x.mode === 'book'), mo = recs.filter((x) => x.mode === 'min_odds');
+  const n = book.filter((x) => x.stake_pct > 0).length;
+  $('#nop').hidden = n === 0; $('#nop').textContent = String(n);
+  if (S.view !== 'oportunidades') return;
+  const focused = document.activeElement && document.activeElement.closest('#op-mo') ? document.activeElement.dataset : null;
+  $('#op-cards').innerHTML = book.map((x) => bookCard(x, recs.indexOf(x))).join('');
+  $('#op-mo').innerHTML = mo.map((x) => minCard(x, recs.indexOf(x))).join('');
+  $('#op-mo-box').hidden = mo.length === 0;
+  if (focused) { const key = focused.mo !== undefined ? `[data-mo="${focused.mo}"]` : `[data-mb="${focused.mb}"]`; const el = $('#op-mo ' + key); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
+  const started = r ? r.matches.length - day.matches.length : 0;
+  const ld = (k, t) => `<button type="button" data-load="${k}">${t}</button>`;
+  let msg = '';
+  if (!S.feed) msg = `<p>Ainda não há jogos carregados.</p><div class="cact">${SERVED ? ld('srv', 'Carregar do servidor') : ''}${ld('demo', 'Ver demonstração')}${ld('ex', 'Exemplo real (histórico)')}</div><p class="note">Também podes importar um ficheiro no separador Feed.</p>`;
+  else if (!r) msg = '<p>O feed foi recusado: vê o motivo no separador Feed.</p>';
+  else if (!day.matches.length) msg = `<p>Todos os ${r.matches.length} jogos deste feed já começaram: não há apostas por fazer.</p>`;
+  else if (empty.dataset.err) msg = `<p class="warn">Não foi possível calcular: ${esc(empty.dataset.err)}</p>`;
+  else if (!recs.length) msg = `<p>Nenhuma aposta com EV ≥ ${pct(S.cfg.min_ev, 1)} nos ${day.matches.length} jogos por começar. As odds mudam: volta mais tarde.</p>`;
+  else if (!book.length) msg = '<p>Nenhuma aposta com valor nas tuas casas. Vê abaixo as que têm valor noutras casas e a odd mínima de que precisas.</p>';
+  if (msg && started && day && day.matches.length) msg += `<p class="note">${started} ${started === 1 ? 'jogo já começou e ficou' : 'jogos já começaram e ficaram'} de fora.</p>`;
+  delete empty.dataset.err;
+  empty.hidden = !msg; empty.innerHTML = msg;
+}
+
+async function registerCard(i) {
+  const r = S.cards[i]; if (!r || regBlock(r)) return;
+  const k = cardKey(r), book = r.mode === 'book' ? r.book : String((S.cardOdds[k] || {}).book || '').trim();
+  const o = S.feedOpps.find((x) => x.match === r.match && x.market === r.marketObj && x.outcome === r.outcome_index && x.target.book === (r.book || r.ref_book));
+  if (!o) return;
+  const oexec = r.mode === 'book' ? r.odds : num((S.cardOdds[k] || {}).odds);
+  if (!ok(oexec) || oexec <= 1 || !book) return;
+  fillCalc(o, { oexec, book });
+  renderCalc();
+  const msg = S.last && S.last.final > 0 ? await commitBet() : 'Sem stake com estes números.';
+  S.cardNote[k] = msg;
+  setTimeout(() => { if (S.cardNote[k] === msg) { delete S.cardNote[k]; renderOpps(); } }, 8000);
+  renderAll();
+}
+
+function openCardInCalc(i) {
+  const r = S.cards[i]; if (!r) return;
+  const idx = S.feedOpps.findIndex((x) => x.match === r.match && x.market === r.marketObj && x.outcome === r.outcome_index && x.target.book === (r.book || r.ref_book));
+  if (idx < 0) return;
+  const v = S.cardOdds[cardKey(r)] || {}, o = num(v.odds);
+  fillCalc(S.feedOpps[idx], r.mode === 'min_odds' && ok(o) && o > 1 ? { oexec: o, book: String(v.book || '').trim() } : {});
+  location.hash = '#analisar';
+  renderCalc();
+}
+
+function moInput(e) {
+  const el = e.target, i = Number(el.dataset.mo ?? el.dataset.mb); if (!Number.isInteger(i)) return;
+  const r = S.cards[i]; if (!r) return;
+  const k = cardKey(r), v = S.cardOdds[k] || { odds: '', book: S.prefs.main_book || '' };
+  if (el.dataset.mo !== undefined) v.odds = el.value; else v.book = el.value;
+  S.cardOdds[k] = v;
+  const pv = minPreview(r), card = el.closest('.card');
+  card.querySelector(`[data-out="${i}"]`).innerHTML = pv.html;
+  card.querySelector(`[data-reg="${i}"]`).disabled = !!regBlock(r) || !pv.can;
+}
+
+/* ------------------------------------------------------------ múltiplas */
+const multName = (n) => (n === 2 ? 'Dupla' : n === 3 ? 'Tripla' : `Múltipla de ${n}`);
+function multBlocked(legs) {
+  if (openKeys().has(multKey(legs[0].book, legs))) return DONE_TXT;
+  if (!S.db) return 'Armazenamento indisponível nesta vista: não é possível registar.';
+  if (!S.loaded) return 'A carregar as apostas…';
+  if (feedOk().meta.synthetic) return 'Demonstração: não se regista.';
+  if (legs.some((l) => l.match.kickoffUs <= Date.now() * 1000)) return S.feed.source === 'example' ? 'Exemplo histórico: não se regista.' : 'Um dos jogos já começou.';
+  return '';
+}
+function multSummary(d, labels, stakePct) {
+  const m = d.multiple;
+  return `<ul class="mlegs">${m.legs.map((l, j) => `<li><span>${esc(labels[j])}<small>${esc(l.match.home)} – ${esc(l.match.away)} · ${esc(whenTxt(l.match))}</small></span><b>${odd(l.odds)}</b></li>`).join('')}</ul>` +
+    `<div class="where">${esc(m.book)} · odd total <b>${odd(m.odds)}</b></div>` + numsBlock(m.p, 1 / m.odds, m.p - 1 / m.odds, m.ev) + stakeBlock(stakePct, d.adjustments);
+}
+
+async function registerMultiple(d, labels, stakePct) {
+  const m = d.multiple;
+  if (multBlocked(m.legs) || !(stakePct > 0) || S.busy) return '';
+  const bank = bankNow(), now = new Date().toISOString(), r = feedOk(), f = S.feed;
+  const legs = m.legs.map((l, j) => ({ match_id: l.match_id, event: `${l.match.home} – ${l.match.away}`, event_id: l.event_id, round: l.round,
+    kickoff_utc: l.match.kickoff_utc, market: l.market, line: l.line, outcome: l.outcome, selection: labels[j], odds: l.odds, p: l.p }));
+  const kicks = legs.map((l) => l.kickoff_utc).sort();
+  const doc = {
+    v: 2, example: false, multi: true, created_at: now, date: dayStr(new Date(kicks[0])), kickoff_utc: kicks[0], last_kickoff_utc: kicks[kicks.length - 1],
+    t_decision_utc: now, t_execution_utc: now, closing_ts_utc: null,
+    event: `${multName(legs.length)}: ${legs.map((l) => l.event).join(' + ')}`, event_id: legs[0].event_id, round: legs[0].round,
+    events: [...new Set(legs.map((l) => l.event_id))], rounds: [...new Set(legs.map((l) => l.round))], direction: '',
+    kind: 1, labels: [legs.map((l) => l.selection).join(' + ')], sel: 0, sharp_odds: null, method: null, param: null, p_fair: null,
+    p_model: null, p_market_fair: null, p_used: m.p, p_source: 'multiple', model_version: null, quality_flags: [],
+    odds_exec: m.odds, book: m.book, ev: m.ev, kelly_mode: 'multiple', kelly_full: m.kellyFull, kelly_frac: d.kellyFrac, corr: d.corr,
+    stake_pct: stakePct, stake_eur: Math.round(stakePct * bank * 100) / 100, bankroll_at_bet: bank, adjustments: [...d.adjustments], legs,
+    origin: { source: f.source, name: f.name, config_hash: r.meta.configHash, generated_at_utc: r.meta.generatedAt, synthetic: r.meta.synthetic },
+    execution_id: null, execution_logged: null, status: 'pending', result: null, leg_results: null, partial_void: false,
+    close_odds: null, p_close: null, clv_odds: null, clv_novig: null, pnl_eur: null, settled_at: null,
+  };
+  S.busy = true;
+  let msg;
+  try { await S.db.collection('bets').add(doc); msg = `Registada: ${multName(legs.length).toLowerCase()} @ ${odd(m.odds)}, ${eur(doc.stake_eur)}.`; }
+  catch (e) { msg = e && e.code === 'quota_exceeded' ? 'Armazenamento cheio: apaga apostas antigas ou exemplos.' : 'Não foi possível guardar. Tenta de novo.'; }
+  S.busy = false;
+  return msg;
+}
+
+/* Seleções da casa para o construtor: jogos por começar, sem linhas de quarto. */
+function picksFor(day, book) {
+  const out = [];
+  for (const m of day.matches) {
+    const key = matchKey(m);
+    for (const mk of m.markets) {
+      if (Q.isQuarterLine(mk.line)) continue;
+      const q = mk.targets.find((t) => t.book === book); if (!q) continue;
+      mk.outcomes.forEach((oc, i) => out.push({
+        key: `${m.match_id}|${mk.market}|${mk.line ?? ''}|${i}`, label: Q.selectionLabel(m, mk, i), ev: mk.p_used[i] * q.odds[i] - 1,
+        leg: { match_id: m.match_id, event_id: key.event_id, round: key.round, teams: [m.home, m.away], book, line: mk.line, p: mk.p_used[i], odds: q.odds[i], outcome: oc, market: mk.market, match: m },
+      }));
+    }
+  }
+  return out;
+}
+
+function manualMultiple() {
+  const picks = S.mbSel.map((k) => S.mbPicks.find((p) => p.key === k)).filter(Boolean);
+  if (picks.length < Q.MIN_LEGS) return { picks, msg: `Escolhe ${Q.MIN_LEGS} a ${Q.MAX_LEGS} seleções da mesma casa.` };
+  const legs = picks.map((p) => p.leg), problem = Q.multipleProblem(legs);
+  if (problem) return { picks, msg: problem.charAt(0).toUpperCase() + problem.slice(1) + '.', warn: true };
+  const mult = Q.multipleOf(legs), d = Q.sizeMultiple(mult, positions(), S.cfg, Q.DEFAULT_MULTIPLE_CONFIG);
+  return { picks, d, stake: mult.ev >= S.cfg.min_ev ? d.stakePct : 0 };
+}
+
+function renderMbOut() {
+  const box = $('#mb-out'), x = manualMultiple();
+  if (!x.d) { box.innerHTML = `<h3>A tua múltipla</h3><p class="${x.warn ? 'warn' : 'note'}">${esc(x.msg)}</p>`; return; }
+  const ev = x.d.multiple.ev, blocked = multBlocked(x.d.multiple.legs);
+  const warn = ev < 0 ? `<p class="warn">EV negativo: em média esta múltipla perde ${pct(-ev, 1)} do que apostas. Não apostes.</p>`
+    : ev < S.cfg.min_ev ? `<p class="warn">EV abaixo do mínimo de ${pct(S.cfg.min_ev, 1)}: sem stake.</p>` : '';
+  box.innerHTML = `<h3>${multName(x.picks.length)}</h3>` + multSummary(x.d, x.picks.map((p) => p.label), x.stake) + warn +
+    `<div class="cact"><button type="button" class="primary" id="mb-reg"${blocked || !(x.stake > 0) ? ' disabled' : ''}>Registar múltipla</button><button type="button" id="mb-clear">Limpar</button></div>` +
+    (blocked ? `<p class="cnote">${esc(blocked)}</p>` : '') + `<p class="cnote" id="mb-note" aria-live="polite"></p>`;
+}
+
+function renderMult() {
+  renderLive($('#mu-live'));
+  const r = feedOk(), day = dayFeed();
+  $('#mu-synth').hidden = !(r && r.meta.synthetic);
+  if (S.view !== 'multiplas') return;
+  let auto = [], err = '';
+  if (day) { try { auto = Q.autoMultiples(day, recPrefs(), positions(), matchKey); } catch (e) { err = e.message; } }
+  S.autoMult = auto;
+  $('#mu-auto').innerHTML = auto.map((a, i) => {
+    const blocked = multBlocked(a.decision.multiple.legs);
+    return `<article class="card"><div class="ch"><div><small>${esc(a.decision.multiple.book)}</small><h3>${multName(a.selections.length)}</h3></div></div>` +
+      multSummary(a.decision, a.selections, a.decision.stakePct) +
+      `<div class="cact"><button type="button" class="primary" data-mreg="${i}"${blocked ? ' disabled' : ''}>Registar múltipla</button></div>` +
+      (blocked ? `<p class="cnote">${esc(blocked)}</p>` : '') + '</article>';
+  }).join('');
+  const ae = $('#mu-auto-empty');
+  ae.hidden = auto.length > 0;
+  ae.textContent = !S.feed ? 'Carrega um feed no separador Oportunidades ou Feed.' : !r ? 'O feed foi recusado.' : err ? `Não foi possível calcular: ${err}`
+    : !day.matches.length ? 'Todos os jogos do feed já começaram.' : `Sem duplas nem triplas com EV ≥ ${pct(S.cfg.min_ev, 1)} e stake positiva nas tuas casas.`;
+  const books = feedBooks().filter((b) => !S.prefs.books.length || S.prefs.books.includes(b));
+  if (!books.includes(S.mbBook)) { S.mbBook = books.includes(S.prefs.main_book) ? S.prefs.main_book : books[0] || ''; S.mbSel = []; }
+  $('#mb-book').innerHTML = books.map((b) => `<option${b === S.mbBook ? ' selected' : ''}>${esc(b)}</option>`).join('');
+  S.mbPicks = day && S.mbBook ? picksFor(day, S.mbBook) : [];
+  S.mbSel = S.mbSel.filter((k) => S.mbPicks.some((p) => p.key === k));
+  $('#mb-pick').innerHTML = S.mbPicks.map((p) => `<label><input type="checkbox" value="${esc(p.key)}"${S.mbSel.includes(p.key) ? ' checked' : ''}><span>${esc(p.label)}<small>${esc(p.leg.match.home)} – ${esc(p.leg.match.away)} · ${esc(whenTxt(p.leg.match))}</small></span><span class="n">${odd(p.leg.odds)}<small class="${cls(p.ev)}">EV ${pct(p.ev, 1, true)}</small></span></label>`).join('');
+  $('#mb-pick').hidden = S.mbPicks.length === 0;
+  const me = $('#mb-empty');
+  me.hidden = S.mbPicks.length > 0;
+  me.textContent = !day || !day.matches.length ? 'Sem jogos por começar.' : 'Esta casa não tem cotações em jogos por começar (as linhas x,25/x,75 ficam de fora).';
+  renderMbOut();
+}
+
+/* ------------------------------------------------------------ configuração rápida e estado */
+function renderStatus() {
+  const box = $('#qc-status');
+  const how = `<p class="note">Para definir ou trocar uma chave, corre no terminal, na pasta <b>evquant</b>: <code>${SET_KEY} THE_ODDS_API_KEY</code> (ou <code>API_FOOTBALL_KEY</code>). A chave é pedida sem aparecer no ecrã e fica só no ficheiro .env; a mesa nunca a recebe nem a mostra.</p>`;
+  if (!SERVED) { box.innerHTML = '<p class="note">O estado das chaves e da quota aparece quando abres a mesa pelo servidor do evquant (<code>python -m evquant.presentation_alerts.api</code>).</p>' + how; return; }
+  const st = S.status;
+  if (!st) { box.innerHTML = `<p class="note">${esc(S.statusErr || 'A pedir o estado ao servidor…')}</p>` + how; return; }
+  const keys = st.keys.map((k) => `<li><b>${esc(k.name)}</b>: ${k.configured ? '<span class="pos">configurada</span>' : `<span class="neg">em falta</span>${k.required ? ' (obrigatória para odds ao vivo)' : ' (opcional)'}`}</li>`).join('');
+  const quotas = st.quotas.map((q) => `<li><b>${esc(SRC_NAME[q.source] || q.source)}</b>: ${fmt(0).format(q.used)} de ${fmt(0).format(q.limit)} ${q.source === 'the_odds_api' ? 'créditos' : 'pedidos'} ${q.period === 'month' ? 'este mês' : 'hoje'} · restam ${fmt(0).format(q.remaining)}${q.circuit ? ` · circuito ${esc(CIRCUIT_TXT[q.circuit] || q.circuit)}` : ''}</li>`).join('');
+  const cyc = st.last_cycle_utc ? `Último ciclo ${ago(new Date(st.last_cycle_utc).getTime())}` : 'Ainda sem ciclos registados';
+  const next = `próximo ciclo: ${st.next_odds_requests} ${st.next_odds_requests === 1 ? 'pedido' : 'pedidos'} de odds (${st.next_odds_credits} ${st.next_odds_credits === 1 ? 'crédito' : 'créditos'})`;
+  const prov = st.provisional_teams.length
+    ? `<p><b>${st.provisional_teams.length} ${st.provisional_teams.length === 1 ? 'equipa' : 'equipas'} sem alias</b> (só com mercado, sem modelo): ${esc(st.provisional_teams.slice(0, 8).join(', '))}${st.provisional_teams.length > 8 ? '…' : ''}. Corre <code>python -m evquant.orchestration aliases-missing</code> e revê as sugestões.</p>` : '';
+  const notes = st.notes.length ? `<ul>${st.notes.map((n) => `<li class="note">${esc(n)}</li>`).join('')}</ul>` : '';
+  box.innerHTML = `<p><b>Chaves</b></p><ul>${keys}</ul><p><b>Quota</b></p><ul>${quotas || '<li>Sem fontes ativas.</li>'}</ul><p>${esc(cyc)} · ${esc(next)}. Estado gerado ${esc(ago(new Date(st.generated_at_utc).getTime()))}.</p>` + prov + notes + how;
+}
+
+function renderQC() {
+  if (!S.qcDraft) S.qcDraft = { books: [...S.prefs.books], main: S.prefs.main_book, dirty: false };
+  const dr = S.qcDraft;
+  if (!dr.dirty) { dr.books = [...S.prefs.books]; dr.main = S.prefs.main_book; if (document.activeElement !== $('#qc-bank')) $('#qc-bank').value = fmt(2).format(S.cfg.bankroll).replace(/\s/g, ''); }
+  const all = [...new Set([...feedBooks(), ...dr.books])].sort();
+  $('#qc-books').innerHTML = all.length ? all.map((b) => `<button type="button" class="chip" data-b="${esc(b)}" aria-pressed="${dr.books.includes(b)}">${esc(b)}</button>`).join('') : '<span class="note">Carrega um feed para ver as casas disponíveis.</span>';
+  $('#qc-main').innerHTML = ['', ...all].map((b) => `<option value="${esc(b)}"${b === dr.main ? ' selected' : ''}>${b ? esc(b) : 'Nenhuma'}</option>`).join('');
+  const st = S.status, miss = st ? st.keys.filter((k) => k.required && !k.configured).length : 0;
+  const tq = st ? st.quotas.find((q) => q.source === 'the_odds_api') : null;
+  $('#qc-sum').textContent = `Banca ${eur(S.cfg.bankroll)} · ${S.prefs.books.length ? S.prefs.books.join(', ') : 'todas as casas'}` +
+    (S.prefs.main_book ? ` · principal ${S.prefs.main_book}` : '') + (miss ? ' · falta a chave das odds' : '') + (tq ? ` · ${tq.used} de ${tq.limit} créditos ${tq.period === 'month' ? 'este mês' : 'hoje'}` : '');
+  renderStatus();
+}
+
+async function saveQC(e) {
+  e.preventDefault();
+  const note = $('#qc-note'), bank = num($('#qc-bank').value), dr = S.qcDraft;
+  if (!(ok(bank) && bank > 0)) { note.textContent = 'A banca inicial tem de ser positiva.'; note.className = 'note err'; return; }
+  S.cfg.bankroll = bank; S.prefs.books = [...dr.books].sort(); S.prefs.main_book = dr.main;
+  if (S.prefs.main_book && S.prefs.books.length && !S.prefs.books.includes(S.prefs.main_book)) S.prefs.books.push(S.prefs.main_book), S.prefs.books.sort();
+  dr.dirty = false; S.cardOdds = {};
+  const saved = await persistSettings();
+  note.className = 'note'; note.textContent = saved ? 'Guardado.' : 'Guardado só nesta sessão: o armazenamento não respondeu.';
+  setTimeout(() => { note.textContent = ''; }, 4000);
+  renderAll();
+}
+
+async function loadStatus() {
+  if (!SERVED) return;
+  try {
+    const resp = await fetch('v1/status', { cache: 'no-store' });
+    if (resp.status === 404) { S.status = null; S.statusErr = 'Sem estado: corre o orquestrador (run ou status) para o criar.'; }
+    else if (!resp.ok) { S.status = null; S.statusErr = `O servidor não devolveu o estado (HTTP ${resp.status}).`; }
+    else { S.status = await resp.json(); S.statusErr = ''; }
+  } catch (e) { S.status = null; S.statusErr = 'O servidor não respondeu ao pedido de estado.'; }
+  renderQC();
+}
+
+/* Página servida pelo evquant: carrega o feed ao vivo e volta a lê-lo quando o ficheiro muda. */
+async function autoFeed() {
+  if (!SERVED || (S.feed && S.feed.source !== 'server')) return;
+  try {
+    const resp = await fetch('v1/feed', { cache: 'no-store' });
+    if (!resp.ok) return;
+    const text = await resp.text();
+    if (!S.feed || S.feed.text !== text) loadFeed(text, 'feed do servidor', 'server');
+  } catch (e) { /* servidor em baixo: mantém o último feed */ }
 }
 
 /* ------------------------------------------------------------ definições */
@@ -1295,8 +1832,15 @@ async function saveSettings(e) {
   } catch (x) { err.hidden = false; err.textContent = x.message; return; }
   err.hidden = true;
   Object.assign(S.cfg, next);
-  if (S.db) { try { await S.db.doc('config/settings').set({ ...next, updated_at: new Date().toISOString() }); } catch (x) { err.hidden = false; err.textContent = 'Guardado só nesta sessão: o armazenamento não respondeu.'; } }
+  if (!(await persistSettings())) { err.hidden = false; err.textContent = 'Guardado só nesta sessão: o armazenamento não respondeu.'; }
   toggleSettings(false); renderAll();
+}
+/* config/settings guarda o risco e as preferências (casas) num só documento. */
+async function persistSettings() {
+  if (!S.db) return false;
+  const doc = Object.fromEntries(CFG_KEYS.map((k) => [k, S.cfg[k]]));
+  try { await S.db.doc('config/settings').set({ ...doc, books: [...S.prefs.books], main_book: S.prefs.main_book, updated_at: new Date().toISOString() }); return true; }
+  catch (x) { return false; }
 }
 function toggleSettings(open) {
   $('#settings-band').hidden = !open; $('#sbtn').setAttribute('aria-expanded', String(open));
@@ -1304,10 +1848,10 @@ function toggleSettings(open) {
 }
 
 /* ------------------------------------------------------------ vistas e arranque */
-const VIEWS = ['analisar', 'feed', 'registo', 'revisao'];
+const VIEWS = ['oportunidades', 'multiplas', 'analisar', 'feed', 'registo', 'revisao'];
 function route() {
   const h = location.hash.slice(1);
-  S.view = VIEWS.includes(h) ? h : 'analisar';
+  S.view = VIEWS.includes(h) ? h : 'oportunidades';
   for (const v of VIEWS) $('#v-' + v).hidden = v !== S.view;
   for (const a of document.querySelectorAll('.tabs a')) { if (a.dataset.v === S.view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
   $('#slim').style.visibility = S.view === 'analisar' ? 'visible' : 'hidden';
@@ -1318,12 +1862,15 @@ function renderAll() {
   $('#banknow').textContent = eur(bankNow());
   $('#nrev').hidden = !reviewDue(new Date()).due;
   const st = $('#status'); st.hidden = !S.note; st.textContent = S.note;
-  const books = [...new Set(S.bets.map((b) => b.book).filter(Boolean))].slice(0, 20);
+  const books = [...new Set([...S.prefs.books, ...feedBooks(), ...S.bets.map((b) => b.book).filter(Boolean)])].slice(0, 40);
   $('#books').innerHTML = books.map((b) => `<option value="${esc(b)}">`).join('');
   renderCalc();
   renderOpen();
   renderTable();
   renderFeed();
+  renderOpps();
+  renderMult();
+  renderQC();
   if (S.view === 'revisao') renderReview();
 }
 
@@ -1375,7 +1922,12 @@ async function connect() {
     renderAll();
   }, (e) => { clearTimeout(timer); S.loaded = true; S.note = 'A ligação ao armazenamento terminou. Recarrega a página para voltar a ligar.'; renderAll(); });
   db.doc('config/settings').onSnapshot((snap) => {
-    if (snap.exists) { const d = snap.data(); for (const k of CFG_KEYS) if (ok(d[k])) S.cfg[k] = d[k]; renderAll(); }
+    if (snap.exists) {
+      const d = snap.data(); for (const k of CFG_KEYS) if (ok(d[k])) S.cfg[k] = d[k];
+      if (Array.isArray(d.books)) S.prefs.books = d.books.filter((b) => typeof b === 'string' && b);
+      if (typeof d.main_book === 'string') S.prefs.main_book = d.main_book;
+      renderAll();
+    }
   }, () => {});
 }
 
@@ -1452,6 +2004,66 @@ $('#del-ex').addEventListener('click', deleteExamples);
 $('#sbtn').addEventListener('click', () => toggleSettings($('#settings-band').hidden));
 $('#s-cancel').addEventListener('click', () => toggleSettings(false));
 $('#settings').addEventListener('submit', saveSettings);
+$('#op-cards').addEventListener('click', (e) => {
+  const reg = e.target.closest('button[data-reg]'); if (reg) { reg.disabled = true; registerCard(Number(reg.dataset.reg)); return; }
+  const an = e.target.closest('button[data-an]'); if (an) openCardInCalc(Number(an.dataset.an));
+});
+$('#op-mo').addEventListener('click', (e) => {
+  const reg = e.target.closest('button[data-reg]'); if (reg) { reg.disabled = true; registerCard(Number(reg.dataset.reg)); return; }
+  const an = e.target.closest('button[data-an]'); if (an) openCardInCalc(Number(an.dataset.an));
+});
+$('#op-mo').addEventListener('input', moInput);
+$('main').addEventListener('toggle', (e) => {
+  const d = e.target; if (!d.matches || !d.matches('details[data-tk]')) return;
+  if (d.open) S.techOpen.add(d.dataset.tk); else S.techOpen.delete(d.dataset.tk);
+}, true);
+$('#op-empty').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-load]'); if (!b) return;
+  if (b.dataset.load === 'srv') fetchFeed('v1/feed', 'feed do servidor', 'server', b);
+  else if (b.dataset.load === 'demo') fetchFeed('examples/mesa-feed-demo-sintetico.json', 'mesa-feed-demo-sintetico.json', 'example', b);
+  else fetchFeed('examples/mesa-feed-exemplo.json', 'mesa-feed-exemplo.json', 'example', b);
+});
+$('#qc-books').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-b]'); if (!b) return;
+  const dr = S.qcDraft, name = b.dataset.b;
+  dr.books = dr.books.includes(name) ? dr.books.filter((x) => x !== name) : [...dr.books, name];
+  dr.dirty = true; b.setAttribute('aria-pressed', String(dr.books.includes(name)));
+});
+$('#qc-main').addEventListener('change', (e) => { S.qcDraft.main = e.target.value; S.qcDraft.dirty = true; });
+$('#qc-bank').addEventListener('input', () => { S.qcDraft.dirty = true; });
+$('#qc-form').addEventListener('submit', saveQC);
+$('#mu-auto').addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-mreg]'); if (!b) return;
+  const a = S.autoMult[Number(b.dataset.mreg)]; if (!a) return;
+  b.disabled = true;
+  const msg = await registerMultiple(a.decision, a.selections, a.decision.stakePct);
+  renderAll();
+  if (msg) { const n = $('#mb-note'); if (n) n.textContent = ''; $('#mu-auto-empty').hidden = false; $('#mu-auto-empty').textContent = msg; }
+});
+$('#mb-book').addEventListener('change', (e) => { S.mbBook = e.target.value; S.mbSel = []; renderMult(); });
+$('#mb-pick').addEventListener('change', (e) => {
+  const cb = e.target.closest('input[type=checkbox]'); if (!cb) return;
+  if (cb.checked) {
+    if (S.mbSel.length >= Q.MAX_LEGS) { cb.checked = false; $('#mb-out').querySelector('.note, .warn')?.replaceWith(Object.assign(document.createElement('p'), { className: 'warn', textContent: `No máximo ${Q.MAX_LEGS} seleções.` })); return; }
+    S.mbSel.push(cb.value);
+  } else S.mbSel = S.mbSel.filter((k) => k !== cb.value);
+  renderMbOut();
+});
+$('#mb-out').addEventListener('click', async (e) => {
+  if (e.target.closest('#mb-clear')) { S.mbSel = []; renderMult(); return; }
+  const b = e.target.closest('#mb-reg'); if (!b) return;
+  const x = manualMultiple(); if (!x.d) return;
+  b.disabled = true;
+  const msg = await registerMultiple(x.d, x.picks.map((p) => p.label), x.stake);
+  if (msg) S.mbSel = [];
+  renderAll();
+  const n = $('#mb-note'); if (n && msg) n.textContent = msg;
+});
+setInterval(() => {
+  if (S.view === 'oportunidades' && !(document.activeElement && document.activeElement.closest('#op-mo, #qc'))) renderOpps();
+  else { renderLive($('#op-live')); renderLive($('#mu-live')); }
+}, 60000);
+if (SERVED) { loadStatus(); setInterval(loadStatus, 60000); autoFeed(); setInterval(autoFeed, 5 * 60000); }
 window.addEventListener('hashchange', route);
 route();
 connect();

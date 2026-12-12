@@ -162,8 +162,16 @@ PYTHONPATH=src python3 -m evquant.orchestration status         # quotas e o que 
 PYTHONPATH=src python3 -m evquant.orchestration run            # um ciclo + feed se houver novidades
 PYTHONPATH=src python3 -m evquant.orchestration run --loop     # ciclo a cada cycle_interval (15 min)
 PYTHONPATH=src python3 -m evquant.orchestration aliases-missing --write config/aliases.yaml
+PYTHONPATH=src python3 -m evquant.orchestration set-key THE_ODDS_API_KEY   # pede a chave sem a mostrar
 PYTHONPATH=src python3 -m evquant.presentation_alerts.api --feed data/mesa-feed.json --db execucoes.db
 ```
+
+`set-key NOME [--env-file .env]` (NOME = `THE_ODDS_API_KEY` ou `API_FOOTBALL_KEY`) lê a chave com
+`getpass`, valida o formato e grava-a só no `.env`; mostra apenas o comprimento. `run` e `status`
+escrevem `data/mesa-status.json` (`mesa-status/1`): chaves configuradas/em falta (nunca o valor),
+quotas usadas/limite/restantes por fonte, último ciclo, pedidos e créditos do próximo ciclo, feed
+e equipas provisórias. A API serve-o em `GET /v1/status` (404 se ainda não existir; `--status`
+muda o caminho, por omissão o ficheiro ao lado de `--feed`).
 
 Corre-se a partir de `evquant/` (os caminhos do YAML são relativos a ela). Agendamento: `--loop`
 num terminal/serviço, ou cron sem `--loop` (o trinco `data/evquant.sqlite.lock` impede dois
@@ -231,6 +239,40 @@ inclinada e o Kelly binário equivalente; jogos já começados podem ser revisto
 registados; feeds sintéticos nunca se registam. A revisão semanal (domingos às 18:00, hora local)
 mostra um aviso no separador até ser marcada como feita, o CLV por semana e as apostas já
 jogadas que continuam pendentes.
+
+### Oportunidades do Dia e Múltiplas (Entrega 3)
+
+O separador por omissão, **Oportunidades**, mostra um cartão por aposta com valor nos jogos por
+começar (`recommend` em `presentation_alerts/opportunities.py`, porta `Q.recommend`): jogo,
+competição e hora, a aposta em linguagem natural, a melhor casa e odd entre **as tuas casas**,
+probabilidade estimada contra implícita (1/odd), edge em p.p., EV, stake em € e % da banca (Kelly
+sequencial com tetos, já descontadas as apostas em aberto, simples e múltiplas), selo de confiança
+e «Registar aposta» num clique. «Ver análise técnica» abre o detalhe do 2B (probabilidades,
+blend, movimentos, matriz de placares, contexto, Kelly). Ordem: crescimento logarítmico esperado.
+
+- **Confiança**: baixa com odds desatualizadas (`stale`, `provider_stale`), relógio da fonte
+  adiantado, margem calculada por recurso ou um sinal Steam/RLM noutra seleção; média sem
+  contexto, com contexto incompleto, modelo de recurso/histórico curto ou blend só de mercado;
+  alta sem nenhum destes. Os motivos aparecem no cartão.
+- **As minhas casas** (Configuração rápida, guardadas com as definições): só se recomenda nelas.
+  Se nenhuma tiver valor e outra casa tiver, o cartão passa a **odd mínima**: mostra a odd
+  mínima com valor e um campo «A minha odd» que recalcula EV e stake (com aviso se o EV for
+  negativo ou abaixo do mínimo).
+- **Ao vivo vs demonstração**: o selo diz se o feed vem do servidor («Ao vivo · atualizado há X
+  min»; aviso se tiver mais de 90 min), de um ficheiro, do exemplo histórico ou da demo. A demo e
+  o exemplo são vistos no instante em que foram gerados (relógio do ficheiro) e nunca se
+  registam. Servida pelo evquant, a mesa carrega `v1/feed` sozinha e relê-o de 5 em 5 min.
+- **Múltiplas** (`risk_bankroll/multiples.py`, porta JS bit a bit): duplas e triplas sugeridas (a
+  melhor seleção +EV de cada jogo por casa, até 12 jogos, as 10 melhores de cada tamanho) e um
+  construtor manual de 2 a 5 pernas com probabilidade, odd, EV e stake ao vivo. Regras: uma só
+  casa, jogos e equipas diferentes, sem linhas x,25/x,75; P = ∏p e odd = ∏odd (independência
+  assumida); stake = 0,10 × Kelly da múltipla, teto de 1 % da banca, e conta inteira para o teto
+  de 3 % de cada jogo e de 10 % de cada jornada que toca. Fecho perna a perna (ganha, perdida,
+  anulada): uma perdida fecha a múltipla; as anuladas saem do produto. Múltiplas com pernas
+  anuladas ficam fora da calibração.
+- **Configuração rápida**: banca, casas, casa principal e, servida pelo evquant, o estado de
+  `GET /v1/status` (chaves configurada/em falta, créditos usados este mês, último ciclo, equipas
+  sem alias). As chaves nunca passam pelo browser: o painel mostra o comando `set-key`.
 
 ```bash
 PYTHONPATH=src python3 app/make_fixtures.py /tmp/fx.json && node app/quant.test.mjs /tmp/fx.json
