@@ -202,5 +202,21 @@
       "url": "https://youtube.com/shorts/m5euxKpVjig",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-12T22:02",
+    "tema": "A Batalha de Gettysburg (1863)",
+    "titulo": "Como 75 mil confederados caíram para 93 mil? Gettysburg 1863",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_o-erro-fatal-de-lee-que-destruiu-a-confe_20261212-205930.mp4",
+    "youtube": {
+      "id": "LJ1dA2lxYPk",
+      "url": "https://youtube.com/shorts/LJ1dA2lxYPk",
+      "privacidade": "private"
+    }
   }
 ]
