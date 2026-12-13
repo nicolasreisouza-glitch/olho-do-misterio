@@ -1,33 +1,28 @@
-# Análise semanal · misterio · 2026-12-07
+# Análise semanal · misterio · 2026-12-13
 
-O mercado de sobrevivência continua dominado por histórias reais de isolamento extremo, com grande destaque para sobrevivência no mar e desastres aéreos. Os conteúdos no topo da tabela apostam em dados concretos, testemunhos reais e elevada densidade emocional. Notou-se uma saturação massiva de títulos genéricos e repetidos (ex.: variações simples de 'He survived 438 days'), que resultam em fraco alcance e visualizações nulas. O nosso formato de 45 segundos precisa de capitalizar na urgência imediata, eliminando qualquer introdução vaga. Para sobressair, a estratégia passa por usar dados hiperespecíficos nos primeiros 3 segundos, focando a narrativa no thriller psicológico e na decisão tática de vida ou morte.
+O mercado confirma uma forte dominância de histórias de sobrevivência no mar e cenários claustrofóbicos de encarceramento subaquático. Títulos com números explícitos (54% dos vídeos no topo) e detalhes específicos de tempo, profundidade ou idade continuam a ter melhor desempenho. No nosso canal, o vídeo '60 Horas Preso Num Navio' superou amplamente a média com 379 visualizações, validando que a claustrofobia combinada com números concretos é o maior motor de retenção. Conteúdos genéricos de dicas ou sem protagonistas definidos falharam completamente.
 
 ## O que funciona
-- Uso de números absolutos e dados de tempo/localização logo no gancho (ex.: '60 horas a 30 metros de profundidade')
-- Casos reais de isolamento no mar ou cenários de sufoco/preso em espaços fechados
-- Narrativa focada numa escolha tática impossível sob pressão extrema
-- Títulos com especificidade de idade, profissão ou local exato em vez de nomes genéricos
-- Ritmo de locação estilo thriller com frases curtas e efeitos sonoros de tensão no arranque
+- Uso de métricas exatas no gancho e título (ex.: '60 Horas', '30 Metros', '3 Meses no Mar').
+- Cenários de claustrofobia e isolamento no mar ou espaços submersos fechados.
+- Especificação da vítima por idade ou profissão (ex.: 'Pescador', 'Jovem de 15 anos').
+- Aberturas de thriller que colocam o espectador diretamente no problema físico em menos de 3 segundos.
 
 ## Fórmulas de gancho
-- Modelo Contagem Decrescente: 'Tens 3 minutos sem ar e a água está a 2 graus. Foi assim que [Nome/Profissão] sobreviveu.'
-- Modelo Escolha Impossível: 'Cortar o próprio braço ou morrer na escuridão? Ele teve 5 segundos para decidir.'
-- Modelo Prova Real: 'O rádio desligou-se às 04:00 em pleno oceano. Esta é a gravação dos últimos 45 segundos.'
+- "[Número] [Horas/Dias] [Preso/Perdido] a [Profundidade/Distância]: o erro que salvou este [Profissão/Idade]." Exemplo: "60 horas preso a 30 metros de profundidade no oceano. Sem luz e com o ar a acabar."
+- "Ele sobreviveu [Número] dias no mar após [Desastre]. Esta foi a escolha impossível." Exemplo: "3 meses perdido no Pacífico num bote insuflável com o seu cão. Como não enlouqueceu?"
 
 ## Temas prioritários
-- Preso numa bolha de ar num navio naufragado a 30m de profundidade (Harrison Okene)
-- Sobreviver a uma tempestade elétrica no topo de uma montanha (o que fazer se o cabelo se levantar)
-- Queda em fenda de gelo a -20ºC: a técnica para não adormecer com hipotermia
-- Perdido no mar numa embarcação sem água potável: a regra da sobrevivência e a recolha de humidade
-- Preso numa rocha isolada com a maré a subir: como sinalizar helicópteros sem equipamento
+- Harrison Okene: Os detalhes da física e da biologia que o mantiveram vivo na bolha de ar a 30m de profundidade.
+- José Salvador Alvarenga: 438 dias à deriva no Oceano Pacífico (técnicas de hidratação e caça de aves marinhas).
+- Sobrevivência em Cavernas: O caso de pânico e resgate num espaço de 40 cm a afundar.
+- Guia Tático de Emergência: O que fazer exatamente nos primeiros 30 segundos se o teu carro afundar na água.
 
 ## Evitar
-- Títulos genéricos e repetitivos sem contexto único ('Ele sobreviveu X dias no mar')
-- Introduções com saudações ou contexto histórico antes dos 5 segundos
-- Misturar temas de ficção, jogos ou humor no canal, o que destrói a autoridade do nicho
-- Tentar condensar mais do que uma lição tática nos 45 segundos de vídeo
+- Títulos concetuais ou genéricos sem métricas concretas (ex.: '9 Dias Perdido No Saara').
+- Dicas de sobrevivência puramente teóricas sem o enquadramento imediato de uma história real de vida ou morte.
+- Introduções lentas ou saudações; o primeiro segundo tem de ser um choque visual e auditivo.
 
 ## Experiências desta semana
-- Adicionar um carimbo de texto fixo no topo do ecrã com 'CASO REAL: [LOCAL / DATA]' para testar se aumenta a autoridade e retenção inicial
-- Testar áudio de batimento cardíaco em aceleração sob a locução nos primeiros 4 segundos para medir o impacto no gancho
-- Comparar o CTR de títulos baseados em 'Pergunta de Dilema' versus títulos baseados em 'Facto Histórico Concreto'
+- Adicionar o carimbo de texto visual fixo 'CASO REAL: [LOCAL, ANO]' nos primeiros 5 segundos para medir o impacto na retenção inicial.
+- Testar a inclusão de sons de respiração acelerada/batimento cardíaco em sincronia com o texto do gancho nos primeiros 3 segundos.
