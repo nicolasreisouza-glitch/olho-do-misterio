@@ -218,5 +218,21 @@
       "url": "https://youtube.com/shorts/LJ1dA2lxYPk",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-13T21:01",
+    "tema": "A Batalha de Hastings (1066): A Invasão que Reescreveu o Destino da Europa",
+    "titulo": "A batalha sangrenta que mudou a Europa em 9 horas Hastings 1066",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_a-batalha-de-hastings-1066-o-dia-em-que_20261213-201429.mp4",
+    "youtube": {
+      "id": "2FSzneDQR_0",
+      "url": "https://youtube.com/shorts/2FSzneDQR_0",
+      "privacidade": "private"
+    }
   }
 ]
