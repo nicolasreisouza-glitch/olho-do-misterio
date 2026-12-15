@@ -234,5 +234,21 @@
       "url": "https://youtube.com/shorts/2FSzneDQR_0",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-15T00:08",
+    "tema": "A Segunda Batalha de Fallujah (2004): O Combate Urbano mais Brutal do Século XXI",
+    "titulo": "Por que o exército mais forte do mundo quase parou? Fallujah 2004",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_fallujah-2004-a-batalha-urbana-mais-brut_20261214-230858.mp4",
+    "youtube": {
+      "id": "8BCuGwLnkKY",
+      "url": "https://youtube.com/shorts/8BCuGwLnkKY",
+      "privacidade": "private"
+    }
   }
 ]
