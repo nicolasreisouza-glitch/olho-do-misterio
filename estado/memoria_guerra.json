@@ -266,5 +266,21 @@
       "url": "https://youtube.com/shorts/mdmdnvB0aKc",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-16T16:59",
+    "tema": "A Batalha de Kiev (1941): O Maior Cerco da História",
+    "titulo": "O erro de Stalin que custou 600 mil soldados em Kiev 1941",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_o-maior-desastre-militar-da-historia-a-b_20261216-161609.mp4",
+    "youtube": {
+      "id": "52GsFgQoWOE",
+      "url": "https://youtube.com/shorts/52GsFgQoWOE",
+      "privacidade": "private"
+    }
   }
 ]
