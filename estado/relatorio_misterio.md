@@ -1,28 +1,30 @@
-# Análise semanal · misterio · 2026-12-13
+# Análise semanal · misterio · 2026-12-16
 
-O mercado confirma uma forte dominância de histórias de sobrevivência no mar e cenários claustrofóbicos de encarceramento subaquático. Títulos com números explícitos (54% dos vídeos no topo) e detalhes específicos de tempo, profundidade ou idade continuam a ter melhor desempenho. No nosso canal, o vídeo '60 Horas Preso Num Navio' superou amplamente a média com 379 visualizações, validando que a claustrofobia combinada com números concretos é o maior motor de retenção. Conteúdos genéricos de dicas ou sem protagonistas definidos falharam completamente.
+O mercado continua a ser dominado por casos reais de isolamento no mar e confinamento claustrofóbico subaquático, onde a combinação de números exatos de tempo/profundidade com a profissão da vítima gera os maiores picos de visualizações. No nosso canal, o Short '60 Horas Preso Num Navio' destacou-se claramente com 380 visualizações, validando que o público responde melhor a cenários de sufocamento, água e números chocantes no título. Em contraste, os vídeos explicativos genéricos ('Carro a afundar', 'Preso na neve') e os nomes próprios sem contexto de sofrimento ('Mawson') falharam em captar atenção. A estratégia deve focar-se 100% em tragédias reais com métricas físicas brutais nos primeiros 3 segundos.
 
 ## O que funciona
-- Uso de métricas exatas no gancho e título (ex.: '60 Horas', '30 Metros', '3 Meses no Mar').
-- Cenários de claustrofobia e isolamento no mar ou espaços submersos fechados.
-- Especificação da vítima por idade ou profissão (ex.: 'Pescador', 'Jovem de 15 anos').
-- Aberturas de thriller que colocam o espectador diretamente no problema físico em menos de 3 segundos.
+- Histórias de claustrofobia subaquática e sobrevivência no mar (navios afundados, mergulhadores à deriva, cavernas).
+- Títulos com números exatos de escala física ou tempo logo no início ('60 Horas', '30 Metros', '3 Meses').
+- Identificação clara da vítima por profissão ou papel humano no título ('Mergulhador', 'Pescador', 'Adolescente').
+- Ganchos que colocam o espectador diretamente na dor física nos primeiros 2 segundos, sem introduções ou saudações.
 
 ## Fórmulas de gancho
-- "[Número] [Horas/Dias] [Preso/Perdido] a [Profundidade/Distância]: o erro que salvou este [Profissão/Idade]." Exemplo: "60 horas preso a 30 metros de profundidade no oceano. Sem luz e com o ar a acabar."
-- "Ele sobreviveu [Número] dias no mar após [Desastre]. Esta foi a escolha impossível." Exemplo: "3 meses perdido no Pacífico num bote insuflável com o seu cão. Como não enlouqueceu?"
+- [Tempo Exato] + [Condição Extrema de Confinamento]: 'Ele passou 60 horas num compartimento de 1 metro, a 30 metros sob o oceano.'
+- [Profissão/Vítima] + [Isolamento Extremo]: 'Este mergulhador gravou a sua própria despedida enquanto ficava sem oxigénio no fundo do mar.'
+- [Ação Física Desesperada] + [Métrica de Distância/Altura]: 'Ela caiu de 3.000 metros de altura no meio da Amazónia e teve de rastejar durante 11 dias.'
 
 ## Temas prioritários
-- Harrison Okene: Os detalhes da física e da biologia que o mantiveram vivo na bolha de ar a 30m de profundidade.
-- José Salvador Alvarenga: 438 dias à deriva no Oceano Pacífico (técnicas de hidratação e caça de aves marinhas).
-- Sobrevivência em Cavernas: O caso de pânico e resgate num espaço de 40 cm a afundar.
-- Guia Tático de Emergência: O que fazer exatamente nos primeiros 30 segundos se o teu carro afundar na água.
+- Casos reais de mergulhadores à deriva no mar com contagem decrescente de oxigénio.
+- Sobrevivência claustrofóbica em cavernas profundas ou espaços inundados sem saída.
+- Histórias de marinheiros ou pescadores que sobreviveram meses num bote à deriva enfrentando tubarões.
+- Sobreviventes de acidentes aéreos isolados em cordilheiras congeladas com ferimentos graves.
 
 ## Evitar
-- Títulos concetuais ou genéricos sem métricas concretas (ex.: '9 Dias Perdido No Saara').
-- Dicas de sobrevivência puramente teóricas sem o enquadramento imediato de uma história real de vida ou morte.
-- Introduções lentas ou saudações; o primeiro segundo tem de ser um choque visual e auditivo.
+- Dicas teóricas ou tutoriais genéricos ('Como sobreviver a...') sem uma história real dramática associada.
+- Usar apenas nomes próprios desconhecidos no título sem explicar a tragédia (ex.: 'Mawson' em vez de 'Pés Desfeitos na Antártida').
+- Qualquer sugestão de alteração da duração dos vídeos, mantendo a estrutura sólida nos 45 segundos.
+- Ganchos lentos que demoram mais de 3 segundos a apresentar o conflito e o risco de morte.
 
 ## Experiências desta semana
-- Adicionar o carimbo de texto visual fixo 'CASO REAL: [LOCAL, ANO]' nos primeiros 5 segundos para medir o impacto na retenção inicial.
-- Testar a inclusão de sons de respiração acelerada/batimento cardíaco em sincronia com o texto do gancho nos primeiros 3 segundos.
+- Mencionar a profissão/papel da vítima na primeira frase narrada (ex.: 'Este pescador de 22 anos...') para testar o impacto na retenção inicial dos 3 primeiros segundos.
+- Adicionar um efeito sonoro visceral de sonar subaquático ou alarme de oxigénio baixo logo no segundo 0 para reforçar o clima de thriller claustrofóbico.
