@@ -250,5 +250,21 @@
       "url": "https://youtube.com/shorts/8BCuGwLnkKY",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-16T02:30",
+    "tema": "A Batalha de Tsushima (1905): O Maior Desastre Naval da História",
+    "titulo": "Como 89 navios japoneses MASSACRARAM 38 russos? Tsushima 1905",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_a-batalha-de-tsushima-1905-o-maior-desas_20261216-013235.mp4",
+    "youtube": {
+      "id": "mdmdnvB0aKc",
+      "url": "https://youtube.com/shorts/mdmdnvB0aKc",
+      "privacidade": "private"
+    }
   }
 ]
