@@ -282,5 +282,21 @@
       "url": "https://youtube.com/shorts/52GsFgQoWOE",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-17T13:00",
+    "tema": "A Batalha de Iwo Jima (1945): O Inferno Subterrâneo",
+    "titulo": "Como 21 mil japoneses pararam 30 mil americanos? Iwo Jima 1945",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_a-batalha-de-iwo-jima-1945-o-inferno-sub_20261217-120114.mp4",
+    "youtube": {
+      "id": "67rkMxG8-BY",
+      "url": "https://youtube.com/shorts/67rkMxG8-BY",
+      "privacidade": "private"
+    }
   }
 ]
