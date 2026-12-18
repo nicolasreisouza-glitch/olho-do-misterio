@@ -298,5 +298,21 @@
       "url": "https://youtube.com/shorts/67rkMxG8-BY",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-18T12:31",
+    "tema": "A Batalha de Okinawa (1945): O Último e Mais Sangrento Inferno do Pacífico",
+    "titulo": "Como 100 mil japoneses pararam 60 mil americanos? Okinawa 1945",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_a-batalha-de-okinawa-1945-o-ultimo-e-mai_20261218-114009.mp4",
+    "youtube": {
+      "id": "KrSUwdj9K1o",
+      "url": "https://youtube.com/shorts/KrSUwdj9K1o",
+      "privacidade": "private"
+    }
   }
 ]
