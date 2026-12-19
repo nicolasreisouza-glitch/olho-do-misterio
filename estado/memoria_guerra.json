@@ -314,5 +314,21 @@
       "url": "https://youtube.com/shorts/KrSUwdj9K1o",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-19T15:26",
+    "tema": "A Batalha de Berlim (1945): O Cerco Final ao Terceiro Reich",
+    "titulo": "Como 2,5 milhões de soviéticos ESMAGARAM Berlim? 1945",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_a-batalha-de-berlim-o-cerco-final-que-de_20261219-143605.mp4",
+    "youtube": {
+      "id": "wJ3IhEwZTdQ",
+      "url": "https://youtube.com/shorts/wJ3IhEwZTdQ",
+      "privacidade": "private"
+    }
   }
 ]
