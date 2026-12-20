@@ -330,5 +330,21 @@
       "url": "https://youtube.com/shorts/wJ3IhEwZTdQ",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-20T15:47",
+    "tema": "A Guerra dos Seis Dias (1967): O Ataque Relâmpago Perfeito",
+    "titulo": "Como 1 país venceu 3 EXÉRCITOS em 6 dias? Israel 1967",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_guerra-dos-seis-dias-o-ataque-relampago_20261220-144544.mp4",
+    "youtube": {
+      "id": "Z1XF5SNkCtg",
+      "url": "https://youtube.com/shorts/Z1XF5SNkCtg",
+      "privacidade": "private"
+    }
   }
 ]
