@@ -346,5 +346,21 @@
       "url": "https://youtube.com/shorts/Z1XF5SNkCtg",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-21T14:26",
+    "tema": "A Batalha de Gaugamela (331 a.C.)",
+    "titulo": "47 mil vs 200 mil: Como Alexandre VENCEU? Gaugamela 331 a.C.",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_gaugamela-o-dia-em-que-47-mil-destruiram_20261221-132454.mp4",
+    "youtube": {
+      "id": "Hw9jGL-hPz0",
+      "url": "https://youtube.com/shorts/Hw9jGL-hPz0",
+      "privacidade": "private"
+    }
   }
 ]
