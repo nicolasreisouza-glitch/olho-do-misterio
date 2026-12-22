@@ -362,5 +362,21 @@
       "url": "https://youtube.com/shorts/Hw9jGL-hPz0",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-22T13:46",
+    "tema": "A Invasão da Corásmia (1219): A Fúria de Gengis Khan",
+    "titulo": "Como 150 mil mongóis destruíram 300 mil soldados? Corásmia 1219",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_a-vinganca-de-gengis-khan-o-imperio-que_20261222-125844.mp4",
+    "youtube": {
+      "id": "73TzwdIgdYM",
+      "url": "https://youtube.com/shorts/73TzwdIgdYM",
+      "privacidade": "private"
+    }
   }
 ]
