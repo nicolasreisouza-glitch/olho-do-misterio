@@ -1,28 +1,31 @@
-# Análise semanal · misterio · 2026-12-19
+# Análise semanal · misterio · 2026-12-22
 
-O mercado de alta performance foca-se esmagadoramente em tragédias no mar, claustrofobia e isolamento extremo (com vídeos no topo a ultrapassar os 8 e 4 milhões de visualizações). No nosso canal, os dados validaram totalmente a hipótese: o Short '60 Horas Preso Num Navio Afundado a 30 Metros' foi o nosso melhor desempenho (380 views), seguido pelo caso de queda livre na Amazónia (192 views). 62% dos vídeos de maior sucesso no mercado usam números exatos no início do título. Por outro lado, tópicos abstratos ou com títulos genéricos sem profissão/número (ex.: 'Preso num POÇO DE NEVE' ou 'Ricky Megee') tiveram perto de 0 visualizações. A urgência subaquática e o medo de claustrofobia são o nosso motor principal.
+O mercado confirma uma apetência esmagadora por cenários de claustrofobia aquática, resgastes em grutas e sobrevivência no mar com contagem de tempo explícita. O conteúdo do nosso canal reflete exatamente esta tendência: o Short 'PISCES III: 80 horas de terror' lidera com 596 views, seguido de 'Preso num POÇO DE NEVE' (445 views) e '60 Horas Preso Num Navio Afundado' (380 views). Em contrapartida, casos de deserto (9 views) e sobrevivência no frio sem isolamento ou claustrofobia (Howard Blackburn, 11 views) falham em reter a audiência. A retenção dispara quando o gancho combina um valor numérico extremo, escassez de oxigénio e um ambiente fechado ou submerso.
 
 ## O que funciona
-- Títulos a começar com números exatos de tempo ou escala física (ex.: '60 Horas', '30 Metros', '49 Dias').
-- Cenários de claustrofobia extrema no mar, navios naufragados ou cavernas alagadas.
-- Identificação imediata da vítima pela sua profissão ou papel (ex.: 'Este mergulhador...', 'Um adolescente de 15 anos...').
-- Áudio e visuais que transmitem asfixia ou falta de oxigénio logo no segundo 0.
+- Títulos que começam rigorosamente com números de tempo ou profundidade (ex.: '80 Horas', '60 Horas', '30 Metros').
+- Cenários de asfixia e claustrofobia extrema (cavernas alagadas, navios afundados, poços de neve).
+- Identificação visual imediata da ameaça no frame 0 com termos de urgência gráfica (ex.: 'SEM AR', 'PRESO').
+- Narrativas focadas em tempo limite contado ao segundo (sensação de bomba-relógio).
 
 ## Fórmulas de gancho
-- "[Número de Metros/Horas] + [Local Fechado] + [Profissão da Vítima]": ex.: 'A 30 metros de profundidade, este mergulhador ficou sem oxigénio no escuro absoluto.'
-- "[Tempo Restante] + [Cenário Impossível] + [Ação Desesperada]": ex.: 'Ele tinha apenas 2 minutos de ar preso dentro de um navio afundado no fundo do mar.'
+- [NÚMERO EXATO DE TEMPO/PROFUNDIDADE] + [AMBIENTE FECHADO/SUBMERSO] -> Exemplo: '60 HORAS preso numa bolha de ar a 30 metros de profundidade.'
+- [IDADE/PROFISSÃO] + [CENÁRIO EXTREMO NO MAR] -> Exemplo: 'Um jovem de 15 anos sozinho no oceano durante 49 dias.'
+- [PERGUNTA DE ASFIXIA] + [LOCAL DE PESADELO] -> Exemplo: 'O que fazes se a tua corda prender a 40 metros dentro de uma gruta alagada?'
 
 ## Temas prioritários
-- Mergulhador de alta pressão preso no fundo do Oceano Atlântico com corte de emergência de oxigénio.
-- Sobrevivência em gruta subaquática inundada (estilo resgate na Tailândia).
-- Pescador ou marinheiro preso numa bolha de ar dentro de submarino/navio virado.
-- Sobrevivente à deriva num bote salva-vidas cercado por tubarões durante semanas.
+- O Resgate da Gruta de Tham Luang (Tailândia): A operação milagrosa a 4 km no interior da montanha alagada.
+- Harrison Okene (O Cozinheiro do Rebocador Jascon 4): Sobreviver 60 horas no fundo do mar a respirar numa bolha de ar num navio virado.
+- Como Escapar de um Poço de Neve / Fenda na Montanha: Técnica de auto-resgate com recurso ao corpo e apoio lateral.
+- A Sobrevivência no Bote de Salvação (Ataque de Tubarões): Como gerir a água potável e manter a estrutura insuflável intocada.
 
 ## Evitar
-- Títulos genéricos sem dados numéricos ou sem a profissão da vítima (ex.: 'Preso na neve', 'Histórias de sobrevivência').
-- Temas de deserto ou caminhadas longas sem o elemento de claustrofobia ou perigo imediato de morte em poucas horas.
-- Saudações, introduções ou contexto histórico nos primeiros 3 segundos do vídeo.
+- Histórias em ambientes de deserto ou calor extremo (demonstraram o pior desempenho histórico de cliques no canal).
+- Colocar nomes próprios desconhecidos no início do título sem antes estabelecer a situação de perigo iminente.
+- Dicas genéricas de sobrevivência que não contenham um elemento narrativo de vida ou morte com tempo limite.
+- Sugestões de alteração da duração do Short (manter a estrutura fixa nos 45 segundos de ritmo alto).
 
 ## Experiências desta semana
-- Inserir um contador visual de oxigénio ou tempo em contagem decrescente no canto do ecrã durante os primeiros 5 segundos.
-- Testar o uso de texto em maiúsculas gigantes no frame 0 com a fórmula: [NÚMERO EXATO] + [Profissão] + [Local de Pesadelo].
+- Inserir um grafismo dinâmico de 'OXIGÉNIO RESTANTE' em percentagem decrescente no canto superior durante os primeiros 5 segundos.
+- Adicionar um efeito sonoro grave de respiração ofegante acelerada sincronizada com o texto de abertura no frame 0.
+- Testar miniaturas/frames iniciais com texto a vermelho em caixa alta a ocupar 40% do ecrã com o número exato do pesadelo.
