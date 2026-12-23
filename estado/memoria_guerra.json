@@ -378,5 +378,21 @@
       "url": "https://youtube.com/shorts/73TzwdIgdYM",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-23T13:31",
+    "tema": "A Batalha de Waterloo (1815)",
+    "titulo": "O erro de 5 HORAS que custou um império Waterloo 1815",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_o-erro-de-waterloo-o-fim-de-napoleao_20261223-123911.mp4",
+    "youtube": {
+      "id": "0irhgvWfFl8",
+      "url": "https://youtube.com/shorts/0irhgvWfFl8",
+      "privacidade": "private"
+    }
   }
 ]
