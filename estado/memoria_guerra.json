@@ -394,5 +394,21 @@
       "url": "https://youtube.com/shorts/0irhgvWfFl8",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-24T13:42",
+    "tema": "A Operação Bagration (1944): A Destruição do Exército de Hitler",
+    "titulo": "Como 2,4 milhões de soviéticos esmagaram 400 mil alemães? 1944",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_operacao-bagration-a-ofensiva-que-venceu_20261224-124757.mp4",
+    "youtube": {
+      "id": "MAwuUWnJOrE",
+      "url": "https://youtube.com/shorts/MAwuUWnJOrE",
+      "privacidade": "private"
+    }
   }
 ]
