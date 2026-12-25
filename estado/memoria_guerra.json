@@ -410,5 +410,21 @@
       "url": "https://youtube.com/shorts/MAwuUWnJOrE",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-25T13:20",
+    "tema": "A Batalha do Vale de Ia Drang (1965)",
+    "titulo": "Como 450 soldados enfrentaram 2 mil na selva? Ia Drang 1965",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_450-contra-2000-a-batalha-sangrenta-que_20261225-123636.mp4",
+    "youtube": {
+      "id": "bcC-EshHXM4",
+      "url": "https://youtube.com/shorts/bcC-EshHXM4",
+      "privacidade": "private"
+    }
   }
 ]
