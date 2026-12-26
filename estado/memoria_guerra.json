@@ -426,5 +426,21 @@
       "url": "https://youtube.com/shorts/bcC-EshHXM4",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-26T13:09",
+    "tema": "A Batalha de Sedan (1940): O Golpe Relâmpago que Derrotou a França",
+    "titulo": "A batalha esmagadora que destruiu a França em 72 horas 1940",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_a-batalha-de-sedan-1940-o-golpe-relampag_20261226-120505.mp4",
+    "youtube": {
+      "id": "WHFMA1ntdWU",
+      "url": "https://youtube.com/shorts/WHFMA1ntdWU",
+      "privacidade": "private"
+    }
   }
 ]
