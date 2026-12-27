@@ -442,5 +442,21 @@
       "url": "https://youtube.com/shorts/WHFMA1ntdWU",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-27T12:51",
+    "tema": "A Batalha de Moscou (1941)",
+    "titulo": "O erro FATAL de Hitler a 29 km do Kremlin Moscou 1941",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_a-batalha-de-moscou-18-km-do-fim-do-mund_20261227-120827.mp4",
+    "youtube": {
+      "id": "dUJ7LjDWg6E",
+      "url": "https://youtube.com/shorts/dUJ7LjDWg6E",
+      "privacidade": "private"
+    }
   }
 ]
