@@ -458,5 +458,21 @@
       "url": "https://youtube.com/shorts/dUJ7LjDWg6E",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-28T15:25",
+    "tema": "A Batalha da Floresta de Teutoburgo (9 d.C.)",
+    "titulo": "O erro fatal que destruiu 3 legiões de Roma Teutoburgo 9 d.C.",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_a-armadilha-de-teutoburgo-como-3-legioes_20261228-144600.mp4",
+    "youtube": {
+      "id": "yBYb70hfheQ",
+      "url": "https://youtube.com/shorts/yBYb70hfheQ",
+      "privacidade": "private"
+    }
   }
 ]
