@@ -474,5 +474,21 @@
       "url": "https://youtube.com/shorts/yBYb70hfheQ",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-30T13:54",
+    "tema": "A Batalha do Reservatório de Chosin (1950): O Inferno Congelado da Guerra da Coreia",
+    "titulo": "O erro fatal de MacArthur que cercou 15 mil soldados Chosin 1950",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_o-inferno-congelado-de-chosin-15-mil-fuz_20261230-130904.mp4",
+    "youtube": {
+      "id": "6HvUOLPloS0",
+      "url": "https://youtube.com/shorts/6HvUOLPloS0",
+      "privacidade": "private"
+    }
   }
 ]
