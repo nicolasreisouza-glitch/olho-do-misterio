@@ -490,5 +490,21 @@
       "url": "https://youtube.com/shorts/6HvUOLPloS0",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2026-12-31T14:11",
+    "tema": "A Batalha de Tannenberg (1914): O Desastre Magnífico do Exército Russo",
+    "titulo": "Como 150 mil alemães esmagaram 390 mil russos? Tannenberg 1914",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_a-batalha-de-tannenberg-1914-o-desastre_20261231-132954.mp4",
+    "youtube": {
+      "id": "rqRUv4Gu_ho",
+      "url": "https://youtube.com/shorts/rqRUv4Gu_ho",
+      "privacidade": "private"
+    }
   }
 ]
