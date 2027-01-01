@@ -506,5 +506,21 @@
       "url": "https://youtube.com/shorts/rqRUv4Gu_ho",
       "privacidade": "private"
     }
+  },
+  {
+    "data": "2027-01-01T18:09",
+    "tema": "A Batalha do Golfo de Leyte (1944)",
+    "titulo": "Por que o maior couraçado do mundo RECUOU em Leyte 1944?",
+    "revisao": {
+      "aprovado": true,
+      "nota": 10,
+      "problemas": []
+    },
+    "arquivo": "/home/runner/work/olho-do-misterio/olho-do-misterio/output/longo_a-maior-batalha-naval-da-historia-o-plan_20270101-165837.mp4",
+    "youtube": {
+      "id": "ofXlLkx8v5I",
+      "url": "https://youtube.com/shorts/ofXlLkx8v5I",
+      "privacidade": "private"
+    }
   }
 ]
