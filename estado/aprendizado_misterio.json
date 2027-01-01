@@ -1,79 +1,65 @@
 {
   "atual": {
-    "data": "2026-12-31T13:14+00:00",
-    "resumo": "O mercado global consome massivamente reconstruções de resgates em cavernas e armadilhas extremas (como o resgate na Tailândia com 1M+ visualizações). No nosso canal, os dados confirmam que a claustrofobia subaquática e a perda iminente de ar são os reis do engagement: PISCES III (599 views), Chris Lemons (555 views) e Harrison Okene (461 views) lideram. Em contraste, histórias de longa duração em espaço aberto (como 300 km no gelo com 68 views ou 106 dias no Pacífico com 69 views) falham em reter a audiência nos 45 segundos. A urgência de oxigénio e confinamento exato gera pico imediato de retenção.",
+    "data": "2027-01-01T13:47+00:00",
+    "resumo": "O mercado reforça o domínio esmagador de cenários de claustrofobia subaquática, resgates em grutas e confinamento extremo (como o caso da gruta da Tailândia, com mais de 1 milhão de visualizações). No nosso canal, os dados confirmam a mesma tendência: os vídeos com maior desempenho envolvem mergulho profundo, falha de oxigénio e prisão física (Pisces III, Chris Lemons e Harrison Okene). Em contraste, narrativas de isolamento prolongado em terra ou gelo sem perigo minuto-a-minuto (Ada Blackjack, Hugh Glass) registam as piores métricas. A combinação de títulos com números exatos de tempo/profundidade e ganchos de recursos vitais a esgotar-se é a fórmula de maior conversão.",
     "o_que_funciona": [
-      "Títulos curtos a começar por números exatos de tempo ou pressão ('80 horas...', '60 horas...', '45 Segundos...')",
-      "Cenários de claustrofobia subaquática, submarinos e mergulho sem oxigénio",
-      "Ganchos visuais de 0 a 3 segundos focados num recurso vital a esgotar-se (oxigénio, luz, calor)",
-      "Sonoplastia de tensão imediata (pressão de água, batimento cardíaco ou respiração pesada)"
+      "Títulos curtos iniciados por números exatos de urgência ou pressão ('80 horas...', '60 horas...', '45 Segundos...')",
+      "Cenários de confinamento e claustrofobia subaquática (grutas inundadas, submarinos, mergulho profundo)",
+      "Ganchos visuais nos primeiros 3 segundos com indicadores de urgência (oxigénio a descer, medidor de profundidade)",
+      "Sonoplastia de tensão imediata no segundo 0 (pressão de água, batimento cardíaco acelerado ou alarme de oxigénio)"
     ],
     "formulas_gancho": [
-      "[Tempo Exato] + [Condição Fatal] + [Local Confinado]. Exemplo: '60 horas preso numa bolha de ar no fundo do mar.'",
-      "Pergunta de Escolha Crítica de Retenção. Exemplo: 'O teu ar acaba em 45 segundos. Continuas a subir ou procuras a corda?'",
-      "Facto Impossível de Sobrevivência. Exemplo: 'Ele ficou preso a 100 metros de profundidade sem oxigénio no tanque.'"
+      "[Número exato de tempo/pressão] + [Condição claustrofóbica] -> Exemplo: '60 HORAS preso no fundo do oceano a 30 metros de profundidade.'",
+      "[Contagem decrescente de recurso vital] + [Pergunta de pânico] -> Exemplo: 'O teu oxigénio acaba em 45 segundos debaixo do gelo. Consegues manter a calma?'",
+      "[Acontecimento trágico instantâneo] + [Profundidade/Local] -> Exemplo: 'A 100 metros de profundidade, o cabo de ar cortou-se. O temporizador começou.'"
     ],
     "temas_prioritarios": [
-      "Resgates e acidentes em submarinos no fundo do oceano (ex.: Kurski ou acidentes hiperbáricos)",
-      "Mergulhadores presos em grutas subaquáticas estreitas (ex.: Caso Plura ou Tham Luang foco claustrofóbico)",
-      "Tragédias em minas colapsadas com bolsas de ar limitadas",
-      "Sobrevivência ao gelo preso por baixo de superfícies congeladas sem ponto de saída"
+      "O caso de David Shaw no buraco de Boesmansgat: preso a 270 metros de profundidade a tentar recuperar um corpo",
+      "Sobreviver dentro de uma gaiola de tubarões que se soltou do barco e afundou até ao fundo do mar",
+      "O acidente da plataforma Byford Dolphin: descompressão explosiva instantânea a 90 metros",
+      "Preso numa fenda estreita de glaciar a cair a -30°C com a neve a fechar a entrada",
+      "Mergulhador preso num tubo de aspiração industrial subaquático com pressão negativa"
     ],
     "evitar": [
-      "Histórias de longa duração em terreno aberto sem perigo de asfixia iminente (ex.: caminhadas longas, deriva de meses no oceano)",
-      "Títulos conceptualmente vagos sem números de impacto ou sem a ameaça explícita nas primeiras 3 palavras",
-      "Alterar a duração de 45 segundos (manter o formato fixo ajustando apenas a densidade da narrativa)"
+      "Histórias de sobrevivência prolongada focadas em solidão ou navegação passiva (sem ameaça física imediata em segundos)",
+      "Títulos poéticos ou concetuais sem números de tempo, metros ou temperatura logo na primeira palavra",
+      "Ganchos narrativos lentos que demoram mais de 3 segundos a apresentar a ameaça de morte"
     ],
     "experimentos": [
-      "Colocar um gráfico visual animado de nível de oxigénio (%) a descer no topo do ecrã durante os primeiros 5 segundos",
-      "Inserir uma pergunta de decisão rápida a meio da narração com pausa de 1 segundo de silêncio dramático para medir a retenção final"
+      "Adicionar um contador gráfico regressivo de oxigénio/tempo fixo no canto do ecrã durante todo o vídeo para aumentar a retenção visual",
+      "Iniciar o Short no segundo 0 com um efeito sonoro explosivo de rutura de cabo ou descompressão seguido de 0.5s de silêncio absoluto antes da narração"
     ],
     "mercado": {
-      "amostra": 48,
+      "amostra": 56,
       "padroes": {
-        "amostra": 48,
-        "titulos_com_numero_%": 35,
-        "titulos_com_pergunta_%": 21,
-        "tamanho_mediano_titulo": 59,
-        "duracao_mediana_s": 61,
-        "topo_com_numero_%": 33,
-        "topo_duracao_mediana_s": 71
+        "amostra": 56,
+        "titulos_com_numero_%": 38,
+        "titulos_com_pergunta_%": 20,
+        "tamanho_mediano_titulo": 58,
+        "duracao_mediana_s": 60,
+        "topo_com_numero_%": 29,
+        "topo_duracao_mediana_s": 80
       },
       "topo": [
         {
           "titulo": "Thai Cave Rescue: a reconstruction in 3D",
-          "views": 1076635,
+          "views": 1076779,
           "duracao": 82
         },
         {
           "titulo": "Trapped | One Minute Short Film",
-          "views": 602569,
+          "views": 602728,
           "duracao": 61
         },
         {
-          "titulo": "15-year-old tells rescue crew about surviving days at sea in a skiff, ships captain recalls",
-          "views": 158662,
-          "duracao": 81
+          "titulo": "Heinz trying to find 'ketchup boat guy' who survived lost at sea for 24 days",
+          "views": 8407,
+          "duracao": 163
         },
         {
-          "titulo": "Teen rescued after days lost at sea",
-          "views": 19934,
-          "duracao": 53
-        },
-        {
-          "titulo": "Jake Was Fighting for His Life… Will He Survive? 😭💔 | An Emotional Hospital Story! - Gameplay ",
-          "views": 6231,
-          "duracao": 142
-        },
-        {
-          "titulo": "THE SILENT DEPTH | Ferry Disaster Survival Story | Hollywood Style Short Film | 4K Cinematic",
-          "views": 3347,
-          "duracao": 161
-        },
-        {
-          "titulo": "Série Sobrevivência: O que fazer se cair nos trilhos do metrô?",
-          "views": 2708,
-          "duracao": 93
+          "titulo": "Boas vindas do canal SobreVivência",
+          "views": 1393,
+          "duracao": 30
         },
         {
           "titulo": "Indonesian Teen Survives 49 Days Lost At Sea",
@@ -81,19 +67,34 @@
           "duracao": 27
         },
         {
-          "titulo": "Como não morrer de sede - Green Hell BR – Dicas de sobrevivência #shorts",
-          "views": 995,
-          "duracao": 58
+          "titulo": "Beck Weathers: Uma história de sobrevivência épica no Monte Everest",
+          "views": 770,
+          "duracao": 79
         },
         {
-          "titulo": "Antecipação e Sobrevivência #shorts #defesapessoal #kravmaga #edcgear #sobrevivencia #curiosidades",
-          "views": 570,
-          "duracao": 61
+          "titulo": "Prólogo - Naufrágio da Nau São João Batista. Uma historia de sobrevivência.",
+          "views": 537,
+          "duracao": 110
+        },
+        {
+          "titulo": "Haymitch Abernathy | He Survived, But Never Left the Arena #shorts",
+          "views": 334,
+          "duracao": 57
+        },
+        {
+          "titulo": "Fim dos tempos? O que fazer? Sobrevivencialismo Urbano. Sobrevivência Urbana. Como armazenar comida?",
+          "views": 276,
+          "duracao": 136
+        },
+        {
+          "titulo": "“Lost at Sea: The Wine That Survived a Shipwreck and Still Tells a Story”",
+          "views": 168,
+          "duracao": 46
         }
       ]
     },
     "canal": {
-      "videos_com_stats": 44,
+      "videos_com_stats": 46,
       "melhor": "PISCES III: 80 horas de terror ⚓",
       "views_medianas": 43
     }
@@ -203,6 +204,19 @@
         "videos_com_stats": 38,
         "melhor": "PISCES III: 80 horas de terror ⚓",
         "views_medianas": 37
+      }
+    },
+    {
+      "data": "2026-12-31T13:14+00:00",
+      "resumo": "O mercado global consome massivamente reconstruções de resgates em cavernas e armadilhas extremas (como o resgate na Tailândia com 1M+ visualizações). No nosso canal, os dados confirmam que a claustrofobia subaquática e a perda iminente de ar são os reis do engagement: PISCES III (599 views), Chris Lemons (555 views) e Harrison Okene (461 views) lideram. Em contraste, histórias de longa duração em espaço aberto (como 300 km no gelo com 68 views ou 106 dias no Pacífico com 69 views) falham em reter a audiência nos 45 segundos. A urgência de oxigénio e confinamento exato gera pico imediato de retenção.",
+      "experimentos": [
+        "Colocar um gráfico visual animado de nível de oxigénio (%) a descer no topo do ecrã durante os primeiros 5 segundos",
+        "Inserir uma pergunta de decisão rápida a meio da narração com pausa de 1 segundo de silêncio dramático para medir a retenção final"
+      ],
+      "canal": {
+        "videos_com_stats": 44,
+        "melhor": "PISCES III: 80 horas de terror ⚓",
+        "views_medianas": 43
       }
     }
   ]
